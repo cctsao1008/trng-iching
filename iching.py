@@ -12,6 +12,14 @@ from decimal import Decimal, InvalidOperation
 
 _LOG = logging.getLogger("trng_iching."+__name__)
 
+# MPH symbolic line mappings, independent of observation acquisition order.
+MPH_LINE_ORDER_VERSION = 'mph-line-order-v2'
+MPH_LINE_ORDERS = {
+    'mph-line-order-v1': ('Metal', 'Wood', 'Water', 'Fire', 'Earth', 'Quantum'),
+    MPH_LINE_ORDER_VERSION: ('Water', 'Earth', 'Wood', 'Fire', 'Metal', 'Quantum'),
+}
+
+
 # ---------------------------------------------------------------------------
 # King Wen reference tables (bottom-to-top bit order)
 # ---------------------------------------------------------------------------
