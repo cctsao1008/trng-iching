@@ -109,7 +109,8 @@ def _calendar_rows(record: dict) -> list[str]:
 # Read-only MPH record integrity and legacy compatibility
 # ---------------------------------------------------------------------------
 
-_MPH_MODE = 'live_mph_cast'
+_MPH_MODE = 'live_heaven_earth_cast'
+_MPH_PREVIOUS_MODE = 'live_mph_cast'
 _MPH_LEGACY_MODE = 'mph_private_live_evaluation'
 _MPH_LABELS = dict(zip(MPH_LINE_ORDERS['mph-line-order-v1'], ('金', '木', '水', '火', '土', '量子')))
 
@@ -143,9 +144,10 @@ def validate_mph_record(record: dict) -> None:
     # Old evaluation records keep their original schema and status vocabulary.
     legacy = record.get('mode') == _MPH_LEGACY_MODE
     statuses = ('private_complete', 'private_context_partial') if legacy else ('complete', 'partial')
-    require(record.get('schema_version') == '0.4.0' and record.get('mode') in (_MPH_MODE, _MPH_LEGACY_MODE)
+    require(record.get('schema_version') == '0.4.0' and record.get('mode') in (_MPH_MODE, _MPH_PREVIOUS_MODE, _MPH_LEGACY_MODE)
             and record.get('status') in statuses, 'Invalid MPH record mode/status')
-    h, m, sample = record['hexagram'], record['mph'], record['randomness']
+    key = 'heaven_earth' if record['mode'] == _MPH_MODE else 'mph'
+    h, m, sample = record['hexagram'], record[key], record['randomness']
     domains = _mph_record_domains(m)
     require(not legacy or domains == MPH_LINE_ORDERS['mph-line-order-v1'], 'Invalid legacy MPH order')
     wood_index = domains.index('Wood')
@@ -227,7 +229,7 @@ def validate_mph_record(record: dict) -> None:
         for k in ('primary','relating'):
             require(audit['cast'][k]['number'] == expected[k]['number']
                     and audit['cast'][k]['display_name'] == expected[k]['display_name'], 'MPH audit hexagram mismatch')
-        ae = audit['mph']['domain_evidence']
+        ae = audit[key]['domain_evidence']
         require(len(ae) == 5, 'MPH audit domain count')
         for e, a in zip(evidence, ae):
             require(all(a[k] == e[k] for k in e), 'MPH audit selected evidence mismatch')
@@ -235,8 +237,8 @@ def validate_mph_record(record: dict) -> None:
             require(trend['line'] == a['line'] and trend['deltas'] == a['deltas']
                     and list(trend['signs']) == list(a['signs']), 'MPH audit trend mismatch')
         if new_wood:
-            components = audit['mph']['wood_components']
-            endpoints = audit['mph']['wood_endpoints']
+            components = audit[key]['wood_components']
+            endpoints = audit[key]['wood_endpoints']
             schedule, specs = wood_requests(anchor)
             require(len(components) == len(specs)
                     and all(all(item.get(k) == v for k, v in spec.items())
@@ -250,7 +252,7 @@ def validate_mph_record(record: dict) -> None:
             trend = replay_wood_composite(endpoints, anchor)
             require(all(json.dumps(trend[k]) == json.dumps(ae[wood_index][k])
                         for k in ('line', 'values', 'deltas', 'signs')), 'Wood composite replay')
-        require(audit['mph']['entropy'] == dict(top_line_bit_positions_zero_based=[15,16,17],
+        require(audit[key]['entropy'] == dict(top_line_bit_positions_zero_based=[15,16,17],
                 top_line_bits=m['top_line_bits'], top_line_value=lines[-1]), 'MPH audit entropy mismatch')
 
 
@@ -294,8 +296,9 @@ def render_no_hexagram(outcome: dict) -> str:
             or not isinstance(outcome.get('reasons'), list)
             or not outcome['reasons']):
         raise ValueError('Invalid no-hexagram outcome')
-    methods = {'mph': 'Myriad Phenomena (MPH) / 萬象卦',
-               'physical': 'Physical / 天地卦',
+    methods = {'heaven-earth': 'Heaven and Earth / 天地卦',
+               'mph': 'Myriad Phenomena (MPH) / 萬象卦',
+               'physical': 'Myriad Phenomena (MPH) / 萬象卦',
                'quantum': 'Quantum / 量子卦'}
     if outcome.get('method') not in methods:
         raise ValueError('Unknown outcome method')
@@ -328,8 +331,9 @@ def validate_physical_record(record):
     """Replay the reported block means and shared assembly; no network I/O."""
     from sources import PHYSICAL_ORDER, PHYSICAL_PROFILE, PHYSICAL_PRODUCTS, physical_window
 
-    p = record['physical']
-    if (record.get('mode') != 'live_physical_cast' or 'randomness' in record
+    mode = record.get('mode')
+    p = record['myriad_phenomena' if mode == 'live_myriad_phenomena_cast' else 'physical']
+    if (mode not in ('live_myriad_phenomena_cast', 'live_physical_cast') or 'randomness' in record
             or p.get('profile') not in (PHYSICAL_PROFILE, 'physical-rtrend-label-mean-v0.1')
             or p.get('experimental') is not True
             or p.get('domains_bottom_to_top') != list(PHYSICAL_ORDER)):
@@ -381,13 +385,13 @@ def render_human(record: dict, *, classical: bool = False) -> str:
         raise ValueError("Human View requires a v0.4.0 cast record")
     h = record["hexagram"]
     lines = h["lines_bottom_to_top"]
-    mph = record.get('mode') in (_MPH_MODE, _MPH_LEGACY_MODE) or 'mph' in record
-    physical = record.get('mode') == 'live_physical_cast' or 'physical' in record
+    mph = record.get('mode') in (_MPH_MODE, _MPH_PREVIOUS_MODE, _MPH_LEGACY_MODE)
+    physical = record.get('mode') in ('live_myriad_phenomena_cast', 'live_physical_cast')
     if physical:
         validate_physical_record(record)
     elif mph:
         validate_mph_record(record)
-        mph_domains = _mph_record_domains(record['mph'])
+        mph_domains = _mph_record_domains(record['heaven_earth' if record['mode'] == _MPH_MODE else 'mph'])
     else:
         expected = cast_from_hex(record["randomness"]["raw_hex"])
         if (lines != expected["lines_bottom_to_top"]
@@ -407,9 +411,9 @@ def render_human(record: dict, *, classical: bool = False) -> str:
         "",
     ]
     if physical:
-        rows[0] = 'Physical Hexagram / 天地卦'
-    elif mph:
         rows[0] = 'Myriad Phenomena Hexagram / 萬象卦'
+    elif mph:
+        rows[0] = 'Heaven and Earth Hexagram / 天地卦'
         rows[1] += ' (top line only)'
     moving = h["moving_lines"]
     primary_label = "Primary " if moving else "Primary"
@@ -440,7 +444,7 @@ def render_human(record: dict, *, classical: bool = False) -> str:
             rows.append(f"* Line {i}: {change}")
     rows.append("")
     if physical:
-        p = record['physical']
+        p = record['myriad_phenomena' if record['mode'] == 'live_myriad_phenomena_cast' else 'physical']
         rows.append(f"Observation labels (UTC): {p['window_start_utc']} to {p['window_end_utc']}")
         rows.append("Reference time: Physical request anchor; experimental label-mean trends")
     elif mph:
