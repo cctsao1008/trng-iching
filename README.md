@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/emblem.png" width="336" alt="Physical, Quantum, and Myriad Phenomena hexagram emblems">
+  <img src="assets/emblem.png" width="336" alt="Myriad Phenomena, Quantum, and Heaven and Earth hexagram emblems">
 </p>
 
 <h1 align="center">Hexagram Casting</h1>
@@ -34,7 +34,7 @@
 </p>
 
 <p align="center">
-  <strong>天地卦</strong> Physical &nbsp;·&nbsp; <strong>量子卦</strong> Quantum &nbsp;·&nbsp; <strong>萬象卦</strong> Myriad Phenomena
+  <strong>萬象卦</strong> Myriad Phenomena &nbsp;·&nbsp; <strong>量子卦</strong> Quantum &nbsp;·&nbsp; <strong>天地卦</strong> Heaven and Earth
 </p>
 
 <p align="center">
@@ -80,11 +80,11 @@ It is a tool for **casting a hexagram (起卦)** and a space for exploring chang
 
 | Framework | Approach | Status |
 | --- | --- | --- |
-| **Physical**<br>天地卦 | Natural physical states, changes and relationships. | Experimental live casting; no QRNG |
+| **Myriad Phenomena**<br>萬象卦 | Natural physical states, changes and relationships. | Experimental live casting; no QRNG |
 | **Quantum**<br>量子卦 | Quantum randomness and the traditional three-coin method. | Implemented |
-| **Myriad Phenomena**<br>萬象卦 | Five-phase observations combined with a quantum line. | Implemented |
+| **Heaven and Earth**<br>天地卦 | Five-phase observations combined with a quantum line. | Implemented |
 
-Myriad phenomena (萬象) is the overarching observation concept. Physical observations and quantum randomness are constituent dimensions. All three methods are executable in one casting application. Physical uses an experimental native-label trend profile. The MPH mapping is an experimental symbolic model, not evidence of predictive validity or a scientific equivalence between the Five Phases and physical phenomena. See [Physical research #3](https://github.com/cctsao1008/trng-iching/issues/3), [MPH research #4](https://github.com/cctsao1008/trng-iching/issues/4), [implementation #5](https://github.com/cctsao1008/trng-iching/issues/5), and [Physical integration #6](https://github.com/cctsao1008/trng-iching/issues/6).
+Myriad Phenomena (萬象卦) observes six natural physical quantities using an experimental native-label trend profile. Heaven and Earth (天地卦) brings together Five Phase observations, human activity and quantum randomness: **天無定象，地有其形；人在其間，萬物相參。** The quantum top line symbolizes indeterminacy and possibility, not a scientific equivalence with the classical concept of Heaven. All three methods are executable in one casting application. The symbolic mappings do not establish predictive validity. See [Myriad Phenomena research #3](https://github.com/cctsao1008/trng-iching/issues/3), [Heaven and Earth research #4](https://github.com/cctsao1008/trng-iching/issues/4), [implementation #5](https://github.com/cctsao1008/trng-iching/issues/5), and [Myriad Phenomena integration #6](https://github.com/cctsao1008/trng-iching/issues/6).
 
 ## ☯️ Yin, Yang and Change
 
@@ -112,7 +112,7 @@ The relationship between the two hexagrams opens a space for contemplating chang
 
 A hexagram is encountered at a particular moment, in the presence of a particular question.
 
-The project records the time of casting alongside the solar term (節氣), lunar date (農曆), and four pillars (干支). Quantum uses the client receipt time of its random sample; MPH uses a common observation anchor before collecting the five domains. Calendrical context and classical passages do not change the formed hexagram.
+The project records the time of casting alongside the solar term (節氣), lunar date (農曆), and four pillars (干支). Quantum uses the client receipt time of its random sample; Heaven and Earth uses a common observation anchor before collecting the five domains. Calendrical context and classical passages do not change the formed hexagram.
 
 A past casting record may preserve the lines and the time, but it cannot preserve the circumstances of that moment.
 
@@ -122,7 +122,7 @@ Choose the source before casting. Once the hexagram is formed, accept it as it i
 
 **Seek fidelity to the observed pattern, not a different hexagram.**
 
-The same complete eligible input and fixed model produce the same lines, primary hexagram and relating hexagram. Different inputs may also map to the same hexagram. For Quantum and MPH, the complete input includes the quantum bits used by the selected method; repeated physical observations alone do not imply identical MPH casts.
+The same complete eligible input and fixed model produce the same lines, primary hexagram and relating hexagram. Different inputs may also map to the same hexagram. For Quantum and Heaven and Earth, the complete input includes the quantum bits used by the selected method; repeated physical observations alone do not imply identical Heaven and Earth casts.
 
 All methods permit repeated observations and repeated hexagrams across independent casting processes. There is no cooldown, forced observation update, observation-epoch deduplication or automatic redraw. Required source quality, temporal support and freshness still apply. Within the same process, once a hexagram has formed, another must not form using the same casting time, even across methods. Unresolved attempts do not reserve a time; verification and rendering of existing or fixed reference inputs are not new live formations. The guard is process-local, not persistent.
 
@@ -158,7 +158,7 @@ cd trng-iching
 py -m pip install -r .\requirements.txt
 ```
 
-Quantum is the default casting method. Choose one of the following sources, or select MPH explicitly.
+Quantum is the default casting method. Choose one of the following sources, or select Heaven and Earth explicitly.
 
 **[TRNG.info](https://trng.info/) — default**
 
@@ -174,15 +174,15 @@ py .\main.py cast --source lfdr.de --view human --text
 
 Both quantum providers require no API key. A failed request stops the cast; the other provider is never selected automatically.
 
-### Myriad Phenomena (MPH)
+### Heaven and Earth
 
 ```powershell
-py .\main.py cast --method mph --source lfdr.de --view human --text
+py .\main.py cast --method heaven-earth --source lfdr.de --view human --text
 ```
 
 The same JSON, Human View, classical text, audit and optional file-output interfaces are available. Omit `--view` for JSON. For the redacted acquisition diagnostic, use `--view summary` (a new cast) or `--audit` with the desired view (diagnostics on stderr). The default method remains Quantum. `--hex` and `--at` are Quantum-only.
 
-MPH is integrated into the application; provider-use authorization is a separate unresolved release condition. Wood uses the official TWSE TAIEX Total Return Index and TAIFEX TX completed night-session observations without an API key. Night synthetic level = cash index × same-contract night last / regular last; the latest three completed scheduled observations feed R-Trend. Source: [TWSE](https://data.gov.tw/dataset/11871), [TAIFEX](https://data.gov.tw/dataset/11319). Provider-use review for the other domains and public release remains separate.
+Heaven and Earth is integrated into the application; provider-use authorization is a separate unresolved release condition. Wood uses the official TWSE TAIEX Total Return Index and TAIFEX TX completed night-session observations without an API key. Night synthetic level = cash index × same-contract night last / regular last; the latest three completed scheduled observations feed R-Trend. Source: [TWSE](https://data.gov.tw/dataset/11871), [TAIFEX](https://data.gov.tw/dataset/11319). Provider-use review for the other domains and public release remains separate.
 
 ### An example
 
@@ -233,7 +233,7 @@ For an optional reading of this example in Traditional Chinese, English, or both
 
 ### Output options
 
-Choose one of the following live commands (Quantum by default; add `--method mph` for mixed observations):
+Choose one of the following live commands (Quantum by default; add `--method heaven-earth` for mixed observations):
 
 | Command (after `py .\main.py`) | Display | Recommended use |
 | --- | --- | --- |
@@ -245,7 +245,7 @@ Choose one of the following live commands (Quantum by default; add `--method mph
 
 Add `--source trng.info` or `--source lfdr.de` to any of these live commands to choose the randomness source explicitly. If omitted, TRNG.info is used.
 
-Each live command attempts one cast; its hexagram need not differ from previous results. Confirm that the result is complete before using it; do not redraw to bypass a failure. `--view summary` is an MPH-only diagnostic and cannot be combined with audit or file output.
+Each live command attempts one cast; its hexagram need not differ from previous results. Confirm that the result is complete before using it; do not redraw to bypass a failure. `--view summary` is an Heaven and Earth–only diagnostic and cannot be combined with audit or file output.
 
 File output is optional: add `--json-out <new-file>` if desired. Existing files are not overwritten. If Human View rendering fails after a cast is formed, the existing JSON is exposed on stdout and the error is reported on stderr; no new cast is made. An explicitly saved record can be displayed with `py .\main.py view --input cast.json --text` without casting again.
 
@@ -253,34 +253,34 @@ File output is optional: add `--json-out <new-file>` if desired. Existing files 
 
 Modern tools support the traditional practice without claiming to explain or validate its metaphysical meaning.
 
-**Quantum randomness.** [TRNG.info](https://trng.info/) (default) or [LfD QRNG](https://lfdr.de/QRNG/) supplies one physical random sample per live cast. Both providers describe their entropy source as quantum optical hardware. The user selects one provider before casting; their samples are never combined. Eighteen bits from the three-byte sample are divided into six groups of three, reproducing the probabilities of the three-coin method. Quantum uses all six groups; MPH uses only the sixth group, after the five observation domains pass validation. No pseudorandom fallback or automatic retry is used.
+**Quantum randomness.** [TRNG.info](https://trng.info/) (default) or [LfD QRNG](https://lfdr.de/QRNG/) supplies one physical random sample per live cast. Both providers describe their entropy source as quantum optical hardware. The user selects one provider before casting; their samples are never combined. Eighteen bits from the three-byte sample are divided into six groups of three, reproducing the probabilities of the three-coin method. Quantum uses all six groups; Heaven and Earth uses only the sixth group, after the five observation domains pass validation. No pseudorandom fallback or automatic retry is used.
 
-**Mixed observations (MPH).** The six lines, bottom to top, are Water (NOAA observed water level), Earth (JPL Sun/Moon radial differential acceleration at the fixed model site), Wood (TWSE total-return index and TAIFEX TX completed-night composite), Fire (NOAA proton thermal pressure), Metal (NOAA solar-wind magnetic field magnitude), and Quantum. This `mph-line-order-v2` mapping groups Earth-side observations and human activity in the lower trigram, upstream solar-wind observations and quantum randomness in the upper trigram. It is a symbolic convention, not a causal or historical claim. Saved records retain their original order: unversioned records use v1 (Metal, Wood, Water, Fire, Earth, Quantum); v2 explicitly records `mph.line_order_version` and `mph.domains_bottom_to_top`. The observation acquisition order and line encoders are unchanged. Each of the first five lines uses three exact observations on its native time grid or scheduled completed cash/night market observations. The signs of the two consecutive differences map to 6, 7, 8 or 9: (-,+), (+,+), (-,-), (+,-), respectively. A zero difference or invalid endpoint stops casting; no interpolation, alternative source or redraw is used. A single QRNG request follows successful five-domain validation. Source labels, observation epochs and client receipt times do not establish publication finality or hardware generation time.
+**Mixed observations (Heaven and Earth).** The six lines, bottom to top, are Water (NOAA observed water level), Earth (JPL Sun/Moon radial differential acceleration at the fixed model site), Wood (TWSE total-return index and TAIFEX TX completed-night composite), Fire (NOAA proton thermal pressure), Metal (NOAA solar-wind magnetic field magnitude), and Quantum. This `mph-line-order-v2` mapping groups Earth-side observations and human activity in the lower trigram, upstream solar-wind observations and quantum randomness in the upper trigram. It is a symbolic convention, not a causal or historical claim. Records explicitly identify `heaven_earth.line_order_version` and `heaven_earth.domains_bottom_to_top`. The internal mapping identifier `mph-line-order-v2` remains unchanged. The observation acquisition order and line encoders are unchanged. Each of the first five lines uses three exact observations on its native time grid or scheduled completed cash/night market observations. The signs of the two consecutive differences map to 6, 7, 8 or 9: (-,+), (+,+), (-,-), (+,-), respectively. A zero difference or invalid endpoint stops casting; no interpolation, alternative source or redraw is used. A single QRNG request follows successful five-domain validation. Source labels, observation epochs and client receipt times do not establish publication finality or hardware generation time.
 
-**Astronomy and calendrics.** [NASA JPL DE440s](https://ssd.jpl.nasa.gov/) and [Skyfield](https://rhodesmill.org/skyfield/) provide astronomical calculations. The [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion1_text.htm) provides the lunar calendar reference. The local month-start index contains all 200 official Gregorian year tables from 1901 through 2100, with 2,474 lunar month starts and 73 leap months. Offline lunar date lookup supports 1901-01-20 through 2100-12-31 inclusive (UTC+08 civil dates); 1901-01-01 through 1901-01-19 are not supported because the preceding lunar month start falls outside the index. The four pillars use Li Chun, the twelve solar Jie, and civil time UTC+08, with the day boundary at midnight and no true-solar-time adjustment. Quantum uses the client's receipt of the random sample, not the unreported hardware measurement time. MPH uses its common observation anchor for the reference context, sharing the local pinned ephemeris session with the Earth observation calculation.
+**Astronomy and calendrics.** [NASA JPL DE440s](https://ssd.jpl.nasa.gov/) and [Skyfield](https://rhodesmill.org/skyfield/) provide astronomical calculations. The [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion1_text.htm) provides the lunar calendar reference. The local month-start index contains all 200 official Gregorian year tables from 1901 through 2100, with 2,474 lunar month starts and 73 leap months. Offline lunar date lookup supports 1901-01-20 through 2100-12-31 inclusive (UTC+08 civil dates); 1901-01-01 through 1901-01-19 are not supported because the preceding lunar month start falls outside the index. The four pillars use Li Chun, the twelve solar Jie, and civil time UTC+08, with the day boundary at midnight and no true-solar-time adjustment. Quantum uses the client's receipt of the random sample, not the unreported hardware measurement time. Heaven and Earth uses its common observation anchor for the reference context, sharing the local pinned ephemeris session with the Earth observation calculation.
 
-**Transparent results.** JSON schema 0.4.0 records the random input, six lines, hexagrams, and time context. The optional audit output adds calculation and source details. The question is never sent to the randomness provider. MPH adds selected-endpoint evidence and the top-line quantum scope. Local classical text and calendrical references do not determine the lines. Source-use review and release readiness remain separate from a successful cast; selected evidence does not authenticate original provider responses or full history.
+**Transparent results.** JSON schema 0.4.0 records the random input, six lines, hexagrams, and time context. The optional audit output adds calculation and source details. The question is never sent to the randomness provider. Heaven and Earth adds selected-endpoint evidence and the top-line quantum scope. Local classical text and calendrical references do not determine the lines. Source-use review and release readiness remain separate from a successful cast; selected evidence does not authenticate original provider responses or full history.
 
 The scientific tools describe randomness and time; they do not establish the predictive validity of divination.
 
 ## No-hexagram outcomes
 
-A question does not require a hexagram. Insufficient or indeterminate observations under the fixed MPH model yield `unresolved` (exit 3); execution, configuration or model-readiness failures yield `error` (exit 1). Human View explains that no hexagram was formed and why. JSON and MPH summary mode emit a separate `cast-outcome-v1` envelope with `hexagram_formed: false` and reason codes, never a fabricated v0.4.0 cast. No cast file is written by `--json-out` and no classical text is shown for these outcomes. Detailed MPH diagnostics remain available with `--debug` or `--audit`. Existing formed cast format and selection rules are unchanged. A live Quantum acquisition or conversion failure also reports `error`; invalid CLI arguments and post-assembly failures retain existing handling. A no-hexagram outcome does not imply good or bad fortune.
+A question does not require a hexagram. Insufficient or indeterminate observations under the fixed Heaven and Earth model yield `unresolved` (exit 3); execution, configuration or model-readiness failures yield `error` (exit 1). Human View explains that no hexagram was formed and why. JSON and Heaven and Earth summary mode emit a separate `cast-outcome-v1` envelope with `hexagram_formed: false` and reason codes, never a fabricated v0.4.0 cast. No cast file is written by `--json-out` and no classical text is shown for these outcomes. Detailed Heaven and Earth diagnostics remain available with `--debug` or `--audit`. Selection rules are unchanged; new records identify `live_heaven_earth_cast` / `heaven_earth` or `live_myriad_phenomena_cast` / `myriad_phenomena`. A live Quantum acquisition or conversion failure also reports `error`; invalid CLI arguments and post-assembly failures retain existing handling. A no-hexagram outcome does not imply good or bad fortune.
 
 ## Debugging
 
 Use `--debug` with any subcommand to enable redacted project diagnostics on stderr. For example:
 
 ```powershell
-py .\main.py cast --method mph --view human --debug
-py .\main.py cast --method mph --view human --debug 2> debug.log
+py .\main.py cast --method heaven-earth --view human --debug
+py .\main.py cast --method heaven-earth --view human --debug 2> debug.log
 ```
 
-Debug logs show execution stages, transport timing/status, active observation counts, exact required/missing timestamp labels and sanitized exception frame locations. They do not include raw entropy, observed values, line values, API URLs or exception text. Normal result output, saved records and selection rules are unchanged. Debug differs from `--audit` (cast provenance) and MPH `--view summary` (redacted result summary); it does not enable retries or change observation eligibility.
+Debug logs show execution stages, transport timing/status, active observation counts, exact required/missing timestamp labels and sanitized exception frame locations. They do not include raw entropy, observed values, line values, API URLs or exception text. Normal result output, saved records and selection rules are unchanged. Debug differs from `--audit` (cast provenance) and Heaven and Earth `--view summary` (redacted result summary); it does not enable retries or change observation eligibility.
 
 ## ⚙️ System Architecture
 
-One application combines observation, deterministic line conversion, shared hexagram assembly, reference context and presentation. Quantum and MPH use the same engine. Physical uses six natural sources without QRNG: `py .\main.py cast --method physical --view human --text`. Three fixed UTC 30-minute native-label bins end at the half-hour boundary at least 30 minutes before the request. Complete eligible labels and two nonzero changes per domain are required; incomplete observations return no hexagram (exit 3). The bottom-to-top order is water level, modeled tidal gravity, ground magnetic field (INTERMAGNET/BGS native BOUF, one-minute USGS observations), neutron rate, solar-wind thermal pressure and solar-wind magnetic magnitude. No fallback, redraw or calibrated uncertainty claim. Physical rejects `--source`, `--hex`, and `--at`. Experimental noncommercial research only.
+One application combines observation, deterministic line conversion, shared hexagram assembly, reference context and presentation. Quantum and Heaven and Earth use the same engine. Myriad Phenomena (MPH) uses six natural sources without QRNG: `py .\main.py cast --method mph --view human --text`. Three fixed UTC 30-minute native-label bins end at the half-hour boundary at least 30 minutes before the request. Complete eligible labels and two nonzero changes per domain are required; incomplete observations return no hexagram (exit 3). The bottom-to-top order is water level, modeled tidal gravity, ground magnetic field (INTERMAGNET/BGS native BOUF, one-minute USGS observations), neutron rate, solar-wind thermal pressure and solar-wind magnetic magnitude. No fallback, redraw or calibrated uncertainty claim. Myriad Phenomena rejects `--source`, `--hex`, and `--at`. Experimental noncommercial research only.
 
 ```mermaid
 ---
@@ -291,7 +291,7 @@ config:
     wrappingWidth: 240
 ---
 flowchart TD
-    N["Five-phase observations"] --> M["Observation methods: Quantum · MPH"]
+    N["Five-phase observations"] --> M["Observation methods: Quantum · Heaven and Earth"]
     Q["Quantum randomness"] --> M
     M --> H["Deterministic hexagram"]
 
@@ -335,7 +335,7 @@ flowchart TD
 > Classical wisdom invites reflection.  
 > Interpretation belongs to the reader.
 
-In Quantum, astronomical and calendrical context describes the moment without influencing the hexagram. MPH uses physical and market observations plus quantum randomness to form lines; its reference context remains separate. The casting record provides structured JSON; Human View renders that record and optionally retrieves passages from the local Zhouyi corpus. The reader may manually share either representation with an external AI assistant. Additional scholarly references and the question inform interpretation outside the casting application. The architecture supports reflection without asserting a predictive mechanism.
+In Quantum, astronomical and calendrical context describes the moment without influencing the hexagram. Heaven and Earth uses physical and market observations plus quantum randomness to form lines; its reference context remains separate. The casting record provides structured JSON; Human View renders that record and optionally retrieves passages from the local Zhouyi corpus. The reader may manually share either representation with an external AI assistant. Additional scholarly references and the question inform interpretation outside the casting application. The architecture supports reflection without asserting a predictive mechanism.
 
 ### Software Components
 
