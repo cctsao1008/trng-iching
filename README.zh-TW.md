@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/emblem.png" width="336" alt="萬象卦、量子卦、天地卦標誌">
+  <img src="assets/emblem.svg" width="336" alt="萬象卦、量子卦、天地卦標誌">
 </p>
 
 <h1 align="center">Hexagram Casting</h1>
@@ -151,7 +151,7 @@ cd trng-iching
 py -m pip install -r .\requirements.txt
 ```
 
-預設起卦方法為量子卦。可選擇以下任一亂數來源，也可明確指定天地卦方法。
+預設起卦方法為量子卦。可選擇任一亂數來源，或明確指定天地卦（`--method heaven-earth`）及萬象卦（`--method mph`）。
 
 **[TRNG.info](https://trng.info/) — 預設來源**
 
@@ -226,7 +226,7 @@ Classical Text / 周易
 
 ### 輸出選項
 
-以下為即時起卦指令（預設量子卦；加入 `--method heaven-earth` 可選擇天地卦）：
+以下為即時起卦指令（預設量子卦；`--method heaven-earth` 為天地卦，`--method mph` 為不使用量子亂數的萬象卦）：
 
 | 指令（接在 `py .\main.py` 後） | 顯示內容 | 建議用途 |
 | --- | --- | --- |
@@ -248,7 +248,7 @@ Classical Text / 周易
 
 **量子亂數。** [TRNG.info](https://trng.info/)（預設）或 [LfD QRNG](https://lfdr.de/QRNG/) 為每次即時起卦提供一份物理亂數樣本。兩個供應者均表示其熵源來自量子光學硬體。使用者在起卦前選定一個來源，不混合樣本。從三個位元組取出 18 bits，分為六組、每組三個位元，以重現三銅錢法的機率分布。量子卦使用全部六組；天地卦在五行觀測通過驗證後，僅使用第六組形成上爻。不使用偽亂數備援或自動重試。
 
-**萬象觀測（MPH）。** 六爻由下而上依序為水（NOAA 實測水位）、土（JPL 日月在固定模型位置的徑向差分引力）、木（TWSE 加權股價報酬指數與 TAIFEX 台指期已完成夜盤合成值）、火（NOAA 質子熱壓）、金（NOAA 太陽風磁場強度）、量子。此 `mph-line-order-v2` 排列將地球端觀測及人類活動置於下卦，太陽風觀測及量子隨機性置於上卦，屬象徵設計，並非因果或古典定論。舊紀錄保留原順序：未標示版本者使用 v1（金、木、水、火、土、量子）；v2 明確記錄 `heaven_earth.line_order_version` 與 `heaven_earth.domains_bottom_to_top`。觀測取得順序及爻值轉換規則不變。前五爻分別使用原生時間格點或已完成現貨／夜盤的三個排定觀測值。兩段差值的符號依序映射為 6、7、8、9：(-,+)、(+,+)、(-,-)、(+,-)。零差值或不合格端點即停止起卦，不插值、不替換來源、不重抽。五行通過預檢後才取得一次量子亂數。來源標示、觀測時間與客戶端接收時間不等於資料最終發布狀態或硬體生成時間。
+**天地卦（五行與量子）。** 六爻由下而上依序為水（NOAA 實測水位）、土（JPL 日月在固定模型位置的徑向差分引力）、木（TWSE 加權股價報酬指數與 TAIFEX 台指期已完成夜盤合成值）、火（NOAA 質子熱壓）、金（NOAA 太陽風磁場強度）、量子。此 `mph-line-order-v2` 排列將地球端觀測及人類活動置於下卦，太陽風觀測及量子隨機性置於上卦，屬象徵設計，並非因果或古典定論。紀錄明確標示 `heaven_earth.line_order_version` 與 `heaven_earth.domains_bottom_to_top`，內部映射識別碼 `mph-line-order-v2` 維持不變。觀測取得順序及爻值轉換規則不變。前五爻分別使用原生時間格點或已完成現貨／夜盤的三個排定觀測值。兩段差值的符號依序映射為 6、7、8、9：(-,+)、(+,+)、(-,-)、(+,-)。零差值或不合格端點即停止起卦，不插值、不替換來源、不重抽。五行通過預檢後才取得一次量子亂數。來源標示、觀測時間與客戶端接收時間不等於資料最終發布狀態或硬體生成時間。
 
 **天文與曆法。** 使用 [NASA JPL DE440s](https://ssd.jpl.nasa.gov/) 與 [Skyfield](https://rhodesmill.org/skyfield/) 進行天文計算，並採用[香港天文台](https://www.hko.gov.hk/en/gts/time/conversion1_text.htm)的官方農曆資料。本機月首索引收錄 1901 至 2100 年共 200 年官方西曆年度資料，包含 2,474 筆農曆月首及 73 個閏月。離線農曆查詢支援 1901-01-20 至 2100-12-31（含首尾，UTC+08 民用日期）；1901-01-01 至 1901-01-19 因前一農曆月首不在索引內，暫不支援。四柱干支以立春、十二個節氣中的「節」及 UTC+08 民用時間為計算依據，以午夜為日界，不進行真太陽時修正。量子卦使用客戶端收到亂數的時刻，而非供應者未提供的硬體量測時間。天地卦以共同觀測錨點計算曆象，並與土行觀測共用本機的固定星曆 Session。
 
@@ -258,7 +258,7 @@ Classical Text / 周易
 
 ## 無卦結果
 
-允許無卦，是尊重觀測資訊與不確定性的設計選擇。天地卦在固定模型下觀測不足或無法判定時回報 `unresolved`（結束碼 3）；執行、設定或模型未就緒等異常回報 `error`（結束碼 1）。Human View 告知卜卦者未成卦及原因；JSON 與天地卦摘要模式輸出獨立的 `cast-outcome-v1` 結果，包含 `hexagram_formed: false` 與原因代碼，不虛構 v0.4.0 卦象紀錄。無卦時 `--json-out` 不建立成卦檔案，亦不顯示經文。可用 `--debug` 或 `--audit` 查看詳細天地卦診斷。既有成卦格式與取樣規則不變，量子卦即時亂數取得或轉換失敗亦回報 `error`；CLI 參數錯誤及成卦後異常維持既有處理。無卦不代表吉凶。
+允許無卦，是尊重觀測資訊與不確定性的設計選擇。天地卦在固定模型下觀測不足或無法判定時回報 `unresolved`（結束碼 3）；執行、設定或模型未就緒等異常回報 `error`（結束碼 1）。Human View 告知卜卦者未成卦及原因；JSON 與天地卦摘要模式輸出獨立的 `cast-outcome-v1` 結果，包含 `hexagram_formed: false` 與原因代碼，不虛構 v0.4.0 卦象紀錄。無卦時 `--json-out` 不建立成卦檔案，亦不顯示經文。可用 `--debug` 或 `--audit` 查看詳細天地卦診斷。取樣規則不變；新紀錄以 `live_heaven_earth_cast`／`heaven_earth` 或 `live_myriad_phenomena_cast`／`myriad_phenomena` 識別卦法，量子卦即時亂數取得或轉換失敗亦回報 `error`；CLI 參數錯誤及成卦後異常維持既有處理。無卦不代表吉凶。
 
 ## 問題排查
 
@@ -269,7 +269,7 @@ py .\main.py cast --method heaven-earth --view human --debug
 py .\main.py cast --method heaven-earth --view human --debug 2> debug.log
 ```
 
-Debug 記錄執行階段、傳輸耗時及狀態、有效觀測筆數、必要／缺失時間端點，以及不含例外訊息的堆疊位置；不包含原始亂數、觀測值、爻值、API URL 或例外文字。正常結果輸出、儲存紀錄及選擇規則不變。Debug 不同於 `--audit`（起卦稽核依據）及天地卦 `--view summary`（去識別摘要），不會啟用重試或萬象卦即時起卦。
+Debug 記錄執行階段、傳輸耗時及狀態、有效觀測筆數、必要／缺失時間端點，以及不含例外訊息的堆疊位置；不包含原始亂數、觀測值、爻值、API URL 或例外文字。正常結果輸出、儲存紀錄及選擇規則不變。Debug 不同於 `--audit`（起卦稽核依據）及天地卦 `--view summary`（去識別摘要），不會啟用重試或改變觀測資格。
 
 ## ⚙️ 系統架構
 
@@ -284,9 +284,13 @@ config:
     wrappingWidth: 240
 ---
 flowchart TD
-    N["五行觀測資料"] --> M["觀測方法：量子卦 · 天地卦"]
-    Q["量子亂數"] --> M
-    M --> H["確定性卦象計算"]
+    N["五行觀測資料"] --> E["天地卦"]
+    Q["量子亂數"] --> E
+    Q --> M["量子卦"]
+    P["六種自然物理觀測"] --> F["萬象卦"]
+    E --> H["確定性卦象計算"]
+    M --> H
+    F --> H
 
     A["JPL 天文 · HKO 曆法"] --> T["時間與曆象"]
 
@@ -310,8 +314,8 @@ flowchart TD
     classDef reflection fill:#f0eaf8,stroke:#8c72b5,color:#49336e
 
     class Q randomness
-    class N,A,T science
-    class M,H,R,V record
+    class N,P,A,T science
+    class E,M,F,H,R,V record
     class Z,S references
     class I,O reflection
 ```

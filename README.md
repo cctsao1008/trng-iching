@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/emblem.png" width="336" alt="Myriad Phenomena, Quantum, and Heaven and Earth hexagram emblems">
+  <img src="assets/emblem.svg" width="336" alt="Myriad Phenomena, Quantum, and Heaven and Earth hexagram emblems">
 </p>
 
 <h1 align="center">Hexagram Casting</h1>
@@ -158,7 +158,7 @@ cd trng-iching
 py -m pip install -r .\requirements.txt
 ```
 
-Quantum is the default casting method. Choose one of the following sources, or select Heaven and Earth explicitly.
+Quantum is the default casting method. Choose a quantum source, or select Heaven and Earth (`--method heaven-earth`) or Myriad Phenomena (`--method mph`).
 
 **[TRNG.info](https://trng.info/) — default**
 
@@ -233,7 +233,7 @@ For an optional reading of this example in Traditional Chinese, English, or both
 
 ### Output options
 
-Choose one of the following live commands (Quantum by default; add `--method heaven-earth` for mixed observations):
+Choose one of the following live commands (Quantum by default; `--method heaven-earth` for mixed observations; `--method mph` for natural observations without QRNG):
 
 | Command (after `py .\main.py`) | Display | Recommended use |
 | --- | --- | --- |
@@ -245,7 +245,7 @@ Choose one of the following live commands (Quantum by default; add `--method hea
 
 Add `--source trng.info` or `--source lfdr.de` to any of these live commands to choose the randomness source explicitly. If omitted, TRNG.info is used.
 
-Each live command attempts one cast; its hexagram need not differ from previous results. Confirm that the result is complete before using it; do not redraw to bypass a failure. `--view summary` is an Heaven and Earth–only diagnostic and cannot be combined with audit or file output.
+Each live command attempts one cast; its hexagram need not differ from previous results. Confirm that the result is complete before using it; do not redraw to bypass a failure. `--view summary` is a Heaven and Earth–only diagnostic and cannot be combined with audit or file output.
 
 File output is optional: add `--json-out <new-file>` if desired. Existing files are not overwritten. If Human View rendering fails after a cast is formed, the existing JSON is exposed on stdout and the error is reported on stderr; no new cast is made. An explicitly saved record can be displayed with `py .\main.py view --input cast.json --text` without casting again.
 
@@ -276,7 +276,7 @@ py .\main.py cast --method heaven-earth --view human --debug
 py .\main.py cast --method heaven-earth --view human --debug 2> debug.log
 ```
 
-Debug logs show execution stages, transport timing/status, active observation counts, exact required/missing timestamp labels and sanitized exception frame locations. They do not include raw entropy, observed values, line values, API URLs or exception text. Normal result output, saved records and selection rules are unchanged. Debug differs from `--audit` (cast provenance) and Heaven and Earth `--view summary` (redacted result summary); it does not enable retries or change observation eligibility.
+Debug logs show execution stages, transport timing/status, active observation counts, exact required/missing timestamp labels and sanitized exception frame locations. They do not include raw entropy, observed values, line values, API URLs or exception text. Debug does not alter normal result output, saved records or selection rules. Debug differs from `--audit` (cast provenance) and Heaven and Earth `--view summary` (redacted result summary); it does not enable retries or change observation eligibility.
 
 ## ⚙️ System Architecture
 
@@ -291,9 +291,13 @@ config:
     wrappingWidth: 240
 ---
 flowchart TD
-    N["Five-phase observations"] --> M["Observation methods: Quantum · Heaven and Earth"]
-    Q["Quantum randomness"] --> M
-    M --> H["Deterministic hexagram"]
+    N["Five-phase observations"] --> E["Heaven and Earth"]
+    Q["Quantum randomness"] --> E
+    Q --> M["Quantum"]
+    P["Six natural physical observations"] --> F["Myriad Phenomena"]
+    E --> H["Deterministic hexagram"]
+    M --> H
+    F --> H
 
     A["JPL · HKO calendar"] --> T["Time context"]
 
@@ -317,8 +321,8 @@ flowchart TD
     classDef reflection fill:#f0eaf8,stroke:#8c72b5,color:#49336e
 
     class Q randomness
-    class N,A,T science
-    class M,H,R,V record
+    class N,P,A,T science
+    class E,M,F,H,R,V record
     class Z,S references
     class I,O reflection
 ```
