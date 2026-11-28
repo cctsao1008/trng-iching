@@ -1,5 +1,7 @@
 # Research index
 
+> **Current naming (owner decision, 2026-11-29):** Heaven and Earth (天地卦, `--method heaven-earth`) uses five-phase observations plus the quantum top line; Myriad Phenomena (萬象卦, `--method mph`) uses six natural physical observations without QRNG. Quantum is unchanged. Historical research labels and profile IDs below are retained as evidence, not current command names. The approved line orders, encoders, sources and timing are unchanged. See [Issue #7](https://github.com/cctsao1008/trng-iching/issues/7) and the main README.
+
 Single entry point for [Issue #6](https://github.com/cctsao1008/trng-iching/issues/6). Read this before opening individual scripts or searching the entire issue history. Inventory: 37 retained tools/documents organized into nine semantic packages/directories, excluding this index, migration manifest and archive. Snapshot: 2026-11-28. Historical baseline commit `ff3cd1c1c9a8bc8cda0ad4ad353b24b8246b5f69`.
 
 ## Directory structure and historical aliases

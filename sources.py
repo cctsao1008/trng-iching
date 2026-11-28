@@ -883,7 +883,7 @@ def _observation_utc(value):
     if isinstance(value, str):
         value = datetime.fromisoformat(value.replace('Z', '+00:00'))
     _require_observation(isinstance(value, datetime) and value.utcoffset() == timedelta(0),
-                         'MPH requires UTC timestamps')
+                         'Heaven and Earth requires UTC timestamps')
     return value
 
 
@@ -1227,7 +1227,7 @@ PHYSICAL_PRODUCTS = {
 def physical_window(anchor):
     """Three fixed 30-minute UTC bins, with a fixed 30-minute availability lag."""
     if not aware(anchor):
-        raise ValueError('Physical anchor requires a timezone')
+        raise ValueError('Myriad Phenomena anchor requires a timezone')
     end = grid_floor(anchor - timedelta(minutes=30), 1800)
     return end - timedelta(minutes=90), end
 
@@ -1236,7 +1236,7 @@ def physical_block_trend(domain, rows, start, end):
     """Average complete unique eligible native labels; never fill gaps."""
     start, end = _physical_bounds(start, end)
     if end - start != timedelta(minutes=90) or grid_floor(start, 1800) != start:
-        raise ValueError('invalid Physical block window')
+        raise ValueError('invalid Myriad Phenomena block window')
     source, unit, step = PHYSICAL_PRODUCTS[domain]
     result = dict(domain=domain, source=source, unit=unit,
                   cadence_seconds=step, line=None, status='unresolved')

@@ -106,7 +106,7 @@ def _calendar_rows(record: dict) -> list[str]:
 
 
 # ---------------------------------------------------------------------------
-# Read-only MPH record integrity and legacy compatibility
+# Read-only Heaven and Earth record integrity and legacy compatibility
 # ---------------------------------------------------------------------------
 
 _MPH_MODE = 'live_heaven_earth_cast'
@@ -119,10 +119,10 @@ def _mph_record_domains(m):
     # Historical records predate the explicit mapping version and use v1.
     version = m.get('line_order_version', 'mph-line-order-v1')
     if not isinstance(version, str) or version not in MPH_LINE_ORDERS:
-        raise ValueError('Unknown MPH line order version')
+        raise ValueError('Unknown Heaven and Earth line order version')
     domains = MPH_LINE_ORDERS[version]
     if m.get('domains_bottom_to_top') != list(domains):
-        raise ValueError('Invalid MPH line order')
+        raise ValueError('Invalid Heaven and Earth line order')
     return domains
 
 
@@ -138,35 +138,35 @@ def validate_mph_record(record: dict) -> None:
 
     def utc(value):
         instant = datetime.fromisoformat(value.replace('Z', '+00:00'))
-        require(instant.utcoffset() == timedelta(0), 'MPH evidence must use UTC')
+        require(instant.utcoffset() == timedelta(0), 'Heaven and Earth evidence must use UTC')
         return instant
 
     # Old evaluation records keep their original schema and status vocabulary.
     legacy = record.get('mode') == _MPH_LEGACY_MODE
     statuses = ('private_complete', 'private_context_partial') if legacy else ('complete', 'partial')
     require(record.get('schema_version') == '0.4.0' and record.get('mode') in (_MPH_MODE, _MPH_PREVIOUS_MODE, _MPH_LEGACY_MODE)
-            and record.get('status') in statuses, 'Invalid MPH record mode/status')
+            and record.get('status') in statuses, 'Invalid Heaven and Earth record mode/status')
     key = 'heaven_earth' if record['mode'] == _MPH_MODE else 'mph'
     h, m, sample = record['hexagram'], record[key], record['randomness']
     domains = _mph_record_domains(m)
-    require(not legacy or domains == MPH_LINE_ORDERS['mph-line-order-v1'], 'Invalid legacy MPH order')
+    require(not legacy or domains == MPH_LINE_ORDERS['mph-line-order-v1'], 'Invalid legacy Heaven and Earth order')
     wood_index = domains.index('Wood')
     lines = h['lines_bottom_to_top']
     expected = cast_from_lines(lines)
     require(h['moving_lines'] == expected['moving_lines'] and all(
         h[k] == {'number': expected[k]['number'], 'name': expected[k]['display_name']}
-        for k in ('primary', 'relating')), 'Inconsistent MPH hexagram')
-    require(sample['source'] in QRNG_ENDPOINTS, 'Invalid MPH QRNG source')
+        for k in ('primary', 'relating')), 'Inconsistent Heaven and Earth hexagram')
+    require(sample['source'] in QRNG_ENDPOINTS, 'Invalid Heaven and Earth QRNG source')
     raw = sample['raw_hex']
     require(lines_from_hex(raw)[5] == lines[5] and m['top_line_bits'] == f'{int(raw, 16):024b}'[15:18],
-            'Inconsistent MPH top line')
-    require(m['source_kind'] == ('fresh_private_observation' if legacy else 'fresh_observation') and m['upstream_contract_version'] in (VERSION, 'mph-data-contract-candidate-v0.2'), 'Invalid MPH contract')
+            'Inconsistent Heaven and Earth top line')
+    require(m['source_kind'] == ('fresh_private_observation' if legacy else 'fresh_observation') and m['upstream_contract_version'] in (VERSION, 'mph-data-contract-candidate-v0.2'), 'Invalid Heaven and Earth contract')
     require(all(m[k] is False for k in ('actual_source_use_approved', 'ready_for_production'))
             and m['source_policy_review'] == 'DEFERRED_TO_P3_NOT_APPROVED'
-            and (m['ready_for_cast'] is False if legacy else 'ready_for_cast' not in m), 'Invalid MPH release flags')
+            and (m['ready_for_cast'] is False if legacy else 'ready_for_cast' not in m), 'Invalid Heaven and Earth release flags')
     require(type(m['five_domain_http_attempts']) is int and m['five_domain_http_attempts'] == 4
             and type(m['qrng_logical_attempts']) is int and m['qrng_logical_attempts'] == 1,
-            'Invalid MPH logical acquisition count')
+            'Invalid Heaven and Earth logical acquisition count')
     new_wood = m['upstream_contract_version'] == VERSION
     if new_wood:
         require(type(m.get('component_http_attempts')) is int
@@ -174,45 +174,45 @@ def validate_mph_record(record: dict) -> None:
                 'Invalid component acquisition count')
     require(m['network_count_semantics'] == 'logical_interface_invocations_not_packet_count'
             and m['validation_boundary'] == 'selected_endpoints_not_full_history_or_independent_provider_authentication',
-            'Invalid MPH evidence boundary')
+            'Invalid Heaven and Earth evidence boundary')
     require(m['events'] == ['five_domain_acquisition','five_domain_preflight','five_domain_preflight_pass',
                             'qrng_acquisition','qrng_response_validation','top_line_validation',
-                            'top_line_validation_pass','assembly_pass'], 'Invalid MPH event order')
+                            'top_line_validation_pass','assembly_pass'], 'Invalid Heaven and Earth event order')
     anchor = utc(m['request_anchor_utc'])
     timestamp = datetime.fromisoformat(record['timestamp'])
     require(timestamp.utcoffset() == timedelta(hours=8) and timestamp == anchor
             and m['timestamp_semantics'] == 'live_common_five_domain_anchor_not_qrng_receive_time'
             and anchor <= utc(m['preflight_completed_at_utc']) <= utc(m['qrng_request_time_utc']) <= utc(m['qrng_receive_time_utc']),
-            'Invalid MPH anchor or chronology')
+            'Invalid Heaven and Earth anchor or chronology')
     # Verify selected evidence consistency; the digest is not source authentication.
     evidence = m['domain_evidence']
-    require(isinstance(evidence, list) and len(evidence) == 5, 'Invalid MPH domain evidence')
+    require(isinstance(evidence, list) and len(evidence) == 5, 'Invalid Heaven and Earth domain evidence')
     digest = hashlib.sha256(json.dumps(evidence, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
-    require(digest == m['selected_evidence_sha256'], 'MPH selected evidence digest mismatch')
+    require(digest == m['selected_evidence_sha256'], 'Heaven and Earth selected evidence digest mismatch')
     for i, (domain, e) in enumerate(zip(domains[:5], evidence)):
         source = SOURCE if domain == 'Wood' and not new_wood else PROFILES[domain][0]
         require(e['domain'] == domain and e['source'] == source
                 and e['status'] == 'candidate_resolved' and utc(e['anchor']) == anchor
-                and type(e['line']) is int and e['line'] == lines[i], 'MPH selected evidence mismatch')
+                and type(e['line']) is int and e['line'] == lines[i], 'Heaven and Earth selected evidence mismatch')
         times = [utc(t) for t in e['endpoint_times']]
-        require(len(times) == 3 and times[0] < times[1] < times[2] <= anchor, 'MPH endpoint order')
+        require(len(times) == 3 and times[0] < times[1] < times[2] <= anchor, 'Heaven and Earth endpoint order')
         sha = e['input_sha256']
         require(isinstance(sha, str) and len(sha) == 64 and all(c in '0123456789abcdef' for c in sha),
-                'MPH evidence hash shape')
+                'Heaven and Earth evidence hash shape')
         if domain != 'Wood':
             cadence, cap = PROFILES[domain][2:4]
-            require(times[1]-times[0] == times[2]-times[1] == timedelta(minutes=30), 'MPH horizon mismatch')
+            require(times[1]-times[0] == times[2]-times[1] == timedelta(minutes=30), 'Heaven and Earth horizon mismatch')
             require(all(t.microsecond == 0 and int(t.timestamp()) % cadence == 0 for t in times),
-                    'MPH native grid mismatch')
+                    'Heaven and Earth native grid mismatch')
             age = (anchor-times[-1]).total_seconds()
-            require(age < cap if domain == 'Earth' else age <= cap, 'MPH endpoint freshness')
+            require(age < cap if domain == 'Earth' else age <= cap, 'Heaven and Earth endpoint freshness')
         if domain == 'Earth':
             from astronomy import JPL_DE440S_SHA256
-            require(sha == JPL_DE440S_SHA256, 'MPH Earth kernel mismatch')
+            require(sha == JPL_DE440S_SHA256, 'Heaven and Earth Earth kernel mismatch')
     if record['status'] == statuses[0]:
         require(record.get('calendar') is not None and record.get('solar_term') is not None
                 and isinstance(record.get('ganzhi'), dict) and all(record['ganzhi'].get(k) for k in ('year','month','day','hour')),
-                'Complete MPH record lacks reference context')
+                'Complete Heaven and Earth record lacks reference context')
     # Optional audit fields must agree with the compact record and trend calculation.
     if 'audit' in record:
         audit = record['audit']
@@ -225,17 +225,17 @@ def validate_mph_record(record: dict) -> None:
                 and audit['randomness']['source_endpoint'] == QRNG_ENDPOINTS[sample['source']]
                 and audit['randomness']['source_transport'] in ('windows_powershell_system_proxy', 'python_urllib')
                 and audit['randomness']['timestamp_semantics'] == 'client request and reception, not TRNG hardware generation',
-                'MPH audit mismatch')
+                'Heaven and Earth audit mismatch')
         for k in ('primary','relating'):
             require(audit['cast'][k]['number'] == expected[k]['number']
-                    and audit['cast'][k]['display_name'] == expected[k]['display_name'], 'MPH audit hexagram mismatch')
+                    and audit['cast'][k]['display_name'] == expected[k]['display_name'], 'Heaven and Earth audit hexagram mismatch')
         ae = audit[key]['domain_evidence']
-        require(len(ae) == 5, 'MPH audit domain count')
+        require(len(ae) == 5, 'Heaven and Earth audit domain count')
         for e, a in zip(evidence, ae):
-            require(all(a[k] == e[k] for k in e), 'MPH audit selected evidence mismatch')
+            require(all(a[k] == e[k] for k in e), 'Heaven and Earth audit selected evidence mismatch')
             trend = line_from_trend(a['values'])
             require(trend['line'] == a['line'] and trend['deltas'] == a['deltas']
-                    and list(trend['signs']) == list(a['signs']), 'MPH audit trend mismatch')
+                    and list(trend['signs']) == list(a['signs']), 'Heaven and Earth audit trend mismatch')
         if new_wood:
             components = audit[key]['wood_components']
             endpoints = audit[key]['wood_endpoints']
@@ -253,7 +253,7 @@ def validate_mph_record(record: dict) -> None:
             require(all(json.dumps(trend[k]) == json.dumps(ae[wood_index][k])
                         for k in ('line', 'values', 'deltas', 'signs')), 'Wood composite replay')
         require(audit[key]['entropy'] == dict(top_line_bit_positions_zero_based=[15,16,17],
-                top_line_bits=m['top_line_bits'], top_line_value=lines[-1]), 'MPH audit entropy mismatch')
+                top_line_bits=m['top_line_bits'], top_line_value=lines[-1]), 'Heaven and Earth audit entropy mismatch')
 
 
 # ---------------------------------------------------------------------------
@@ -282,7 +282,7 @@ _OUTCOME_REASONS = {
     'invalid_response': 'Provider response could not be validated',
     'execution_failed': 'Execution or validation failed',
     'casting_time_already_formed': 'A hexagram already formed at this casting time in this process',
-    'model_not_ready': 'Physical model is not ready; no observations acquired',
+    'model_not_ready': 'Myriad Phenomena model is not ready; no observations acquired',
 }
 
 
@@ -337,17 +337,17 @@ def validate_physical_record(record):
             or p.get('profile') not in (PHYSICAL_PROFILE, 'physical-rtrend-label-mean-v0.1')
             or p.get('experimental') is not True
             or p.get('domains_bottom_to_top') != list(PHYSICAL_ORDER)):
-        raise ValueError('Invalid Physical profile')
+        raise ValueError('Invalid Myriad Phenomena profile')
     anchor = datetime.fromisoformat(p['request_anchor_utc'].replace('Z', '+00:00'))
     start, end = physical_window(anchor)
     if (datetime.fromisoformat(record['timestamp']) != anchor
             or datetime.fromisoformat(p['window_start_utc'].replace('Z', '+00:00')) != start
             or datetime.fromisoformat(p['window_end_utc'].replace('Z', '+00:00')) != end
             or p.get('block_seconds') != 1800 or p.get('fixed_lag_seconds') != 1800):
-        raise ValueError('Invalid Physical window')
+        raise ValueError('Invalid Myriad Phenomena window')
     evidence = p['domain_evidence']
     if [item['domain'] for item in evidence] != list(PHYSICAL_ORDER):
-        raise ValueError('Invalid Physical domain order')
+        raise ValueError('Invalid Myriad Phenomena domain order')
     lines = []
     for item in evidence:
         source, unit, step = PHYSICAL_PRODUCTS[item['domain']]
@@ -361,7 +361,7 @@ def validate_physical_record(record):
                 or item.get('status') != 'candidate_resolved'
                 or trend['line'] is None or trend['line'] != item['line']
                 or trend['deltas'] != item['deltas'] or list(trend['signs']) != list(item['signs'])):
-            raise ValueError('Invalid Physical domain evidence')
+            raise ValueError('Invalid Myriad Phenomena domain evidence')
         lines.append(trend['line'])
     expected = cast_from_lines(lines)
     actual = record['hexagram']
@@ -369,7 +369,7 @@ def validate_physical_record(record):
             or actual['moving_lines'] != expected['moving_lines']
             or any(actual[k] != dict(number=expected[k]['number'], name=expected[k]['display_name'])
                    for k in ('primary', 'relating'))):
-        raise ValueError('Inconsistent Physical hexagram')
+        raise ValueError('Inconsistent Myriad Phenomena hexagram')
 
 
 _PHYSICAL_LABELS = ('Ocean water level (海洋水位)', 'Tidal gravity (日月差分引力)',
@@ -446,7 +446,7 @@ def render_human(record: dict, *, classical: bool = False) -> str:
     if physical:
         p = record['myriad_phenomena' if record['mode'] == 'live_myriad_phenomena_cast' else 'physical']
         rows.append(f"Observation labels (UTC): {p['window_start_utc']} to {p['window_end_utc']}")
-        rows.append("Reference time: Physical request anchor; experimental label-mean trends")
+        rows.append("Reference time: Myriad Phenomena request anchor; experimental label-mean trends")
     elif mph:
         rows.append("Reference time: live common five-domain anchor (not QRNG receive time)")
     rows.extend(_calendar_rows(record))

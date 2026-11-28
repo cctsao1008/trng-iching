@@ -329,7 +329,7 @@ def _write_human(value: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# MPH transaction: prerequisites, observation acquisition, and assembly
+# Heaven and Earth transaction: prerequisites, observation acquisition, and assembly
 # ---------------------------------------------------------------------------
 
 # Preserve source acquisition order; only the symbolic assembly order changes.
@@ -348,12 +348,12 @@ def _mph_utc(value):
     if isinstance(value, str):
         value = datetime.fromisoformat(value.replace('Z', '+00:00'))
     _mph_require(isinstance(value, datetime) and value.utcoffset() == timedelta(0),
-                 'MPH requires UTC timestamps')
+                 'Heaven and Earth requires UTC timestamps')
     return value
 
 
 def _mph_check_dependencies():
-    """Required only for MPH; leave Quantum startup independent of Wood dependencies."""
+    """Required only for Heaven and Earth; leave Quantum startup independent of Wood dependencies."""
     from importlib.metadata import version
     from zoneinfo import ZoneInfo
     import exchange_calendars as xc
@@ -375,7 +375,7 @@ _UNRESOLVED_REASONS = frozenset({
 
 
 def _mph_observe_and_cast(*, source, session, audit=False):
-    """Single MPH cast; caller owns the verified kernel session.
+    """Single Heaven and Earth cast; caller owns the verified kernel session.
 
     The returned redacted diagnostic is separate from the in-process cast.
     Assembly success is not a claim of complete reference or presentation.
@@ -404,7 +404,7 @@ def _mph_observe_and_cast(*, source, session, audit=False):
         summary['anchor_utc'] = anchor.isoformat()
         phase = 'casting_time_guard'
         _check_casting_time(anchor)
-        _LOG.debug("MPH common anchor=%s", summary['anchor_utc'])
+        _LOG.debug("Heaven and Earth common anchor=%s", summary['anchor_utc'])
         phase = 'five_domain_acquisition'
         summary['events'].append(phase)
         records = []
@@ -436,7 +436,7 @@ def _mph_observe_and_cast(*, source, session, audit=False):
         summary['resolved_domains'] = sum(r['status'] == 'candidate_resolved' for r in records)
         phase = 'five_domain_preflight'
         summary['events'].append(phase)
-        _LOG.debug("MPH preflight resolved_domains=%s/5", summary['resolved_domains'])
+        _LOG.debug("Heaven and Earth preflight resolved_domains=%s/5", summary['resolved_domains'])
         _mph_require(summary['five_domain_http_attempts'] == 4 and completed >= anchor,
                      'invalid acquisition count or chronology')
         if summary['resolved_domains'] != 5:
@@ -464,7 +464,7 @@ def _mph_observe_and_cast(*, source, session, audit=False):
         phase = 'qrng_acquisition'
         summary['events'].append(phase)
         summary['qrng_logical_attempts'] = 1
-        _LOG.debug("MPH preflight passed; QRNG acquisition started provider=%s", source)
+        _LOG.debug("Heaven and Earth preflight passed; QRNG acquisition started provider=%s", source)
         sample = s.acquire_trng_bytes(source)
         after = _mph_utc(s.utcnow())
         phase = 'qrng_response_validation'
@@ -483,7 +483,7 @@ def _mph_observe_and_cast(*, source, session, audit=False):
                        qrng_receive_time_utc=rec.isoformat())
         phase = 'top_line_validation'
         summary['events'].append(phase)
-        # Only the sixth three-bit group contributes to the MPH top line.
+        # Only the sixth three-bit group contributes to the Heaven and Earth top line.
         group = f'{int(raw, 16):024b}'[15:18]
         value = 6 + group.count('1')
         _mph_require(value == decoded[5], 'quantum top-line parity')
@@ -508,7 +508,7 @@ def _mph_observe_and_cast(*, source, session, audit=False):
 
 
 # ---------------------------------------------------------------------------
-# MPH record projection and transaction completion
+# Heaven and Earth record projection and transaction completion
 # ---------------------------------------------------------------------------
 
 _MPH_MODE = 'live_heaven_earth_cast'
@@ -524,7 +524,7 @@ def _mph_project(formed, summary, args, session):
                             cast_time=formed['anchor'], ephemeris_path=args.ephemeris,
                             reference_file=args.reference, audit=args.audit,
                             ephemeris_session=session)
-    # MPH context is anchored to observation time, not QRNG receipt time.
+    # Heaven and Earth context is anchored to observation time, not QRNG receipt time.
     context['mode'] = _MPH_MODE
     context['capture']['cast_time_source'] = 'live_common_five_domain_anchor_not_qrng_receive_time'
     if context.get('errors'):
@@ -629,7 +629,7 @@ def _mph_no_hexagram(summary):
 
 
 def _mph_run(args):
-    """Single MPH transaction using the common JSON and Human View contract.
+    """Single Heaven and Earth transaction using the common JSON and Human View contract.
 
     Diagnostics are opt-in on success and emitted on failure. Never
     automatically save, retry or redraw.
@@ -707,7 +707,7 @@ def _mph_run(args):
     # Keep diagnostics separate from the normal JSON or Human View output.
     summary['disclosure'] = 'Redacted diagnostic summary; no raw entropy, observed values, lines or hexagram'
     ok = summary['status'] in ('LIVE_HEAVEN_EARTH_SUMMARY_PASS', 'LIVE_HEAVEN_EARTH_END_TO_END_PASS')
-    _LOG.debug("MPH finished status=%s qrng_attempts=%s assembled=%s",
+    _LOG.debug("Heaven and Earth finished status=%s qrng_attempts=%s assembled=%s",
                summary['status'], summary['qrng_logical_attempts'],
                summary['hexagram_assembled'])
     if formed is None:
@@ -724,10 +724,10 @@ def _mph_run(args):
 
 
 # ---------------------------------------------------------------------------
-# Physical casting readiness gate
+# Myriad Phenomena casting readiness gate
 # ---------------------------------------------------------------------------
 
-# One process-local casting-time guard for Quantum, MPH and Physical.
+# One process-local casting-time guard for Quantum, Heaven and Earth, and Myriad Phenomena.
 # Reference replay and rendering are not new live formations.
 from threading import Lock
 
