@@ -93,7 +93,7 @@ def _cast_context(
     is_live = not physical and sample.get("source") in QRNG_ENDPOINTS
     result = {
         "schema_version": "0.3.0",
-        "mode": "live_physical_cast" if physical else "live_trng_cast" if is_live else "manual_reference_cast",
+        "mode": "live_myriad_phenomena_cast" if physical else "live_trng_cast" if is_live else "manual_reference_cast",
         "status": "cast_only" if cast_time is None else "pending",
         "capture": {
             "cast_time_utc": _iso_utc(cast_time) if cast_time else None,
@@ -492,7 +492,7 @@ def _mph_observe_and_cast(*, source, session, audit=False):
         # Once formed, the hexagram survives later context or output failures.
         phase = 'assembly'
         cast = _form_once(anchor, lambda: cast_from_lines(lines + [value], audit=audit))
-        cast['method'] = 'mph_rtrend_quantum_top_group'
+        cast['method'] = 'heaven_earth_rtrend_quantum_top_group'
         formed = dict(anchor=anchor, sample=sample, cast=cast, records=records)
         summary.update(status='assembled', hexagram_assembled=True)
         summary['events'].append('assembly_pass')
@@ -511,7 +511,7 @@ def _mph_observe_and_cast(*, source, session, audit=False):
 # MPH record projection and transaction completion
 # ---------------------------------------------------------------------------
 
-_MPH_MODE = 'live_mph_cast'
+_MPH_MODE = 'live_heaven_earth_cast'
 _MPH_BOUNDARY = 'selected_endpoints_not_full_history_or_independent_provider_authentication'
 
 
@@ -541,7 +541,7 @@ def _mph_project(formed, summary, args, session):
     summary['selected_evidence_sha256'] = digest
     raw = formed['sample']['raw_hex']
     group = f'{int(raw, 16):024b}'[15:18]
-    record['mph'] = dict(source_kind='fresh_observation',
+    record['heaven_earth'] = dict(source_kind='fresh_observation',
                          upstream_contract_version=s.VERSION,
                          line_order_version=MPH_LINE_ORDER_VERSION,
                          domains_bottom_to_top=[*_MPH_DOMAINS, 'Quantum'],
@@ -559,7 +559,7 @@ def _mph_project(formed, summary, args, session):
                          selected_evidence_sha256=digest, domain_evidence=evidence,
                          validation_boundary=_MPH_BOUNDARY)
     if args.audit:
-        record['audit']['mph'] = dict(wood_components=wood['component_requests'], wood_endpoints=wood['endpoints'],
+        record['audit']['heaven_earth'] = dict(wood_components=wood['component_requests'], wood_endpoints=wood['endpoints'],
                                      domain_evidence=[{**e, **{k: r[k] for k in ('values', 'deltas', 'signs')}}
                                                       for e, r in zip(evidence, formed['records'])],
                                      entropy=dict(top_line_bit_positions_zero_based=[15, 16, 17],
@@ -570,9 +570,9 @@ def _mph_project(formed, summary, args, session):
 def _mph_minimal(formed):
     """Assembly-only recovery record, not a canonical saved-view record."""
     cast = formed['cast']
-    return dict(schema_version='mph-assembly-only-v0.1', mode=_MPH_MODE,
+    return dict(schema_version='heaven-earth-assembly-only-v0.1', mode=_MPH_MODE,
                 status='presentation_partial', timestamp=_iso_utc(formed['anchor']),
-                mph=dict(line_order_version=MPH_LINE_ORDER_VERSION,
+                heaven_earth=dict(line_order_version=MPH_LINE_ORDER_VERSION,
                          domains_bottom_to_top=[*_MPH_DOMAINS, 'Quantum']),
                 randomness={k: formed['sample'][k] for k in ('source', 'raw_hex')},
                 hexagram={k: cast[k] for k in ('lines_bottom_to_top', 'moving_lines', 'primary', 'relating')},
@@ -618,7 +618,7 @@ def _mph_no_hexagram(summary):
                 if summary.get('error_type') == '_CastingTimeAlreadyFormed'
                 else 'execution_failed')
         reasons.append(dict(domain=None, code=code))
-    outcome = _no_hexagram('mph',
+    outcome = _no_hexagram('heaven-earth',
                           'unresolved' if summary['status'] == 'unresolved' else 'error',
                           reasons)
     outcome['anchor_utc'] = summary.get('anchor_utc')
@@ -687,14 +687,14 @@ def _mph_run(args):
                 sys.stdout.write(payload)
             summary['presentation'] = ('NOT_REQUESTED' if args.view == 'summary' else 'PASS')
             if summary['reference_context'] != 'COMPLETE':
-                summary['status'] = 'LIVE_MPH_CONTEXT_PARTIAL'
+                summary['status'] = 'LIVE_HEAVEN_EARTH_CONTEXT_PARTIAL'
             elif args.view == 'summary':
-                summary['status'] = 'LIVE_MPH_SUMMARY_PASS'
+                summary['status'] = 'LIVE_HEAVEN_EARTH_SUMMARY_PASS'
             else:
-                summary['status'] = 'LIVE_MPH_END_TO_END_PASS'
+                summary['status'] = 'LIVE_HEAVEN_EARTH_END_TO_END_PASS'
     except Exception as exc:
         _debug_failure(phase, exc)
-        summary.update(status='LIVE_MPH_PRESENTATION_PARTIAL' if formed is not None else 'aborted',
+        summary.update(status='LIVE_HEAVEN_EARTH_PRESENTATION_PARTIAL' if formed is not None else 'aborted',
                        failure_phase=phase, error_type=type(exc).__name__, presentation='FAILED')
         if args.text and summary.get('classical_text') == 'PENDING':
             summary['classical_text'] = 'FAILED' if phase == 'human_view' else 'NOT_RUN'
@@ -706,7 +706,7 @@ def _mph_run(args):
                 sys.stdout.write(recovery)
     # Keep diagnostics separate from the normal JSON or Human View output.
     summary['disclosure'] = 'Redacted diagnostic summary; no raw entropy, observed values, lines or hexagram'
-    ok = summary['status'] in ('LIVE_MPH_SUMMARY_PASS', 'LIVE_MPH_END_TO_END_PASS')
+    ok = summary['status'] in ('LIVE_HEAVEN_EARTH_SUMMARY_PASS', 'LIVE_HEAVEN_EARTH_END_TO_END_PASS')
     _LOG.debug("MPH finished status=%s qrng_attempts=%s assembled=%s",
                summary['status'], summary['qrng_logical_attempts'],
                summary['hexagram_assembled'])
@@ -810,7 +810,7 @@ def _physical_run(args: argparse.Namespace) -> int:
                     _debug_failure('physical_' + domain, exc)
                     reasons.append(dict(domain=domain, **_failure_reason(exc)))
             if reasons:
-                outcome = _no_hexagram('physical', 'unresolved', reasons)
+                outcome = _no_hexagram('mph', 'unresolved', reasons)
                 outcome.update(anchor_utc=_iso_utc(anchor),
                                window_start_utc=_iso_utc(start), window_end_utc=_iso_utc(end))
                 return _emit_no_hexagram(args, outcome)
@@ -820,7 +820,7 @@ def _physical_run(args: argparse.Namespace) -> int:
                                     ephemeris_path=args.ephemeris, reference_file=args.reference,
                                     audit=args.audit, ephemeris_session=session)
             record = _present_cast_result(context, audit=args.audit)
-            record['physical'] = dict(
+            record['myriad_phenomena'] = dict(
                 profile=PHYSICAL_PROFILE, experimental=True, ready_for_production=False,
                 domains_bottom_to_top=list(PHYSICAL_ORDER),
                 request_anchor_utc=_iso_utc(anchor), window_start_utc=_iso_utc(start),
@@ -845,15 +845,15 @@ def _physical_run(args: argparse.Namespace) -> int:
         _debug_failure('physical_execution', exc)
         if cast is not None:
             recovery = record if record is not None else dict(
-                schema_version='physical-assembly-only-v0.1', mode='live_physical_cast',
+                schema_version='myriad-phenomena-assembly-only-v0.1', mode='live_myriad_phenomena_cast',
                 status='presentation_partial', timestamp=_iso_utc(anchor), cast=cast,
                 domain_evidence=evidence)
             sys.stdout.write(json.dumps(recovery, ensure_ascii=True, indent=2) + '\n')
-            print('ERROR: Physical cast formed; output or validation failed.', file=sys.stderr)
+            print('ERROR: Myriad Phenomena cast formed; output or validation failed.', file=sys.stderr)
             return 1
         code = ('casting_time_already_formed' if isinstance(exc, _CastingTimeAlreadyFormed)
                 else 'execution_failed')
-        return _emit_no_hexagram(args, _no_hexagram('physical', 'error',
+        return _emit_no_hexagram(args, _no_hexagram('mph', 'error',
                                                    [dict(domain=None, code=code)]))
 
 
@@ -900,8 +900,8 @@ def _build_parser() -> argparse.ArgumentParser:
         "cast", help="Casting methods and local calendar/JPL context"
     )
     cast_parser.add_argument(
-        "--method", choices=("quantum", "mph", "physical"), default="quantum",
-        help="Physical is an experimental natural-observation method",
+        "--method", choices=("quantum", "heaven-earth", "mph"), default="quantum",
+        help="quantum: Quantum; heaven-earth: five-phase observations and quantum; mph: six natural observations",
     )
     cast_parser.add_argument("--allow-private-evaluation", action="store_true",
                              help=argparse.SUPPRESS)
@@ -933,7 +933,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
 
     cast_parser.add_argument("--view", choices=("summary", "json", "human"),
-                             help="Default JSON; summary is a redacted MPH diagnostic")
+                             help="Default JSON; summary is a redacted Heaven and Earth diagnostic")
     cast_parser.add_argument("--json-out", type=Path,
                              help="Optionally save the same cast JSON to a new file")
     view = commands.add_parser("view", help="Render a saved cast without TRNG")
@@ -952,19 +952,19 @@ def _validate_cast_args(parser: argparse.ArgumentParser, args: argparse.Namespac
     if args.command == "cast":
         if args.view is None:
             args.view = "json"
-        if args.method == "physical":
+        if args.method == "mph":
             # Physical observations cannot be replaced by quantum or manual input.
             if args.source is not None or args.reference_hex is not None or args.at is not None:
-                parser.error("Physical does not accept --source, --hex or --at")
+                parser.error("Myriad Phenomena does not accept --source, --hex or --at")
             if args.allow_private_evaluation or args.view == "summary":
-                parser.error("Summary view and the legacy MPH option are MPH only")
-        elif args.method == "mph":
+                parser.error("Summary view is Heaven and Earth only")
+        elif args.method == "heaven-earth":
             if args.reference_hex is not None or args.at is not None:
-                parser.error("MPH does not accept --hex or --at")
+                parser.error("Heaven and Earth does not accept --hex or --at")
             if args.view == "summary" and (args.audit or args.json_out is not None):
-                parser.error("MPH summary view cannot be combined with audit or saving")
+                parser.error("Heaven and Earth summary view cannot be combined with audit or saving")
         elif args.allow_private_evaluation or args.view == "summary":
-            parser.error("Summary view and the legacy MPH option are MPH only")
+            parser.error("Summary view is Heaven and Earth only")
         if args.text and args.view != "human":
             parser.error("--text requires --view human")
         if args.json_out is not None and args.json_out.exists():
@@ -978,9 +978,9 @@ def main(argv: list[str] | None = None) -> int:
     _configure_debug(args.debug)
     _LOG.debug("command=%s method=%s", args.command, getattr(args, "method", None))
     _validate_cast_args(parser, args)
-    if args.command == "cast" and args.method == "physical":
-        return _physical_run(args)
     if args.command == "cast" and args.method == "mph":
+        return _physical_run(args)
+    if args.command == "cast" and args.method == "heaven-earth":
         return _mph_run(args)
     try:
         if args.command == "view":
