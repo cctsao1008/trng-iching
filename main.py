@@ -14,7 +14,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from astronomy import PinnedEphemeris, UTC_PLUS_8, calculate_reference
-from iching import cast_from_hex
+from iching import cast_from_hex, MPH_LINE_ORDERS, MPH_LINE_ORDER_VERSION
 from human_view import render_human, render_no_hexagram
 from lunisolar import calculate_four_pillars, lookup_hko_date, sync_hko_years
 from sources import QRNG_ENDPOINTS, TransportError, acquire_trng_bytes
@@ -332,7 +332,9 @@ def _write_human(value: str) -> None:
 # MPH transaction: prerequisites, observation acquisition, and assembly
 # ---------------------------------------------------------------------------
 
-_MPH_DOMAINS = ('Metal', 'Wood', 'Water', 'Fire', 'Earth')
+# Preserve source acquisition order; only the symbolic assembly order changes.
+_MPH_ACQUISITION_DOMAINS = MPH_LINE_ORDERS['mph-line-order-v1'][:-1]
+_MPH_DOMAINS = MPH_LINE_ORDERS[MPH_LINE_ORDER_VERSION][:-1]
 _MPH_TIMESTAMP_SEMANTICS = 'client request and reception, not TRNG hardware generation'
 
 
@@ -406,7 +408,7 @@ def _mph_observe_and_cast(*, source, session, audit=False):
         phase = 'five_domain_acquisition'
         summary['events'].append(phase)
         records = []
-        for domain in _MPH_DOMAINS:
+        for domain in _MPH_ACQUISITION_DOMAINS:
             _LOG.debug("domain=%s acquisition started", domain)
             try:
                 if domain == 'Earth':
@@ -448,8 +450,12 @@ def _mph_observe_and_cast(*, source, session, audit=False):
                 return summary, None
             raise ValueError('incomplete five-domain evaluation')
         # Reject unresolved or inconsistent observations before consuming entropy.
-        lines = [s.validate_selected_observation(r, domain, anchor, completed)
-                 for r, domain in zip(records, _MPH_DOMAINS)]
+        lines_by_domain = {domain: s.validate_selected_observation(r, domain, anchor, completed)
+                           for r, domain in zip(records, _MPH_ACQUISITION_DOMAINS)}
+        records_by_domain = dict(zip(_MPH_ACQUISITION_DOMAINS, records))
+        # Keep lines, selected evidence and audit evidence in the same symbolic order.
+        lines = [lines_by_domain[domain] for domain in _MPH_DOMAINS]
+        records = [records_by_domain[domain] for domain in _MPH_DOMAINS]
         before = _mph_utc(s.utcnow())
         _mph_require(before >= completed, 'preflight chronology')
         summary['preflight_completed_at_utc'] = before.isoformat()
@@ -537,6 +543,7 @@ def _mph_project(formed, summary, args, session):
     group = f'{int(raw, 16):024b}'[15:18]
     record['mph'] = dict(source_kind='fresh_observation',
                          upstream_contract_version=s.VERSION,
+                         line_order_version=MPH_LINE_ORDER_VERSION,
                          domains_bottom_to_top=[*_MPH_DOMAINS, 'Quantum'],
                          request_anchor_utc=summary['anchor_utc'],
                          timestamp_semantics=context['capture']['cast_time_source'],
@@ -565,6 +572,8 @@ def _mph_minimal(formed):
     cast = formed['cast']
     return dict(schema_version='mph-assembly-only-v0.1', mode=_MPH_MODE,
                 status='presentation_partial', timestamp=_iso_utc(formed['anchor']),
+                mph=dict(line_order_version=MPH_LINE_ORDER_VERSION,
+                         domains_bottom_to_top=[*_MPH_DOMAINS, 'Quantum']),
                 randomness={k: formed['sample'][k] for k in ('source', 'raw_hex')},
                 hexagram={k: cast[k] for k in ('lines_bottom_to_top', 'moving_lines', 'primary', 'relating')},
                 ready_for_production=False)
