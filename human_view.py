@@ -4,7 +4,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from iching import cast_from_hex, cast_from_lines, line_from_trend
+from iching import cast_from_hex, cast_from_lines, line_from_trend, MPH_LINE_ORDERS
 
 _LOG = logging.getLogger("trng_iching."+__name__)
 
@@ -111,8 +111,18 @@ def _calendar_rows(record: dict) -> list[str]:
 
 _MPH_MODE = 'live_mph_cast'
 _MPH_LEGACY_MODE = 'mph_private_live_evaluation'
-_MPH_DOMAINS = ('Metal', 'Wood', 'Water', 'Fire', 'Earth', 'Quantum')
-_MPH_LABELS = ('金', '木', '水', '火', '土', '量子')
+_MPH_LABELS = dict(zip(MPH_LINE_ORDERS['mph-line-order-v1'], ('金', '木', '水', '火', '土', '量子')))
+
+
+def _mph_record_domains(m):
+    # Historical records predate the explicit mapping version and use v1.
+    version = m.get('line_order_version', 'mph-line-order-v1')
+    if not isinstance(version, str) or version not in MPH_LINE_ORDERS:
+        raise ValueError('Unknown MPH line order version')
+    domains = MPH_LINE_ORDERS[version]
+    if m.get('domains_bottom_to_top') != list(domains):
+        raise ValueError('Invalid MPH line order')
+    return domains
 
 
 def validate_mph_record(record: dict) -> None:
@@ -136,6 +146,9 @@ def validate_mph_record(record: dict) -> None:
     require(record.get('schema_version') == '0.4.0' and record.get('mode') in (_MPH_MODE, _MPH_LEGACY_MODE)
             and record.get('status') in statuses, 'Invalid MPH record mode/status')
     h, m, sample = record['hexagram'], record['mph'], record['randomness']
+    domains = _mph_record_domains(m)
+    require(not legacy or domains == MPH_LINE_ORDERS['mph-line-order-v1'], 'Invalid legacy MPH order')
+    wood_index = domains.index('Wood')
     lines = h['lines_bottom_to_top']
     expected = cast_from_lines(lines)
     require(h['moving_lines'] == expected['moving_lines'] and all(
@@ -145,8 +158,7 @@ def validate_mph_record(record: dict) -> None:
     raw = sample['raw_hex']
     require(lines_from_hex(raw)[5] == lines[5] and m['top_line_bits'] == f'{int(raw, 16):024b}'[15:18],
             'Inconsistent MPH top line')
-    require(m['source_kind'] == ('fresh_private_observation' if legacy else 'fresh_observation') and m['upstream_contract_version'] in (VERSION, 'mph-data-contract-candidate-v0.2')
-            and m['domains_bottom_to_top'] == list(_MPH_DOMAINS), 'Invalid MPH contract/order')
+    require(m['source_kind'] == ('fresh_private_observation' if legacy else 'fresh_observation') and m['upstream_contract_version'] in (VERSION, 'mph-data-contract-candidate-v0.2'), 'Invalid MPH contract')
     require(all(m[k] is False for k in ('actual_source_use_approved', 'ready_for_production'))
             and m['source_policy_review'] == 'DEFERRED_TO_P3_NOT_APPROVED'
             and (m['ready_for_cast'] is False if legacy else 'ready_for_cast' not in m), 'Invalid MPH release flags')
@@ -175,7 +187,7 @@ def validate_mph_record(record: dict) -> None:
     require(isinstance(evidence, list) and len(evidence) == 5, 'Invalid MPH domain evidence')
     digest = hashlib.sha256(json.dumps(evidence, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
     require(digest == m['selected_evidence_sha256'], 'MPH selected evidence digest mismatch')
-    for i, (domain, e) in enumerate(zip(_MPH_DOMAINS[:5], evidence)):
+    for i, (domain, e) in enumerate(zip(domains[:5], evidence)):
         source = SOURCE if domain == 'Wood' and not new_wood else PROFILES[domain][0]
         require(e['domain'] == domain and e['source'] == source
                 and e['status'] == 'candidate_resolved' and utc(e['anchor']) == anchor
@@ -232,11 +244,11 @@ def validate_mph_record(record: dict) -> None:
                             <= utc(m['preflight_completed_at_utc'])
                             for spec, item in zip(specs, components)), 'Wood component audit')
             digest = hashlib.sha256(json.dumps(components, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-            require(digest == evidence[1]['input_sha256']
-                    and [e['time'] for e in endpoints] == evidence[1]['endpoint_times'],
+            require(digest == evidence[wood_index]['input_sha256']
+                    and [e['time'] for e in endpoints] == evidence[wood_index]['endpoint_times'],
                     'Wood endpoint audit')
             trend = replay_wood_composite(endpoints, anchor)
-            require(all(json.dumps(trend[k]) == json.dumps(ae[1][k])
+            require(all(json.dumps(trend[k]) == json.dumps(ae[wood_index][k])
                         for k in ('line', 'values', 'deltas', 'signs')), 'Wood composite replay')
         require(audit['mph']['entropy'] == dict(top_line_bit_positions_zero_based=[15,16,17],
                 top_line_bits=m['top_line_bits'], top_line_value=lines[-1]), 'MPH audit entropy mismatch')
@@ -375,6 +387,7 @@ def render_human(record: dict, *, classical: bool = False) -> str:
         validate_physical_record(record)
     elif mph:
         validate_mph_record(record)
+        mph_domains = _mph_record_domains(record['mph'])
     else:
         expected = cast_from_hex(record["randomness"]["raw_hex"])
         if (lines != expected["lines_bottom_to_top"]
@@ -417,7 +430,7 @@ def render_human(record: dict, *, classical: bool = False) -> str:
         if physical:
             rows[-1] += f"    {_PHYSICAL_LABELS[i]}"
         elif mph:
-            rows[-1] += f"    {_MPH_DOMAINS[i]} ({_MPH_LABELS[i]})"
+            rows[-1] += f"    {mph_domains[i]} ({_MPH_LABELS[mph_domains[i]]})"
     rows.append("")
     if not moving:
         rows.append("Moving lines: none")
