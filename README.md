@@ -132,44 +132,25 @@ Here is how the observations, casting records, classical texts and reflection fi
 ---
 config:
   htmlLabels: false
+  themeVariables:
+    fontSize: 16px
   flowchart:
     htmlLabels: false
-    wrappingWidth: 240
+    rankSpacing: 28
 ---
 flowchart TD
-    N["Five-phase observations"] --> E["Heaven and Earth"]
-    Q["Quantum randomness"] --> E
-    Q --> M["Quantum"]
-    P["Six natural physical observations"] --> F["Myriad Phenomena"]
-    E --> H["Deterministic hexagram"]
-    M --> H
-    F --> H
-
-    A["JPL · HKO calendar"] --> T["Time context"]
-
-    H --> R["Casting record · JSON"]
-    T --> R
-
-    R --> V["Human View"]
-    Z["Local Zhouyi classical text"] -->|"--text"| V
-
-    R -. Manually share .-> I["Human / AI interpretation"]
-    V -. Manually share .-> I
-
-    S["Research and question context"] --> I
-
+    A["Choose one casting method<br/>萬象卦 · Natural observations<br/>量子卦 · Quantum randomness<br/>天地卦 · Observations + quantum"] --> B["Form the hexagram"]
+    B --> C["Casting record · JSON<br/>Time context · JPL / HKO"]
+    C --> D["JSON or Human View<br/>Optional Zhouyi text in Human View"]
+    D -. "Read or manually share" .-> I["Human / external AI interpretation<br/>Question, classical texts and research"]
     I --> O["Reflection and personal choice"]
 
-    classDef randomness fill:#e8f1fa,stroke:#4786c6,color:#173b60
-    classDef science fill:#e5f3ed,stroke:#468e78,color:#194c3c
+    classDef input fill:#e5f3ed,stroke:#468e78,color:#194c3c
     classDef record fill:#f0f0f0,stroke:#888,color:#333
-    classDef references fill:#faf1df,stroke:#b58b4b,color:#604414
     classDef reflection fill:#f0eaf8,stroke:#8c72b5,color:#49336e
 
-    class Q randomness
-    class N,P,A,T science
-    class E,M,F,H,R,V record
-    class Z,S references
+    class A input
+    class B,C,D record
     class I,O reflection
 ```
 
