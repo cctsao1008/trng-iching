@@ -19,7 +19,16 @@ This index is a retrieval map, not a copy of the underlying knowledge or proof t
 | [#8](https://github.com/cctsao1008/trng-iching/issues/8) | 古典易學、歷史筮例與出土文獻 / classical and excavated evidence |
 | [#10](https://github.com/cctsao1008/trng-iching/issues/10) | 解卦方法、研究比較及案例 / interpretation research hub |
 
-Research baseline corpus blob: [64ed7276d9467ab99bc7332a8d4addaf30deb69e](https://github.com/cctsao1008/trng-iching/blob/a3f710369a529c86036056d7752ae516c24106cd/data/zhouyi.json). This is the recorded research baseline, not a claim of a definitive critical edition.
+### Zhouyi corpus versions / 經文版本
+
+| Role / 用途 | Corpus blob SHA and pinned source / 資料版本 |
+|---|---|
+| Historical research baseline / 原研究基準 | [`64ed7276d9467ab99bc7332a8d4addaf30deb69e`](https://github.com/cctsao1008/trng-iching/blob/a3f710369a529c86036056d7752ae516c24106cd/data/zhouyi.json) |
+| Collated reference as of 2026-11-30 / 本次校勘版本 | [`7182985d744594ba3c2b1d6ac79ae743340c9283`](https://github.com/cctsao1008/trng-iching/blob/27b596fccf962007d24e5c232116b2153e1f7077/data/zhouyi.json) |
+
+Changes: [402d3d5 — 剝 judgment punctuation](https://github.com/cctsao1008/trng-iching/commit/402d3d57b3be2780ddbedc791febfdba5e345db8) and [27b596f — conversion residues and transcription deviations](https://github.com/cctsao1008/trng-iching/commit/27b596fccf962007d24e5c232116b2153e1f7077). The corpus comparison identified 20 changed text fields across the two commits; 64 hexagrams, 384 ordinary line statements, and 44 annotated line statements remain. The latter comparison used [Kanseki Repository KR1a0001](https://github.com/kanripo/KR1a0001) and a Wang Bi transcription, with two auxiliary modern transcriptions. See source metadata and attribution above for scope and limitations. Neither version is asserted to be a definitive critical edition.
+
+For a new reading, retrieve the current main-branch corpus and record its version when material. For reproduction of earlier research, retain its original pinned baseline; do not silently substitute the newer text. 校勘改善經文依據，不變更解卦方法論 v0.2 或起卦規則；重現歷史研究時仍使用原基準。
 
 ## 2. Research checkpoints / 研究索引
 
