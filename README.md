@@ -24,11 +24,11 @@ The code casts hexagrams. The reading and research go beyond the code. We may no
 
 There are three ways to explore this idea. Each starts with different information and brings it into the same six-line form.
 
-| Method | What we use |
-| --- | --- |
-| **萬&#8288;象&#8288;卦&nbsp;（Myriad&nbsp;Phenomena）** | Six natural physical quantities, from ocean water levels to solar-wind conditions. Changes in these quantities form the six lines without quantum randomness. |
-| **量&#8288;子&#8288;卦&nbsp;（Quantum）** | A quantum random sample mapped to the line probabilities associated with the traditional yarrow-stalk method. This is the default. |
-| **天&#8288;地&#8288;卦&nbsp;（Heaven&nbsp;and&nbsp;Earth）** | Five observations of nature and human activity, inspired by the Five Phases (五行), together with a quantum top line. |
+| Method | `--method` | What we use |
+| --- | --- | --- |
+| **萬&#8288;象&#8288;卦&nbsp;（Myriad&nbsp;Phenomena）** | `mph` | Six natural physical quantities, from ocean water levels to solar-wind conditions. Changes in these quantities form the six lines without quantum randomness. |
+| **量&#8288;子&#8288;卦&nbsp;（Quantum）** | `quantum` | A quantum random sample mapped to the line probabilities associated with the traditional yarrow-stalk method. This is the default. |
+| **天&#8288;地&#8288;卦&nbsp;（Heaven&nbsp;and&nbsp;Earth）** | `heaven-earth` | Five observations of nature and human activity, inspired by the Five Phases (五行), together with a quantum top line. |
 
 Myriad Phenomena and Heaven and Earth are our experimental ways of representing change, not claims about traditional casting rules. All three methods are implemented.
 
