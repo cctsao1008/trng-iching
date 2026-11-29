@@ -58,7 +58,7 @@ Quantum is also available simply as `py .\main.py cast --view human --text`. Qua
 
 ### What does a cast look like?
 
-Every cast is different. This is the output of an actual Myriad Phenomena cast made on 2026-11-30 with:
+Every cast is different. Here is an example of the output from:
 
 ```powershell
 py .\main.py cast --method mph --view human --text
@@ -69,18 +69,18 @@ Myriad Phenomena Hexagram / 萬象卦
 Source: Six natural physical domains (experimental)
 Mode: live_myriad_phenomena_cast | Status: complete
 
-Primary  02: 坤為地
-Relating 23: 山地剝
+Primary  11: 地天泰
+Relating 05: 水天需
 
    PRIMARY            RELATING     DOMAIN
-6  ---- ----  *       ---------    Solar-wind magnetic field (太陽風磁場)
-5  ---- ----          ---- ----    Solar-wind thermal pressure (太陽風熱壓力)
+6  ---- ----          ---- ----    Solar-wind magnetic field (太陽風磁場)
+5  ---- ----  *       ---------    Solar-wind thermal pressure (太陽風熱壓力)
 4  ---- ----          ---- ----    Cosmic rays (宇宙射線)
-3  ---- ----          ---- ----    Geomagnetic field (地磁)
-2  ---- ----          ---- ----    Tidal gravity (日月差分引力)
-1  ---- ----          ---- ----    Ocean water level (海洋水位)
+3  ---------          ---------    Geomagnetic field (地磁)
+2  ---------          ---------    Tidal gravity (日月差分引力)
+1  ---------          ---------    Ocean water level (海洋水位)
 
-* Line 6: Old Yin -> Yang
+* Line 5: Old Yin -> Yang
 
 Observation labels (UTC): 2026-11-29T14:30:00.000000Z to 2026-11-29T16:00:00.000000Z
 Reference time: Myriad Phenomena request anchor; experimental label-mean trends
@@ -92,14 +92,12 @@ Solar term   : 小雪
 Four pillars : 丙午 己亥 戊申 壬子
 
 Classical Text / 周易
-本卦 02 坤：元亨。利牝馬之貞。
-君子有攸往，先迷後得主。
-利西南得朋，東北喪朋。安貞，吉。
-上六：龍戰于野，其血玄黃。
-之卦 23 剝：不利有攸往。
+本卦 11 泰：小往大來，吉亨。
+六五：帝乙歸妹，以祉，元吉。
+之卦 05 需：有孚，光亨。貞吉，利涉大川。
 Source: Chinese Wikisource / 周易
-  坤: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%9D%A4&oldid=2404999
-  剝: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%89%9D&oldid=10645800
+  泰: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E6%B3%B0&oldid=2106138
+  需: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E9%9C%80&oldid=10643261
 ```
 
 The six lines are read from the bottom upward. The primary hexagram is the original configuration; marked moving lines change to form the relating hexagram. When no lines move, only the primary hexagram is shown. For Myriad Phenomena and Heaven and Earth, a DOMAIN column names the observation that formed each line; a Quantum cast shows its randomness provider in the header instead.
