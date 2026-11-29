@@ -141,9 +141,9 @@ config:
     diagramPadding: 8
 ---
 flowchart TD
-    F["萬象卦 · Myriad Phenomena<br/>Six natural quantities"] --> H["Form the hexagram"]
-    M["量子卦 · Quantum<br/>Quantum randomness"] --> H
-    E["天地卦 · Heaven and Earth<br/>Five-phase observations<br/>+ quantum randomness"] --> H
+    F["萬象卦<br/>Myriad Phenomena"] --> H["Form the hexagram"]
+    M["量子卦<br/>Quantum"] --> H
+    E["天地卦<br/>Heaven and Earth"] --> H
     E ~~~ T["Time context<br/>JPL / HKO"]
 
     H --> R["Casting record"]
