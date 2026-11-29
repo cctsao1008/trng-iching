@@ -5,7 +5,7 @@
 > **觀象，察變，求真，思己。**  
 > Observe patterns. Discern change. Seek truth. Reflect within.
 
-## About This Project
+## 🌱 About This Project
 
 We face change every day. Some things we can anticipate; others are beyond our control.
 
@@ -20,7 +20,7 @@ The code casts hexagrams. The reading and research go beyond the code. We may no
   <em>Observe the changes of nature, explore the world, and find our own way.</em>
 </p>
 
-## Three Ways to Cast a Hexagram
+## ☯️ Three Ways to Cast a Hexagram
 
 There are three ways to explore this idea. Each starts with different information and brings it into the same six-line form.
 
@@ -36,7 +36,7 @@ We also record the moment of casting, with astronomical calculations from NASA J
 
 If you are curious about the details, see the [casting and technical reference](docs/casting-reference.md).
 
-## Give It a Try
+## 🪙 Give It a Try
 
 With Python installed, clone the repository and install its dependencies:
 
@@ -121,7 +121,7 @@ If the required input is unavailable or indeterminate, a cast may not form. We l
 
 More commands, replay compatibility and diagnostics are in the [technical reference](docs/casting-reference.md).
 
-## Beyond the Hexagram
+## 🪷 Beyond the Hexagram
 
 Getting a hexagram is only the beginning. What we do with it is a separate question.
 
@@ -135,7 +135,7 @@ Whether a hexagram can tell us anything about the future remains an open questio
 
 > 問天，觀象，思己。
 
-## How It Works
+## 🧩 How It Works
 
 Here is how the observations, casting records, classical texts and reflection fit together.
 
