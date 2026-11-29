@@ -1,4 +1,4 @@
-"""Pinned JPL ephemeris, astronomical references, and the MPH Earth model.
+"""Pinned JPL ephemeris, astronomical references, and the shared Earth differential-acceleration model.
 
 The Earth model supplies observations; reference snapshots supply context.
 Calendar lookup and hexagram assembly remain outside this module.
@@ -28,7 +28,7 @@ JPL_DE440S_SHA256 = "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260
 UTC_PLUS_8 = timezone(timedelta(hours=8))
 
 
-# Frozen MPH Earth observation model (P1D2a).
+# Frozen shared Earth model (P1D2a): Heaven and Earth / Myriad Phenomena.
 EARTH_SITE = (37.8063, -122.4659, 0.0)
 EARTH_GM = {"sun": 1.32712440041279419e20, "moon": 4.902800118e12}
 EARTH_SOURCE = "M01:SF:DE440s"

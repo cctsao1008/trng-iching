@@ -14,10 +14,13 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from astronomy import PinnedEphemeris, UTC_PLUS_8, calculate_reference
-from iching import cast_from_hex, MPH_LINE_ORDERS, MPH_LINE_ORDER_VERSION
+from iching import cast_from_hex
+from method_profiles import (
+    HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
+)
 from human_view import render_human, render_no_hexagram
 from lunisolar import calculate_four_pillars, lookup_hko_date, sync_hko_years
-from sources import QRNG_ENDPOINTS, TransportError, acquire_trng_bytes
+from transport import QRNG_ENDPOINTS, TransportError, acquire_trng_bytes
 
 ROOT = Path(__file__).resolve().parent
 
@@ -353,34 +356,34 @@ def _write_human(value: str) -> None:
 # ---------------------------------------------------------------------------
 
 # Preserve source acquisition order; only the symbolic assembly order changes.
-_MPH_ACQUISITION_DOMAINS = MPH_LINE_ORDERS['mph-line-order-v1'][:-1]
-_MPH_DOMAINS = MPH_LINE_ORDERS[MPH_LINE_ORDER_VERSION][:-1]
-_MPH_TIMESTAMP_SEMANTICS = 'client request and reception, not TRNG hardware generation'
+_HEAVEN_EARTH_ACQUISITION_DOMAINS = HEAVEN_EARTH_LINE_ORDERS['mph-line-order-v1'][:-1]
+_HEAVEN_EARTH_DOMAINS = HEAVEN_EARTH_LINE_ORDERS[HEAVEN_EARTH_LINE_ORDER_VERSION][:-1]
+_HEAVEN_EARTH_TIMESTAMP_SEMANTICS = 'client request and reception, not TRNG hardware generation'
 
 
-def _mph_require(condition, message):
+def _heaven_earth_require(condition, message):
     if not condition:
         raise ValueError(message)
 
 
-def _mph_utc(value):
+def _heaven_earth_utc(value):
     from datetime import datetime, timedelta
     if isinstance(value, str):
         value = datetime.fromisoformat(value.replace('Z', '+00:00'))
-    _mph_require(isinstance(value, datetime) and value.utcoffset() == timedelta(0),
+    _heaven_earth_require(isinstance(value, datetime) and value.utcoffset() == timedelta(0),
                  'Heaven and Earth requires UTC timestamps')
     return value
 
 
-def _mph_check_dependencies():
+def _heaven_earth_check_dependencies():
     """Required only for Heaven and Earth; leave Quantum startup independent of Wood dependencies."""
     from importlib.metadata import version
     from zoneinfo import ZoneInfo
     import exchange_calendars as xc
     import pandas  # Verify actual imports before external acquisition.
     import skyfield
-    _mph_require(version('exchange-calendars') == xc.__version__ == '4.13.1', 'calendar version mismatch')
-    _mph_require(version('skyfield') == skyfield.__version__ == '1.55', 'Skyfield version mismatch')
+    _heaven_earth_require(version('exchange-calendars') == xc.__version__ == '4.13.1', 'calendar version mismatch')
+    _heaven_earth_require(version('skyfield') == skyfield.__version__ == '1.55', 'Skyfield version mismatch')
     ZoneInfo('Asia/Taipei')
 
 
@@ -394,7 +397,7 @@ _UNRESOLVED_REASONS = frozenset({
 })
 
 
-def _mph_observe_and_cast(*, source, session, audit=False):
+def _heaven_earth_observe_and_cast(*, source, session, audit=False):
     """Single Heaven and Earth cast; caller owns the verified kernel session.
 
     The returned redacted diagnostic is separate from the in-process cast.
@@ -413,14 +416,14 @@ def _mph_observe_and_cast(*, source, session, audit=False):
     phase = 'input'
     formed = None
     try:
-        _mph_require(source in s.QRNG_ENDPOINTS, 'invalid QRNG source')
+        _heaven_earth_require(source in s.QRNG_ENDPOINTS, 'invalid QRNG source')
         phase = 'dependency_preflight'
-        _mph_check_dependencies()
-        _mph_require(session.kernel is not None and session.ts is not None
+        _heaven_earth_check_dependencies()
+        _heaven_earth_require(session.kernel is not None and session.ts is not None
                      and session.digest == JPL_DE440S_SHA256
                      and session.skyfield_version == EARTH_SKYFIELD_VERSION, 'verified open kernel required')
         # Freeze a single anchor for every observation domain in this cast.
-        anchor = _mph_utc(s.utcnow())
+        anchor = _heaven_earth_utc(s.utcnow())
         summary['anchor_utc'] = anchor.isoformat()
         phase = 'casting_time_guard'
         _check_casting_time(anchor)
@@ -428,13 +431,13 @@ def _mph_observe_and_cast(*, source, session, audit=False):
         phase = 'five_domain_acquisition'
         summary['events'].append(phase)
         records = []
-        for domain in _MPH_ACQUISITION_DOMAINS:
+        for domain in _HEAVEN_EARTH_ACQUISITION_DOMAINS:
             _LOG.debug("domain=%s acquisition started", domain)
             try:
                 if domain == 'Earth':
                     rows, digest = session.earth_observations(anchor)
                     r = s.normalize(domain, rows, anchor, digest, 'local_model_candidate')
-                    r.update(computed_at=_mph_utc(s.utcnow()).isoformat(), model_reproduction_verified=False)
+                    r.update(computed_at=_heaven_earth_utc(s.utcnow()).isoformat(), model_reproduction_verified=False)
                 else:
                     summary['five_domain_http_attempts'] += 1
                     r = s.observe_domain(domain, anchor)
@@ -451,13 +454,13 @@ def _mph_observe_and_cast(*, source, session, audit=False):
                                            http_status=(r.get('failure_detail') or r.get('transport') or {}).get('http_status'),
                                            error_type=r.get('error_type'),
                                            **({'failure_detail': r['failure_detail']} if 'failure_detail' in r else {})))
-        completed = _mph_utc(s.utcnow())
+        completed = _heaven_earth_utc(s.utcnow())
         summary['five_domain_completed_at_utc'] = completed.isoformat()
         summary['resolved_domains'] = sum(r['status'] == 'candidate_resolved' for r in records)
         phase = 'five_domain_preflight'
         summary['events'].append(phase)
         _LOG.debug("Heaven and Earth preflight resolved_domains=%s/5", summary['resolved_domains'])
-        _mph_require(summary['five_domain_http_attempts'] == 4 and completed >= anchor,
+        _heaven_earth_require(summary['five_domain_http_attempts'] == 4 and completed >= anchor,
                      'invalid acquisition count or chronology')
         if summary['resolved_domains'] != 5:
             unresolved = [r for r in records if r['status'] != 'candidate_resolved']
@@ -471,13 +474,13 @@ def _mph_observe_and_cast(*, source, session, audit=False):
             raise ValueError('incomplete five-domain evaluation')
         # Reject unresolved or inconsistent observations before consuming entropy.
         lines_by_domain = {domain: s.validate_selected_observation(r, domain, anchor, completed)
-                           for r, domain in zip(records, _MPH_ACQUISITION_DOMAINS)}
-        records_by_domain = dict(zip(_MPH_ACQUISITION_DOMAINS, records))
+                           for r, domain in zip(records, _HEAVEN_EARTH_ACQUISITION_DOMAINS)}
+        records_by_domain = dict(zip(_HEAVEN_EARTH_ACQUISITION_DOMAINS, records))
         # Keep lines, selected evidence and audit evidence in the same symbolic order.
-        lines = [lines_by_domain[domain] for domain in _MPH_DOMAINS]
-        records = [records_by_domain[domain] for domain in _MPH_DOMAINS]
-        before = _mph_utc(s.utcnow())
-        _mph_require(before >= completed, 'preflight chronology')
+        lines = [lines_by_domain[domain] for domain in _HEAVEN_EARTH_DOMAINS]
+        records = [records_by_domain[domain] for domain in _HEAVEN_EARTH_DOMAINS]
+        before = _heaven_earth_utc(s.utcnow())
+        _heaven_earth_require(before >= completed, 'preflight chronology')
         summary['preflight_completed_at_utc'] = before.isoformat()
         summary['events'].append('five_domain_preflight_pass')
         # Exactly one QRNG invocation is allowed after all five domains pass.
@@ -486,16 +489,16 @@ def _mph_observe_and_cast(*, source, session, audit=False):
         summary['qrng_logical_attempts'] = 1
         _LOG.debug("Heaven and Earth preflight passed; QRNG acquisition started provider=%s", source)
         sample = s.acquire_trng_bytes(source)
-        after = _mph_utc(s.utcnow())
+        after = _heaven_earth_utc(s.utcnow())
         phase = 'qrng_response_validation'
         summary['events'].append(phase)
         transport = 'windows_powershell_system_proxy' if sys.platform == 'win32' else 'python_urllib'
-        _mph_require(type(sample) is dict and sample['source'] == source
+        _heaven_earth_require(type(sample) is dict and sample['source'] == source
                      and sample['source_endpoint'] == s.QRNG_ENDPOINTS[source]
                      and sample['source_transport'] == transport
-                     and sample['timestamp_semantics'] == _MPH_TIMESTAMP_SEMANTICS, 'QRNG identity')
-        req, rec = _mph_utc(sample['request_time_utc']), _mph_utc(sample['receive_time_utc'])
-        _mph_require(before <= req <= rec <= after, 'QRNG chronology')
+                     and sample['timestamp_semantics'] == _HEAVEN_EARTH_TIMESTAMP_SEMANTICS, 'QRNG identity')
+        req, rec = _heaven_earth_utc(sample['request_time_utc']), _heaven_earth_utc(sample['receive_time_utc'])
+        _heaven_earth_require(before <= req <= rec <= after, 'QRNG chronology')
         raw = sample['raw_hex']
         # Exact six-digit validation is performed by the shared decoder.
         decoded = lines_from_hex(raw)
@@ -506,7 +509,7 @@ def _mph_observe_and_cast(*, source, session, audit=False):
         # Only the sixth three-bit group contributes to the Heaven and Earth top line.
         group = f'{int(raw, 16):024b}'[15:18]
         value = 6 + group.count('1')
-        _mph_require(value == decoded[5], 'quantum top-line parity')
+        _heaven_earth_require(value == decoded[5], 'quantum top-line parity')
         summary['top_line_validated'] = True
         summary['events'].append('top_line_validation_pass')
         # Once formed, the hexagram survives later context or output failures.
@@ -531,11 +534,10 @@ def _mph_observe_and_cast(*, source, session, audit=False):
 # Heaven and Earth record projection and transaction completion
 # ---------------------------------------------------------------------------
 
-_MPH_MODE = 'live_heaven_earth_cast'
-_MPH_BOUNDARY = 'selected_endpoints_not_full_history_or_independent_provider_authentication'
+_HEAVEN_EARTH_BOUNDARY = 'selected_endpoints_not_full_history_or_independent_provider_authentication'
 
 
-def _mph_project(formed, summary, args, session):
+def _heaven_earth_project(formed, summary, args, session):
     """Project the already formed cast; never acquire again."""
     import hashlib
     import sources as s
@@ -545,7 +547,7 @@ def _mph_project(formed, summary, args, session):
                             reference_file=args.reference, audit=args.audit,
                             ephemeris_session=session)
     # Heaven and Earth context is anchored to observation time, not QRNG receipt time.
-    context['mode'] = _MPH_MODE
+    context['mode'] = HEAVEN_EARTH_MODE
     context['capture']['cast_time_source'] = 'live_common_five_domain_anchor_not_qrng_receive_time'
     record = _present_cast_result(context, audit=args.audit)
     # Compact selected-endpoint provenance, not a source-byte replay artifact.
@@ -559,9 +561,9 @@ def _mph_project(formed, summary, args, session):
     raw = formed['sample']['raw_hex']
     group = f'{int(raw, 16):024b}'[15:18]
     record['heaven_earth'] = dict(source_kind='fresh_observation',
-                         upstream_contract_version=s.VERSION,
-                         line_order_version=MPH_LINE_ORDER_VERSION,
-                         domains_bottom_to_top=[*_MPH_DOMAINS, 'Quantum'],
+                         upstream_contract_version=s.HEAVEN_EARTH_CONTRACT_VERSION,
+                         line_order_version=HEAVEN_EARTH_LINE_ORDER_VERSION,
+                         domains_bottom_to_top=[*_HEAVEN_EARTH_DOMAINS, 'Quantum'],
                          request_anchor_utc=summary['anchor_utc'],
                          timestamp_semantics=context['capture']['cast_time_source'],
                          preflight_completed_at_utc=summary['preflight_completed_at_utc'],
@@ -574,7 +576,7 @@ def _mph_project(formed, summary, args, session):
                          actual_source_use_approved=False,
                          ready_for_production=False, source_policy_review='DEFERRED_TO_P3_NOT_APPROVED',
                          selected_evidence_sha256=digest, domain_evidence=evidence,
-                         validation_boundary=_MPH_BOUNDARY)
+                         validation_boundary=_HEAVEN_EARTH_BOUNDARY)
     if args.audit:
         record['audit']['heaven_earth'] = dict(wood_components=wood['component_requests'], wood_endpoints=wood['endpoints'],
                                      domain_evidence=[{**e, **{k: r[k] for k in ('values', 'deltas', 'signs')}}
@@ -584,13 +586,13 @@ def _mph_project(formed, summary, args, session):
     return record
 
 
-def _mph_minimal(formed):
+def _heaven_earth_minimal(formed):
     """Assembly-only recovery record, not a canonical saved-view record."""
     cast = formed['cast']
-    return dict(schema_version='heaven-earth-assembly-only-v0.1', mode=_MPH_MODE,
+    return dict(schema_version='heaven-earth-assembly-only-v0.1', mode=HEAVEN_EARTH_MODE,
                 status='presentation_partial', timestamp=_iso_utc(formed['anchor']),
-                heaven_earth=dict(line_order_version=MPH_LINE_ORDER_VERSION,
-                         domains_bottom_to_top=[*_MPH_DOMAINS, 'Quantum']),
+                heaven_earth=dict(line_order_version=HEAVEN_EARTH_LINE_ORDER_VERSION,
+                         domains_bottom_to_top=[*_HEAVEN_EARTH_DOMAINS, 'Quantum']),
                 randomness={k: formed['sample'][k] for k in ('source', 'raw_hex')},
                 hexagram={k: cast[k] for k in ('lines_bottom_to_top', 'moving_lines', 'primary', 'relating')},
                 ready_for_production=False)
@@ -622,7 +624,7 @@ def _emit_no_hexagram(args, outcome):
     return 3 if outcome['status'] == 'unresolved' else 1
 
 
-def _mph_no_hexagram(summary):
+def _heaven_earth_no_hexagram(summary):
     reasons = [
         dict(domain=d['domain'], **d.get('failure_detail', {'code': d['reason']}))
         for d in summary.get('domains', [])
@@ -645,15 +647,15 @@ def _mph_no_hexagram(summary):
     return outcome
 
 
-def _mph_run(args):
+def _heaven_earth_run(args):
     """Single Heaven and Earth transaction using the common JSON and Human View contract.
 
     Diagnostics are opt-in on success and emitted on failure. Never
     automatically save, retry or redraw.
     """
-    from human_view import validate_mph_record
+    from records import validate_heaven_earth_record
 
-    summary = dict(mode=_MPH_MODE, status='aborted', source=args.source or 'trng.info',
+    summary = dict(mode=HEAVEN_EARTH_MODE, status='aborted', source=args.source or 'trng.info',
                    hexagram_assembled=False, five_domain_http_attempts=0, qrng_logical_attempts=0,
                    actual_source_use_approved=False, ready_for_production=False,
                    source_policy_review='DEFERRED_TO_P3_NOT_APPROVED')
@@ -662,15 +664,15 @@ def _mph_run(args):
     phase = 'preflight'
     try:
         # Fail before loading the kernel or requesting any source.
-        _mph_check_dependencies()
+        _heaven_earth_check_dependencies()
         with PinnedEphemeris(args.ephemeris) as session:
-            summary, formed = _mph_observe_and_cast(source=summary['source'],
+            summary, formed = _heaven_earth_observe_and_cast(source=summary['source'],
                                                      session=session, audit=args.audit)
-            summary['mode'] = _MPH_MODE
+            summary['mode'] = HEAVEN_EARTH_MODE
             if formed is not None:
                 phase = 'projection'
-                record = _mph_project(formed, summary, args, session)
-                validate_mph_record(record)
+                record = _heaven_earth_project(formed, summary, args, session)
+                validate_heaven_earth_record(record)
                 payload = json.dumps(record, ensure_ascii=True, indent=2, allow_nan=False) + '\n'
                 summary['reference_context'] = ('COMPLETE' if record['status'] == 'complete' else 'PARTIAL')
                 summary['events'].append('projection_pass')
@@ -719,7 +721,7 @@ def _mph_run(args):
             summary['hexagram_assembled'] = True
             # Recover the formed record if projection fails, except in summary view.
             if args.view != 'summary' and not output_attempted:
-                recovery = payload or json.dumps(_mph_minimal(formed), ensure_ascii=True, indent=2) + '\n'
+                recovery = payload or json.dumps(_heaven_earth_minimal(formed), ensure_ascii=True, indent=2) + '\n'
                 sys.stdout.write(recovery)
     # Keep diagnostics separate from the normal JSON or Human View output.
     summary['disclosure'] = 'Redacted diagnostic summary; no raw entropy, observed values, lines or hexagram'
@@ -728,7 +730,7 @@ def _mph_run(args):
                summary['status'], summary['qrng_logical_attempts'],
                summary['hexagram_assembled'])
     if formed is None:
-        outcome = _mph_no_hexagram(summary)
+        outcome = _heaven_earth_no_hexagram(summary)
         if args.view == 'summary':
             outcome['diagnostics'] = summary
         elif args.audit or args.debug:
@@ -787,38 +789,25 @@ def _form_once(casting_time, assemble, *, is_formed=None):
         return result
 
 
-def _physical_candidate_once(observations, *, domain_order, casting_time,
-                             evidence_kind, audit=False):
-    """Offline candidate only; unresolved results do not reserve a casting instant."""
-    from iching import physical_candidate_from_trends
-
-    instant = _casting_instant(casting_time)
-    return _form_once(
-        instant,
-        lambda: physical_candidate_from_trends(
-            observations, domain_order=domain_order, casting_time=instant,
-            evidence_kind=evidence_kind, audit=audit),
-        is_formed=lambda result: result['status'] == 'candidate_resolved')
-
-
-def _physical_run(args: argparse.Namespace) -> int:
+def _myriad_run(args: argparse.Namespace) -> int:
     """Experimental live cast using six fixed natural sources, without QRNG."""
     from iching import cast_from_lines
-    from sources import (PHYSICAL_ORDER, PHYSICAL_PROFILE, physical_window,
-                         observe_physical_domain, utcnow)
-    from human_view import validate_physical_record
+    from method_profiles import MYRIAD_ORDER, MYRIAD_PROFILE
+    from observations.myriad import myriad_window, observe_myriad_domain
+    from transport import utcnow
+    from records import validate_myriad_record
 
     anchor = utcnow()
-    start, end = physical_window(anchor)
+    start, end = myriad_window(anchor)
     evidence = []
     reasons = []
     record = cast = None
     try:
         _check_casting_time(anchor)
         with PinnedEphemeris(args.ephemeris) as session:
-            for domain in PHYSICAL_ORDER:
+            for domain in MYRIAD_ORDER:
                 try:
-                    item = observe_physical_domain(domain, start=start, end=end,
+                    item = observe_myriad_domain(domain, start=start, end=end,
                                                    session=session, anchor=anchor)
                     evidence.append(item)
                     if item['line'] is None:
@@ -838,14 +827,14 @@ def _physical_run(args: argparse.Namespace) -> int:
                                     audit=args.audit, ephemeris_session=session)
             record = _present_cast_result(context, audit=args.audit)
             record['myriad_phenomena'] = dict(
-                profile=PHYSICAL_PROFILE, experimental=True, ready_for_production=False,
-                domains_bottom_to_top=list(PHYSICAL_ORDER),
+                profile=MYRIAD_PROFILE, experimental=True, ready_for_production=False,
+                domains_bottom_to_top=list(MYRIAD_ORDER),
                 request_anchor_utc=_iso_utc(anchor), window_start_utc=_iso_utc(start),
                 window_end_utc=_iso_utc(end), block_seconds=1800, fixed_lag_seconds=1800,
                 time_semantics='native_label_means_not_continuous_measurement_support',
                 uncertainty_semantics='reported_value_trends_no_calibrated_error_bound',
                 domain_evidence=evidence)
-            validate_physical_record(record)
+            validate_myriad_record(record)
         payload = json.dumps(record, ensure_ascii=True, indent=2, allow_nan=False) + '\n'
         if args.json_out is not None:
             with args.json_out.open('x', encoding='utf-8', newline='\n') as output:
@@ -996,9 +985,9 @@ def main(argv: list[str] | None = None) -> int:
     _LOG.debug("command=%s method=%s", args.command, getattr(args, "method", None))
     _validate_cast_args(parser, args)
     if args.command == "cast" and args.method == "mph":
-        return _physical_run(args)
+        return _myriad_run(args)
     if args.command == "cast" and args.method == "heaven-earth":
-        return _mph_run(args)
+        return _heaven_earth_run(args)
     try:
         if args.command == "view":
             result = json.loads(args.input.read_text(encoding="utf-8-sig"))

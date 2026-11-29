@@ -1,4 +1,4 @@
-"""Efficient official Chinese lunar-calendar lookups from pinned HKO yearly tables.
+"""Official HKO lunar-calendar lookup and solar-boundary four-pillar calculation.
 
 Explicit sync downloads a small set of official years and stores ONLY lunar
 month starts in one local reference JSON. Normal date lookups are offline and

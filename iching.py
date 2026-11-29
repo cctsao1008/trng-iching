@@ -12,12 +12,11 @@ from decimal import Decimal, InvalidOperation
 
 _LOG = logging.getLogger("trng_iching."+__name__)
 
-# MPH symbolic line mappings, independent of observation acquisition order.
-MPH_LINE_ORDER_VERSION = 'mph-line-order-v2'
-MPH_LINE_ORDERS = {
-    'mph-line-order-v1': ('Metal', 'Wood', 'Water', 'Fire', 'Earth', 'Quantum'),
-    MPH_LINE_ORDER_VERSION: ('Water', 'Earth', 'Wood', 'Fire', 'Metal', 'Quantum'),
-}
+# Compatibility imports for historical research scripts; live policy lives in method_profiles.
+from method_profiles import (
+    HEAVEN_EARTH_LINE_ORDERS as MPH_LINE_ORDERS,
+    HEAVEN_EARTH_LINE_ORDER_VERSION as MPH_LINE_ORDER_VERSION,
+)
 
 
 # ---------------------------------------------------------------------------

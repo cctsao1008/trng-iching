@@ -382,12 +382,18 @@ flowchart TD
 | 模組 | 職責 |
 | --- | --- |
 | `main.py` | CLI、方法分派、驗證、起卦流程與 JSON 輸出 |
-| `sources.py` | 共用 HTTP 傳輸、來源契約、外部觀測及 QRNG |
+| `transport.py` | 嚴格 HTTP 傳輸、QRNG／觀測擷取、供應者端點與回應驗證 |
+| `observations/` | 原生資料解析、市場資料轉接、自然領域取樣及共用證據工具 |
+| `sources.py` | 天地卦觀測正規化、成卦前證據檢查及歷史介面相容層 |
+| `method_profiles.py` | 方法識別、爻序及固定來源規格 |
 | `iching.py` | 量子及趨勢成爻演算法、共用成卦引擎 |
 | `astronomy.py` | 固定 JPL 星曆 Session、土行模型及天文參照 |
 | `lunisolar.py` | 查詢農曆及計算四柱干支 |
-| `human_view.py` | 依起卦方法驗證已存紀錄、呈現卦象及選用經文 |
+| `records.py` | 紀錄一致性驗證及歷史相容性 |
+| `human_view.py` | 呈現卦象及選用經文；驗證交由 records |
 | `data/` | 本機星曆、農曆資料與周易經文 |
+
+內部命名、序列化識別碼及 Schema 關係請參考 [Maintenance reference](MAINTENANCE.md)。歷史識別碼維持不變。
 
 ### 🧠 依卦問事
 

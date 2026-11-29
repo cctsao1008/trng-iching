@@ -387,12 +387,18 @@ In Quantum, astronomical and calendrical context describes the moment without in
 | Module | Responsibility |
 | --- | --- |
 | `main.py` | CLI, method dispatch, validation, casting coordination and JSON output |
-| `sources.py` | Shared HTTP transport, source contracts, external observations and QRNG |
+| `transport.py` | Strict HTTP transport, QRNG/observation acquisition, provider endpoints and payload validation |
+| `observations/` | Native parsing, market adapter, natural-domain selection and shared evidence helpers |
+| `sources.py` | Heaven and Earth normalization, observation preflight and historical source API facade |
+| `method_profiles.py` | Method identities, line orders and frozen source profiles |
 | `iching.py` | Pure quantum/trend line conversion and common hexagram assembly |
 | `astronomy.py` | Pinned JPL session, Earth observation model and astronomical context |
 | `lunisolar.py` | Look up lunar dates and calculate the four pillars |
-| `human_view.py` | Method-aware saved-record validation, hexagram display and optional classical passages |
+| `records.py` | Saved-record integrity checks and historical compatibility |
+| `human_view.py` | Hexagram display and optional classical passages; delegates validation |
 | `data/` | Local ephemeris, lunar calendar and Zhouyi references |
+
+For internal names, serialized identifiers and schema relationships, see [Maintenance reference](MAINTENANCE.md). Historical identifiers remain unchanged.
 
 ### 🧠 Asking through the hexagram (依卦問事)
 
