@@ -26,9 +26,9 @@ There are three ways to explore this idea. Each starts with different informatio
 
 | Method | What we use |
 | --- | --- |
-| **萬象卦（Myriad Phenomena）** | Six natural physical quantities, from ocean water levels to solar-wind conditions. Changes in these quantities form the six lines without quantum randomness. |
-| **量子卦（Quantum）** | A quantum random sample mapped to the line probabilities associated with the traditional yarrow-stalk method. This is the default. |
-| **天地卦（Heaven and Earth）** | Five observations of nature and human activity, inspired by the Five Phases (五行), together with a quantum top line. |
+| **萬&#8288;象&#8288;卦&nbsp;（Myriad&nbsp;Phenomena）** | Six natural physical quantities, from ocean water levels to solar-wind conditions. Changes in these quantities form the six lines without quantum randomness. |
+| **量&#8288;子&#8288;卦&nbsp;（Quantum）** | A quantum random sample mapped to the line probabilities associated with the traditional yarrow-stalk method. This is the default. |
+| **天&#8288;地&#8288;卦&nbsp;（Heaven&nbsp;and&nbsp;Earth）** | Five observations of nature and human activity, inspired by the Five Phases (五行), together with a quantum top line. |
 
 Myriad Phenomena and Heaven and Earth are our experimental ways of representing change, not claims about traditional casting rules. All three methods are implemented.
 
