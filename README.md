@@ -227,50 +227,42 @@ Heaven and Earth is integrated into the application; provider-use authorization 
 
 ### An example
 
-The following fixed reference cast illustrates 蒙之坤: 山水蒙 (Youthful Inexperience) changing into 坤為地 (The Receptive), with the second and sixth lines changing. It replays a previously observed sample without making a new quantum request.
+The following synthetic reference input illustrates the current 24-bit encoder: 巽之泰, with lines 1, 5 and 6 changing. It requires no QRNG request. Add `--text` to display classical passages, or `--at` with an explicit reference time to include calendar and astronomical context.
 
 ```powershell
-py .\main.py cast --hex df67c9 --at 2026-11-25T09:30:06+08:00 --view human --text
+py .\main.py cast --hex 0126df --view human
 ```
 
 ```text
 Hexagram Casting
-Source: user_provided_reference / df67c9
-Mode: manual_reference_cast | Status: complete
+Source: user_provided_reference / 0126df
+Quantum line distribution: Yarrow-stalk probabilities (24-bit)
+Mode: manual_reference_cast | Status: cast_only
 
-Primary  04: 山水蒙
-Relating 02: 坤為地
+Primary  57: 巽為風
+Relating 11: 地天泰
 
    PRIMARY            RELATING
 6  ---------  *       ---- ----
-5  ---- ----          ---- ----
+5  ---------  *       ---- ----
 4  ---- ----          ---- ----
-3  ---- ----          ---- ----
-2  ---------  *       ---- ----
-1  ---- ----          ---- ----
+3  ---------          ---------
+2  ---------          ---------
+1  ---- ----  *       ---------
 
-* Line 2: Old Yang -> Yin
+* Line 1: Old Yin -> Yang
+* Line 5: Old Yang -> Yin
 * Line 6: Old Yang -> Yin
 
-Gregorian    : 2026-11-25 (Wednesday)
-Lunar        : 丙午年十月十七
-UTC Time     : 2026-11-25 01:30:06 (UTC+00:00)
-Local Time   : 2026-11-25 09:30:06 (UTC+08:00)
-Solar term   : 小雪
-Four pillars : 丙午 己亥 癸卯 丁巳
-
-Classical Text / 周易
-本卦 04 蒙：亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。
-九二：包蒙吉，納婦吉，子克家。
-上九：擊蒙，不利為寇，利禦寇。
-之卦 02 坤：元亨。利牝馬之貞。
-君子有攸往，先迷後得主。
-利西南得朋，東北喪朋。安貞，吉。
+UTC Time     : not provided
+Local Time   : not provided
 ```
+
+**Replay compatibility.** `cast --hex` always uses the current Quantum encoder. It reproduces the six lines of a Quantum 0.5.0 record from its raw hex, but does not restore the original live acquisition provenance. For saved historical 0.4.0 Quantum or Heaven and Earth records, use `py .\main.py view --input cast.json --text` to validate and display the original encoding. A raw hex alone does not reproduce the five observed lines of Heaven and Earth.
 
 When no lines change, the human view displays only the primary hexagram. When lines change, it displays the primary and relating hexagrams side by side, marking the changing lines. The human view shows the Gregorian date, traditional Chinese lunar date (including leap months), UTC and local date/time, solar term and four pillars when available. The JSON retains the original numeric calendar fields and full timestamp precision. The terminal also displays the classical source links. This fixed example illustrates the output format; live casts are never selected or redrawn for a favorable result.
 
-For an optional reading of this example in Traditional Chinese, English, or both languages, see [Reference Interpretation — Meng to Kun (蒙之坤)](https://github.com/cctsao1008/trng-iching/issues/1#issuecomment-7153460638). These readings are examples, not prescribed interpretations.
+For a separate historical three-coin reference reading in Traditional Chinese, English, or both languages, see [Reference Interpretation — Meng to Kun (蒙之坤)](https://github.com/cctsao1008/trng-iching/issues/1#issuecomment-7153460638). These readings are examples, not prescribed interpretations.
 
 ### Output options
 

@@ -220,50 +220,42 @@ py .\main.py cast --method heaven-earth --source lfdr.de --view human --text
 
 ### 起卦範例
 
-以下固定參考卦展示蒙之坤：山水蒙變為坤為地，九二與上九為動爻。此範例重播先前取得的亂數，不會再次向量子亂數服務發出請求。
+以下合成參考輸入展示現行 24-bit 編碼：巽之泰，初爻、五爻及上爻變動，不會向 QRNG 發出請求。加入 `--text` 可顯示經文；加入 `--at` 並指定含時區的參考時間可取得曆象背景。
 
 ```powershell
-py .\main.py cast --hex df67c9 --at 2026-11-25T09:30:06+08:00 --view human --text
+py .\main.py cast --hex 0126df --view human
 ```
 
 ```text
 Hexagram Casting
-Source: user_provided_reference / df67c9
-Mode: manual_reference_cast | Status: complete
+Source: user_provided_reference / 0126df
+Quantum line distribution: Yarrow-stalk probabilities (24-bit)
+Mode: manual_reference_cast | Status: cast_only
 
-Primary  04: 山水蒙
-Relating 02: 坤為地
+Primary  57: 巽為風
+Relating 11: 地天泰
 
    PRIMARY            RELATING
 6  ---------  *       ---- ----
-5  ---- ----          ---- ----
+5  ---------  *       ---- ----
 4  ---- ----          ---- ----
-3  ---- ----          ---- ----
-2  ---------  *       ---- ----
-1  ---- ----          ---- ----
+3  ---------          ---------
+2  ---------          ---------
+1  ---- ----  *       ---------
 
-* Line 2: Old Yang -> Yin
+* Line 1: Old Yin -> Yang
+* Line 5: Old Yang -> Yin
 * Line 6: Old Yang -> Yin
 
-Gregorian    : 2026-11-25 (Wednesday)
-Lunar        : 丙午年十月十七
-UTC Time     : 2026-11-25 01:30:06 (UTC+00:00)
-Local Time   : 2026-11-25 09:30:06 (UTC+08:00)
-Solar term   : 小雪
-Four pillars : 丙午 己亥 癸卯 丁巳
-
-Classical Text / 周易
-本卦 04 蒙：亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。
-九二：包蒙吉，納婦吉，子克家。
-上九：擊蒙，不利為寇，利禦寇。
-之卦 02 坤：元亨。利牝馬之貞。
-君子有攸往，先迷後得主。
-利西南得朋，東北喪朋。安貞，吉。
+UTC Time     : not provided
+Local Time   : not provided
 ```
+
+**重播相容性。** `cast --hex` 一律採用現行量子卦編碼。它可由量子卦 0.5.0 紀錄的 raw hex 重現六爻，但不會還原原始即時取得的來源履歷。舊版 0.4.0 量子卦或天地卦已存紀錄，請使用 `py .\main.py view --input cast.json --text` 依原編碼驗證並顯示。僅有 raw hex 無法重現天地卦的五條觀測爻。
 
 沒有動爻時，Human View 僅顯示本卦；有動爻時，並列本卦與之卦，並標示動爻。Human View 亦會在資料可用時呈現西曆、傳統農曆日期（含閏月）、UTC 與本地日期時間、節氣及四柱。JSON 保留原始數值欄位及完整時間戳精度。終端機也會顯示經文來源連結。此固定範例用於展示輸出格式，不代表即時起卦會挑選或重抽吉利卦象。
 
-如欲閱讀此卦的中文、英文或中英對照解讀，可參考[蒙之坤解卦範例](https://github.com/cctsao1008/trng-iching/issues/1#issuecomment-7153460638)。這些是參考範例，而非規定的解卦方法。
+另一則歷史三銅錢法的中文、英文及中英對照解讀，可參考[蒙之坤解卦範例](https://github.com/cctsao1008/trng-iching/issues/1#issuecomment-7153460638)。這些是參考範例，而非規定的解卦方法。
 
 ### 輸出選項
 
