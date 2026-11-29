@@ -103,9 +103,46 @@ def _coin_groups(bits: str) -> list[str]:
     return [bits[i:i + 3] for i in range(0, 18, 3)]
 
 
-def lines_from_hex(raw_hex: str) -> list[int]:
-    """Convert the first 18 bits, MSB first, into six bottom-to-top lines."""
-    return [6 + group.count("1") for group in _coin_groups(_coin_bits(raw_hex))]
+LEGACY_COIN_METHOD = "three_coins_18bit_msb_first"
+YARROW_METHOD = "yarrow_probabilities_24bit_msb_first_v1"
+LEGACY_TOP_METHOD = "heaven_earth_rtrend_quantum_top_group"
+YARROW_TOP_METHOD = "heaven_earth_rtrend_yarrow_top_xor_v1"
+
+# Sixteen equiprobable nibble values reproduce ideal yarrow-stalk probabilities.
+_YARROW_LINES = (6,) + (7,) * 5 + (8,) * 7 + (9,) * 3
+
+
+def _nibbles(bits: str) -> list[str]:
+    return [bits[i:i + 4] for i in range(0, 24, 4)]
+
+
+def lines_from_hex(raw_hex: str, *, method: str = YARROW_METHOD) -> list[int]:
+    """Decode one three-byte sample bottom-to-top; legacy method is explicit."""
+    bits = _coin_bits(raw_hex)
+    if method == YARROW_METHOD:
+        return [_YARROW_LINES[int(group, 2)] for group in _nibbles(bits)]
+    if method == LEGACY_COIN_METHOD:
+        return [6 + group.count("1") for group in _coin_groups(bits)]
+    raise ValueError("Unknown Quantum line method")
+
+
+def top_line_entropy(raw_hex: str, *, method: str = YARROW_TOP_METHOD) -> dict:
+    """Use all 24 bits for the one quantum line; preserve old record replay."""
+    bits = _coin_bits(raw_hex)
+    if method == LEGACY_TOP_METHOD:
+        group = bits[15:18]
+        return dict(top_line_bit_positions_zero_based=[15, 16, 17],
+                    top_line_bits=group, top_line_value=6 + group.count("1"))
+    if method != YARROW_TOP_METHOD:
+        raise ValueError("Unknown Heaven and Earth line method")
+    groups = _nibbles(bits)
+    folded = 0
+    for group in groups:
+        folded ^= int(group, 2)
+    return dict(top_line_bit_positions_zero_based=list(range(24)),
+                nibbles_msb_first=groups,
+                top_line_bits=f"{folded:04b}",
+                top_line_value=_YARROW_LINES[folded])
 
 
 def line_from_trend(values) -> dict:
@@ -125,7 +162,7 @@ def line_from_trend(values) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Shared six-line assembly and legacy Quantum interface
+# Shared six-line assembly and versioned Quantum interface
 # ---------------------------------------------------------------------------
 
 def cast_from_lines(lines: list[int] | tuple[int, ...], *, audit: bool = False) -> dict:
@@ -153,18 +190,19 @@ def cast_from_lines(lines: list[int] | tuple[int, ...], *, audit: bool = False) 
     }
 
 
-def cast_from_hex(raw_hex: str, *, audit: bool = False) -> dict:
-    """Legacy Quantum interface; preserve its complete output contract."""
+def cast_from_hex(raw_hex: str, *, audit: bool = False,
+                  method: str = YARROW_METHOD) -> dict:
+    """Assemble a Quantum cast with an explicit, replayable line method."""
     bits = _coin_bits(raw_hex)
-    groups = _coin_groups(bits)
-    lines = [6 + group.count("1") for group in groups]
-    cast = {"method": "three_coins_18bit_msb_first", **cast_from_lines(lines, audit=audit)}
+    lines = lines_from_hex(raw_hex, method=method)
+    cast = {"method": method, **cast_from_lines(lines, audit=audit)}
     if audit:
-        cast.update({
-            "bits_used": bits[:18],
-            "bits_discarded": bits[18:],
-            "triples_bottom_to_top": groups,
-        })
+        if method == YARROW_METHOD:
+            cast.update(bits_used=bits, bits_discarded="",
+                        nibbles_bottom_to_top=_nibbles(bits))
+        else:
+            cast.update(bits_used=bits[:18], bits_discarded=bits[18:],
+                        triples_bottom_to_top=_coin_groups(bits))
     return cast
 
 

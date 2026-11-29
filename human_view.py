@@ -195,8 +195,8 @@ def render_human(record: dict, *, classical: bool = False) -> str:
     _LOG.debug("Human View validation started classical=%s", classical)
     if isinstance(record, dict) and record.get('schema_version') == 'cast-outcome-v1':
         return render_no_hexagram(record)
-    if not isinstance(record, dict) or record.get("schema_version") != "0.4.0":
-        raise ValueError("Human View requires a v0.4.0 cast record")
+    if not isinstance(record, dict) or record.get("schema_version") not in ("0.4.0", "0.5.0"):
+        raise ValueError("Human View requires a v0.4.0 or v0.5.0 cast record")
     h = record["hexagram"]
     lines = h["lines_bottom_to_top"]
     heaven_earth = record.get('mode') in (HEAVEN_EARTH_MODE, HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE)
@@ -222,7 +222,9 @@ def render_human(record: dict, *, classical: bool = False) -> str:
         rows[0] = 'Myriad Phenomena Hexagram / 萬象卦'
     elif heaven_earth:
         rows[0] = 'Heaven and Earth Hexagram / 天地卦'
-        rows[1] += ' (top line only)'
+        rows[1] += ' (top line only; all 24 bits folded)' if record['schema_version'] == '0.5.0' else ' (top line only)'
+    if record["schema_version"] == "0.5.0":
+        rows.insert(2, "Quantum line distribution: Yarrow-stalk probabilities (24-bit)")
     moving = h["moving_lines"]
     primary_label = "Primary " if moving else "Primary"
     rows.append(f"{primary_label} {h['primary']['number']:02d}: {h['primary']['name']}")

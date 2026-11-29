@@ -32,9 +32,11 @@ equivalence. Myriad Phenomena selects native product IDs D12/D02/D03 directly.
 
 | Identifier | Purpose |
 | --- | --- |
-| `0.3.0` | Internal detailed casting/context representation constructed before public projection |
-| `0.4.0` | Public formed record, with optional audit |
-| `heaven-earth-assembly-only-v0.1` | Recovery when Heaven and Earth forms but later presentation fails |
+| `0.3.0` | Internal detailed casting/context representation constructed before public projection; cast method explicitly identified |
+| `0.4.0` | Historical three-coin Quantum/Heaven and Earth records; current Myriad Phenomena record |
+| `0.5.0` | Current Quantum/Heaven and Earth formed records; explicit `randomness.line_method` |
+| `heaven-earth-assembly-only-v0.1` | Historical recovery record |
+| `heaven-earth-assembly-only-v0.2` | Current Heaven and Earth recovery, with explicit line method |
 | `myriad-phenomena-assembly-only-v0.1` | Recovery when Myriad Phenomena forms but later presentation fails |
 | `cast-outcome-v1` | Unresolved/error record when no hexagram is formed |
 
@@ -42,6 +44,15 @@ The assembly-only recovery and no-hexagram records are distinct from a normal
 formed record. The astronomy/calendar reference schemas and research artifacts
 have separate versioning. Schema, method, source contract, and line-order
 versions are independent; do not infer a change to one from another.
+
+## Quantum encoding revision
+
+- `yarrow_probabilities_24bit_msb_first_v1`: six consecutive MSB-first nibbles, bottom-to-top.
+- `heaven_earth_rtrend_yarrow_top_xor_v1`: XOR all six nibbles for the quantum top line; the other five lines remain R-Trend.
+- Shared nibble mapping: 0 → 6; 1–5 → 7; 6–12 → 8; 13–15 → 9.
+- New records identify the encoder in the compact randomness object and audit cast. For Heaven and Earth the recorded top-line bits are the folded four bits, with all six original nibbles and positions in audit.
+- Historical 0.4.0 records without a line method replay with the old three-coin encoding (Quantum: first 18 bits; Heaven and Earth: bits 15–17). No automatic inference from the hexagram and no reinterpretation of an old saved record. The Python decoder accepts the legacy method explicitly; manual `--hex` now uses the new encoding.
+- Myriad Phenomena, provider requests, one-shot semantics, R-Trend, observation contracts and line order do not change. The 4-bit encoding represents the requested theoretical probabilities, not a physical yarrow-stalk simulation.
 
 ## Maintenance rules
 

@@ -81,7 +81,7 @@ It is a tool for **casting a hexagram (起卦)** and a space for exploring chang
 | Framework | Approach | Status |
 | --- | --- | --- |
 | **Myriad Phenomena**<br>萬象卦 | Natural physical states, changes and relationships. | Experimental live casting; no QRNG |
-| **Quantum**<br>量子卦 | Quantum randomness and the traditional three-coin method. | Implemented |
+| **Quantum**<br>量子卦 | Quantum randomness with ideal yarrow-stalk (揲蓍) line probabilities. | Implemented |
 | **Heaven and Earth**<br>天地卦 | Five-phase observations combined with a quantum line. | Implemented |
 
 Myriad Phenomena (萬象卦) observes six natural physical quantities using an experimental native-label trend profile. Heaven and Earth (天地卦) brings together Five Phase observations, human activity and quantum randomness: **天無定象，地有其形；人在其間，萬物相參。** The quantum top line symbolizes indeterminacy and possibility, not a scientific equivalence with the classical concept of Heaven. All three methods are executable in one casting application. The symbolic mappings do not establish predictive validity. See [Myriad Phenomena research #3](https://github.com/cctsao1008/trng-iching/issues/3), [Heaven and Earth research #4](https://github.com/cctsao1008/trng-iching/issues/4), [implementation #5](https://github.com/cctsao1008/trng-iching/issues/5), and [Myriad Phenomena integration #6](https://github.com/cctsao1008/trng-iching/issues/6).
@@ -95,7 +95,7 @@ Myriad Phenomena (萬象卦) observes six natural physical quantities using an e
 
 Six lines, read from the bottom upward, form a hexagram. The lower and upper trigrams together express one of the sixty-four configurations of yin and yang.
 
-The traditional three-coin method distinguishes four kinds of lines:
+Traditional casting distinguishes four kinds of lines:
 
 | Line | Nature | Meaning in casting |
 | --- | --- | --- |
@@ -119,25 +119,25 @@ The six observed lines of Myriad Phenomena and the five observed lines of Heaven
 | falls | rises | trough | 6 — old yin |
 | falls | falls | continued fall | 8 — young yin |
 
-This distribution differs from the three-coin method by design; the algorithm is not tuned to reproduce coin frequencies. The theoretical distribution below assumes independent, identically distributed (IID) continuous observations with no ties, so that all six orderings of *a*, *b*, *c* are equally likely. A peak or a trough each covers two of the six orderings; a continued rise or fall covers one.
+This distribution differs from the quantum yarrow-probability mapping by design; observed trends are not tuned to reproduce casting frequencies. The theoretical distribution below assumes independent, identically distributed (IID) continuous observations with no ties, so that all six orderings of *a*, *b*, *c* are equally likely. A peak or a trough each covers two of the six orderings; a continued rise or fall covers one.
 
-| Line | R-Trend (IID) | Three coins |
+| Line | R-Trend (IID) | Quantum (yarrow probabilities) |
 | --- | --- | --- |
-| 6 — old yin | 1/3 ≈ 33.3% | 1/8 = 12.5% |
-| 7 — young yang | 1/6 ≈ 16.7% | 3/8 = 37.5% |
-| 8 — young yin | 1/6 ≈ 16.7% | 3/8 = 37.5% |
-| 9 — old yang | 1/3 ≈ 33.3% | 1/8 = 12.5% |
+| 6 — old yin | 1/3 ≈ 33.3% | 1/16 = 6.25% |
+| 7 — young yang | 1/6 ≈ 16.7% | 5/16 = 31.25% |
+| 8 — young yin | 1/6 ≈ 16.7% | 7/16 = 43.75% |
+| 9 — old yang | 1/3 ≈ 33.3% | 3/16 = 18.75% |
 | Moving (6 or 9) | 2/3 ≈ 66.7% | 1/4 = 25% |
 
 With the six lines of a hexagram also assumed independent, the moving-line proportion per hexagram is:
 
 | Method | Expected moving lines | Probability of no moving line |
 | --- | --- | --- |
-| Three coins (6 lines) | 1.5 | (3/4)⁶ ≈ 17.8% |
+| Quantum (6 yarrow-probability lines) | 1.5 | (3/4)⁶ ≈ 17.8% |
 | Myriad Phenomena (6 R-Trend lines) | 4 | (1/3)⁶ = 1/729 ≈ 0.14% |
-| Heaven and Earth (5 R-Trend lines + 1 three-coin quantum line) | 43/12 ≈ 3.58 | 1/324 ≈ 0.31% |
+| Heaven and Earth (5 R-Trend lines + 1 yarrow-probability quantum line) | 43/12 ≈ 3.58 | 1/324 ≈ 0.31% |
 
-Under the same assumptions a line is yang with probability 1/2 in both methods (primary: 7 or 9; relating: 6 or 7), so the primary and the relating hexagram are each uniform over the sixty-four. The methods differ in how many lines move, and therefore in how far the relating hexagram departs from the primary.
+Under the ideal independent-input assumptions, all three primary hexagrams are uniform over the sixty-four (P(yang) = 1/2 per line). A quantum relating line is yang with probability 3/8 (6 or 7), whereas an R-Trend relating line is yang with probability 1/2. Thus Quantum and Heaven and Earth relating hexagrams are not uniform; Myriad Phenomena remains uniform under its IID benchmark. Moving-line probabilities and expected counts are unchanged from the former three-coin mapping.
 
 **Limits of the IID assumption.** These figures are a benchmark for an idealized model, not measured frequencies of the live sources.
 
@@ -294,19 +294,19 @@ File output is optional: add `--json-out <new-file>` if desired. Existing files 
 
 Modern tools support the traditional practice without claiming to explain or validate its metaphysical meaning.
 
-**Quantum randomness.** [TRNG.info](https://trng.info/) (default) or [LfD QRNG](https://lfdr.de/QRNG/) supplies one physical random sample per live cast. Both providers describe their entropy source as quantum optical hardware. The user selects one provider before casting; their samples are never combined. Eighteen bits from the three-byte sample are divided into six groups of three, reproducing the probabilities of the three-coin method. Quantum uses all six groups; Heaven and Earth uses only the sixth group, after the five observation domains pass validation. No pseudorandom fallback or automatic retry is used.
+**Quantum randomness.** [TRNG.info](https://trng.info/) (default) or [LfD QRNG](https://lfdr.de/QRNG/) supplies one physical random sample per live cast. Both providers describe their entropy source as quantum optical hardware. The user selects one provider before casting; their samples are never combined. All 24 bits of the three-byte sample are split MSB-first into six four-bit values (0–15). Quantum maps these directly to bottom-to-top lines: 0 → 6, 1–5 → 7, 6–12 → 8, 13–15 → 9. Heaven and Earth XOR-folds all six values into one four-bit value for the top line, after the five observation domains pass validation, and uses the same mapping. Every input bit participates. Under uniform independent input bits, XOR produces a uniform nibble; this uses all input bits but does not retain 24 bits of entropy in one four-bit value. The mapping matches ideal yarrow-stalk line probabilities, not the physical stalk procedure. No pseudorandom fallback or automatic retry is used.
 
-**Mixed observations (Heaven and Earth).** The six lines, bottom to top, are Water (NOAA observed water level), Earth (JPL Sun/Moon radial differential acceleration at the fixed model site), Wood (TWSE total-return index and TAIFEX TX completed-night composite), Fire (NOAA proton thermal pressure), Metal (NOAA solar-wind magnetic field magnitude), and Quantum. This `mph-line-order-v2` mapping groups Earth-side observations and human activity in the lower trigram, upstream solar-wind observations and quantum randomness in the upper trigram. It is a symbolic convention, not a causal or historical claim. Records explicitly identify `heaven_earth.line_order_version` and `heaven_earth.domains_bottom_to_top`. The internal mapping identifier `mph-line-order-v2` remains unchanged. The observation acquisition order and line encoders are unchanged. Each of the first five lines uses three exact observations on its native time grid or scheduled completed cash/night market observations. The signs of the two consecutive differences map to 6, 7, 8 or 9: (-,+), (+,+), (-,-), (+,-), respectively. A zero difference or invalid endpoint stops casting; no interpolation, alternative source or redraw is used. A single QRNG request follows successful five-domain validation. Source labels, observation epochs and client receipt times do not establish publication finality or hardware generation time.
+**Mixed observations (Heaven and Earth).** The six lines, bottom to top, are Water (NOAA observed water level), Earth (JPL Sun/Moon radial differential acceleration at the fixed model site), Wood (TWSE total-return index and TAIFEX TX completed-night composite), Fire (NOAA proton thermal pressure), Metal (NOAA solar-wind magnetic field magnitude), and Quantum. This `mph-line-order-v2` mapping groups Earth-side observations and human activity in the lower trigram, upstream solar-wind observations and quantum randomness in the upper trigram. It is a symbolic convention, not a causal or historical claim. Records explicitly identify `heaven_earth.line_order_version` and `heaven_earth.domains_bottom_to_top`. The internal mapping identifier `mph-line-order-v2` remains unchanged. The observation acquisition order and five observed-line encoders are unchanged. Each of the first five lines uses three exact observations on its native time grid or scheduled completed cash/night market observations. The signs of the two consecutive differences map to 6, 7, 8 or 9: (-,+), (+,+), (-,-), (+,-), respectively. A zero difference or invalid endpoint stops casting; no interpolation, alternative source or redraw is used. A single QRNG request follows successful five-domain validation. Source labels, observation epochs and client receipt times do not establish publication finality or hardware generation time.
 
 **Astronomy and calendrics.** [NASA JPL DE440s](https://ssd.jpl.nasa.gov/) and [Skyfield](https://rhodesmill.org/skyfield/) provide astronomical calculations. The [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion1_text.htm) provides the lunar calendar reference. The local month-start index contains all 200 official Gregorian year tables from 1901 through 2100, with 2,474 lunar month starts and 73 leap months. Offline lunar date lookup supports 1901-01-20 through 2100-12-31 inclusive (UTC+08 civil dates); 1901-01-01 through 1901-01-19 are not supported because the preceding lunar month start falls outside the index. The four pillars use Li Chun, the twelve solar Jie, and civil time UTC+08, with the day boundary at midnight and no true-solar-time adjustment. Quantum uses the client's receipt of the random sample, not the unreported hardware measurement time. Heaven and Earth uses its common observation anchor for the reference context, sharing the local pinned ephemeris session with the Earth observation calculation.
 
-**Transparent results.** JSON schema 0.4.0 records the random input, six lines, hexagrams, and time context. The optional audit output adds calculation and source details. The question is never sent to the randomness provider. Heaven and Earth adds selected-endpoint evidence and the top-line quantum scope. Local classical text and calendrical references do not determine the lines. Source-use review and release readiness remain separate from a successful cast; selected evidence does not authenticate original provider responses or full history.
+**Transparent results.** JSON schema 0.5.0 for Quantum and Heaven and Earth (including `randomness.line_method`), and 0.4.0 for Myriad Phenomena, record six lines, hexagrams, time context, and random input where applicable. The optional audit output adds calculation and source details. The question is never sent to the randomness provider. Heaven and Earth adds selected-endpoint evidence and the top-line quantum scope. Local classical text and calendrical references do not determine the lines. Source-use review and release readiness remain separate from a successful cast; selected evidence does not authenticate original provider responses or full history.
 
 The scientific tools describe randomness and time; they do not establish the predictive validity of divination.
 
 ## No-hexagram outcomes
 
-A question does not require a hexagram. Insufficient or indeterminate observations under the fixed Heaven and Earth model yield `unresolved` (exit 3); execution, configuration or model-readiness failures yield `error` (exit 1). Human View explains that no hexagram was formed and why. JSON and Heaven and Earth summary mode emit a separate `cast-outcome-v1` envelope with `hexagram_formed: false` and reason codes, never a fabricated v0.4.0 cast. No cast file is written by `--json-out` and no classical text is shown for these outcomes. Detailed Heaven and Earth diagnostics remain available with `--debug` or `--audit`. Selection rules are unchanged; new records identify `live_heaven_earth_cast` / `heaven_earth` or `live_myriad_phenomena_cast` / `myriad_phenomena`. A live Quantum acquisition or conversion failure also reports `error`; invalid CLI arguments and post-assembly failures retain existing handling. A no-hexagram outcome does not imply good or bad fortune.
+A question does not require a hexagram. Insufficient or indeterminate observations under the fixed Heaven and Earth model yield `unresolved` (exit 3); execution, configuration or model-readiness failures yield `error` (exit 1). Human View explains that no hexagram was formed and why. JSON and Heaven and Earth summary mode emit a separate `cast-outcome-v1` envelope with `hexagram_formed: false` and reason codes, never a fabricated formed cast. No cast file is written by `--json-out` and no classical text is shown for these outcomes. Detailed Heaven and Earth diagnostics remain available with `--debug` or `--audit`. Selection rules are unchanged; new records identify `live_heaven_earth_cast` / `heaven_earth` or `live_myriad_phenomena_cast` / `myriad_phenomena`. A live Quantum acquisition or conversion failure also reports `error`; invalid CLI arguments and post-assembly failures retain existing handling. A no-hexagram outcome does not imply good or bad fortune.
 
 ## Debugging
 

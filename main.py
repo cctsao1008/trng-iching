@@ -14,7 +14,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from astronomy import PinnedEphemeris, UTC_PLUS_8, calculate_reference
-from iching import cast_from_hex
+from iching import cast_from_hex, top_line_entropy, YARROW_METHOD, YARROW_TOP_METHOD
 from method_profiles import (
     HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
 )
@@ -229,7 +229,7 @@ def _cast_context(
 def _manual_reference_cast(args: argparse.Namespace) -> dict:
     """Validate hex and supplied timestamp before optional context."""
     _LOG.debug("manual reference conversion; no QRNG request")
-    cast = cast_from_hex(args.reference_hex, audit=args.audit)
+    cast = cast_from_hex(args.reference_hex, audit=args.audit, method=YARROW_METHOD)
     cast_time = _utc_timestamp(args.at) if args.at is not None else None
     sample = {
         "source": "user_provided_reference",
@@ -255,7 +255,7 @@ def _live_cast(args: argparse.Namespace) -> dict:
     try:
         sample = acquire_trng_bytes(args.source or "trng.info")
         cast_time = _utc_timestamp(sample["receive_time_utc"])
-        cast = _form_once(cast_time, lambda: cast_from_hex(sample["raw_hex"], audit=args.audit))
+        cast = _form_once(cast_time, lambda: cast_from_hex(sample["raw_hex"], audit=args.audit, method=YARROW_METHOD))
     except _CastingTimeAlreadyFormed:
         raise
     except Exception as exc:
@@ -274,7 +274,7 @@ def _live_cast(args: argparse.Namespace) -> dict:
 # ---------------------------------------------------------------------------
 
 def _present_cast_result(result: dict, *, audit: bool) -> dict:
-    """Project existing cast data into a concise v0.4.0 JSON interface.
+    """Project existing cast data into the versioned public JSON interface.
 
     Internal cast calculations and provenance stay unchanged. Presentation only
     runs after all calculations; an incomplete context never triggers a redraw.
@@ -286,12 +286,13 @@ def _present_cast_result(result: dict, *, audit: bool) -> dict:
     ganzhi = context["ganzhi"]
 
     compact = {
-        "schema_version": "0.4.0",
+        "schema_version": "0.5.0" if "randomness" in result else "0.4.0",
         "mode": result["mode"],
         "status": result["status"],
         "timestamp": result["capture"]["cast_time_utc_plus_8"],
         **({"randomness": {"source": result["randomness"]["source"],
-                           "raw_hex": result["randomness"]["raw_hex"]}}
+                           "raw_hex": result["randomness"]["raw_hex"],
+                           "line_method": cast["method"]}}
            if "randomness" in result else {}),
         "hexagram": {
             "lines_bottom_to_top": cast["lines_bottom_to_top"],
@@ -406,7 +407,7 @@ def _heaven_earth_observe_and_cast(*, source, session, audit=False):
     import sys
     import sources as s
     from astronomy import JPL_DE440S_SHA256, EARTH_SKYFIELD_VERSION
-    from iching import cast_from_lines, lines_from_hex
+    from iching import cast_from_lines
 
     summary = dict(status='aborted', source=source, events=[], domains=[],
                    resolved_domains=0, five_domain_http_attempts=0, qrng_logical_attempts=0,
@@ -501,21 +502,20 @@ def _heaven_earth_observe_and_cast(*, source, session, audit=False):
         _heaven_earth_require(before <= req <= rec <= after, 'QRNG chronology')
         raw = sample['raw_hex']
         # Exact six-digit validation is performed by the shared decoder.
-        decoded = lines_from_hex(raw)
+        entropy = top_line_entropy(raw, method=YARROW_TOP_METHOD)
         summary.update(qrng_response_validated=True, qrng_request_time_utc=req.isoformat(),
                        qrng_receive_time_utc=rec.isoformat())
         phase = 'top_line_validation'
         summary['events'].append(phase)
-        # Only the sixth three-bit group contributes to the Heaven and Earth top line.
-        group = f'{int(raw, 16):024b}'[15:18]
-        value = 6 + group.count('1')
-        _heaven_earth_require(value == decoded[5], 'quantum top-line parity')
+        # All six nibbles contribute to one folded quantum line.
+        value = entropy['top_line_value']
+        _heaven_earth_require(value in (6, 7, 8, 9), 'quantum top-line value')
         summary['top_line_validated'] = True
         summary['events'].append('top_line_validation_pass')
         # Once formed, the hexagram survives later context or output failures.
         phase = 'assembly'
         cast = _form_once(anchor, lambda: cast_from_lines(lines + [value], audit=audit))
-        cast['method'] = 'heaven_earth_rtrend_quantum_top_group'
+        cast['method'] = YARROW_TOP_METHOD
         formed = dict(anchor=anchor, sample=sample, cast=cast, records=records)
         summary.update(status='assembled', hexagram_assembled=True)
         summary['events'].append('assembly_pass')
@@ -559,7 +559,8 @@ def _heaven_earth_project(formed, summary, args, session):
                                        allow_nan=False).encode()).hexdigest()
     summary['selected_evidence_sha256'] = digest
     raw = formed['sample']['raw_hex']
-    group = f'{int(raw, 16):024b}'[15:18]
+    entropy = top_line_entropy(raw, method=formed['cast']['method'])
+    group = entropy['top_line_bits']
     record['heaven_earth'] = dict(source_kind='fresh_observation',
                          upstream_contract_version=s.HEAVEN_EARTH_CONTRACT_VERSION,
                          line_order_version=HEAVEN_EARTH_LINE_ORDER_VERSION,
@@ -581,25 +582,25 @@ def _heaven_earth_project(formed, summary, args, session):
         record['audit']['heaven_earth'] = dict(wood_components=wood['component_requests'], wood_endpoints=wood['endpoints'],
                                      domain_evidence=[{**e, **{k: r[k] for k in ('values', 'deltas', 'signs')}}
                                                       for e, r in zip(evidence, formed['records'])],
-                                     entropy=dict(top_line_bit_positions_zero_based=[15, 16, 17],
-                                                  top_line_bits=group, top_line_value=formed['cast']['lines_bottom_to_top'][5]))
+                                     entropy=entropy)
     return record
 
 
 def _heaven_earth_minimal(formed):
     """Assembly-only recovery record, not a canonical saved-view record."""
     cast = formed['cast']
-    return dict(schema_version='heaven-earth-assembly-only-v0.1', mode=HEAVEN_EARTH_MODE,
+    return dict(schema_version='heaven-earth-assembly-only-v0.2', mode=HEAVEN_EARTH_MODE,
                 status='presentation_partial', timestamp=_iso_utc(formed['anchor']),
                 heaven_earth=dict(line_order_version=HEAVEN_EARTH_LINE_ORDER_VERSION,
                          domains_bottom_to_top=[*_HEAVEN_EARTH_DOMAINS, 'Quantum']),
-                randomness={k: formed['sample'][k] for k in ('source', 'raw_hex')},
+                randomness=dict(source=formed['sample']['source'], raw_hex=formed['sample']['raw_hex'],
+                                line_method=cast['method']),
                 hexagram={k: cast[k] for k in ('lines_bottom_to_top', 'moving_lines', 'primary', 'relating')},
                 ready_for_production=False)
 
 
 # ---------------------------------------------------------------------------
-# No-hexagram outcome (not a formed v0.4.0 casting record)
+# No-hexagram outcome (not a formed casting record)
 # ---------------------------------------------------------------------------
 
 def _no_hexagram(method, status, reasons):

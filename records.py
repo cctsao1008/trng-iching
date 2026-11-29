@@ -5,7 +5,8 @@ These checks verify internal consistency, not independent provider authenticity.
 import json
 from datetime import datetime, timedelta
 
-from iching import cast_from_lines, line_from_trend, cast_from_hex
+from iching import (cast_from_lines, line_from_trend, cast_from_hex, top_line_entropy,
+                    LEGACY_COIN_METHOD, YARROW_METHOD, LEGACY_TOP_METHOD, YARROW_TOP_METHOD)
 from method_profiles import (
     HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_MODE,
     HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE,
@@ -27,7 +28,7 @@ def heaven_earth_record_domains(m):
 def validate_heaven_earth_record(record: dict) -> None:
     """Check saved record consistency, not provider authenticity or finality."""
     import hashlib
-    from iching import cast_from_lines, lines_from_hex, line_from_trend
+    from iching import cast_from_lines, line_from_trend
     from method_profiles import HEAVEN_EARTH_PROFILES, HEAVEN_EARTH_CONTRACT_VERSION
     from transport import QRNG_ENDPOINTS
     from observations.market import LEGACY_WOOD_SOURCE, wood_requests, replay_wood_composite
@@ -44,7 +45,7 @@ def validate_heaven_earth_record(record: dict) -> None:
     # Old evaluation records keep their original schema and status vocabulary.
     legacy = record.get('mode') == HEAVEN_EARTH_LEGACY_MODE
     statuses = ('private_complete', 'private_context_partial') if legacy else ('complete', 'partial')
-    require(record.get('schema_version') == '0.4.0' and record.get('mode') in (HEAVEN_EARTH_MODE, HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE)
+    require(record.get('schema_version') in ('0.4.0', '0.5.0') and record.get('mode') in (HEAVEN_EARTH_MODE, HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE)
             and record.get('status') in statuses, 'Invalid Heaven and Earth record mode/status')
     key = 'heaven_earth' if record['mode'] == HEAVEN_EARTH_MODE else 'mph'
     h, m, sample = record['hexagram'], record[key], record['randomness']
@@ -58,7 +59,14 @@ def validate_heaven_earth_record(record: dict) -> None:
         for k in ('primary', 'relating')), 'Inconsistent Heaven and Earth hexagram')
     require(sample['source'] in QRNG_ENDPOINTS, 'Invalid Heaven and Earth QRNG source')
     raw = sample['raw_hex']
-    require(lines_from_hex(raw)[5] == lines[5] and m['top_line_bits'] == f'{int(raw, 16):024b}'[15:18],
+    modern = record['schema_version'] == '0.5.0'
+    method = YARROW_TOP_METHOD if modern else LEGACY_TOP_METHOD
+    require((sample.get('line_method') == method and record['mode'] == HEAVEN_EARTH_MODE
+             and m.get('line_order_version') == 'mph-line-order-v2'
+             and m.get('upstream_contract_version') == HEAVEN_EARTH_CONTRACT_VERSION)
+            if modern else 'line_method' not in sample, 'Invalid Heaven and Earth line method')
+    entropy = top_line_entropy(raw, method=method)
+    require(entropy['top_line_value'] == lines[5] and m['top_line_bits'] == entropy['top_line_bits'],
             'Inconsistent Heaven and Earth top line')
     require(m['source_kind'] == ('fresh_private_observation' if legacy else 'fresh_observation') and m['upstream_contract_version'] in (HEAVEN_EARTH_CONTRACT_VERSION, 'mph-data-contract-candidate-v0.2'), 'Invalid Heaven and Earth contract')
     require(all(m[k] is False for k in ('actual_source_use_approved', 'ready_for_production'))
@@ -152,8 +160,9 @@ def validate_heaven_earth_record(record: dict) -> None:
             trend = replay_wood_composite(endpoints, anchor)
             require(all(json.dumps(trend[k]) == json.dumps(ae[wood_index][k])
                         for k in ('line', 'values', 'deltas', 'signs')), 'Wood composite replay')
-        require(audit[key]['entropy'] == dict(top_line_bit_positions_zero_based=[15,16,17],
-                top_line_bits=m['top_line_bits'], top_line_value=lines[-1]), 'Heaven and Earth audit entropy mismatch')
+        require(audit[key]['entropy'] == entropy, 'Heaven and Earth audit entropy mismatch')
+        if modern:
+            require(audit['cast']['method'] == method, 'Heaven and Earth audit method mismatch')
 
 
 def validate_myriad_record(record):
@@ -163,7 +172,8 @@ def validate_myriad_record(record):
 
     mode = record.get('mode')
     p = record['myriad_phenomena' if mode == MYRIAD_MODE else 'physical']
-    if (mode not in (MYRIAD_MODE, MYRIAD_PREVIOUS_MODE) or 'randomness' in record
+    if (record.get('schema_version') != '0.4.0'
+            or mode not in (MYRIAD_MODE, MYRIAD_PREVIOUS_MODE) or 'randomness' in record
             or p.get('profile') not in (MYRIAD_PROFILE, 'physical-rtrend-label-mean-v0.1')
             or p.get('experimental') is not True
             or p.get('domains_bottom_to_top') != list(MYRIAD_ORDER)):
@@ -205,7 +215,24 @@ def validate_myriad_record(record):
 def validate_quantum_record(record):
     h = record['hexagram']
     lines = h['lines_bottom_to_top']
-    expected = cast_from_hex(record["randomness"]["raw_hex"])
+    sample = record["randomness"]
+    modern = record.get("schema_version") == "0.5.0"
+    if modern:
+        if (sample.get("line_method") != YARROW_METHOD
+                or record.get("mode") not in ("live_trng_cast", "manual_reference_cast")):
+            raise ValueError("Invalid Quantum line method")
+        method = YARROW_METHOD
+    elif record.get("schema_version") == "0.4.0" and "line_method" not in sample:
+        method = LEGACY_COIN_METHOD
+    else:
+        raise ValueError("Invalid Quantum record schema or line method")
+    expected = cast_from_hex(sample["raw_hex"], method=method)
+    if modern and "audit" in record:
+        audit = record["audit"]
+        if (audit["cast"] != cast_from_hex(sample["raw_hex"], method=method, audit=True)
+                or audit["randomness"]["raw_hex"] != sample["raw_hex"]
+                or audit["randomness"]["source"] != sample["source"]):
+            raise ValueError("Inconsistent Quantum audit")
     if (lines != expected["lines_bottom_to_top"]
             or h["moving_lines"] != expected["moving_lines"]
             or any(h[k] != {"number": expected[k]["number"],
