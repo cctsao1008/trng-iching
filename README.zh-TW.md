@@ -24,9 +24,9 @@
 
 | 方法 | 使用的資訊 |
 | --- | --- |
-| **萬&#8288;象&#8288;卦&nbsp;（Myriad&nbsp;Phenomena）**<br>`mph` | 從海洋水位到太陽風等六種自然物理量，以其變化形成六爻，不使用量子亂數。 |
-| **量&#8288;子&#8288;卦&nbsp;（Quantum）**<br>`quantum` | 以量子亂數配合傳統揲蓍法的理想爻值機率形成卦象，也是預設的起卦方式。 |
-| **天&#8288;地&#8288;卦&nbsp;（Heaven&nbsp;and&nbsp;Earth）**<br>`heaven-earth` | 以五行為靈感，結合五種自然及人類活動的觀測，再加上一條量子上爻。 |
+| **萬&#8288;象&#8288;卦&nbsp;（Myriad&nbsp;Phenomena）** | 從海洋水位到太陽風等六種自然物理量，以其變化形成六爻，不使用量子亂數。 |
+| **量&#8288;子&#8288;卦&nbsp;（Quantum）** | 以量子亂數配合傳統揲蓍法的理想爻值機率形成卦象，也是預設的起卦方式。 |
+| **天&#8288;地&#8288;卦&nbsp;（Heaven&nbsp;and&nbsp;Earth）** | 以五行為靈感，結合五種自然及人類活動的觀測，再加上一條量子上爻。 |
 
 萬象卦與天地卦是我們嘗試呈現變化的實驗性方法，並非對傳統占筮規則的定論。三種方法皆已實作。
 
@@ -47,9 +47,9 @@ py -m pip install -r .\requirements.txt
 以下三行分別對應萬象卦、量子卦與天地卦，選擇其中一種執行即可：
 
 ```powershell
-py .\main.py cast --method mph --view human --text
-py .\main.py cast --method quantum --view human --text
-py .\main.py cast --method heaven-earth --view human --text
+py .\main.py cast --method mph --view human --text           # 萬象卦
+py .\main.py cast --method quantum --view human --text       # 量子卦
+py .\main.py cast --method heaven-earth --view human --text  # 天地卦
 ```
 
 量子卦也可以直接使用 `py .\main.py cast --view human --text`。量子卦與天地卦預設使用 [TRNG.info](https://trng.info/)，加上 `--source lfdr.de` 則可改用 [LfD QRNG](https://lfdr.de/QRNG/)。兩個來源都不需要 API Key。萬象卦不使用量子亂數來源。
