@@ -62,6 +62,26 @@ def _failure_reason(exc):
     return reason
 
 
+def _context_error(component: str, exc: Exception) -> dict:
+    """Fixed component/code pair for an optional reference failure.
+
+    Exception text can embed local paths or caller-supplied arguments, so only
+    the exception class selects the code; the text never reaches the record.
+    """
+    code = ('reference_file_missing' if isinstance(exc, FileNotFoundError)
+            else 'reference_invalid' if isinstance(exc, ValueError)
+            else 'reference_unavailable')
+    return {"component": component, "error": code}
+
+
+def _public_calendar(raw: dict) -> dict:
+    """Audit view of a calendar lookup without the local cache directory."""
+    provenance = dict(raw.get("provenance", {}))
+    if "cache_file" in provenance:
+        provenance["cache_file"] = Path(provenance["cache_file"]).name
+    return {**raw, "provenance": provenance}
+
+
 # ---------------------------------------------------------------------------
 # Time conversion helpers
 # ---------------------------------------------------------------------------
@@ -134,7 +154,7 @@ def _cast_context(
             day=cast_time.astimezone(UTC_PLUS_8).date(),
             path=reference_file,
         )
-        context["calendar"] = raw_calendar if audit else {
+        context["calendar"] = _public_calendar(raw_calendar) if audit else {
             "status": raw_calendar["status"],
             "gregorian_date": raw_calendar["gregorian_date"],
             "lunar": raw_calendar["lunar"],
@@ -143,7 +163,7 @@ def _cast_context(
     except Exception as exc:
         _debug_failure("calendar", exc)
         context["calendar"] = {"status": "unavailable"}
-        errors.append({"component": "calendar", "error": f"{type(exc).__name__}: {exc}"})
+        errors.append(_context_error("calendar", exc))
 
     solar_longitude = None
     try:
@@ -171,7 +191,7 @@ def _cast_context(
     except Exception as exc:
         _debug_failure("astronomy", exc)
         context["astronomy"] = {"status": "unavailable"}
-        errors.append({"component": "astronomy", "error": f"{type(exc).__name__}: {exc}"})
+        errors.append(_context_error("astronomy", exc))
 
     try:
         pillars = calculate_four_pillars(
@@ -185,7 +205,7 @@ def _cast_context(
     except Exception as exc:
         _debug_failure("ganzhi", exc)
         context["ganzhi"] = {"status": "unavailable"}
-        errors.append({"component": "ganzhi", "error": f"{type(exc).__name__}: {exc}"})
+        errors.append(_context_error("ganzhi", exc))
 
     result["status"] = (
         "complete" if not errors and all(
@@ -527,9 +547,6 @@ def _mph_project(formed, summary, args, session):
     # Heaven and Earth context is anchored to observation time, not QRNG receipt time.
     context['mode'] = _MPH_MODE
     context['capture']['cast_time_source'] = 'live_common_five_domain_anchor_not_qrng_receive_time'
-    if context.get('errors'):
-        context['errors'] = [{'component': e['component'], 'error': 'local reference unavailable'}
-                             for e in context['errors']]
     record = _present_cast_result(context, audit=args.audit)
     # Compact selected-endpoint provenance, not a source-byte replay artifact.
     keys = ('domain', 'source', 'status', 'anchor', 'endpoint_times', 'input_sha256', 'line')

@@ -203,8 +203,11 @@ def lookup_hko_date(*, day: date, path: Path = REFERENCE_FILE) -> dict:
 
 # Solar-term-based four pillars (NOT the HKO lunar-year Ganzhi convention).
 # Deterministic local civil time: UTC+08, midnight day boundary, no true-solar-time
-# or split Zi-hour adjustment. The year and month boundaries are computed from
-# the same JPL apparent solar longitude already used for the astronomy snapshot.
+# adjustment. The day pillar changes at 00:00. The Zi hour (23:00-00:59) is one
+# continuous two-hour 時辰, so late Zi (23:00-23:59) takes its hour stem from the
+# next day's stem, identical to early Zi (00:00-00:59) of that next day.
+# The year and month boundaries are computed from the same JPL apparent solar
+# longitude already used for the astronomy snapshot.
 _STEMS = "甲乙丙丁戊己庚辛壬癸"
 _BRANCHES = "子丑寅卯辰巳午未申酉戌亥"
 _DAY_ANCHOR = date(2000, 1, 1)  # 戊午 day, #55 in the 60-day cycle (zero-index 54)
@@ -221,6 +224,9 @@ def calculate_four_pillars(
 ) -> dict:
     """Return four pillars using 立春/節月 and UTC+08 midnight day rollover.
 
+    The hour stem of late Zi (23:00-23:59) follows the next day's stem; the
+    day pillar still changes only at 00:00.
+
     If solar longitude is unavailable, report year/month as unavailable while
     still computing independently valid continuous day/hour pillars.
     """
@@ -234,8 +240,13 @@ def calculate_four_pillars(
         _DAY_ANCHOR_INDEX + (local.date() - _DAY_ANCHOR).days
     ) % 60
     hour_branch_index = ((local.hour + 1) // 2) % 12
+    # Late Zi (23:xx) belongs to the same 時辰 as 00:xx of the next civil day, so
+    # its hour stem is derived from the next day's stem. The day pillar itself
+    # is unchanged (rollover stays at 00:00). 60 is a multiple of 10, so the
+    # modulo wrap keeps stem continuity.
+    hour_stem_day_index = (day_index + 1) % 60 if local.hour == 23 else day_index
     # Five-rat starting stem: 甲己日起甲子, 乙庚丙子, 丙辛戊子, etc.
-    hour_stem_index = (2 * (day_index % 10 % 5) + hour_branch_index) % 10
+    hour_stem_index = (2 * (hour_stem_day_index % 10 % 5) + hour_branch_index) % 10
 
     day_pillar = _sexagenary(day_index)
     hour_pillar = _STEMS[hour_stem_index] + _BRANCHES[hour_branch_index]
@@ -271,7 +282,7 @@ def calculate_four_pillars(
 
     return {
         "status": "calculated" if solar_year is not None else "partial",
-        "convention": "four_pillars_solar_jie_midnight_utc_plus_8_v1",
+        "convention": "four_pillars_solar_jie_midnight_late_zi_next_day_stem_utc_plus_8_v2",
         "year": year_pillar,
         "month": month_pillar,
         "day": day_pillar,
@@ -279,12 +290,17 @@ def calculate_four_pillars(
         "solar_year": solar_year,
         "solar_month_branch": solar_month_branch,
         "hour_branch": _BRANCHES[hour_branch_index],
+        "hour_stem_day": _sexagenary(hour_stem_day_index),
         "boundaries": {
             "civil_offset": "UTC+08:00",
             "year": "Li Chun: solar longitude 315 degrees",
             "month": "12 solar Jie, every 30 degrees beginning at 315",
             "day": "00:00 UTC+08 (not 23:00)",
             "hour": "two-hour civil-clock bins; Zi=23:00-00:59",
+            "hour_stem": (
+                "from the day pillar of the civil date; for late Zi (23:00-23:59) "
+                "from the next day's pillar so Zi stays continuous across 00:00"
+            ),
             "true_solar_time_correction": False,
         },
         "day_cycle_anchor": "2000-01-01=戊午",

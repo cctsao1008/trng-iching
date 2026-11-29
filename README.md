@@ -108,11 +108,52 @@ The **primary hexagram (本卦)** presents the original configuration. Moving li
 
 The relationship between the two hexagrams opens a space for contemplating change. It does not, by itself, prescribe a particular future.
 
+### Lines from observed trends (R-Trend)
+
+The six observed lines of Myriad Phenomena and the five observed lines of Heaven and Earth do not toss coins. Each domain supplies three ordered observations *a*, *b*, *c*, and the signs of the two changes give the line. If either change is exactly zero, that domain is unresolved and no hexagram forms.
+
+| b − a | c − b | Shape | Line |
+| --- | --- | --- | --- |
+| rises | rises | continued rise | 7 — young yang |
+| rises | falls | peak | 9 — old yang |
+| falls | rises | trough | 6 — old yin |
+| falls | falls | continued fall | 8 — young yin |
+
+This distribution differs from the three-coin method by design; the algorithm is not tuned to reproduce coin frequencies. The theoretical distribution below assumes independent, identically distributed (IID) continuous observations with no ties, so that all six orderings of *a*, *b*, *c* are equally likely. A peak or a trough each covers two of the six orderings; a continued rise or fall covers one.
+
+| Line | R-Trend (IID) | Three coins |
+| --- | --- | --- |
+| 6 — old yin | 1/3 ≈ 33.3% | 1/8 = 12.5% |
+| 7 — young yang | 1/6 ≈ 16.7% | 3/8 = 37.5% |
+| 8 — young yin | 1/6 ≈ 16.7% | 3/8 = 37.5% |
+| 9 — old yang | 1/3 ≈ 33.3% | 1/8 = 12.5% |
+| Moving (6 or 9) | 2/3 ≈ 66.7% | 1/4 = 25% |
+
+With the six lines of a hexagram also assumed independent, the moving-line proportion per hexagram is:
+
+| Method | Expected moving lines | Probability of no moving line |
+| --- | --- | --- |
+| Three coins (6 lines) | 1.5 | (3/4)⁶ ≈ 17.8% |
+| Myriad Phenomena (6 R-Trend lines) | 4 | (1/3)⁶ = 1/729 ≈ 0.14% |
+| Heaven and Earth (5 R-Trend lines + 1 three-coin quantum line) | 43/12 ≈ 3.58 | 1/324 ≈ 0.31% |
+
+Under the same assumptions a line is yang with probability 1/2 in both methods (primary: 7 or 9; relating: 6 or 7), so the primary and the relating hexagram are each uniform over the sixty-four. The methods differ in how many lines move, and therefore in how far the relating hexagram departs from the primary.
+
+**Limits of the IID assumption.** These figures are a benchmark for an idealized model, not measured frequencies of the live sources.
+
+- **Dependence in time.** Some physical series may be smooth or autocorrelated over the observation spacing. For such a series consecutive observations are not exchangeable, the table above need not hold, and how the line shares shift depends on the series. For example, if the signs of the two increments b − a and c − b are independent, each equally likely to be positive or negative, and never zero (as in an idealized symmetric random walk), each of the four lines has probability 1/4 and half of the lines move. Smooth, approximately monotonic segments over the span of the three observations more readily produce young yang (7) or young yin (8).
+- **Block means.** Myriad Phenomena compares 30-minute block means. Averaging can reduce short-term fluctuation within each block, but it does not by itself make neighbouring blocks correlated; whether neighbouring block means are related depends on the underlying series.
+- **Resolution and ties.** Sources report at finite resolution (for example millimetres or counts per second). A tie gives a zero change and leaves the domain unresolved, so formed hexagrams follow the distribution conditional on resolution, not the tables above.
+- **Dependence between domains.** Solar-wind field and pressure, the geomagnetic field and cosmic-ray flux are partly coupled physically, so the lines may not be independent and the moving-line counts and uniform hexagram frequencies above need not hold.
+- **No predictive claim.** The mapping from observation to line is symbolic and does not establish predictive validity.
+
 ## 🕰️ The Moment of Casting
 
 A hexagram is encountered at a particular moment, in the presence of a particular question.
 
 The project records the time of casting alongside the solar term (節氣), lunar date (農曆), and four pillars (干支). Quantum uses the client receipt time of its random sample; Heaven and Earth uses a common observation anchor before collecting the five domains. Calendrical context and classical passages do not change the formed hexagram.
+
+Four pillars use UTC+08:00 civil time. The day pillar changes at 00:00. The hour pillar uses two-hour 時辰 bins, and the Zi hour (23:00–00:59) stays continuous: its late half (23:00–23:59) takes its hour stem from the next day's stem, exactly as the early half after midnight does. The convention identifier is `four_pillars_solar_jie_midnight_late_zi_next_day_stem_utc_plus_8_v2`, and audit output also reports `hour_stem_day`, the day pillar the hour stem was derived from. Records saved under the earlier `..._v1` identifier used the current day's stem for 23:00–23:59 and therefore show a different hour pillar in that window.
 
 A past casting record may preserve the lines and the time, but it cannot preserve the circumstances of that moment.
 

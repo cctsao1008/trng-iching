@@ -530,6 +530,32 @@ def parse_twse_index(doc):
     return rows
 
 
+# Every TAIFEX CSV column read below, by zero-based index, with the accepted
+# header names. Names follow the official download (futDataDown form ->
+# dlFutDataDown, down_type=1): 交易日期, 契約, 到期月份(週別), 收盤價, 成交量,
+# 交易時段. '最後成交價' for index 6 is kept from the previous check and was not
+# seen in the official CSV header; it is an unverified alias.
+_TAIFEX_TX_COLUMNS = {
+    0: ('交易日期',),
+    1: ('契約',),
+    2: ('到期月份(週別)',),
+    6: ('收盤價', '最後成交價'),
+    9: ('成交量',),
+    17: ('交易時段',),
+}
+
+
+def _check_taifex_tx_header(header):
+    """Fail closed unless every column used by the parser has its expected name."""
+    import unicodedata
+
+    # NFKC folds full-width punctuation such as （週別） to the ASCII form.
+    names = [unicodedata.normalize('NFKC', x).strip() for x in header]
+    if len(names) <= max(_TAIFEX_TX_COLUMNS) or any(
+            names[i] not in accepted for i, accepted in _TAIFEX_TX_COLUMNS.items()):
+        raise ValueError('unexpected TAIFEX CSV header')
+
+
 def parse_taifex_tx(body):
     import csv
     import io
@@ -539,10 +565,10 @@ def parse_taifex_tx(body):
     except UnicodeDecodeError:
         text = body.decode('cp950')
     reader = csv.reader(io.StringIO(text))
-    header = [x.strip() for x in next(reader)]
-    if (len(header) < 18 or header[1] != '契約' or header[17] != '交易時段'
-            or header[6] not in ('收盤價', '最後成交價')):
+    header = next(reader, None)
+    if header is None:
         raise ValueError('unexpected TAIFEX CSV header')
+    _check_taifex_tx_header(header)
     rows = {}
     for raw in reader:
         if not raw or not any(x.strip() for x in raw):
