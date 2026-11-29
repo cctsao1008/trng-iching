@@ -58,7 +58,7 @@ Quantum is also available simply as `py .\main.py cast --view human --text`. Qua
 
 ### What does a cast look like?
 
-Every cast is different. Here is an example of the output from:
+Here is an example of the output from:
 
 ```powershell
 py .\main.py cast --method mph --view human --text

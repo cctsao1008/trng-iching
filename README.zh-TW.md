@@ -56,7 +56,7 @@ py .\main.py cast --method heaven-earth --view human --text  # 天地卦
 
 ### 起卦結果是什麼樣子？
 
-每次起卦的結果都不同，以下是輸出的樣子：
+以下是起卦結果的樣子：
 
 ```powershell
 py .\main.py cast --method mph --view human --text
