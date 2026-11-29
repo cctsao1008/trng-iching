@@ -1,199 +1,44 @@
-<p align="center">
-  <img src="assets/emblem.svg" width="336" alt="Myriad Phenomena, Quantum, and Heaven and Earth hexagram emblems">
-</p>
+# Hexagram Casting
 
-<h1 align="center">Hexagram Casting</h1>
+[English](README.md) · [繁體中文](README.zh-TW.md)
 
-<p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/English-007ec6" alt="English"></a>
-  <a href="README.zh-TW.md"><img src="https://img.shields.io/badge/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-555555" alt="繁體中文"></a>
-</p>
+> **觀象，察變，求真，思己。**  
+> Observe patterns. Discern change. Seek truth. Reflect within.
 
-<p align="center">
-  <strong>觀象，察變，求真，思己。</strong>
-</p>
+## About This Project
 
-<p align="center">
-  Observe patterns. Discern change. Seek truth. Reflect within.
-</p>
+We face change every day. Some things we can anticipate; others are beyond our control.
+
+This project began with a simple question: what would happen if we brought together quantum randomness, the changes we can observe in nature, and the hexagrams of the *Zhouyi* (周易)?
+
+We started with quantum randomness as a way to cast a hexagram. Later, we tried forming hexagrams from changes in nature and human activity. Along the way, we also began reading the classical texts, historical accounts, and related studies to explore how hexagrams have been understood.
+
+The code casts hexagrams. The reading and research go beyond the code. We may not find an answer in a hexagram, but it might offer another way to look at a question we are facing.
 
 <p align="center">
-  觀天地之變，探萬物之理，悟自身之道。
+  觀天地之變，探萬物之理，悟自身之道。<br>
+  <em>Observe the changes of nature, explore the world, and find our own way.</em>
 </p>
 
-<p align="center">
-  <em>Observe the changes of nature. Explore the principles of existence. Discover one's own path.</em>
-</p>
+## Three Ways to Cast a Hexagram
 
-<p align="center">
-  <strong>Exploring change through nature, quantum randomness, and ancient wisdom.</strong>
-</p>
+There are three ways to explore this idea. Each starts with different information and brings it into the same six-line form.
 
-<p align="center">
-  透過天地萬象、量子隨機性與古老智慧，探索變化。
-</p>
+| Method | What we use |
+| --- | --- |
+| **Myriad Phenomena (萬象卦)** | Six natural physical quantities, from ocean water levels to solar-wind conditions. Changes in these quantities form the six lines without quantum randomness. |
+| **Quantum (量子卦)** | A quantum random sample mapped to the line probabilities associated with the traditional yarrow-stalk method. This is the default. |
+| **Heaven and Earth (天地卦)** | Five observations of nature and human activity, inspired by the Five Phases (五行), together with a quantum top line. |
 
-<p align="center">
-  <strong>萬象卦</strong> Myriad Phenomena &nbsp;·&nbsp; <strong>量子卦</strong> Quantum &nbsp;·&nbsp; <strong>天地卦</strong> Heaven and Earth
-</p>
+Myriad Phenomena and Heaven and Earth are our experimental ways of representing change, not claims about traditional casting rules. All three methods are implemented.
 
-<p align="center">
-  🌏 Nature &nbsp;·&nbsp; ⚛️ Quantum &nbsp;·&nbsp; 🔄 Change &nbsp;·&nbsp; 🔬 Science &nbsp;·&nbsp; 🪷 Wisdom
-</p>
+We also record the moment of casting, with astronomical calculations from NASA JPL and lunar-calendar references from the Hong Kong Observatory. Solar terms and the four pillars accompany the record when available. That context is distinct from the information used to form the lines.
 
-<p align="center">
-  乾坤萬象化陰陽，<br>
-  五行取象演玄章。<br>
-  格物求真參易理，<br>
-  觀時察變悟行藏。
-</p>
+If you are curious about the details, see the [casting and technical reference](docs/casting-reference.md).
 
----
+## Give It a Try
 
-The *I Ching* (易經) explores change through the language of yin and yang, the eight trigrams, and the sixty-four hexagrams. Casting a hexagram offers a symbolic starting point for reflecting on a question, a situation, or a moment of uncertainty.
-
-This project brings together traditional hexagram casting, quantum randomness, astronomical and calendrical context, and the classical text of the *Zhouyi* (周易). It also explores how the structures and changes of the physical world might be represented through hexagrams.
-
-It is a tool for **casting a hexagram (起卦)** and a space for exploring change, not a system that dictates how the hexagram should be interpreted.
-
-> Nature reveals patterns.  
-> Quantum randomness offers possibilities.  
-> Hexagrams express change.  
-> Classical wisdom invites reflection.  
-> Interpretation belongs to the reader.
-
-<p align="center">
-  <strong>觀象，以知萬物。</strong><br>
-  <strong>察變，以明其勢。</strong><br>
-  <strong>求真，以辨其理。</strong><br>
-  <strong>思己，以正其行。</strong>
-</p>
-
-<p align="center">
-  <em>Observe patterns to understand the world.<br>
-  Discern change to understand its direction.<br>
-  Seek truth to distinguish underlying principles.<br>
-  Reflect within to guide one's conduct.</em>
-</p>
-
-## Observation and Casting Methods
-
-| Framework | Approach | Status |
-| --- | --- | --- |
-| **Myriad Phenomena**<br>萬象卦 | Natural physical states, changes and relationships. | Experimental live casting; no QRNG |
-| **Quantum**<br>量子卦 | Quantum randomness with ideal yarrow-stalk (揲蓍) line probabilities. | Implemented |
-| **Heaven and Earth**<br>天地卦 | Five-phase observations combined with a quantum line. | Implemented |
-
-Myriad Phenomena (萬象卦) observes six natural physical quantities using an experimental native-label trend profile. Heaven and Earth (天地卦) brings together Five Phase observations, human activity and quantum randomness: **天無定象，地有其形；人在其間，萬物相參。** The quantum top line symbolizes indeterminacy and possibility, not a scientific equivalence with the classical concept of Heaven. All three methods are executable in one casting application. The symbolic mappings do not establish predictive validity. See [Myriad Phenomena research #3](https://github.com/cctsao1008/trng-iching/issues/3), [Heaven and Earth research #4](https://github.com/cctsao1008/trng-iching/issues/4), [implementation #5](https://github.com/cctsao1008/trng-iching/issues/5), and [Myriad Phenomena integration #6](https://github.com/cctsao1008/trng-iching/issues/6).
-
-## ☯️ Yin, Yang and Change
-
-| Line | Symbol |
-| :--- | :---: |
-| Yang 陽 | <img src="assets/yang.svg" width="144" alt="Solid yang line"> |
-| Yin 陰 | <img src="assets/yin.svg" width="144" alt="Broken yin line"> |
-
-Six lines, read from the bottom upward, form a hexagram. The lower and upper trigrams together express one of the sixty-four configurations of yin and yang.
-
-Traditional casting distinguishes four kinds of lines:
-
-| Line | Nature | Meaning in casting |
-| --- | --- | --- |
-| 6 — 老陰 | Old yin | Yin changes to yang |
-| 7 — 少陽 | Young yang | Yang remains |
-| 8 — 少陰 | Young yin | Yin remains |
-| 9 — 老陽 | Old yang | Yang changes to yin |
-
-The **primary hexagram (本卦)** presents the original configuration. Moving lines (動爻) mark its changing elements. Their transformation produces the **relating hexagram (之卦)**.
-
-The relationship between the two hexagrams opens a space for contemplating change. It does not, by itself, prescribe a particular future.
-
-### Lines from observed trends (R-Trend)
-
-The six observed lines of Myriad Phenomena and the five observed lines of Heaven and Earth do not toss coins. Each domain supplies three ordered observations *a*, *b*, *c*, and the signs of the two changes give the line. If either change is exactly zero, that domain is unresolved and no hexagram forms.
-
-| b − a | c − b | Shape | Line |
-| --- | --- | --- | --- |
-| rises | rises | continued rise | 7 — young yang |
-| rises | falls | peak | 9 — old yang |
-| falls | rises | trough | 6 — old yin |
-| falls | falls | continued fall | 8 — young yin |
-
-This distribution differs from the quantum yarrow-probability mapping by design; observed trends are not tuned to reproduce casting frequencies. The theoretical distribution below assumes independent, identically distributed (IID) continuous observations with no ties, so that all six orderings of *a*, *b*, *c* are equally likely. A peak or a trough each covers two of the six orderings; a continued rise or fall covers one.
-
-The quantum column uses the line probabilities conventionally derived from the 大衍 yarrow-stalk procedure as reconstructed by Zhu Xi (《周易本義·筮儀》, 《易學啟蒙·明蓍策》). The 繫辭 passage on 大衍之數 does not specify every counting step; these rules are a Song-dynasty reconstruction, and the probabilities are a modern calculation from it. Other historical reconstructions are not assessed here. The 4-bit encoding reproduces these probabilities; it does not simulate stalk manipulation.
-
-| Line | R-Trend (IID) | Quantum (yarrow probabilities) |
-| --- | --- | --- |
-| 6 — old yin | 1/3 ≈ 33.3% | 1/16 = 6.25% |
-| 7 — young yang | 1/6 ≈ 16.7% | 5/16 = 31.25% |
-| 8 — young yin | 1/6 ≈ 16.7% | 7/16 = 43.75% |
-| 9 — old yang | 1/3 ≈ 33.3% | 3/16 = 18.75% |
-| Moving (6 or 9) | 2/3 ≈ 66.7% | 1/4 = 25% |
-
-With the six lines of a hexagram also assumed independent, the moving-line proportion per hexagram is:
-
-| Method | Expected moving lines | Probability of no moving line |
-| --- | --- | --- |
-| Quantum (6 yarrow-probability lines) | 1.5 | (3/4)⁶ ≈ 17.8% |
-| Myriad Phenomena (6 R-Trend lines) | 4 | (1/3)⁶ = 1/729 ≈ 0.14% |
-| Heaven and Earth (5 R-Trend lines + 1 yarrow-probability quantum line) | 43/12 ≈ 3.58 | 1/324 ≈ 0.31% |
-
-Under the ideal independent-input assumptions, all three primary hexagrams are uniform over the sixty-four (P(yang) = 1/2 per line). A quantum relating line is yang with probability 3/8 (6 or 7), whereas an R-Trend relating line is yang with probability 1/2. Thus Quantum and Heaven and Earth relating hexagrams are not uniform; Myriad Phenomena remains uniform under its IID benchmark. Moving-line probabilities and expected counts are unchanged from the former three-coin mapping.
-
-**Limits of the IID assumption.** These figures are a benchmark for an idealized model, not measured frequencies of the live sources.
-
-- **Dependence in time.** Some physical series may be smooth or autocorrelated over the observation spacing. For such a series consecutive observations are not exchangeable, the table above need not hold, and how the line shares shift depends on the series. For example, if the signs of the two increments b − a and c − b are independent, each equally likely to be positive or negative, and never zero (as in an idealized symmetric random walk), each of the four lines has probability 1/4 and half of the lines move. Smooth, approximately monotonic segments over the span of the three observations more readily produce young yang (7) or young yin (8).
-- **Block means.** Myriad Phenomena compares 30-minute block means. Averaging can reduce short-term fluctuation within each block, but it does not by itself make neighbouring blocks correlated; whether neighbouring block means are related depends on the underlying series.
-- **Resolution and ties.** Sources report at finite resolution (for example millimetres or counts per second). A tie gives a zero change and leaves the domain unresolved, so formed hexagrams follow the distribution conditional on resolution, not the tables above.
-- **Dependence between domains.** Solar-wind field and pressure, the geomagnetic field and cosmic-ray flux are partly coupled physically, so the lines may not be independent and the moving-line counts and uniform hexagram frequencies above need not hold.
-- **No predictive claim.** The mapping from observation to line is symbolic and does not establish predictive validity.
-
-## 🕰️ The Moment of Casting
-
-A hexagram is encountered at a particular moment, in the presence of a particular question.
-
-The project records the time of casting alongside the solar term (節氣), lunar date (農曆), and four pillars (干支). Quantum uses the client receipt time of its random sample; Heaven and Earth uses a common observation anchor before collecting the five domains. Calendrical context and classical passages do not change the formed hexagram.
-
-Four pillars use UTC+08:00 civil time. The day pillar changes at 00:00. The hour pillar uses two-hour 時辰 bins, and the Zi hour (23:00–00:59) stays continuous: its late half (23:00–23:59) takes its hour stem from the next day's stem, exactly as the early half after midnight does. The convention identifier is `four_pillars_solar_jie_midnight_late_zi_next_day_stem_utc_plus_8_v2`, and audit output also reports `hour_stem_day`, the day pillar the hour stem was derived from. Records saved under the earlier `..._v1` identifier used the current day's stem for 23:00–23:59 and therefore show a different hour pillar in that window.
-
-A past casting record may preserve the lines and the time, but it cannot preserve the circumstances of that moment.
-
-**Cast once, attend to the result, and leave the interpretation open.**
-
-Choose the source before casting. Once the hexagram is formed, accept it as it is.
-
-**Seek fidelity to the observed pattern, not a different hexagram.**
-
-The same complete eligible input and fixed model produce the same lines, primary hexagram and relating hexagram. Different inputs may also map to the same hexagram. For Quantum and Heaven and Earth, the complete input includes the quantum bits used by the selected method; repeated physical observations alone do not imply identical Heaven and Earth casts.
-
-All methods permit repeated observations and repeated hexagrams across independent casting processes. There is no cooldown, forced observation update, observation-epoch deduplication or automatic redraw. Required source quality, temporal support and freshness still apply. Within the same process, once a hexagram has formed, another must not form using the same casting time, even across methods. Unresolved attempts do not reserve a time; verification and rendering of existing or fixed reference inputs are not new live formations. The guard is process-local, not persistent.
-
-Research windows may overlap; overlap must be disclosed and is not evidence of independent validation. Development/evaluation separation and frozen calibration requirements remain specific to each research protocol.
-
-No casting record is stored unless the user explicitly requests it. There is no automatic archive, redraw, or selection of a preferred hexagram.
-
-## 📖 The Classical Text
-
-The *Zhouyi* offers the words through which generations have contemplated the hexagrams and their changes.
-
-The local reference includes:
-
-- 卦辭 — hexagram judgments
-- 爻辭 — the statements of the six lines, including 用九 and 用六
-- 彖傳 — commentary on the judgments
-- 象傳 — images of the hexagrams and their lines
-- 文言傳 — commentary on Qian and Kun
-
-The human-readable display presents the primary judgment, the moving-line statements, and the relating judgment when different, with the special passage for Qian or Kun when applicable.
-
-These passages are references, not compulsory rules for reading a hexagram. Different interpretive traditions, personal reflection, and AI-assisted study remain open to the reader.
-
-The Chinese text comes from [Wikisource — Zhouyi](https://zh.wikisource.org/wiki/周易), with its source characters preserved. See [source revisions](data/sources.json) and [attribution and licensing](data/LICENSE.md). The transcription has been checked against captured source material. Known extraction CSS was removed from 32 ordinary lines; explicit inline variants are preserved separately from the base reading. When a displayed line carries such a note, Human View shows it beneath the base reading (44 line statements carry notes; for example, 大壯 九四 reads 「壯于大轝之腹」 with the notes 一作「輿」 and 一作「輹」, matching the commonly received 「大輿之輹」). Five stray spaces after full-width punctuation were removed on 2026-11-29; no characters were changed. Independent comparison of textual editions has not been performed.
-
-## <img src="assets/cash-coin.svg" width="24" height="24" align="absmiddle" alt="Ancient Chinese cash coin"> Casting a Hexagram
-
-Install Python dependencies:
+With Python installed, clone the repository and install its dependencies:
 
 ```powershell
 git clone https://github.com/cctsao1008/trng-iching.git
@@ -201,35 +46,19 @@ cd trng-iching
 py -m pip install -r .\requirements.txt
 ```
 
-Quantum is the default casting method. Choose a quantum source, or select Heaven and Earth (`--method heaven-earth`) or Myriad Phenomena (`--method mph`).
-
-**[TRNG.info](https://trng.info/) — default**
+Choose one of the following commands, in the same order as the three methods above:
 
 ```powershell
-py .\main.py cast --view human --text
+py .\main.py cast --method mph --view human --text
+py .\main.py cast --method quantum --view human --text
+py .\main.py cast --method heaven-earth --view human --text
 ```
 
-**[LfD QRNG](https://lfdr.de/QRNG/) — alternative**
+Quantum is also available simply as `py .\main.py cast --view human --text`. Quantum and Heaven and Earth use [TRNG.info](https://trng.info/) by default; add `--source lfdr.de` to use [LfD QRNG](https://lfdr.de/QRNG/) instead. Neither provider requires an API key. Myriad Phenomena does not use a quantum provider.
 
-```powershell
-py .\main.py cast --source lfdr.de --view human --text
-```
+### What does a cast look like?
 
-Both quantum providers require no API key. A failed request stops the cast; the other provider is never selected automatically.
-
-### Heaven and Earth
-
-```powershell
-py .\main.py cast --method heaven-earth --source lfdr.de --view human --text
-```
-
-The same JSON, Human View, classical text, audit and optional file-output interfaces are available. Omit `--view` for JSON. For the redacted acquisition diagnostic, use `--view summary` (a new cast) or `--audit` with the desired view (diagnostics on stderr). The default method remains Quantum. `--hex` and `--at` are Quantum-only.
-
-Heaven and Earth is integrated into the application; provider-use authorization is a separate unresolved release condition. Wood uses the official TWSE TAIEX Total Return Index and TAIFEX TX completed night-session observations without an API key. Night synthetic level = cash index × same-contract night last / regular last; the latest three completed scheduled observations feed R-Trend. Source: [TWSE](https://data.gov.tw/dataset/11871), [TAIFEX](https://data.gov.tw/dataset/11319). Provider-use review for the other domains and public release remains separate.
-
-### An example
-
-The following synthetic reference input illustrates the current 24-bit encoder: 巽之泰, with lines 1, 5 and 6 changing. It requires no QRNG request. Add `--text` to display classical passages, or `--at` with an explicit reference time to include calendar and astronomical context.
+This fixed example illustrates the display without requesting live data:
 
 ```powershell
 py .\main.py cast --hex 0126df --view human
@@ -260,62 +89,44 @@ UTC Time     : not provided
 Local Time   : not provided
 ```
 
-**Replay compatibility.** `cast --hex` always uses the current Quantum encoder. It reproduces the six lines of a Quantum 0.5.0 record from its raw hex, but does not restore the original live acquisition provenance. For saved historical 0.4.0 Quantum or Heaven and Earth records, use `py .\main.py view --input cast.json --text` to validate and display the original encoding. A raw hex alone does not reproduce the five observed lines of Heaven and Earth.
+The six lines are read from the bottom upward. The primary hexagram is the original configuration; marked moving lines change to form the relating hexagram. When no lines move, only the primary hexagram is shown.
 
-When no lines change, the human view displays only the primary hexagram. When lines change, it displays the primary and relating hexagrams side by side, marking the changing lines. The human view shows the Gregorian date, traditional Chinese lunar date (including leap months), UTC and local date/time, solar term and four pillars when available. The JSON retains the original numeric calendar fields and full timestamp precision. The terminal also displays the classical source links. This fixed example illustrates the output format; live casts are never selected or redrawn for a favorable result.
+For live casts, these are the most useful output options:
 
-For a separate historical three-coin reference reading in Traditional Chinese, English, or both languages, see [Reference Interpretation — Meng to Kun (蒙之坤)](https://github.com/cctsao1008/trng-iching/issues/1#issuecomment-7153460638). These readings are examples, not prescribed interpretations.
+| Option | What it does |
+| --- | --- |
+| Omit `--view human --text` | JSON for further study or sharing |
+| `--view human` | Hexagrams without classical passages |
+| `--view human --text` | Hexagrams with classical passages |
+| `--audit` | Include additional source and calculation details |
+| `--json-out <new-file>` | Save the formed casting record without overwriting an existing file |
 
-### Output options
+Saved records can be viewed without casting again: `py .\main.py view --input cast.json --text`.
 
-Choose one of the following live commands (Quantum by default; `--method heaven-earth` for mixed observations; `--method mph` for natural observations without QRNG):
+If the required input is unavailable or indeterminate, a cast may not form. We leave that result as it is rather than filling in missing observations or automatically trying again. Casting records are not saved unless requested.
 
-| Command (after `py .\main.py`) | Display | Recommended use |
-| --- | --- | --- |
-| `cast` | JSON for AI or other software | Asking through the hexagram with ChatGPT or another AI assistant |
-| `cast --audit` | Full JSON with source and calculation details | Reviewing randomness provenance and casting calculations |
-| `cast --view human` | Hexagrams | Quickly viewing the primary and relating hexagrams |
-| `cast --view human --text` | Hexagrams and classical passages | Personal reflection and traditional interpretation |
-| `cast --audit --view human --text` | Full JSON followed by hexagrams and classical passages | In-depth AI-assisted interpretation with classical references and full provenance |
+> 不求卦異，但求象真。  
+> Seek fidelity to the observed pattern, not a different hexagram.
 
-Add `--source trng.info` or `--source lfdr.de` to any of these live commands to choose the randomness source explicitly. If omitted, TRNG.info is used.
+More commands, replay compatibility and diagnostics are in the [technical reference](docs/casting-reference.md).
 
-Each live command attempts one cast; its hexagram need not differ from previous results. Confirm that the result is complete before using it; do not redraw to bypass a failure. `--view summary` is a Heaven and Earth–only diagnostic and cannot be combined with audit or file output.
+## Beyond the Hexagram
 
-File output is optional: add `--json-out <new-file>` if desired. Existing files are not overwritten. If Human View rendering fails after a cast is formed, the existing JSON is exposed on stdout and the error is reported on stderr; no new cast is made. An explicitly saved record can be displayed with `py .\main.py view --input cast.json --text` without casting again.
+Getting a hexagram is only the beginning. What we do with it is a separate question.
 
-## 🔬 Modern Foundations
+The local [Zhouyi text](data/zhouyi.json) includes the judgments, line statements, Tuan, Greater and Lesser Image, and Wenyan. It comes from Chinese Wikisource, with later corrections and a limited comparison across editions. The [source and attribution notes](data/LICENSE.md) explain the details.
 
-Modern tools support the traditional practice without claiming to explain or validate its metaphysical meaning.
+As part of our own reading, we have also put together an [interpretation reference (v0.2)](docs/interpretation.md), drawing on classical texts, historical cases and related studies. It is a way to organize our thinking, not a rule that everyone has to follow. The [research reference index](docs/interpretation-reference.md) points to the underlying materials.
 
-**Quantum randomness.** [TRNG.info](https://trng.info/) (default) or [LfD QRNG](https://lfdr.de/QRNG/) supplies one physical random sample per live cast. Both providers describe their entropy source as quantum optical hardware. The user selects one provider before casting; their samples are never combined. All 24 bits of the three-byte sample are split MSB-first into six four-bit values (0–15). Quantum maps these directly to bottom-to-top lines: 0 → 6, 1–5 → 7, 6–12 → 8, 13–15 → 9. Heaven and Earth XOR-folds all six values into one four-bit value for the top line, after the five observation domains pass validation, and uses the same mapping. Every input bit participates. Under uniform independent input bits, XOR produces a uniform nibble; this uses all input bits but does not retain 24 bits of entropy in one four-bit value. The mapping matches ideal yarrow-stalk line probabilities, not the physical stalk procedure. No pseudorandom fallback or automatic retry is used.
+You can read the hexagram yourself, or, where source-use terms permit, share the JSON or Human View with an AI assistant along with the question you have in mind. The assistant can help bring the texts, circumstances and research together. There is no AI connection or automatic interpretation in the casting code.
 
-**Mixed observations (Heaven and Earth).** The six lines, bottom to top, are Water (NOAA observed water level), Earth (JPL Sun/Moon radial differential acceleration at the fixed model site), Wood (TWSE total-return index and TAIFEX TX completed-night composite), Fire (NOAA proton thermal pressure), Metal (NOAA solar-wind magnetic field magnitude), and Quantum. This `mph-line-order-v2` mapping groups Earth-side observations and human activity in the lower trigram, upstream solar-wind observations and quantum randomness in the upper trigram. It is a symbolic convention, not a causal or historical claim. Records explicitly identify `heaven_earth.line_order_version` and `heaven_earth.domains_bottom_to_top`. The internal mapping identifier `mph-line-order-v2` remains unchanged. The observation acquisition order and five observed-line encoders are unchanged. Each of the first five lines uses three exact observations on its native time grid or scheduled completed cash/night market observations. The signs of the two consecutive differences map to 6, 7, 8 or 9: (-,+), (+,+), (-,-), (+,-), respectively. A zero difference or invalid endpoint stops casting; no interpolation, alternative source or redraw is used. A single QRNG request follows successful five-domain validation. Source labels, observation epochs and client receipt times do not establish publication finality or hardware generation time.
+Whether a hexagram can tell us anything about the future remains an open question for this research. What we can do is look at the result, think about it, and make our own decisions.
 
-**Astronomy and calendrics.** [NASA JPL DE440s](https://ssd.jpl.nasa.gov/) and [Skyfield](https://rhodesmill.org/skyfield/) provide astronomical calculations. The [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion1_text.htm) provides the lunar calendar reference. The local month-start index contains all 200 official Gregorian year tables from 1901 through 2100, with 2,474 lunar month starts and 73 leap months. Offline lunar date lookup supports 1901-01-20 through 2100-12-31 inclusive (UTC+08 civil dates); 1901-01-01 through 1901-01-19 are not supported because the preceding lunar month start falls outside the index. The four pillars use Li Chun, the twelve solar Jie, and civil time UTC+08, with the day boundary at midnight and no true-solar-time adjustment. Quantum uses the client's receipt of the random sample, not the unreported hardware measurement time. Heaven and Earth uses its common observation anchor for the reference context, sharing the local pinned ephemeris session with the Earth observation calculation.
+> 問天，觀象，思己。
 
-**Transparent results.** JSON schema 0.5.0 for Quantum and Heaven and Earth (including `randomness.line_method`), and 0.4.0 for Myriad Phenomena, record six lines, hexagrams, time context, and random input where applicable. The optional audit output adds calculation and source details. The question is never sent to the randomness provider. Heaven and Earth adds selected-endpoint evidence and the top-line quantum scope. Local classical text and calendrical references do not determine the lines. Source-use review and release readiness remain separate from a successful cast; selected evidence does not authenticate original provider responses or full history.
+## How It Works
 
-The scientific tools describe randomness and time; they do not establish the predictive validity of divination.
-
-## No-hexagram outcomes
-
-A question does not require a hexagram. Insufficient or indeterminate observations under the fixed Heaven and Earth model yield `unresolved` (exit 3); execution, configuration or model-readiness failures yield `error` (exit 1). Human View explains that no hexagram was formed and why. JSON and Heaven and Earth summary mode emit a separate `cast-outcome-v1` envelope with `hexagram_formed: false` and reason codes, never a fabricated formed cast. No cast file is written by `--json-out` and no classical text is shown for these outcomes. Detailed Heaven and Earth diagnostics remain available with `--debug` or `--audit`. Selection rules are unchanged; new records identify `live_heaven_earth_cast` / `heaven_earth` or `live_myriad_phenomena_cast` / `myriad_phenomena`. A live Quantum acquisition or conversion failure also reports `error`; invalid CLI arguments and post-assembly failures retain existing handling. A no-hexagram outcome does not imply good or bad fortune.
-
-## Debugging
-
-Use `--debug` with any subcommand to enable redacted project diagnostics on stderr. For example:
-
-```powershell
-py .\main.py cast --method heaven-earth --view human --debug
-py .\main.py cast --method heaven-earth --view human --debug 2> debug.log
-```
-
-Debug logs show execution stages, transport timing/status, active observation counts, exact required/missing timestamp labels and sanitized exception frame locations. They do not include raw entropy, observed values, line values, API URLs or exception text. Debug does not alter normal result output, saved records or selection rules. Debug differs from `--audit` (cast provenance) and Heaven and Earth `--view summary` (redacted result summary); it does not enable retries or change observation eligibility.
-
-## ⚙️ System Architecture
-
-One application combines observation, deterministic line conversion, shared hexagram assembly, reference context and presentation. Quantum and Heaven and Earth use the same engine. Myriad Phenomena (MPH) uses six natural sources without QRNG: `py .\main.py cast --method mph --view human --text`. Three fixed UTC 30-minute native-label bins end at the half-hour boundary at least 30 minutes before the request. Complete eligible labels and two nonzero changes per domain are required; incomplete observations return no hexagram (exit 3). The bottom-to-top order is water level, modeled tidal gravity, ground magnetic field (INTERMAGNET/BGS native BOUF, one-minute USGS observations), neutron rate, solar-wind thermal pressure and solar-wind magnetic magnitude. No fallback, redraw or calibrated uncertainty claim. Myriad Phenomena rejects `--source`, `--hex`, and `--at`. Experimental noncommercial research only.
+Here is how the observations, casting records, classical texts and reflection fit together.
 
 ```mermaid
 ---
@@ -362,42 +173,15 @@ flowchart TD
     class I,O reflection
 ```
 
+The casting code and interpretation are separate. A record can be examined or shared without casting again, and the question itself is not sent to the randomness provider.
+
+For deeper details, see the [casting and technical reference](docs/casting-reference.md), [maintenance notes](MAINTENANCE.md), [interpretation research](docs/interpretation-reference.md) and [research discussions](https://github.com/cctsao1008/trng-iching/issues). The observation-based methods are research implementations; source-use conditions and limitations are documented in the technical reference.
+
+---
+
 <p align="center">
-  <img src="assets/architecture-legend.svg" alt="Blue: Randomness; Green: Science; Gray: Record; Gold: References; Purple: Reflection" width="540">
+  乾坤萬象化陰陽，<br>
+  五行取象演玄章。<br>
+  格物求真參易理，<br>
+  觀時察變悟行藏。
 </p>
-
-### Design Principles
-
-> Nature reveals patterns.  
-> Quantum randomness offers possibilities.  
-> Hexagrams express change.  
-> Classical wisdom invites reflection.  
-> Interpretation belongs to the reader.
-
-In Quantum, astronomical and calendrical context describes the moment without influencing the hexagram. Heaven and Earth uses physical and market observations plus quantum randomness to form lines; its reference context remains separate. The casting record provides structured JSON; Human View renders that record and optionally retrieves passages from the local Zhouyi corpus. The reader may manually share either representation with an external AI assistant. Additional scholarly references and the question inform interpretation outside the casting application. The architecture supports reflection without asserting a predictive mechanism.
-
-### Software Components
-
-| Module | Responsibility |
-| --- | --- |
-| `main.py` | CLI, method dispatch, validation, casting coordination and JSON output |
-| `transport.py` | Strict HTTP transport, QRNG/observation acquisition, provider endpoints and payload validation |
-| `observations/` | Native parsing, market adapter, natural-domain selection and shared evidence helpers |
-| `sources.py` | Heaven and Earth normalization, observation preflight and historical source API facade |
-| `method_profiles.py` | Method identities, line orders and frozen source profiles |
-| `iching.py` | Pure quantum/trend line conversion and common hexagram assembly |
-| `astronomy.py` | Pinned JPL session, Earth observation model and astronomical context |
-| `lunisolar.py` | Look up lunar dates and calculate the four pillars |
-| `records.py` | Saved-record integrity checks and historical compatibility |
-| `human_view.py` | Hexagram display and optional classical passages; delegates validation |
-| `data/` | Local ephemeris, lunar calendar and Zhouyi references |
-
-For internal names, serialized identifiers and schema relationships, see [Maintenance reference](MAINTENANCE.md). Historical identifiers remain unchanged.
-
-### 🧠 Asking through the hexagram (依卦問事)
-
-Cast once, then, where the applicable source-use terms permit sharing, provide the resulting JSON to an AI assistant such as ChatGPT and ask your question. The assistant can interpret the hexagram in the context of the question, the classical text and present circumstances. The optional human view provides the relevant classical passages for reference.
-
-Interpretation takes place outside the application. No AI connection, fixed mapping between hexagrams and modern events, or automatic judgment is built into the casting tool.
-
-For additional technical options, use `py .\main.py --help` or `py .\main.py cast --help`.
