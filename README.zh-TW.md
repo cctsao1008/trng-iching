@@ -130,24 +130,41 @@ Local Time   : not provided
 config:
   htmlLabels: false
   themeVariables:
-    fontSize: 16px
+    fontSize: "16px"
   flowchart:
     htmlLabels: false
-    rankSpacing: 28
+    nodeSpacing: 20
+    rankSpacing: 32
+    diagramPadding: 8
 ---
 flowchart TD
-    A["選擇一種起卦方法<br/>萬象卦 · 自然觀測<br/>量子卦 · 量子亂數<br/>天地卦 · 觀測與量子"] --> B["形成卦象"]
-    B --> C["起卦紀錄 · JSON<br/>時間與曆象 · JPL / HKO"]
-    C --> D["JSON 或 Human View<br/>Human View 可附周易經文"]
-    D -. "自行閱讀或手動分享" .-> I["人或外部 AI 解卦<br/>占問、經傳與研究資料"]
+    F["萬象卦<br/>六種自然物理量"] --> H["形成卦象"]
+    M["量子卦<br/>量子亂數"] --> H
+    E["天地卦<br/>五行觀測與量子亂數"] --> H
+    E ~~~ T["時間與曆象<br/>JPL / HKO"]
+
+    H --> R["起卦紀錄"]
+    T --> R
+
+    R --> J["JSON"]
+    R --> V["Human View<br/>可附周易經文"]
+    R ~~~ S["占問、經傳<br/>與研究資料"]
+
+    J -. "閱讀或分享" .-> I["人或外部 AI 解卦"]
+    V -. "閱讀或分享" .-> I
+    S --> I
     I --> O["反思與自主選擇"]
 
-    classDef input fill:#e5f3ed,stroke:#468e78,color:#194c3c
+    classDef randomness fill:#e8f1fa,stroke:#4786c6,color:#173b60
+    classDef science fill:#e5f3ed,stroke:#468e78,color:#194c3c
     classDef record fill:#f0f0f0,stroke:#888,color:#333
+    classDef references fill:#faf1df,stroke:#b58b4b,color:#604414
     classDef reflection fill:#f0eaf8,stroke:#8c72b5,color:#49336e
 
-    class A input
-    class B,C,D record
+    class M randomness
+    class F,E,T science
+    class H,R,J,V record
+    class S references
     class I,O reflection
 ```
 
