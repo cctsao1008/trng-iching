@@ -56,38 +56,51 @@ py .\main.py cast --method heaven-earth --view human --text  # 天地卦
 
 ### 起卦結果是什麼樣子？
 
-以下是固定的參考範例，只用來展示輸出，不會取得即時資料：
+每次起卦的結果都不同。以下是 2026-11-30 一次實際萬象卦起卦的輸出：
 
 ```powershell
-py .\main.py cast --hex 0126df --view human
+py .\main.py cast --method mph --view human --text
 ```
 
 ```text
-Hexagram Casting
-Source: user_provided_reference / 0126df
-Quantum line distribution: Yarrow-stalk probabilities (24-bit)
-Mode: manual_reference_cast | Status: cast_only
+Myriad Phenomena Hexagram / 萬象卦
+Source: Six natural physical domains (experimental)
+Mode: live_myriad_phenomena_cast | Status: complete
 
-Primary  57: 巽為風
-Relating 11: 地天泰
+Primary  02: 坤為地
+Relating 23: 山地剝
 
-   PRIMARY            RELATING
-6  ---------  *       ---- ----
-5  ---------  *       ---- ----
-4  ---- ----          ---- ----
-3  ---------          ---------
-2  ---------          ---------
-1  ---- ----  *       ---------
+   PRIMARY            RELATING     DOMAIN
+6  ---- ----  *       ---------    Solar-wind magnetic field (太陽風磁場)
+5  ---- ----          ---- ----    Solar-wind thermal pressure (太陽風熱壓力)
+4  ---- ----          ---- ----    Cosmic rays (宇宙射線)
+3  ---- ----          ---- ----    Geomagnetic field (地磁)
+2  ---- ----          ---- ----    Tidal gravity (日月差分引力)
+1  ---- ----          ---- ----    Ocean water level (海洋水位)
 
-* Line 1: Old Yin -> Yang
-* Line 5: Old Yang -> Yin
-* Line 6: Old Yang -> Yin
+* Line 6: Old Yin -> Yang
 
-UTC Time     : not provided
-Local Time   : not provided
+Observation labels (UTC): 2026-11-29T14:30:00.000000Z to 2026-11-29T16:00:00.000000Z
+Reference time: Myriad Phenomena request anchor; experimental label-mean trends
+Gregorian    : 2026-11-30 (Monday)
+Lunar        : 丙午年十月廿二
+UTC Time     : 2026-11-29 16:44:13 (UTC+00:00)
+Local Time   : 2026-11-30 00:44:13 (UTC+08:00)
+Solar term   : 小雪
+Four pillars : 丙午 己亥 戊申 壬子
+
+Classical Text / 周易
+本卦 02 坤：元亨。利牝馬之貞。
+君子有攸往，先迷後得主。
+利西南得朋，東北喪朋。安貞，吉。
+上六：龍戰于野，其血玄黃。
+之卦 23 剝：不利有攸往。
+Source: Chinese Wikisource / 周易
+  坤: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%9D%A4&oldid=2404999
+  剝: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%89%9D&oldid=10645800
 ```
 
-六爻由下往上讀。本卦是原有的卦象，標記的動爻改變後形成之卦。沒有動爻時，只會顯示本卦。
+六爻由下往上讀。本卦是原有的卦象，標記的動爻改變後形成之卦。沒有動爻時，只會顯示本卦。萬象卦與天地卦會多一欄 DOMAIN，標示每一爻來自哪一種觀測；量子卦則在開頭顯示亂數來源。
 
 實際起卦時，可以依需要選擇輸出方式：
 
