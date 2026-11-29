@@ -2,7 +2,7 @@
   "source": "Chinese Wikisource received text",
   "license": "CC BY-SA 4.0 for applicable editorial contributions",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "normalization": "HTML entity decoding; trim outer whitespace; newline between nested entries; preserve source characters; 2026-11-25: remove exact repeated Wikisource variant CSS from ordinary line statements; separate explicit 一作「…」 notes from line text, preserving the CSS-free annotated string in text_with_variants; 2026-11-29: remove five stray ASCII spaces that followed full-width punctuation inside four passages (13 judgment, 25 tuan, 38 line 6, 47 tuan); no other character normalization or independent edition collation",
+  "normalization": "HTML entity decoding; trim outer whitespace; newline between nested entries; preserve source characters; 2026-11-25: remove exact repeated Wikisource variant CSS from ordinary line statements; separate explicit 一作「…」 notes from line text, preserving the CSS-free annotated string in text_with_variants; 2026-11-29: remove five stray ASCII spaces that followed full-width punctuation inside four passages (13 judgment, 25 tuan, 38 line 6, 47 tuan); 2026-11-30: editorial punctuation correction in 23 judgment, 「不利。有攸往。」 → 「不利有攸往。」, consistent with the same page's Tuan 「不利有攸往，小人長也」 (one character removed; no other change); no other character normalization or independent edition collation",
   "pages": [
     {
       "number": 1,
