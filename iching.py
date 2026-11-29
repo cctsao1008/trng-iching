@@ -116,7 +116,7 @@ def _nibbles(bits: str) -> list[str]:
     return [bits[i:i + 4] for i in range(0, 24, 4)]
 
 
-def lines_from_hex(raw_hex: str, *, method: str = YARROW_METHOD) -> list[int]:
+def lines_from_hex(raw_hex: str, *, method: str) -> list[int]:
     """Decode one three-byte sample bottom-to-top; legacy method is explicit."""
     bits = _coin_bits(raw_hex)
     if method == YARROW_METHOD:
@@ -126,7 +126,7 @@ def lines_from_hex(raw_hex: str, *, method: str = YARROW_METHOD) -> list[int]:
     raise ValueError("Unknown Quantum line method")
 
 
-def top_line_entropy(raw_hex: str, *, method: str = YARROW_TOP_METHOD) -> dict:
+def top_line_entropy(raw_hex: str, *, method: str) -> dict:
     """Use all 24 bits for the one quantum line; preserve old record replay."""
     bits = _coin_bits(raw_hex)
     if method == LEGACY_TOP_METHOD:
@@ -191,7 +191,7 @@ def cast_from_lines(lines: list[int] | tuple[int, ...], *, audit: bool = False) 
 
 
 def cast_from_hex(raw_hex: str, *, audit: bool = False,
-                  method: str = YARROW_METHOD) -> dict:
+                  method: str) -> dict:
     """Assemble a Quantum cast with an explicit, replayable line method."""
     bits = _coin_bits(raw_hex)
     lines = lines_from_hex(raw_hex, method=method)
