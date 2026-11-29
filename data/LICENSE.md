@@ -17,6 +17,7 @@ Source policy: https://zh.wikisource.org/wiki/Wikisource:版權信息
 
 Corpus acquisition and captured-source projection audit: 64/64, 966 text units.
 2026-11-25 extraction cleanup: removed a repeated Wikisource variant-tooltip CSS block from 32 ordinary line statements. Explicit inline variant annotations in ordinary lines are separated from the base reading; `text_with_variants` preserves the CSS-free annotated source string. Source revision IDs and captured HTML hashes remain unchanged. This is a lossless textual cleanup relative to the captured transcription (excluding CSS), not a fresh retrieval or edition collation.
+2026-11-29 whitespace cleanup: removed five stray ASCII spaces that followed full-width punctuation in four passages (13 同人 judgment, 25 無妄 Tuan, 38 睽 上九, 47 困 Tuan). No characters or punctuation changed. Variant-reading annotations (`text_with_variants`, 44 line statements) are unchanged; Human View now displays them beneath the base reading, e.g. 34 大壯 九四 base 「壯于大轝之腹」 with notes 一作「輿」, 一作「輹」.
 
 Independent cross-edition collation was not performed. The historical
 acquisition and audit tools remain available in Git history at

@@ -121,6 +121,8 @@ The six observed lines of Myriad Phenomena and the five observed lines of Heaven
 
 This distribution differs from the quantum yarrow-probability mapping by design; observed trends are not tuned to reproduce casting frequencies. The theoretical distribution below assumes independent, identically distributed (IID) continuous observations with no ties, so that all six orderings of *a*, *b*, *c* are equally likely. A peak or a trough each covers two of the six orderings; a continued rise or fall covers one.
 
+The quantum column uses the line probabilities conventionally derived from the 大衍 yarrow-stalk procedure as reconstructed by Zhu Xi (《周易本義·筮儀》, 《易學啟蒙·明蓍策》). The 繫辭 passage on 大衍之數 does not specify every counting step; these rules are a Song-dynasty reconstruction, and the probabilities are a modern calculation from it. Other historical reconstructions are not assessed here. The 4-bit encoding reproduces these probabilities; it does not simulate stalk manipulation.
+
 | Line | R-Trend (IID) | Quantum (yarrow probabilities) |
 | --- | --- | --- |
 | 6 — old yin | 1/3 ≈ 33.3% | 1/16 = 6.25% |
@@ -187,7 +189,7 @@ The human-readable display presents the primary judgment, the moving-line statem
 
 These passages are references, not compulsory rules for reading a hexagram. Different interpretive traditions, personal reflection, and AI-assisted study remain open to the reader.
 
-The Chinese text comes from [Wikisource — Zhouyi](https://zh.wikisource.org/wiki/周易), with its source characters preserved. See [source revisions](data/sources.json) and [attribution and licensing](data/LICENSE.md). The transcription has been checked against captured source material. Known extraction CSS was removed from 32 ordinary lines; explicit inline variants are preserved separately from the base reading. Independent comparison of textual editions has not been performed.
+The Chinese text comes from [Wikisource — Zhouyi](https://zh.wikisource.org/wiki/周易), with its source characters preserved. See [source revisions](data/sources.json) and [attribution and licensing](data/LICENSE.md). The transcription has been checked against captured source material. Known extraction CSS was removed from 32 ordinary lines; explicit inline variants are preserved separately from the base reading. When a displayed line carries such a note, Human View shows it beneath the base reading (44 line statements carry notes; for example, 大壯 九四 reads 「壯于大轝之腹」 with the notes 一作「輿」 and 一作「輹」, matching the commonly received 「大輿之輹」). Five stray spaces after full-width punctuation were removed on 2026-11-29; no characters were changed. Independent comparison of textual editions has not been performed.
 
 ## <img src="assets/cash-coin.svg" width="24" height="24" align="absmiddle" alt="Ancient Chinese cash coin"> Casting a Hexagram
 

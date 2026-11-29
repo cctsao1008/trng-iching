@@ -27,6 +27,16 @@ DATA = Path(__file__).resolve().parent / "data"
 # Local classical text and calendar presentation
 # ---------------------------------------------------------------------------
 
+def _variant_rows(entry):
+    """Show the source page's variant-reading annotation without altering the base text."""
+    annotated = entry.get("text_with_variants")
+    if annotated is None or annotated == entry.get("text"):
+        return []
+    if not isinstance(annotated, str):
+        raise ValueError("Invalid classical variant annotation")
+    return [f"  Variants / 異文: {annotated}"]
+
+
 def _classical_rows(h):
     corpus = json.loads((DATA / "zhouyi.json").read_text(encoding="utf-8"))
     sources = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
@@ -51,9 +61,11 @@ def _classical_rows(h):
         if line["position"] != position:
             raise ValueError("Classical line position mismatch")
         rows.append(f"{line['label']}：{line['text']}")
+        rows.extend(_variant_rows(line))
     if len(h["moving_lines"]) == 6 and primary["special_line"] is not None:
         special = primary["special_line"]
         rows.append(f"{special['label']}：{special['text']}")
+        rows.extend(_variant_rows(special))
     if relating["number"] != primary["number"]:
         rows.append(f"之卦 {relating['number']:02d} {relating['name']}：{relating['judgment']}")
     rows.append("Source: Chinese Wikisource / 周易")
