@@ -4,7 +4,7 @@
 
 [解卦應用指引](interpretation-guide.zh-TW.md)
 
-**版本：** v0.2.3 · **修訂討論：** [#11](https://github.com/cctsao1008/trng-iching/issues/11) · **原始方法：** v0.2（2026-11-29）
+**版本：** v0.2.4 · **修訂討論：** [#11](https://github.com/cctsao1008/trng-iching/issues/11) · **原始方法：** v0.2（2026-11-29）
 
 **來源：** [CR-33 完整研究紀錄](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971)。依[正式文件獨立審查](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739)及[v0.2.2 審查](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268572726)持續精進原有架構；決策及版本歷程見 #11。[原始 v0.2](https://github.com/cctsao1008/trng-iching/blob/715d62180af5283d9f4af23301ff572a3d9675f4/docs/interpretation.zh-TW.md)仍可查閱；這不是新的起卦演算法或程式版本。
 
@@ -222,7 +222,7 @@ CR-31 的理想模型下，朱熹取之卦不動爻（K=4 或 5）的機率分�
 
 ## 11. 如何實際應用
 
-[解卦應用指引](interpretation-guide.zh-TW.md)整理共同的操作流程、必要資訊、例外、輸出方式及選用 AI 提示詞。[研究索引](interpretation-reference.md)供兩份文件查閱相關資料。應用指引將方法論落實於解卦，不另訂一套原則。人與 AI 不必得出完全相同的解讀。
+[解卦應用指引](interpretation-guide.zh-TW.md)整理共同的操作流程、必要資訊、例外、輸出方式及選用 AI 提示詞。[研究索引](interpretation-reference.md)供兩份文件查閱相關資料。應用指引將方法論落實為獨立、通用的解卦文件，不依賴本 Repository、特定起卦工具或其他專案文件。其研究依據與歷程由方法論及研究索引保留；指引本身不要求回查兩者。實際解讀仍須使用可確定的卦象及必要的可信經文。人與 AI 不必得出完全相同的解讀。
 
 ## 12. 方法論如何持續演進
 
@@ -235,3 +235,5 @@ CR-31 的理想模型下，朱熹取之卦不動爻（K=4 或 5）的機率分�
 [v0.2.2 文件審查](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268572726)補正古典爻位關係、明確乾坤皆變的特殊占辭、區分本專案五行設計與納甲，並由應用指引集中維護操作內容。詳見[修訂方案](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268657173)；[v0.2.1 文件](https://github.com/cctsao1008/trng-iching/tree/9da9ad323df14cbfc3eae98313489c3cdce0bcf7/docs)仍可比較查閱。
 
 [v0.2.3 修訂方向](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269269495)承認多種日常解卦途徑，支援先提供資料再自然問事，並區分解卦活動與時間儀式、日常反思與前瞻研究。參見[審查意見](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268992461)及[v0.2.2 文件](https://github.com/cctsao1008/trng-iching/tree/4afe3704e8d0e51d90d4db74f17cfc8f608eec28/docs)。
+
+[v0.2.4 修訂方向](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269472370)將應用指引汎化為獨立於 Repository、起卦實作及 AI 平台的文件。必要的操作說明直接納入指引，研究歷程與文獻依據仍由方法論及研究索引保存。既有情境式取辭、三種日常解卦途徑及多輪對話方式不變。參見[v0.2.3 文件](https://github.com/cctsao1008/trng-iching/tree/7df4cc7aee08b1997ce2e364653261fbca27c1eb/docs)。

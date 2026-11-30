@@ -1,6 +1,6 @@
 # Interpretation Research Reference / 解卦研究知識庫索引
 
-**Methodology:** v0.2.3 · [Revision discussion / 修訂討論](https://github.com/cctsao1008/trng-iching/issues/11)
+**Methodology:** v0.2.4 · [Revision discussion / 修訂討論](https://github.com/cctsao1008/trng-iching/issues/11)
 
 [English methodology](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.md) · [繁體中文方法論](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.zh-TW.md)
 
@@ -52,6 +52,7 @@ For a new reading, retrieve the current main-branch corpus and record its versio
 | [CR-33 v0.2](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971) | 完整方法論 / canonical research synthesis |
 | [Claude review, 2026-11-30](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258900587) | 早期多動爻規則建議 / historical proposal |
 | [Published-document review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) | 正式文件獨立審查 / comprehensive review |
+| [v0.2.4 direction](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269472370) | 通用獨立指引、解除專案依賴 / standalone and general-purpose guide |
 | [v0.2.3 usage plan](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268878691) | 無須額外提示詞與多輪對話 / zero-prompt and multi-turn use |
 | [v0.2.3 review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268992461) | 對話流程審查 / conversation review |
 | [v0.2.3 direction](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269269495) | 尊古而不泥古、三種解卦途徑 / owner-approved direction |
@@ -103,7 +104,7 @@ The actual PDFs must be supplied or made accessible to the reader; the index nei
 
 | Reading need | Start with |
 |---|---|
-| Any cast / 一般卦例 | Guide + actual cast; question or reflective purpose when supplied; methodology, Zhouyi corpus and other references as needed / 指引與卦象，按需查閱經文及方法論 |
+| Any cast / 一般卦例 | Standalone Guide + sufficient hexagram information; question or reflective purpose when supplied; reliable classical texts as needed. Project research is optional / 獨立指引與足夠卦象資料，按需查閱可信經文，專案研究非必要依賴 |
 | Multiple moving lines / 多動爻 | CR-29C-2 and CR-29E |
 | Textual disagreement / 經傳差異 | CR-29D |
 | Contextual meaning / 情境象義 | CR-30 and relevant thesis passages |
@@ -114,8 +115,8 @@ The actual PDFs must be supplied or made accessible to the reader; the index nei
 
 ```mermaid
 flowchart TD
-    A["Actual cast + question or reflection"] --> M["Guide · methodology as needed"]
-    M --> R["Select relevant reference"]
+    A["Hexagram + question or reflection"] --> M["Standalone Guide"]
+    M --> R["Select relevant reference as needed"]
     R --> T["Classical text / historical sources"]
     R --> N["Astronomy / calendar / domain evidence"]
     R --> C["Prior interpretations and research"]

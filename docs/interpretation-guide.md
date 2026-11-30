@@ -1,10 +1,18 @@
 # Hexagram Interpretation Guide
 
-[繁體中文](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-guide.zh-TW.md) · [Methodology](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.md) · [Research reference](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-reference.md) · [Zhouyi corpus](https://github.com/cctsao1008/trng-iching/blob/main/data/zhouyi.json)
+**Version:** v0.2.4
 
-**Methodology version:** v0.2.3 · [Revision discussion](https://github.com/cctsao1008/trng-iching/issues/11)
+This guide helps people and AI interpret hexagrams through their structure, classical texts, symbolic meaning and actual circumstances, leading to understanding, judgment and reflection.
 
-This guide helps human and AI readers apply the shared methodology to an existing cast. It is not an independent interpretation system. The methodology explains the reasoning, historical traditions and limits behind these practices.
+It does not prescribe a casting method, the order of asking and casting, or a specific question as a prerequisite for reflection.
+
+> 以經為據，以象為引，以事為境，以思為本。
+>
+> 尊古而不泥古，求新而不妄新。
+>
+> 有法而不拘法，觀變而不失其本。
+
+Ground the reading in the classical text, draw insight from the images, relate it to the situation, and reflect independently. Respect tradition without being bound by it; seek new understanding without inventing it. Use a method without being confined by it; observe change without losing its foundations. These are modern guiding principles, not quotations from the Zhouyi.
 
 ## Using this guide in conversation
 
@@ -25,16 +33,18 @@ A question may be formed before or after casting. General reflection (觀象而�
 
 Example, using the illustrative figure in §8: after an upload without a question, a suitable response is "Received the guide and figure: 泰 → 需, one moving line (六五). What would you like to explore?" Do not add a forecast or assume why the user cast.
 
-The guide is the normal entry point. The linked methodology, reference and corpus are supporting sources to consult where relevant and accessible; a URL is not its content. Disclose missing access rather than imply the source was read.
+This guide contains the essential reading principles. Consult reliable editions of the Zhouyi, relevant classical commentaries and other evidence where useful and accessible. No other guide, specific website or software is required. If necessary source material is unavailable, explain that limitation; do not invent quotations or imply that an unavailable source was consulted.
 
 ## 1. Understand the question or purpose and the actual record
 
 | Input | How to use it |
 | --- | --- |
 | Question or reflective purpose | Preserve supplied wording, purpose, context and relevant horizon if applicable; a specific question is optional for general reflection |
-| Casting JSON or Human View | Identify the recorded method, line values, primary figure, moving positions and relating figure |
-| Classical sources | Retrieve the current corpus for new readings; preserve original edition for historical reproduction |
+| Hexagram information | Identify the primary figure, moving positions and relating figure, where provided; retain the casting method, line values and other recorded details when available |
+| Classical sources | Use a reliable text of the Zhouyi; identify material variants and attributed interpretations when relevant; preserve the documented edition when reproducing a historical reading |
 | Context | Use relevant actual facts, time, astronomy, natural observations and experience; do not force unused metadata |
+
+Hexagrams may be supplied as six line values or a diagram, as named figures and moving positions, or as a record from coins, yarrow stalks, digital casting, natural observations or historical sources. Use only the information actually established. A known primary figure is enough for a general reading of that figure; an interpretation involving change requires enough information to establish the moving positions and relating figure.
 
 Distinguish staged inputs from a request for general meaning as described above. If the record is incomplete, say what is missing. Respect 無卦 or unresolved formation; do not invent values. 蒙's warning about repeated consultation may invite reflection on seeking a preferred answer, but is not a refusal rule. Use an existing figure for further exploration when the user intends it; a new cast may be chosen but is not required.
 
@@ -50,7 +60,7 @@ Separate mixed purposes. Do not replace the actual question with generic advice.
 
 ## 3. Observe the structure
 
-Read positions bottom to top. Verify the original decoder/profile; do not apply the latest encoding to an old record. With primary polarity P and moving mask M, the relating polarity is R = P XOR M. Check the recorded figures and changed positions against this identity when line values are available. If no lines move, do not invent a relating figure. A stable polarity does not imply identical meaning; full change is polarity complement, not total change of reality.
+Read the six positions from bottom to top. Each moving line changes from yin to yang or yang to yin; stable lines retain their polarity. Compare the primary and relating figures with the indicated moving positions. If both figures are unambiguously known and a line-change relationship is intended, their differing positions identify the changes. When line values or an unfamiliar notation are supplied, use their documented meanings rather than assume a particular encoding. Unknown moving status is not evidence of zero moving lines. With no confirmed changes, distinguish a confirmed static figure from a figure whose changes are unknown. Do not invent a relating figure. A stable polarity does not imply identical meaning; all six lines changing reverses their polarity, not necessarily the entire real-world situation.
 
 ## 4. Read the texts before weighing them
 
@@ -64,7 +74,7 @@ Choose and name the textual convention. Under the recommended contextual convent
 | 6, primary 乾 or 坤 | 用九 or 用六 respectively as the main passage; consider all ordinary moving statements and whole figures as context |
 | 6, other primary figures | All six primary moving statements and whole-figure context; justify emphasis later |
 
-An explicitly chosen alternative tradition has its own selection and priority, not a hidden substitute. Compare a materially different convention when relevant, especially Zhu Xi for K≥3. The methodology contains the complete seven-case 考變占 table, the unresolved original diagram-order limitation and Ji Ben's attributed three-change explanation. For K=6 with primary 乾/坤, the special passage is primary under our contextual convention as well as Zhu Xi's. For other all-change figures, compare Zhu Xi's relating judgment where materially relevant. The methodology explains the classical basis and historical disagreement. Do not mix conventions without explanation. The contextual default does not assign equal importance to all moving lines or require a long quotation dump in the final answer.
+An explicitly chosen alternative tradition has its own text selection and priority. Compare it when materially relevant. For example, Zhu Xi's 考變占 uses the upper moving line as primary when two lines change; both judgments when three change (with priority depending on the diagram order); the two stable lines in the relating figure when four change (the lower primary); and the sole stable line in the relating figure when five change. For all-change 乾/坤, both this guide's contextual convention and Zhu Xi's convention prioritize 用九/用六; for other all-change figures, Zhu Xi selects the relating judgment. Verify the precise rule and any diagram-dependent priority against an accessible classical source; if not established, disclose the uncertainty rather than invent it. These conventions have historical differences and neither is a demonstrated universal rule. Do not silently mix them. Under the contextual convention, consider all moving texts before weighing their relevance; equal weighting and lengthy quotation are not required.
 
 ```mermaid
 flowchart TD
@@ -90,7 +100,7 @@ Understand individual passages before synthesizing. Explain complementary or con
 
 ## 6. Use nature and real-world information thoughtfully
 
-DOMAIN labels identify formation inputs; Heaven and Earth's phase labels also reflect its symbolic design, not traditional 納甲 assignments. If using 納甲/六親, name it as a separate tradition and distinguish its assignments from the project labels; do not silently combine them. Explore relevant associations with reasons, distinguishing measured/modelled facts, classical interpretations and hypotheses. Neither automatically assigns an omen to a line. Use time and nature only where materially relevant; cite traditions for Five Phases, stems/branches or similar readings. Do not count formation inputs again as independent confirmation. Ideal moving-line probabilities are not live frequencies or evidence of efficacy.
+Casting records may include time, calendar information, astronomical phenomena, measured or modelled natural quantities, or other formation inputs. Retain their documented meaning. If a casting system assigns symbolic labels or Five Phase associations to its inputs or lines, do not treat these as traditional 納甲 assignments unless that is actually the documented method. If using 納甲 or 六親, name the tradition and distinguish its assignments from other symbolic designs. Explore meaningful associations and explain their basis, distinguishing measured or modelled facts, attributed classical interpretations and hypotheses. Formation inputs do not automatically assign auspicious or adverse meanings to a line. Use time, astronomy and other contextual data where relevant, not merely because they are present; attribute Five Phase, stems-and-branches and related interpretive systems. Do not count a formation input again as independent confirmation. Theoretical probabilities do not establish observed frequencies or predictive efficacy.
 
 ## 7. Answer in four parts
 
@@ -103,11 +113,11 @@ DOMAIN labels identify formation inputs; Heaven and Earth's phase labels also re
 
 For a detailed question, expand into 問、觀、讀、解、思、行. A brief header may show question type, P→R, moving positions, convention and main text. No compulsory checklist display, numeric score or predetermined conclusion. Give a substantive answer suited to the original purpose: for 求真, distinguish plausible possibilities or state why the facts remain unresolved; for 求勢, state a favorable, unfavorable, conditional or unclear direction with reasons; for 求策, identify a preferred approach or explain why alternatives remain open. Clarity does not require certainty, and not every question calls for a 吉/凶 verdict. Distinguish fact, forecast and guidance. Do not use symbolism alone to identify a culprit, diagnose illness or issue a trading instruction.
 
-If later outcomes naturally become known, compare them with the original statement: consistent, inconsistent, partially consistent, ambiguous or unknown. Do not rewrite the reading, treat correlated features as independent successes or infer predictive efficacy from selected matches. No scheduled testing is required.
+If later outcomes naturally become known, compare them with the original statement: consistent, inconsistent, partially consistent, ambiguous or unknown. Do not rewrite the reading, treat correlated features as independent successes or infer predictive efficacy from selected matches.
 
 ## 8. A complete illustrative reading
 
-This example uses the README's 泰六五→需 figure, with a hypothetical generic question rather than a recorded cast or forecast. No time, domain observations or personal circumstances are assumed.
+The following illustrative reading uses 泰六五→需 and a hypothetical question. It is not a recorded consultation or forecast. No time, natural observations or personal circumstances are assumed.
 
 **Question:** How should I proceed with something I am currently working on?
 
@@ -137,8 +147,8 @@ Continue preparation and communication; advance when commitments and required co
 
 ## 9. Using the guide with AI
 
-For ordinary consultation, provide this guide and the actual casting record, with a question now or in a later turn. For general reflection, a specific question is optional. Consult methodology, reference and classical sources as needed; no compulsory additional upload or activation prompt. If prior material is unavailable, ask only for the missing information. Preserve the user's language and autonomy.
+For ordinary consultation, supply this guide and the available hexagram information, with a question now or in a later turn. General reflection needs no specific question. Consult reliable classical texts and relevant evidence as needed. No additional guide, platform-specific setup or activation prompt is required. If earlier material becomes unavailable, ask only for what is missing. Respect the reader's language and autonomy.
 
-> Apply the trng-iching guide to the actual cast and the question or reflective purpose I provide, in any order. If I have only supplied the inputs, acknowledge the structure and await my question or request for general meaning. Consult relevant classical texts and accessible research; use time and natural context only where materially relevant. Verify the structure, name the convention, consider all moving texts under the contextual default and prioritize 用九/用六 for all-change 乾/坤, explain the relating figure's role and any weighting with reasons, and distinguish source text from interpretation and real-world inference. Answer in the four-part format, preserve uncertainty and do not invent missing facts or a question; continue the intended cast unless the user chooses another.
+> Apply this guide to the hexagram information and question or reflective purpose I provide, in any order. If I have only supplied the inputs, acknowledge the structure and await my question or request for general meaning. Consult relevant classical texts and accessible research; use time and natural context only where materially relevant. Verify the structure, name the convention, consider all moving texts under the contextual default and prioritize 用九/用六 for all-change 乾/坤, explain the relating figure's role and any weighting with reasons, and distinguish source text from interpretation and real-world inference. Answer in the four-part format, preserve uncertainty and do not invent missing facts or a question; continue the intended cast unless the user chooses another.
 
-This is an optional prompt for human or AI use, not an automatic integration. See the methodology for the research basis and worked examples.
+This prompt is optional; supplying the guide itself is sufficient to express the intended reading approach when consultation is the user's intent.
