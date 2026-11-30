@@ -161,7 +161,7 @@
      ]
     }
    },
-   "normalization": "Quotations are copied from the simplified-character witness as transcribed (no conversion to traditional forms); OCR errors are recorded in notes, not silently corrected.",
+   "normalization": "Witness text is Simplified Chinese. Quotations in najia.json are normalized transcriptions: OpenCC s2tw (Simplified to Traditional), then context fixes (醜→丑 for the earthly branch, 捲→卷, 佔→占, 衝→沖, 剋→克 to match the Wikisource channel, 幹→乾 in trigram context). Each converted 增刪卜易 quotation was checked against the Wikisource transcription. Not a diplomatic transcription; OCR errors are recorded in notes, not silently corrected.",
    "artifacts": [
     {
      "url": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/增删卜易.txt",
@@ -190,12 +190,40 @@
      ]
     }
    },
-   "normalization": "Quotations are copied from the simplified-character witness as transcribed (no conversion to traditional forms); OCR errors are recorded in notes, not silently corrected.",
+   "normalization": "Witness text is Simplified Chinese. Quotations in najia.json are normalized transcriptions: OpenCC s2tw (Simplified to Traditional), then context fixes (醜→丑 for the earthly branch, 捲→卷, 佔→占, 衝→沖, 剋→克 to match the Wikisource channel, 幹→乾 in trigram context). Each converted 增刪卜易 quotation was checked against the Wikisource transcription. Not a diplomatic transcription; OCR errors are recorded in notes, not silently corrected.",
    "artifacts": [
     {
      "url": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/卜筮正宗.txt",
      "sha256": "853fd81875ac01e472e2817b65420aa1d11093380ffe3883e4d6d1041ede0374",
      "locator": "易藏/术数/卜筮正宗.txt"
+    }
+   ]
+  },
+  "ctext-buzhi-zhengzong": {
+   "record_format": "edition-v1",
+   "title": "卜筮正宗",
+   "edition": "Chinese Text Project wiki transcription (URN ctp:ws889452); underlying print unidentified; partial (ends in 〈原忌仇神論第四〉, §958)",
+   "url": "https://ctext.org/wiki.pl?if=gb&chapter=889452",
+   "revision": "not captured",
+   "acquired_at": "2026-12-01",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work; authors died before 1800."
+    },
+    "editorial_layer": {
+     "status": "unknown",
+     "notes": [
+      "CText requests a link attribution and prohibits bulk automated download; transcription license not established."
+     ]
+    }
+   },
+   "normalization": "Owner browser print reviewed in #14. Shares distinctive errors with the 殆知閣 file (需 header 孫、父; 歸妹 巳孫), so it is the same textual lineage, not an independent witness. Cited for locators only.",
+   "artifacts": [
+    {
+     "url": "https://github.com/cctsao1008/trng-iching/issues/14#issuecomment-7286363258",
+     "sha256": "6e7d3c1232fc0104607966760962aaf667e59c9a4f952de817a6e420ca724d4c",
+     "locator": "Owner browser print 「卜筮正宗 - 中國哲學書電子化計劃.pdf」, 34 pages, 2,108,094 bytes; hash computed in the owner/ChatGPT capture, PDF not accessible to Claude."
     }
    ]
   },
@@ -219,12 +247,32 @@
      "evidence_url": "https://zh.wikisource.org/wiki/Wikisource:版權信息"
     }
    },
-   "normalization": "Owner browser print of the pinned revision (145 pages). Not independent of the Wikisource revision itself. Locators are 1-based PDF pages.",
+   "normalization": "Two captures of the same Wikisource transcription: the owner browser print of the main page (145 pages; locators are 1-based PDF pages) and owner API fetches of subpages (wikitext; locators name the subpage). This transcription shares distinctive errors with the 殆知閣 file (「辰在內」, 困 「卯木」, 明夷 「五上」, 「來土」), so the two are one textual lineage, not independent witnesses.",
    "artifacts": [
     {
      "url": "https://github.com/cctsao1008/trng-iching/issues/14#issuecomment-7284146549",
      "sha256": "f353369943bfa5e237926e1ba063823ca3bc31b09a80dd915e15a4fe97aef52e",
      "locator": "Owner browser print 「增刪卜易 - 维基文库，自由的图书馆.pdf」 of oldid 2572918, 145 pages, 2,075,141 bytes. The SHA-256 is of the PDF bytes, computed in the owner/ChatGPT capture; the PDF was not accessible to Claude. The URL is the capture report (locator), not a download."
+    },
+    {
+     "url": "https://zh.wikisource.org/w/index.php?oldid=2100321",
+     "sha256": "0df8223b0c65616826c8caf86b592526b46b1dee51332e0c2707486f2d7ee4e5",
+     "locator": "增刪卜易/15 wikitext (〈動變生克沖合章第十五〉), owner API fetch 2026-12-01; hash of LF-normalized wikitext"
+    },
+    {
+     "url": "https://zh.wikisource.org/w/index.php?oldid=2100447",
+     "sha256": "087c35339f209c6d1359c01d8a918a535eb6151729973fc09ef960c1195f3fdf",
+     "locator": "增刪卜易/19 wikitext (〈六合章第十九〉)"
+    },
+    {
+     "url": "https://zh.wikisource.org/w/index.php?oldid=2100456",
+     "sha256": "ad746ef57988962474f4b58561fade3736772c67c6c6234be679f775ac7b380a",
+     "locator": "增刪卜易/24 wikitext (〈卦變生克墓絕章第二十四〉)"
+    },
+    {
+     "url": "https://zh.wikisource.org/w/index.php?oldid=2100290",
+     "sha256": "dd055b46d8752711e5e87d3dfd30dfafa11593172d5afb9796b780a0cba096bc",
+     "locator": "增刪卜易/7 wikitext (〈動變章第七〉)"
     }
    ]
   }
