@@ -5804,6 +5804,27 @@
        },
        "source_refs": [
         {
+         "source_id": "kr-KR3g0030-wyg",
+         "locator": "WYG 001-17b (陸績注 飛伏 note)",
+         "location": {
+          "page": "001-17b"
+         }
+        },
+        {
+         "source_id": "dzg-zengshan-buyi",
+         "locator": "〈八宮圖第三〉",
+         "location": {
+          "section": "八宮圖第三"
+         }
+        },
+        {
+         "source_id": "dzg-buzhi-zhengzong",
+         "locator": "〈卦爻呈象並飛伏神卦身定例〉",
+         "location": {
+          "section": "卦爻呈象並飛伏神卦身定例"
+         }
+        },
+        {
          "source_id": "nlc-zengshan-1925-wenming",
          "locator": "卷一 〈坎宮八卦全圖〉 printed p.8 / PDF p.28",
          "location": {
@@ -5843,6 +5864,27 @@
         "note": "1925 print (PDF p.28) reads 丑土 官鬼 for 明夷 lines 2 and 4; the 殆知閣 「五上」/「丑上」 is an e-text error. Stems derived; not printed in the chart."
        },
        "source_refs": [
+        {
+         "source_id": "kr-KR3g0030-wyg",
+         "locator": "WYG 001-17b (陸績注 飛伏 note)",
+         "location": {
+          "page": "001-17b"
+         }
+        },
+        {
+         "source_id": "dzg-zengshan-buyi",
+         "locator": "〈八宮圖第三〉",
+         "location": {
+          "section": "八宮圖第三"
+         }
+        },
+        {
+         "source_id": "dzg-buzhi-zhengzong",
+         "locator": "〈卦爻呈象並飛伏神卦身定例〉",
+         "location": {
+          "section": "卦爻呈象並飛伏神卦身定例"
+         }
+        },
         {
          "source_id": "nlc-zengshan-1925-wenming",
          "locator": "卷一 〈坎宮八卦全圖〉 printed p.8 / PDF p.28",
@@ -7528,6 +7570,27 @@
         "note": "1925 print (PDF p.34) reads 寅木 妻財 for 困 line 1; its 困→恒 example (PDF p.64) also shows 寅 財. 卯木 in the 殆知閣 file is an e-text error. Stem derived; not printed in the chart."
        },
        "source_refs": [
+        {
+         "source_id": "kr-KR3g0030-wyg",
+         "locator": "WYG 002-20b (陸績注 飛伏 note)",
+         "location": {
+          "page": "002-20b"
+         }
+        },
+        {
+         "source_id": "dzg-zengshan-buyi",
+         "locator": "〈八宮圖第三〉",
+         "location": {
+          "section": "八宮圖第三"
+         }
+        },
+        {
+         "source_id": "dzg-buzhi-zhengzong",
+         "locator": "〈卦爻呈象並飛伏神卦身定例〉",
+         "location": {
+          "section": "卦爻呈象並飛伏神卦身定例"
+         }
+        },
         {
          "source_id": "nlc-zengshan-1925-wenming",
          "locator": "卷一 〈兌宮八卦全圖〉 printed p.14 / PDF p.34",
