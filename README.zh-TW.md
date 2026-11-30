@@ -56,7 +56,7 @@ py .\main.py cast --method heaven-earth --view human --text  # 天地卦
 
 ### 起卦結果是什麼樣子？
 
-以下是起卦結果的樣子：
+下列指令使用即時觀測。其後為固定的升之泰排版示意，卦象及示例時間不代表實際觀測紀錄，也不代表執行指令必然得到此卦：
 
 ```powershell
 py .\main.py cast --method mph --view human --text
@@ -64,41 +64,46 @@ py .\main.py cast --method mph --view human --text
 
 ```text
 Myriad Phenomena Hexagram / 萬象卦
-Source: Six natural physical domains (experimental)
-Mode: live_myriad_phenomena_cast | Status: complete
 
-Primary  11: 地天泰
-Relating 05: 水天需
+Primary  46: 地風升
+Relating 11: 地天泰
 
    PRIMARY            RELATING     DOMAIN
 6  ---- ----          ---- ----    Solar-wind magnetic field (太陽風磁場)
-5  ---- ----  *       ---------    Solar-wind thermal pressure (太陽風熱壓力)
+5  ---- ----          ---- ----    Solar-wind thermal pressure (太陽風熱壓力)
 4  ---- ----          ---- ----    Cosmic rays (宇宙射線)
 3  ---------          ---------    Geomagnetic field (地磁)
 2  ---------          ---------    Tidal gravity (日月差分引力)
-1  ---------          ---------    Ocean water level (海洋水位)
+1  ---- ----  *       ---------    Ocean water level (海洋水位)
 
-* Line 5: Old Yin -> Yang
+* Line 1: Old Yin -> Yang
 
-Observation labels (UTC): 2026-11-29T14:30:00.000000Z to 2026-11-29T16:00:00.000000Z
-Reference time: Myriad Phenomena request anchor; experimental label-mean trends
+Calendar / 天地曆象
 Gregorian    : 2026-11-30 (Monday)
 Lunar        : 丙午年十月廿二
 UTC Time     : 2026-11-29 16:44:13 (UTC+00:00)
 Local Time   : 2026-11-30 00:44:13 (UTC+08:00)
 Solar term   : 小雪
 Four pillars : 丙午 己亥 戊申 壬子
+Observation  : 2026-11-29T14:30:00.000000Z to 2026-11-29T16:00:00.000000Z (UTC labels)
 
 Classical Text / 周易
-本卦 11 泰：小往大來，吉亨。
-六五：帝乙歸妹，以祉，元吉。
-之卦 05 需：有孚，光亨。貞吉，利涉大川。
+本卦 46 升：元亨，用見大人，勿恤，南征吉。
+初六：允升，大吉。
+之卦 11 泰：小往大來，吉亨。
 Source: Chinese Wikisource / 周易
+  升: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%8D%87&oldid=10646879
   泰: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E6%B3%B0&oldid=2106138
-  需: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E9%9C%80&oldid=10643261
+
+Casting Record / 起卦紀錄
+Source         : six natural physical domains
+Line formation : R-Trend (experimental)
+Mode           : live_myriad_phenomena_cast
+Status         : complete
+Reference time : UTC Time above = Myriad Phenomena request anchor
 ```
 
-六爻由下往上讀。本卦是原有的卦象，標記的動爻改變後形成之卦。沒有動爻時，只會顯示本卦。萬象卦與天地卦會多一欄 DOMAIN，標示每一爻來自哪一種觀測；量子卦則在開頭顯示亂數來源。
+六爻由下往上讀。本卦是原有的卦象，標記的動爻改變後形成之卦。沒有動爻時，只會顯示本卦。萬象卦與天地卦會多一欄 DOMAIN，標示每一爻來自哪一種觀測；量子卦則在起卦紀錄區塊顯示亂數來源。
 
 實際起卦時，可以依需要選擇輸出方式：
 
