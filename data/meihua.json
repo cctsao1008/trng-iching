@@ -1,0 +1,2715 @@
+{
+ "schema_version": "0.3.0",
+ "dataset": "meihua",
+ "trigrams": [
+  {
+   "id": "qian",
+   "name": "乾",
+   "lines_bottom_to_top": [
+    1,
+    1,
+    1
+   ],
+   "xiantian_number": 1,
+   "element": "metal",
+   "image_mnemonic": "乾三連",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈周易卦數〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八宮所屬五行〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦象例〉 printed p.2 / PDF p.14",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例",
+      "page": "14"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈八卦定陰陽次序〉 printed p.2 / PDF p.104",
+     "location": {
+      "juan": "卷三",
+      "section": "八卦定陰陽次序",
+      "page": "104"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈周易卦數〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八宮所屬五行〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦象例〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§2–18 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數・八宮所屬五行・八卦象例"
+     }
+    }
+   ],
+   "passage_ids": [
+    "mh-guashu",
+    "mh-bagong",
+    "mh-xiangli"
+   ]
+  },
+  {
+   "id": "dui",
+   "name": "兌",
+   "lines_bottom_to_top": [
+    1,
+    1,
+    0
+   ],
+   "xiantian_number": 2,
+   "element": "metal",
+   "image_mnemonic": "兌上缺",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈周易卦數〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八宮所屬五行〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦象例〉 printed p.2 / PDF p.14",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例",
+      "page": "14"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈八卦定陰陽次序〉 printed p.2 / PDF p.104",
+     "location": {
+      "juan": "卷三",
+      "section": "八卦定陰陽次序",
+      "page": "104"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈周易卦數〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八宮所屬五行〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦象例〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§2–18 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數・八宮所屬五行・八卦象例"
+     }
+    }
+   ],
+   "passage_ids": [
+    "mh-guashu",
+    "mh-bagong",
+    "mh-xiangli"
+   ]
+  },
+  {
+   "id": "li",
+   "name": "離",
+   "lines_bottom_to_top": [
+    1,
+    0,
+    1
+   ],
+   "xiantian_number": 3,
+   "element": "fire",
+   "image_mnemonic": "離中虛",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈周易卦數〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八宮所屬五行〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦象例〉 printed p.2 / PDF p.14",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例",
+      "page": "14"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈八卦定陰陽次序〉 printed p.2 / PDF p.104",
+     "location": {
+      "juan": "卷三",
+      "section": "八卦定陰陽次序",
+      "page": "104"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈周易卦數〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八宮所屬五行〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦象例〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§2–18 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數・八宮所屬五行・八卦象例"
+     }
+    }
+   ],
+   "passage_ids": [
+    "mh-guashu",
+    "mh-bagong",
+    "mh-xiangli"
+   ]
+  },
+  {
+   "id": "zhen",
+   "name": "震",
+   "lines_bottom_to_top": [
+    1,
+    0,
+    0
+   ],
+   "xiantian_number": 4,
+   "element": "wood",
+   "image_mnemonic": "震仰盂",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈周易卦數〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八宮所屬五行〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦象例〉 printed p.2 / PDF p.14",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例",
+      "page": "14"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈八卦定陰陽次序〉 printed p.2 / PDF p.104",
+     "location": {
+      "juan": "卷三",
+      "section": "八卦定陰陽次序",
+      "page": "104"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈周易卦數〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八宮所屬五行〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦象例〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§2–18 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數・八宮所屬五行・八卦象例"
+     }
+    }
+   ],
+   "passage_ids": [
+    "mh-guashu",
+    "mh-bagong",
+    "mh-xiangli"
+   ]
+  },
+  {
+   "id": "xun",
+   "name": "巽",
+   "lines_bottom_to_top": [
+    0,
+    1,
+    1
+   ],
+   "xiantian_number": 5,
+   "element": "wood",
+   "image_mnemonic": "巽下斷",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈周易卦數〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八宮所屬五行〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦象例〉 printed p.2 / PDF p.14",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例",
+      "page": "14"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈八卦定陰陽次序〉 printed p.2 / PDF p.104",
+     "location": {
+      "juan": "卷三",
+      "section": "八卦定陰陽次序",
+      "page": "104"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈周易卦數〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八宮所屬五行〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦象例〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§2–18 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數・八宮所屬五行・八卦象例"
+     }
+    }
+   ],
+   "passage_ids": [
+    "mh-guashu",
+    "mh-bagong",
+    "mh-xiangli"
+   ]
+  },
+  {
+   "id": "kan",
+   "name": "坎",
+   "lines_bottom_to_top": [
+    0,
+    1,
+    0
+   ],
+   "xiantian_number": 6,
+   "element": "water",
+   "image_mnemonic": "坎中滿",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈周易卦數〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八宮所屬五行〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦象例〉 printed p.2 / PDF p.14",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例",
+      "page": "14"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈八卦定陰陽次序〉 printed p.2 / PDF p.104",
+     "location": {
+      "juan": "卷三",
+      "section": "八卦定陰陽次序",
+      "page": "104"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈周易卦數〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八宮所屬五行〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦象例〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§2–18 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數・八宮所屬五行・八卦象例"
+     }
+    }
+   ],
+   "passage_ids": [
+    "mh-guashu",
+    "mh-bagong",
+    "mh-xiangli"
+   ]
+  },
+  {
+   "id": "gen",
+   "name": "艮",
+   "lines_bottom_to_top": [
+    0,
+    0,
+    1
+   ],
+   "xiantian_number": 7,
+   "element": "earth",
+   "image_mnemonic": "艮覆碗",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈周易卦數〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八宮所屬五行〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦象例〉 printed p.2 / PDF p.14",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例",
+      "page": "14"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈八卦定陰陽次序〉 printed p.2 / PDF p.104",
+     "location": {
+      "juan": "卷三",
+      "section": "八卦定陰陽次序",
+      "page": "104"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈周易卦數〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八宮所屬五行〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦象例〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§2–18 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數・八宮所屬五行・八卦象例"
+     }
+    }
+   ],
+   "passage_ids": [
+    "mh-guashu",
+    "mh-bagong",
+    "mh-xiangli"
+   ]
+  },
+  {
+   "id": "kun",
+   "name": "坤",
+   "lines_bottom_to_top": [
+    0,
+    0,
+    0
+   ],
+   "xiantian_number": 8,
+   "element": "earth",
+   "image_mnemonic": "坤六斷",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈周易卦數〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八宮所屬五行〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦象例〉 printed p.2 / PDF p.14",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例",
+      "page": "14"
+     }
+    },
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈八卦定陰陽次序〉 printed p.2 / PDF p.104",
+     "location": {
+      "juan": "卷三",
+      "section": "八卦定陰陽次序",
+      "page": "104"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈周易卦數〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八宮所屬五行〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦象例〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§2–18 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數・八宮所屬五行・八卦象例"
+     }
+    }
+   ],
+   "passage_ids": [
+    "mh-guashu",
+    "mh-bagong",
+    "mh-xiangli"
+   ]
+  }
+ ],
+ "element_relations": {
+  "status": "verified",
+  "source_refs": [
+   {
+    "source_id": "nlc-meihua-1925-wenming",
+    "locator": "卷一 〈五行生尅〉 printed p.1 / PDF p.13",
+    "location": {
+     "juan": "卷一",
+     "section": "五行生尅",
+     "page": "13"
+    }
+   },
+   {
+    "source_id": "ws-meihua",
+    "locator": "梅花易數/卷一 〈五行生克〉 (oldid 13881655)",
+    "location": {
+     "juan": "卷一",
+     "section": "五行生克"
+    }
+   },
+   {
+    "source_id": "ctext-meihua",
+    "locator": "卷一 §§2–18 (owner capture; shared lineage)",
+    "location": {
+     "juan": "卷一",
+     "section": "五行生克"
+    }
+   }
+  ],
+  "passage_ids": [
+   "mh-wuxing"
+  ],
+  "generates": [
+   {
+    "from": "metal",
+    "to": "water"
+   },
+   {
+    "from": "water",
+    "to": "wood"
+   },
+   {
+    "from": "wood",
+    "to": "fire"
+   },
+   {
+    "from": "fire",
+    "to": "earth"
+   },
+   {
+    "from": "earth",
+    "to": "metal"
+   }
+  ],
+  "overcomes": [
+   {
+    "from": "metal",
+    "to": "wood"
+   },
+   {
+    "from": "wood",
+    "to": "earth"
+   },
+   {
+    "from": "earth",
+    "to": "water"
+   },
+   {
+    "from": "water",
+    "to": "fire"
+   },
+   {
+    "from": "fire",
+    "to": "metal"
+   }
+  ]
+ },
+ "tables": {
+  "seasonal_state": {
+   "status": "verified",
+   "notes": [
+    "Only the 旺 and 衰 lists the source gives; no five-state (旺相休囚死) table is inferred."
+   ],
+   "rows": [
+    {
+     "state": "旺",
+     "season": "春",
+     "trigrams": [
+      "zhen",
+      "xun"
+     ],
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦氣旺〉 printed p.1 / PDF p.13",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣旺",
+        "page": "13"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦氣旺〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣旺"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-wang",
+      "mh-shengshuai-2"
+     ]
+    },
+    {
+     "state": "旺",
+     "season": "夏",
+     "trigrams": [
+      "li"
+     ],
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦氣旺〉 printed p.1 / PDF p.13",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣旺",
+        "page": "13"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦氣旺〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣旺"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-wang",
+      "mh-shengshuai-2"
+     ]
+    },
+    {
+     "state": "旺",
+     "season": "秋",
+     "trigrams": [
+      "qian",
+      "dui"
+     ],
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦氣旺〉 printed p.1 / PDF p.13",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣旺",
+        "page": "13"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦氣旺〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣旺"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-wang",
+      "mh-shengshuai-2"
+     ]
+    },
+    {
+     "state": "旺",
+     "season": "冬",
+     "trigrams": [
+      "kan"
+     ],
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦氣旺〉 printed p.1 / PDF p.13",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣旺",
+        "page": "13"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦氣旺〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣旺"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-wang",
+      "mh-shengshuai-2"
+     ]
+    },
+    {
+     "state": "旺",
+     "season": "辰戌丑未月",
+     "trigrams": [
+      "kun",
+      "gen"
+     ],
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦氣旺〉 printed p.1 / PDF p.13",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣旺",
+        "page": "13"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦氣旺〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣旺"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-wang",
+      "mh-shengshuai-2"
+     ]
+    },
+    {
+     "state": "衰",
+     "season": "春",
+     "trigrams": [
+      "kun",
+      "gen"
+     ],
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦氣衰〉 printed p.1 / PDF p.13",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣衰",
+        "page": "13"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦氣衰〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣衰"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-shuai",
+      "mh-shengshuai-2"
+     ]
+    },
+    {
+     "state": "衰",
+     "season": "夏",
+     "trigrams": [
+      "qian",
+      "dui"
+     ],
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦氣衰〉 printed p.1 / PDF p.13",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣衰",
+        "page": "13"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦氣衰〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣衰"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-shuai",
+      "mh-shengshuai-2"
+     ],
+     "notes": [
+      "Juan 2 of the print reads 夏艮兌 (PDF p.60); juan 1 print, Wikisource juan 1 and juan 2 read 夏乾兌. 乾兌 encoded; the juan 2 print reading is an intra-witness discrepancy."
+     ]
+    },
+    {
+     "state": "衰",
+     "season": "秋",
+     "trigrams": [
+      "zhen",
+      "xun"
+     ],
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦氣衰〉 printed p.1 / PDF p.13",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣衰",
+        "page": "13"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦氣衰〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣衰"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-shuai",
+      "mh-shengshuai-2"
+     ]
+    },
+    {
+     "state": "衰",
+     "season": "冬",
+     "trigrams": [
+      "li"
+     ],
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦氣衰〉 printed p.1 / PDF p.13",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣衰",
+        "page": "13"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦氣衰〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣衰"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-shuai",
+      "mh-shengshuai-2"
+     ]
+    },
+    {
+     "state": "衰",
+     "season": "辰戌丑未月",
+     "trigrams": [
+      "kan"
+     ],
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦氣衰〉 printed p.1 / PDF p.13",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣衰",
+        "page": "13"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦氣衰〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦氣衰"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-shuai",
+      "mh-shengshuai-2"
+     ]
+    }
+   ]
+  },
+  "later_heaven_directions": {
+   "status": "verified",
+   "notes": [
+    "Cardinals verified; diagonals single-witness (see rows)."
+   ],
+   "rows": [
+    {
+     "trigram": "li",
+     "direction": "南",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦方位圖〉 printed p.10–11 / PDF p.22–23",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖",
+        "page": "22–23"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈八卦方位圖〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-fangwei"
+     ]
+    },
+    {
+     "trigram": "kan",
+     "direction": "北",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦方位圖〉 printed p.10–11 / PDF p.22–23",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖",
+        "page": "22–23"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈八卦方位圖〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-fangwei"
+     ]
+    },
+    {
+     "trigram": "zhen",
+     "direction": "東",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦方位圖〉 printed p.10–11 / PDF p.22–23",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖",
+        "page": "22–23"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈八卦方位圖〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-fangwei"
+     ]
+    },
+    {
+     "trigram": "dui",
+     "direction": "西",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦方位圖〉 printed p.10–11 / PDF p.22–23",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖",
+        "page": "22–23"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈八卦方位圖〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-fangwei"
+     ]
+    },
+    {
+     "trigram": "xun",
+     "direction": "東南",
+     "status": "unverified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦方位圖〉 printed p.10–11 / PDF p.22–23",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖",
+        "page": "22–23"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-fangwei"
+     ],
+     "notes": [
+      "Read from the printed diagram only (one witness in this collation); the Wikisource text names the cardinals only."
+     ]
+    },
+    {
+     "trigram": "kun",
+     "direction": "西南",
+     "status": "unverified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦方位圖〉 printed p.10–11 / PDF p.22–23",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖",
+        "page": "22–23"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-fangwei"
+     ],
+     "notes": [
+      "Read from the printed diagram only (one witness in this collation); the Wikisource text names the cardinals only."
+     ]
+    },
+    {
+     "trigram": "gen",
+     "direction": "東北",
+     "status": "unverified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦方位圖〉 printed p.10–11 / PDF p.22–23",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖",
+        "page": "22–23"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-fangwei"
+     ],
+     "notes": [
+      "Read from the printed diagram only (one witness in this collation); the Wikisource text names the cardinals only."
+     ]
+    },
+    {
+     "trigram": "qian",
+     "direction": "西北",
+     "status": "unverified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦方位圖〉 printed p.10–11 / PDF p.22–23",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖",
+        "page": "22–23"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-fangwei"
+     ],
+     "notes": [
+      "Read from the printed diagram only (one witness in this collation); the Wikisource text names the cardinals only."
+     ]
+    }
+   ]
+  },
+  "body_use_relations": {
+   "status": "verified",
+   "rows": [
+    {
+     "id": "same",
+     "label": "體用比和",
+     "relation": "body and use same element",
+     "source_text": "體用比和則百事順遂",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-tiyong-guanxi"
+     ]
+    },
+    {
+     "id": "body_overcomes_use",
+     "label": "體尅用",
+     "relation": "body element overcomes use element",
+     "source_text": "體尅用諸事吉",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-tiyong-guanxi"
+     ]
+    },
+    {
+     "id": "use_overcomes_body",
+     "label": "用尅體",
+     "relation": "use element overcomes body element",
+     "source_text": "用尅體諸事凶",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-tiyong-guanxi"
+     ]
+    },
+    {
+     "id": "body_generates_use",
+     "label": "體生用",
+     "relation": "body element generates use element",
+     "source_text": "體生用有耗失之患",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-tiyong-guanxi"
+     ]
+    },
+    {
+     "id": "use_generates_body",
+     "label": "用生體",
+     "relation": "use element generates body element",
+     "source_text": "用生體有進益之喜",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "passage_ids": [
+      "mh-tiyong-guanxi"
+     ]
+    }
+   ]
+  }
+ },
+ "conventions": [
+  {
+   "id": "meihua-yishu",
+   "name": "《梅花易數》（題宋邵雍著）",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈卷首〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "卷首",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈周易卦數〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數"
+     }
+    }
+   ],
+   "rules": [
+    {
+     "id": "trigram_from_number",
+     "topic": "number_casting",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦數起例・卦以八除〉 printed p.2–3 / PDF p.14–15",
+       "location": {
+        "juan": "卷一",
+        "section": "卦數起例・卦以八除",
+        "page": "14–15"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦以八除〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦以八除"
+       }
+      },
+      {
+       "source_id": "ctext-meihua",
+       "locator": "卷一 §§27–30 (owner capture; shared lineage)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦以八除"
+       }
+      }
+     ],
+     "applicability": {
+      "status": "applicable",
+      "description": "Source-described number-to-trigram arithmetic. Reference only; the project's casting methods do not use it."
+     },
+     "statement": "以數起卦：數過八則以八遞除，以餘數（零數）依先天數定卦；整除八者為坤。",
+     "passage_ids": [
+      "mh-bachu",
+      "mh-guashu"
+     ],
+     "limitations": [
+      "The examples in 〈年月日時起例〉 and other casting procedures (time, sound, characters, objects) are not encoded."
+     ]
+    },
+    {
+     "id": "moving_line_from_number",
+     "topic": "number_casting",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦數起例・爻以六除〉 printed p.2–3 / PDF p.14–15",
+       "location": {
+        "juan": "卷一",
+        "section": "卦數起例・爻以六除",
+        "page": "14–15"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈爻以六除〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "爻以六除"
+       }
+      },
+      {
+       "source_id": "ctext-meihua",
+       "locator": "卷一 §§27–30 (owner capture; shared lineage)",
+       "location": {
+        "juan": "卷一",
+        "section": "爻以六除"
+       }
+      }
+     ],
+     "applicability": {
+      "status": "applicable",
+      "description": "Totals whose remainder by 6 is 1–5. Exactly one moving line results."
+     },
+     "statement": "以重卦總數除六，以餘數（零數）為動爻；不滿六則逕以此數為動爻。",
+     "passage_ids": [
+      "mh-liuchu"
+     ],
+     "limitations": [
+      "Exact multiples of 6 are unknown: the text says 「直除盡以零數作動爻」 without saying which line moves when nothing remains. Line 6, by analogy with 八數整卽坤, is not encoded.",
+      "None of the eleven juan 1 worked examples tests an exact multiple of 6."
+     ]
+    },
+    {
+     "id": "moving_line_flip",
+     "topic": "number_casting",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈卦數起例・爻以六除〉 printed p.3 / PDF p.15",
+       "location": {
+        "juan": "卷一",
+        "section": "卦數起例・爻以六除",
+        "page": "15"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈爻以六除〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "爻以六除"
+       }
+      }
+     ],
+     "applicability": {
+      "moving_count_in": [
+       1
+      ],
+      "outside_scope": "inapplicable"
+     },
+     "statement": "一爻動，陽爻變陰，陰爻變陽，得變卦。",
+     "passage_ids": [
+      "mh-liuchu"
+     ],
+     "limitations": []
+    },
+    {
+     "id": "mutual_trigrams",
+     "topic": "mutual_trigrams",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈互卦〉 printed p.3 / PDF p.15",
+       "location": {
+        "juan": "卷一",
+        "section": "互卦",
+        "page": "15"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈互卦起例〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "互卦起例"
+       }
+      },
+      {
+       "source_id": "ctext-meihua",
+       "locator": "卷一 §§31–33 (owner capture; shared lineage)",
+       "location": {
+        "juan": "卷一",
+        "section": "互卦起例"
+       }
+      }
+     ],
+     "applicability": {
+      "status": "applicable",
+      "description": "Any primary hexagram. For 乾 and 坤 this yields the primary trigrams again; see mutual_qian_kun_relating for the alternative the text records."
+     },
+     "statement": "互卦：去初爻與上爻，以中間四爻分作兩卦：二、三、四爻為下互，三、四、五爻為上互。",
+     "passage_ids": [
+      "mh-hugua",
+      "mh-guanmei"
+     ],
+     "limitations": [
+      "The text says only 「以中間四爻分作兩卦」; the 2–4 / 3–5 split is the traceable reading confirmed by the juan 1 worked examples (e.g. 觀梅 革: 互見乾巽).",
+      "The juan 3 觀梅恒卦 example is anomalous and is not used as evidence (see mh-huti-guanmei)."
+     ]
+    },
+    {
+     "id": "mutual_qian_kun_relating",
+     "topic": "mutual_trigrams",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈互卦〉 printed p.3 / PDF p.15",
+       "location": {
+        "juan": "卷一",
+        "section": "互卦",
+        "page": "15"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈互卦起例〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "互卦起例"
+       }
+      },
+      {
+       "source_id": "ctext-meihua",
+       "locator": "卷一 §§31–33 (owner capture; shared lineage)",
+       "location": {
+        "juan": "卷一",
+        "section": "互卦起例"
+       }
+      }
+     ],
+     "applicability": {
+      "status": "applicable",
+      "description": "Primary hexagram 乾 or 坤 with exactly one moving line. Recorded alternative (「又云」); the text does not say which convention prevails."
+     },
+     "statement": "又云：乾坤無互，互其變卦（以變卦之中間四爻取互）。",
+     "passage_ids": [
+      "mh-hugua-qiankun"
+     ],
+     "limitations": [
+      "No rule is encoded for 乾/坤 with no moving line, or for multiple moving lines."
+     ]
+    },
+    {
+     "id": "body_use",
+     "topic": "body_use",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷三 〈相生極美比和次之〉 printed p.3 / PDF p.105",
+       "location": {
+        "juan": "卷三",
+        "section": "相生極美比和次之",
+        "page": "105"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷三 〈體用動靜之訣〉 printed p.9 / PDF p.111",
+       "location": {
+        "juan": "卷三",
+        "section": "體用動靜之訣",
+        "page": "111"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷三 〈變卦式八則〉 (oldid 1441927)",
+       "location": {
+        "juan": "卷三",
+        "section": "變卦式八則"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷三 〈體用動靜之訣〉 (oldid 1441927)",
+       "location": {
+        "juan": "卷三",
+        "section": "體用動靜之訣"
+       }
+      }
+     ],
+     "applicability": {
+      "moving_count_in": [
+       1
+      ],
+      "outside_scope": "inapplicable"
+     },
+     "statement": "體用於變爻作動靜取之：有動爻之卦為用，無動爻之卦為體（動者為用，靜者為體）。",
+     "passage_ids": [
+      "mh-dongjing",
+      "mh-dongjing-jue",
+      "mh-guanmei"
+     ],
+     "limitations": [
+      "Deterministic only with exactly one moving line; no allocation is encoded for zero or several moving lines.",
+      "Body/use assignments agree in the juan 1 worked examples where stated (觀梅, 牡丹, 老人, 少年, 牛, 雞, 枯枝)."
+     ]
+    },
+    {
+     "id": "body_use_roles",
+     "topic": "body_use",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.5–6 / PDF p.59–60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "59–60"
+       }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷三 〈體用互變之訣〉 printed p.6–7 / PDF p.108–109",
+       "location": {
+        "juan": "卷三",
+        "section": "體用互變之訣",
+        "page": "108–109"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷三 〈體用互變之訣〉 (oldid 1441927)",
+       "location": {
+        "juan": "卷三",
+        "section": "體用互變之訣"
+       }
+      }
+     ],
+     "applicability": {
+      "moving_count_in": [
+       1
+      ],
+      "outside_scope": "inapplicable"
+     },
+     "statement": "體卦為主，用卦為事；互卦為中間之應，變卦為終應。應卦之中用最緊，互次之，變又次之。",
+     "passage_ids": [
+      "mh-zongjue",
+      "mh-huti"
+     ],
+     "limitations": [
+      "Attributed interpretive structure. No timing prediction or verdict is encoded."
+     ]
+    },
+    {
+     "id": "body_use_mutual",
+     "topic": "body_use",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷三 〈體用互變之訣〉 printed p.6–7 / PDF p.108–109",
+       "location": {
+        "juan": "卷三",
+        "section": "體用互變之訣",
+        "page": "108–109"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷三 〈體用互變之訣〉 (oldid 1441927)",
+       "location": {
+        "juan": "卷三",
+        "section": "體用互變之訣"
+       }
+      }
+     ],
+     "applicability": {
+      "moving_count_in": [
+       1
+      ],
+      "outside_scope": "inapplicable"
+     },
+     "statement": "體在上卦，則上互為體之互、下互為用之互；體在下卦，則下互為體之互、上互為用之互。體互最緊，用互次之。",
+     "passage_ids": [
+      "mh-huti"
+     ],
+     "limitations": [
+      "Applies to the ordinary mutual trigrams; the text does not combine it with the 乾坤 alternative."
+     ]
+    },
+    {
+     "id": "body_use_relations",
+     "topic": "body_use",
+     "status": "verified",
+     "source_refs": [
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣",
+        "page": "60"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "applicability": {
+      "moving_count_in": [
+       1
+      ],
+      "outside_scope": "inapplicable"
+     },
+     "statement": "體用五行關係五種：比和、體尅用、用尅體、體生用、用生體（見 tables.body_use_relations）。",
+     "passage_ids": [
+      "mh-tiyong-guanxi"
+     ],
+     "limitations": [
+      "The source's evaluations (吉, 凶, 耗失, 進益) are kept as source_text only; no automatic verdict.",
+      "Seasonal strength (旺/衰) of the body trigram modifies these judgments in the source; that weighting is not encoded."
+     ]
+    }
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "id": "mh-guashu",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈周易卦數〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈周易卦數〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "周易卦數"
+     }
+    }
+   ],
+   "text": "周易卦數　乾一　兌二　離三　震四　巽五　坎六　艮七　坤八",
+   "variants": []
+  },
+  {
+   "id": "mh-wuxing",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈五行生尅〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "五行生尅",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈五行生克〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "五行生克"
+     }
+    }
+   ],
+   "text": "五行生尅　金生水　水生木　木生火　火生土　土生金　金尅木　木尅土　土尅水　水尅火　火尅金",
+   "variants": []
+  },
+  {
+   "id": "mh-bagong",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八宮所屬五行〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八宮所屬五行〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮所屬五行"
+     }
+    }
+   ],
+   "text": "八宮所屬五行　乾兌金　坤艮土　震巽木　坎水　離火",
+   "variants": []
+  },
+  {
+   "id": "mh-wang",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈卦氣旺〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "卦氣旺",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈卦氣旺〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "卦氣旺"
+     }
+    }
+   ],
+   "text": "卦氣旺　震巽木旺於春　離火旺於夏　乾兌金旺於秋　坎水旺於冬　坤艮土旺於辰戌丑未月",
+   "variants": []
+  },
+  {
+   "id": "mh-shuai",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈卦氣衰〉 printed p.1 / PDF p.13",
+     "location": {
+      "juan": "卷一",
+      "section": "卦氣衰",
+      "page": "13"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈卦氣衰〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "卦氣衰"
+     }
+    }
+   ],
+   "text": "卦氣衰　春坤艮　夏乾兌　秋震巽　冬離　辰戌丑未坎",
+   "variants": []
+  },
+  {
+   "id": "mh-xiangli",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦象例〉 printed p.2 / PDF p.14",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例",
+      "page": "14"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦象例〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦象例"
+     }
+    }
+   ],
+   "text": "八卦象例　乾三連　坤六斷　震仰盂　艮覆碗　離中虛　坎中滿　兌上缺　巽下斷",
+   "variants": []
+  },
+  {
+   "id": "mh-bachu",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈卦數起例・卦以八除〉 printed p.2–3 / PDF p.14–15",
+     "location": {
+      "juan": "卷一",
+      "section": "卦數起例・卦以八除",
+      "page": "14–15"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈卦以八除〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "卦以八除"
+     }
+    }
+   ],
+   "text": "卦以八除凡起卦不問數多少卽以八作卦數過八數卽以八數退除以零數作卦如一八除不盡再除二八三八直除盡八數以零數作卦如得八數整卽坤卦更不必除也",
+   "variants": [
+    {
+     "text": "凡起卦不問數多少，即以此數作卦數，過八數即以八數遞除。一八除不盡，再除二八，三八，直至除盡，以餘數作卦。如得八數整，即坤卦，更不必除也。",
+     "source_refs": [
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈卦以八除〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "卦以八除"
+       }
+      }
+     ],
+     "note": "Wikisource: 以此數作卦數 / 遞除 / 直至除盡 / 餘數 for the print's 以八作卦數 / 退除 / 直除盡八數 / 零數. Same arithmetic."
+    }
+   ]
+  },
+  {
+   "id": "mh-liuchu",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈卦數起例・爻以六除〉 printed p.2–3 / PDF p.14–15",
+     "location": {
+      "juan": "卷一",
+      "section": "卦數起例・爻以六除",
+      "page": "14–15"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈爻以六除〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "爻以六除"
+     }
+    }
+   ],
+   "text": "爻以六除凡起動爻以重卦總數除六以零作動爻如不滿六止用此數爲動爻不必再除如遇六數則除之一六不盡再除二六三六直除盡以零數作動爻若一爻動則看此一爻是陽爻則變陰爻陰爻則變陽爻取爻當以時加之",
+   "variants": [
+    {
+     "text": "凡起動爻，以重卦總數除六，以餘數作動爻。如不滿六，止用此數為動爻，不必再除。如過六數，則除之一六，不盡再除二六、三六，直至除盡，以餘數作動爻。",
+     "source_refs": [
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈爻以六除〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "爻以六除"
+       }
+      }
+     ],
+     "note": "Wikisource 餘數 for the print's 零 / 零數, 過 for 遇, 直至除盡 for 直除盡. Neither reading states the result for an exact multiple of 6."
+    }
+   ]
+  },
+  {
+   "id": "mh-hugua",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈互卦〉 printed p.3 / PDF p.15",
+     "location": {
+      "juan": "卷一",
+      "section": "互卦",
+      "page": "15"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈互卦起例〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "互卦起例"
+     }
+    }
+   ],
+   "text": "互卦只用八卦不必取六十四卦重名　互卦以重卦去了初爻及第六爻以中間四爻分作兩卦看得何卦",
+   "variants": [
+    {
+     "text": "互卦只用八卦，不必取六十四卦名。",
+     "source_refs": [
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈互卦起例〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "互卦起例"
+       }
+      }
+     ],
+     "note": "Wikisource omits 重 (「六十四卦名」)."
+    }
+   ]
+  },
+  {
+   "id": "mh-hugua-qiankun",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈互卦〉 printed p.3 / PDF p.15",
+     "location": {
+      "juan": "卷一",
+      "section": "互卦",
+      "page": "15"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈互卦起例〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "互卦起例"
+     }
+    }
+   ],
+   "text": "又云乾坤無互互其變卦",
+   "variants": [],
+   "notes": [
+    "Introduced by 「又云」: an alternative report, not the section's main rule."
+   ]
+  },
+  {
+   "id": "mh-fangwei",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦方位圖〉 printed p.10–11 / PDF p.22–23",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦方位圖",
+      "page": "22–23"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦方位圖〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦方位圖"
+     }
+    }
+   ],
+   "text": "右離南坎北震東兌西人則介乎其中",
+   "variants": [
+    {
+     "text": "離南坎北，震東兌西，人則介乎其中。",
+     "source_refs": [
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈八卦方位圖〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦方位圖"
+       }
+      }
+     ],
+     "note": "Wikisource omits 右 (which refers to the printed diagram)."
+    }
+   ],
+   "notes": [
+    "The printed diagram (PDF p.22) places, south at top: 巽 離 坤 / 震 中 兌 / 艮 坎 乾, with 南方 東方 西方 北方 labels. Diagonal positions (巽 SE, 坤 SW, 艮 NE, 乾 NW) are read from this diagram only; the text names the four cardinals."
+   ]
+  },
+  {
+   "id": "mh-guanmei",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈觀梅占〉 printed p.11 / PDF p.23",
+     "location": {
+      "juan": "卷一",
+      "section": "觀梅占",
+      "page": "23"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈觀梅占〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "觀梅占"
+     }
+    }
+   ],
+   "text": "辰年十二月十七日申時康節先生偶觀梅見二雀爭枝墜地…辰年五數十二月十二數十七日十七數共三十四數除四八三十二得二屬兌爲上卦加申時九數總得四十三數五八除四十零得三數爲離作下卦又上下總四十三數以六除六七除四十二得一零爲動爻是爲澤火革初爻變咸互見乾巽…右兌金爲體離火尅之",
+   "variants": [
+    {
+     "text": "除四八三十二，餘二，屬兌",
+     "source_refs": [
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈觀梅占〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "觀梅占"
+       }
+      }
+     ],
+     "note": "Wikisource 餘 for the print's 得."
+    },
+    {
+     "text": "又上下總四十三數，以六除，六七四十二，餘一為動爻",
+     "source_refs": [
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈觀梅占〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "觀梅占"
+       }
+      }
+     ],
+     "note": "Wikisource 「六七四十二，餘一」 for the print's 「六七除四十二，得一零」; Wikisource also reads 「餘得三數」 for 「零得三數」."
+    }
+   ],
+   "notes": [
+    "Worked example: arithmetic and mutual trigrams agree with the encoded rules (validated). No prediction is encoded.",
+    "The print reads 「復三起離火」 in the following sentence; the electronic 「複」 is not a correction."
+   ]
+  },
+  {
+   "id": "mh-zongjue",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷二 〈體用總訣〉 printed p.5 / PDF p.59",
+     "location": {
+      "juan": "卷二",
+      "section": "體用總訣",
+      "page": "59"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+     "location": {
+      "juan": "卷二",
+      "section": "體用總訣"
+     }
+    }
+   ],
+   "text": "大抵體用之說體卦爲主用卦爲事互卦爲事之中間刻應變卦爲事之終應體之卦氣宜盛不宜衰",
+   "variants": [],
+   "notes": [
+    "Wikisource punctuates 「互卦為事之中間，刻應變卦為事之終。應體之卦氣…」; the print has no circle there. Both segmentations are possible; encoded as 互卦=中間之應, 變卦=終應, which 〈體用互變之訣〉 states plainly."
+   ]
+  },
+  {
+   "id": "mh-shengshuai-2",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+     "location": {
+      "juan": "卷二",
+      "section": "體用總訣",
+      "page": "60"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+     "location": {
+      "juan": "卷二",
+      "section": "體用總訣"
+     }
+    }
+   ],
+   "text": "盛者如春震巽秋乾兌夏離冬坎四季之月坤艮是也衰者春坤艮秋震巽夏艮兌冬離四季之月坎是也",
+   "variants": [
+    {
+     "text": "衰者，春坤、艮，秋震、巽，夏乾兌，冬離，四季之月坎是也。",
+     "source_refs": [
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "note": "Wikisource 夏乾兌 for the print's 夏艮兌."
+    }
+   ],
+   "notes": [
+    "The print reads 夏艮兌 in the 衰 list; juan 1 〈卦氣衰〉 (print and Wikisource) and Wikisource juan 2 read 夏乾兌. Kept as an intra-witness discrepancy."
+   ]
+  },
+  {
+   "id": "mh-tiyong-guanxi",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷二 〈體用總訣〉 printed p.6 / PDF p.60",
+     "location": {
+      "juan": "卷二",
+      "section": "體用總訣",
+      "page": "60"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+     "location": {
+      "juan": "卷二",
+      "section": "體用總訣"
+     }
+    }
+   ],
+   "text": "體用之間比和則吉互乃中間之應變乃未來之期故用吉變凶者先吉後凶用凶變吉者先凶後吉體尅用諸事吉用尅體諸事凶體生用有耗失之患用生體有進益之喜體用比和則百事順遂",
+   "variants": [
+    {
+     "text": "互乃中間之應，變乃末後之期。",
+     "source_refs": [
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷二 〈體用總訣〉 (oldid 1441921)",
+       "location": {
+        "juan": "卷二",
+        "section": "體用總訣"
+       }
+      }
+     ],
+     "note": "Wikisource 末後 for the print's 未來."
+    }
+   ]
+  },
+  {
+   "id": "mh-dongjing",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈相生極美比和次之〉 printed p.3 / PDF p.105",
+     "location": {
+      "juan": "卷三",
+      "section": "相生極美比和次之",
+      "page": "105"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷三 〈變卦式八則〉 (oldid 1441927)",
+     "location": {
+      "juan": "卷三",
+      "section": "變卦式八則"
+     }
+    }
+   ],
+   "text": "體用於變爻作動靜取之動者爲用靜者爲體",
+   "variants": [],
+   "notes": [
+    "The surrounding diagrams carry other numbers (離四, 乾九, 坎三 …) that are not the 先天 numbers of juan 1; they are not encoded.",
+    "In the following 復→臨 example the print reads 「木是用爻」; the Wikisource caption 「體土、用金」 conflicts with it and is not used."
+   ]
+  },
+  {
+   "id": "mh-huti",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈體用互變之訣〉 printed p.6–7 / PDF p.108–109",
+     "location": {
+      "juan": "卷三",
+      "section": "體用互變之訣",
+      "page": "108–109"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷三 〈體用互變之訣〉 (oldid 1441927)",
+     "location": {
+      "juan": "卷三",
+      "section": "體用互變之訣"
+     }
+    }
+   ],
+   "text": "大凡占卜以體爲其主互用變皆爲應卦用最緊互次之變卦又次之故曰用爲占之卽應互爲中間之應變爲事占之終應然互卦則分其有體之互有用之互如體在上則上互爲體卦之互下互爲用之互體卦在下則下互爲體之互上互爲用之互體互最緊用互次之",
+   "variants": [
+    {
+     "text": "如體在上，則上互為體之互",
+     "source_refs": [
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷三 〈體用互變之訣〉 (oldid 1441927)",
+       "location": {
+        "juan": "卷三",
+        "section": "體用互變之訣"
+       }
+      }
+     ],
+     "note": "Wikisource 體之互 for the print's 體卦之互."
+    }
+   ]
+  },
+  {
+   "id": "mh-huti-guanmei",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈體用互變之訣〉 printed p.7 / PDF p.109",
+     "location": {
+      "juan": "卷三",
+      "section": "體用互變之訣",
+      "page": "109"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷三 〈體用互變之訣〉 (oldid 1441927)",
+     "location": {
+      "juan": "卷三",
+      "section": "體用互變之訣"
+     }
+    }
+   ],
+   "text": "例如觀梅恒卦互兌乾兌爲體互見女子折花若乾爲體互則老人折花矣蓋兌乾皆尅體俱取兌而不取乾此體互用之分",
+   "variants": [
+    {
+     "text": "蓋兌、乾皆克體，但取兌而不取乾，此體互用之分。",
+     "source_refs": [
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷三 〈體用互變之訣〉 (oldid 1441927)",
+       "location": {
+        "juan": "卷三",
+        "section": "體用互變之訣"
+       }
+      }
+     ],
+     "note": "Wikisource 但 for the print's 俱."
+    }
+   ],
+   "notes": [
+    "Anomalous as geometry: juan 1 〈觀梅占〉 gives 革→咸 with mutuals 乾巽, and 恒 has mutuals 兌 (upper) 乾 (lower). Kept as printed; not used to validate the mutual rule."
+   ]
+  },
+  {
+   "id": "mh-dongjing-jue",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷三 〈體用動靜之訣〉 printed p.9 / PDF p.111",
+     "location": {
+      "juan": "卷三",
+      "section": "體用動靜之訣",
+      "page": "111"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷三 〈體用動靜之訣〉 (oldid 1441927)",
+     "location": {
+      "juan": "卷三",
+      "section": "體用動靜之訣"
+     }
+    }
+   ],
+   "text": "占卦體用互變既分必以內外之卦察其動不動不動不占亦不斷其吉凶悔吝生乎動也夫體卦爲靜互卦爲靜用卦變卦則動也此內卦之動靜也",
+   "variants": []
+  }
+ ]
+}

@@ -43,7 +43,18 @@ Witnesses (all pre-modern works; the ancient text is public domain):
 - 《增刪卜易》 and 《卜筮正宗》: 殆知閣 digital corpus (https://github.com/garychowcmu/daizhigev20). Underlying editions unidentified, rights unknown.
 - 《增刪卜易》 Chinese Wikisource revision 2572918: CC BY-SA 4.0 editorial contributions, cited through an owner capture. Modern additions in that transcription are not used.
 
-Pinned commits, file hashes, locators and notes are in `najia_sources.json`. Only rule structure, derived mappings and short evidence sentences are included; no transcription is reproduced in bulk. Unverified rules (trigram-level 回頭克, 增刪卜易's moving-line interaction scope) and the single-work 六合 pairs are marked as such. No day boundary is asserted; the 月破 month boundary follows the source's solar 節.
+Pinned commits, file hashes, locators and notes are in `najia_sources.json`. Only rule structure, derived mappings and short evidence sentences are included; no transcription is reproduced in bulk. The unverified rule (增刪卜易's moving-line interaction scope) and the single-work 六合 pairs are marked as such; trigram-level 回頭克 is verified only for pure-hexagram changes. No day boundary is asserted; the 月破 month boundary follows the source's solar 節.
+
+## Meihua (梅花易數)
+
+`meihua.json` encodes the core 《梅花易數》 tables and rules: 8 trigrams (先天 numbers, elements, line structure), 10 five-element edges, the 旺/衰 lists, 後天 directions, number-to-trigram and moving-line arithmetic, mutual trigrams (with the 「乾坤無互，互其變卦」 alternative), and 體用 allocation, roles, mutuals and the five 體用 relations. 體用 rules apply only to casts with exactly one moving line. No verdicts or timing predictions are encoded.
+
+Witnesses (the work is pre-modern; the text is public domain):
+- Primary: the National Library of China scan of the 1925 上海文明書局 print (shelfmark MG/B992.2/25/:1-2), hosted on Wikimedia Commons, which tags it public domain (PD-China). Passages are transcribed from its page images.
+- Secondary: Chinese Wikisource juan 1–3 (CC BY-SA 4.0 editorial contributions), cited for variant readings.
+- Find aid only: the Chinese Text Project juan 1 transcription (rights not established; same e-text lineage as Wikisource).
+
+File hashes, page locators, variants and notes are in `meihua_sources.json` and `meihua.json`. Only tables, rule structure and short evidence sentences are included. Single-witness diagonal directions are marked unverified; the exact-multiple-of-6 moving line is left unknown.
 
 ## Other references
 

@@ -1,0 +1,100 @@
+{
+ "schema_version": "0.1.0",
+ "dataset": "meihua",
+ "sources": {
+  "nlc-meihua-1925-wenming": {
+   "record_format": "edition-v1",
+   "title": "梅花易數",
+   "edition": "上海文明書局印行, 民國十四年 (1925) per NLC catalog; 5 juan in 2 physical volumes (cover 上冊); juan 1 head reads 「宋邵雍堯夫著」 (witness attribution, not proof of authorship). National Library of China shelfmark MG/B992.2/25/:1-2; scan NLC416-12jh005426-44577.",
+   "url": "https://commons.wikimedia.org/wiki/File:NLC416-12jh005426-44577_梅花易數.pdf",
+   "revision": "Commons upload 2023-04-24 (PencakeBot batch); file revision ID not captured",
+   "acquired_at": "2026-12-01",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work (traditionally attributed to 邵雍, 1011–1077); printed text far older than any copyright term."
+    },
+    "editorial_layer": {
+     "status": "public_domain",
+     "basis": "1925 typeset edition; the Commons file description tags the scan PD-China / PD-scan (PD-China) (read via a mirror of that page on 2026-12-01). Recorded as the host's classification, not an independent legal opinion.",
+     "evidence_url": "https://commons.wikimedia.org/wiki/File:NLC416-12jh005426-44577_梅花易數.pdf"
+    }
+   },
+   "normalization": "Primary witness. Passages are transcribed by Claude from page images of the owner-supplied PDF, with printed glyphs kept (尅, 爲, 卽, 兌). Printed 句讀 circles are not reproduced; full-width spaces separate items of printed tables. Locators give the printed page (restarting each juan) and the 1-based PDF page.",
+   "artifacts": [
+    {
+     "url": "https://github.com/cctsao1008/trng-iching/issues/14#issuecomment-7286655075",
+     "sha256": "af608094ab11ae209eae91a9365565e7c9cff604aac3da5e753e04d1cc4598c0",
+     "locator": "Owner-supplied PDF 「NLC416-12jh005426-44577_梅花易數.pdf」, 232 pages, 5,621,631 bytes; hash recomputed by Claude on the owner-attached file (matches the #14 review). Not independently downloaded from Commons."
+    }
+   ]
+  },
+  "ws-meihua": {
+   "record_format": "edition-v1",
+   "title": "梅花易數",
+   "edition": "Chinese Wikisource transcription, juan 1–3 only; underlying print unidentified. Juan 3 shows Simplified→Traditional conversion artifacts (澤山鹹, 地雷複), so it derives from a simplified e-text; juan 1 wording differs from the 1925 print (以此數作卦數, 遞除, 餘數).",
+   "url": "https://zh.wikisource.org/w/index.php?title=梅花易數&oldid=2188971",
+   "revision": "main oldid 2188971; juan oldids 13881655 / 1441921 / 1441927",
+   "acquired_at": "2026-12-01",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work (traditionally attributed to 邵雍, 1011–1077); printed text far older than any copyright term."
+    },
+    "editorial_layer": {
+     "status": "licensed",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "basis": "Wikisource editorial contributions",
+     "evidence_url": "https://zh.wikisource.org/wiki/Wikisource:版權信息"
+    }
+   },
+   "normalization": "Secondary witness. Variant readings are quoted exactly from the wikitext (Traditional characters as served, Wikisource punctuation). Owner API fetch; hashes are of LF-normalized wikitext. Shares distinctive readings with the CText transcription (one e-text lineage).",
+   "artifacts": [
+    {
+     "url": "https://zh.wikisource.org/w/index.php?oldid=13881655",
+     "sha256": "e88c437e320bd63b62f0aadf98982fc5c3d0d3913a6c7a28faddbd3a8be3c852",
+     "locator": "梅花易數/卷一 wikitext, revision 2026-11-29T12:59:53Z"
+    },
+    {
+     "url": "https://zh.wikisource.org/w/index.php?oldid=1441921",
+     "sha256": "239523c6bb8b59d7ed3fe229c681cd1a1124a5216617e198f05dbf19cc6d2939",
+     "locator": "梅花易數/卷二 wikitext, revision 2018-05-01T02:50:25Z"
+    },
+    {
+     "url": "https://zh.wikisource.org/w/index.php?oldid=1441927",
+     "sha256": "2320fdff0b05335964a9f0c91d2a9870e11c9fbcddc32aecd822f90999fa45b4",
+     "locator": "梅花易數/卷三 wikitext, revision 2018-05-01T02:59:09Z"
+    }
+   ]
+  },
+  "ctext-meihua": {
+   "record_format": "edition-v1",
+   "title": "梅花易數",
+   "edition": "Chinese Text Project wiki transcription, juan 1 (URN ctp:ws867487); underlying print unidentified",
+   "url": "https://ctext.org/wiki.pl?if=gb&chapter=867487",
+   "revision": "not captured",
+   "acquired_at": "2026-12-01",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work (traditionally attributed to 邵雍, 1011–1077); printed text far older than any copyright term."
+    },
+    "editorial_layer": {
+     "status": "unknown",
+     "notes": [
+      "CText requests a link attribution and prohibits bulk automated download; transcription license not established."
+     ]
+    }
+   },
+   "normalization": "Find-aid only. Owner browser print reviewed in #14; not accessible to Claude. Same e-text lineage as Wikisource (shared 「謂老人蟲」, 「以乎分」), so it adds no evidence status.",
+   "artifacts": [
+    {
+     "url": "https://github.com/cctsao1008/trng-iching/issues/14#issuecomment-7286488305",
+     "sha256": "7f12c37133948a48f9da0c3cae6cd5d0d4008e77ea92d16f46b0e35976554186",
+     "locator": "Owner browser print 「梅花易數 _ 卷一 - 中國哲學書電子化計劃.pdf」, 15 pages, 1,197,147 bytes, §§1–389; hash computed in the owner/ChatGPT capture."
+    }
+   ]
+  }
+ }
+}
