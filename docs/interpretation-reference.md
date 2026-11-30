@@ -50,6 +50,7 @@ For a new reading, retrieve the current main-branch corpus and record its versio
 | [CR-31](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258152080) | 天文、曆法、自然及理論取辭分布 / celestial context |
 | [CR-32](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258295563) | 既有案例與應驗限制 / retrospective outcomes |
 | [CR-33 v0.2](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971) | 完整方法論 / canonical research synthesis |
+| [#12 synthesis](https://github.com/cctsao1008/trng-iching/issues/12#issuecomment-7277453610) | 多動爻、動靜結構、取辭思想及成卦分布 / multiple moving lines, structural and textual focus, formation distributions; historical and ideal mathematical evidence, not efficacy validation |
 | [Claude review, 2026-11-30](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258900587) | 早期多動爻規則建議 / historical proposal |
 | [Published-document review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) | 正式文件獨立審查 / comprehensive review |
 
@@ -109,7 +110,7 @@ The actual PDFs must be supplied or made accessible to the reader; the index nei
 | Reading need | Start with |
 |---|---|
 | Any cast / 一般卦例 | Standalone Guide + sufficient hexagram information; question or reflective purpose when supplied; reliable classical texts as needed. Project research is optional / 獨立指引與足夠卦象資料，按需查閱可信經文，專案研究非必要依賴 |
-| Multiple moving lines / 多動爻 | CR-29C-2 and CR-29E |
+| Multiple moving lines / 多動爻 | CR-29C-2, CR-29E and [#12 synthesis](https://github.com/cctsao1008/trng-iching/issues/12#issuecomment-7277453610) |
 | Textual disagreement / 經傳差異 | CR-29D |
 | Contextual meaning / 情境象義 | CR-30 and relevant thesis passages |
 | Calendar or physical domains / 天地曆象 | CR-31 and #7, original method profile |
