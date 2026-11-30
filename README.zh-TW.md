@@ -56,7 +56,7 @@ py .\main.py cast --method heaven-earth --view human --text  # 天地卦
 
 ### 起卦結果是什麼樣子？
 
-下列指令使用即時觀測。其後為固定的升之泰排版示意，卦象及示例時間不代表實際觀測紀錄，也不代表執行指令必然得到此卦：
+下列指令使用即時觀測。其後為固定的升之泰排版示意，卦象、觀測數值及示例時間皆為示意資料，不代表實際觀測紀錄，也不代表執行指令必然得到此卦：
 
 ```powershell
 py .\main.py cast --method mph --view human --text
@@ -68,15 +68,61 @@ Myriad Phenomena Hexagram / 萬象卦
 Primary  46: 地風升
 Relating 11: 地天泰
 
-   PRIMARY            RELATING     DOMAIN
-6  ---- ----          ---- ----    Solar-wind magnetic field (太陽風磁場)
-5  ---- ----          ---- ----    Solar-wind thermal pressure (太陽風熱壓力)
-4  ---- ----          ---- ----    Cosmic rays (宇宙射線)
-3  ---------          ---------    Geomagnetic field (地磁)
-2  ---------          ---------    Tidal gravity (日月差分引力)
-1  ---- ----  *       ---------    Ocean water level (海洋水位)
+   PRIMARY            RELATING
+6  ---- ----          ---- ----
+5  ---- ----          ---- ----
+4  ---- ----          ---- ----
+3  ---------          ---------
+2  ---------          ---------
+1  ---- ----  *       ---------
 
 * Line 1: Old Yin -> Yang
+
+Domain Observations / 萬象觀測
+Statistics of three 30-minute means
+Trend: signs of the two successive changes, from the exact inputs
+
+6  Solar-wind magnetic field (太陽風磁場)
+   Min    : 6.12 nT
+   Avg    : 6.46333 nT
+   Max    : 6.82 nT
+   Values : 6.82 -> 6.45 -> 6.12 nT
+   Trend  : - -
+
+5  Solar-wind thermal pressure (太陽風熱壓力)
+   Min    : 0.0049026 nPa
+   Avg    : 0.00550437 nPa
+   Max    : 0.0061234 nPa
+   Values : 0.0061234 -> 0.0054871 -> 0.0049026 nPa
+   Trend  : - -
+
+4  Cosmic rays (宇宙射線)
+   Min    : 99.951 counts/s
+   Avg    : 100.762 counts/s
+   Max    : 101.462 counts/s
+   Values : 101.462 -> 100.873 -> 99.951 counts/s
+   Trend  : - -
+
+3  Geomagnetic field (地磁)
+   Min    : 51987.4 nT
+   Avg    : 51990.4 nT
+   Max    : 51993.6 nT
+   Values : 51987.4 -> 51990.1 -> 51993.6 nT
+   Trend  : + +
+
+2  Tidal gravity (日月差分引力)
+   Min    : -84.3127 microGal
+   Avg    : -70.4135 microGal
+   Max    : -55.8812 microGal
+   Values : -84.3127 -> -71.0465 -> -55.8812 microGal
+   Trend  : + +
+
+1  Ocean water level (海洋水位)
+   Min    : 1046.5 mm
+   Avg    : 1109.83 mm
+   Max    : 1180.2 mm
+   Values : 1180.2 -> 1046.5 -> 1102.8 mm
+   Trend  : - +
 
 Calendar / 天地曆象
 Gregorian    : 2026-11-30 (Monday)
@@ -103,7 +149,7 @@ Status         : complete
 Reference time : UTC Time above = Myriad Phenomena request anchor
 ```
 
-六爻由下往上讀。本卦是原有的卦象，標記的動爻改變後形成之卦。沒有動爻時，只會顯示本卦。萬象卦與天地卦會多一欄 DOMAIN，標示每一爻來自哪一種觀測；量子卦則在起卦紀錄區塊顯示亂數來源。
+六爻由下往上讀。本卦是原有的卦象，標記的動爻改變後形成之卦。沒有動爻時，只會顯示本卦。萬象卦與天地卦會在卦象之後列出觀測區塊（Domain Observations），由第六爻至初爻標示各爻的觀測領域，並列出三個成爻輸入值的最小值、平均值、最大值、依時間順序的輸入值，以及形成該爻的兩個趨勢符號。這些數字只統計三個成爻輸入值，不是觀測時窗內全部原始資料。天地卦的量子上爻沒有觀測統計；未保留輸入值的精簡紀錄只列出領域，不顯示數字。量子卦則在起卦紀錄區塊顯示亂數來源。
 
 實際起卦時，可以依需要選擇輸出方式：
 

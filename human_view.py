@@ -3,10 +3,12 @@ import json
 import logging
 import unicodedata
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal, ROUND_HALF_EVEN
 from pathlib import Path
 
+from iching import line_from_trend
 from method_profiles import (
-    HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_MODE,
+    HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_MODE, HEAVEN_EARTH_PROFILES,
     HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE,
     MYRIAD_MODE, MYRIAD_PREVIOUS_MODE,
 )
@@ -226,7 +228,93 @@ _MYRIAD_LABELS = ('Ocean water level (海洋水位)', 'Tidal gravity (日月差�
                     'Solar-wind thermal pressure (太陽風熱壓力)', 'Solar-wind magnetic field (太陽風磁場)')
 
 
-def render_human(record: dict, *, classical: bool = False) -> str:
+# ---------------------------------------------------------------------------
+# Domain observation summaries (display only; records are unchanged)
+# ---------------------------------------------------------------------------
+
+_LEGACY_WOOD_UNIT = 'USD (VTI adjusted close)'
+_TREND_LEGEND = "Trend: signs of the two successive changes, from the exact inputs"
+
+
+def _number(value, digits):
+    """Compact display of an exact Decimal at a given number of significant digits."""
+    if value == 0:
+        return "0"
+    exponent = value.adjusted()
+    if exponent >= 6 or exponent < -3:
+        mantissa, power = format(value, f".{digits-1}E").split("E")
+        if "." in mantissa:
+            mantissa = mantissa.rstrip("0").rstrip(".")
+        return f"{mantissa}E{power}"
+    text = format(value.quantize(Decimal(1).scaleb(exponent - digits + 1), rounding=ROUND_HALF_EVEN), "f")
+    return text.rstrip("0").rstrip(".") if "." in text else text
+
+
+def _observation_block(position, label, values, signs, unit):
+    """Min/Avg/Max of the three ordered R-Trend inputs; signs come from exact inputs."""
+    a, b, c = (Decimal(str(v)) for v in values)
+    digits = 6
+    # Never let rounding show a tie between consecutive inputs that actually differ.
+    while digits < 34 and any(x != y and _number(x, digits) == _number(y, digits)
+                              for x, y in ((a, b), (b, c), (a, c))):
+        digits += 1
+    show = lambda x: _number(x, digits)
+    return [f"{position}  {label}",
+            f"   Min    : {show(min(a, b, c))} {unit}",
+            f"   Avg    : {show((a + b + c) / 3)} {unit}",
+            f"   Max    : {show(max(a, b, c))} {unit}",
+            f"   Values : {show(a)} -> {show(b)} -> {show(c)} {unit}",
+            "   Trend  : " + " ".join("+" if s > 0 else "-" for s in signs)]
+
+
+def _checked_inputs(item, line):
+    """Re-derive the line from the exact inputs before displaying them."""
+    trend = line_from_trend(item['values'])
+    if trend['line'] != line or list(trend['signs']) != list(item['signs']):
+        raise ValueError("Observation inputs do not reproduce the displayed line")
+    return item['values'], trend['signs']
+
+
+def _observation_rows(record, lines, *, myriad, domains=None, observations=None):
+    if myriad:
+        p = record['myriad_phenomena' if record['mode'] == MYRIAD_MODE else 'physical']
+        rows = ["", "Domain Observations / 萬象觀測",
+                "Statistics of three 30-minute means", _TREND_LEGEND]
+        for i in range(5, -1, -1):
+            item = p['domain_evidence'][i]
+            values, signs = _checked_inputs(item, lines[i])
+            rows += [""] + _observation_block(i + 1, _MYRIAD_LABELS[i], values, signs, item['unit'])
+        return rows
+    key = 'heaven_earth' if record['mode'] == HEAVEN_EARTH_MODE else 'mph'
+    evidence = None
+    if 'audit' in record:
+        evidence = record['audit'][key]['domain_evidence']
+    elif observations is not None:
+        evidence = [item for item in observations if item.get('domain') != 'Quantum']
+    if evidence is not None and [e['domain'] for e in evidence] != list(domains[:5]):
+        raise ValueError("Observation inputs do not match the Heaven and Earth line order")
+    legacy_wood = record[key]['upstream_contract_version'] != HEAVEN_EARTH_CONTRACT_VERSION
+    rows = ["", "Domain Observations / 天地觀測",
+            "Statistics of three selected observation points (Wood: market composite)",
+            _TREND_LEGEND]
+    for i in range(5, -1, -1):
+        domain = domains[i]
+        label = f"{domain} ({_HEAVEN_EARTH_LABELS[domain]})"
+        rows.append("")
+        if domain == 'Quantum':
+            rows += [f"{i + 1}  {label}", "   Quantum line; no observation statistics"]
+        elif evidence is None:
+            rows += [f"{i + 1}  {label}", "   Numeric inputs not retained in this record"]
+        else:
+            values, signs = _checked_inputs(evidence[i], lines[i])
+            unit = _LEGACY_WOOD_UNIT if domain == 'Wood' and legacy_wood else HEAVEN_EARTH_PROFILES[domain][1]
+            rows += _observation_block(i + 1, label, values, signs, unit)
+    return rows
+
+
+def render_human(record: dict, *, classical: bool = False, observations=None) -> str:
+    """Render a validated record; ``observations`` may carry live Heaven and Earth
+    inputs transiently for display. They are checked, never saved."""
     _LOG.debug("Human View validation started classical=%s", classical)
     if isinstance(record, dict) and record.get('schema_version') == 'cast-outcome-v1':
         return render_no_hexagram(record)
@@ -275,8 +363,6 @@ def render_human(record: dict, *, classical: bool = False) -> str:
     if moving:
         rows.append(f"Relating {h['relating']['number']:02d}: {h['relating']['name']}")
     rows.extend(["", "   PRIMARY            RELATING" if moving else "   HEXAGRAM"])
-    if heaven_earth or myriad:
-        rows[-1] += "     DOMAIN"
     for i in range(5, -1, -1):
         n = lines[i]
         primary_stroke = stroke(n in (7, 9))
@@ -285,10 +371,6 @@ def render_human(record: dict, *, classical: bool = False) -> str:
             rows.append(f"{i+1}  {primary_stroke}  {mark}       {stroke(n in (6, 7))}")
         else:
             rows.append(f"{i+1}  {primary_stroke}")
-        if myriad:
-            rows[-1] += f"    {_MYRIAD_LABELS[i]}"
-        elif heaven_earth:
-            rows[-1] += f"    {heaven_earth_domains[i]} ({_HEAVEN_EARTH_LABELS[heaven_earth_domains[i]]})"
     rows.append("")
     if not moving:
         rows.append("Moving lines: none")
@@ -296,6 +378,11 @@ def render_human(record: dict, *, classical: bool = False) -> str:
         for i in moving:
             change = "Old Yin -> Yang" if lines[i-1] == 6 else "Old Yang -> Yin"
             rows.append(f"* Line {i}: {change}")
+
+    if myriad or heaven_earth:
+        rows.extend(_observation_rows(record, lines, myriad=myriad,
+                                      domains=None if myriad else heaven_earth_domains,
+                                      observations=observations))
 
     rows.extend(["", "Calendar / 天地曆象"])
     rows.extend(_calendar_rows(record))

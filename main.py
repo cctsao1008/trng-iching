@@ -691,7 +691,8 @@ def _heaven_earth_run(args):
                 summary['save'] = 'PASS'
             if args.view == 'human':
                 phase = 'human_view'
-                human = render_human(record, classical=args.text)
+                # Display-only: already validated inputs, not added to the saved record.
+                human = render_human(record, classical=args.text, observations=formed['records'])
                 summary['events'].append('human_view_pass')
                 if args.text:
                     summary['classical_text'] = 'PASS'

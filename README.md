@@ -58,7 +58,7 @@ Quantum is also available simply as `py .\main.py cast --view human --text`. Qua
 
 ### What does a cast look like?
 
-The command below uses live observations. The following fixed, illustrative output (升之泰) shows the format only; its hexagram and example timestamps are not a claim about an actual observation record or the result of running the command:
+The command below uses live observations. The following fixed, illustrative output (升之泰) shows the format only; its hexagram, observation values and example timestamps are synthetic and are not a claim about an actual observation record or the result of running the command:
 
 ```powershell
 py .\main.py cast --method mph --view human --text
@@ -70,15 +70,61 @@ Myriad Phenomena Hexagram / 萬象卦
 Primary  46: 地風升
 Relating 11: 地天泰
 
-   PRIMARY            RELATING     DOMAIN
-6  ---- ----          ---- ----    Solar-wind magnetic field (太陽風磁場)
-5  ---- ----          ---- ----    Solar-wind thermal pressure (太陽風熱壓力)
-4  ---- ----          ---- ----    Cosmic rays (宇宙射線)
-3  ---------          ---------    Geomagnetic field (地磁)
-2  ---------          ---------    Tidal gravity (日月差分引力)
-1  ---- ----  *       ---------    Ocean water level (海洋水位)
+   PRIMARY            RELATING
+6  ---- ----          ---- ----
+5  ---- ----          ---- ----
+4  ---- ----          ---- ----
+3  ---------          ---------
+2  ---------          ---------
+1  ---- ----  *       ---------
 
 * Line 1: Old Yin -> Yang
+
+Domain Observations / 萬象觀測
+Statistics of three 30-minute means
+Trend: signs of the two successive changes, from the exact inputs
+
+6  Solar-wind magnetic field (太陽風磁場)
+   Min    : 6.12 nT
+   Avg    : 6.46333 nT
+   Max    : 6.82 nT
+   Values : 6.82 -> 6.45 -> 6.12 nT
+   Trend  : - -
+
+5  Solar-wind thermal pressure (太陽風熱壓力)
+   Min    : 0.0049026 nPa
+   Avg    : 0.00550437 nPa
+   Max    : 0.0061234 nPa
+   Values : 0.0061234 -> 0.0054871 -> 0.0049026 nPa
+   Trend  : - -
+
+4  Cosmic rays (宇宙射線)
+   Min    : 99.951 counts/s
+   Avg    : 100.762 counts/s
+   Max    : 101.462 counts/s
+   Values : 101.462 -> 100.873 -> 99.951 counts/s
+   Trend  : - -
+
+3  Geomagnetic field (地磁)
+   Min    : 51987.4 nT
+   Avg    : 51990.4 nT
+   Max    : 51993.6 nT
+   Values : 51987.4 -> 51990.1 -> 51993.6 nT
+   Trend  : + +
+
+2  Tidal gravity (日月差分引力)
+   Min    : -84.3127 microGal
+   Avg    : -70.4135 microGal
+   Max    : -55.8812 microGal
+   Values : -84.3127 -> -71.0465 -> -55.8812 microGal
+   Trend  : + +
+
+1  Ocean water level (海洋水位)
+   Min    : 1046.5 mm
+   Avg    : 1109.83 mm
+   Max    : 1180.2 mm
+   Values : 1180.2 -> 1046.5 -> 1102.8 mm
+   Trend  : - +
 
 Calendar / 天地曆象
 Gregorian    : 2026-11-30 (Monday)
@@ -105,7 +151,7 @@ Status         : complete
 Reference time : UTC Time above = Myriad Phenomena request anchor
 ```
 
-The six lines are read from the bottom upward. The primary hexagram is the original configuration; marked moving lines change to form the relating hexagram. When no lines move, only the primary hexagram is shown. For Myriad Phenomena and Heaven and Earth, a DOMAIN column names the observation that formed each line; a Quantum cast shows its randomness provider in the Casting Record section instead.
+The six lines are read from the bottom upward. The primary hexagram is the original configuration; marked moving lines change to form the relating hexagram. When no lines move, only the primary hexagram is shown. For Myriad Phenomena and Heaven and Earth, a Domain Observations section follows the hexagram: for each line (6 to 1) it names the observation domain and shows the minimum, average and maximum of the three casting inputs, the inputs in chronological order and the two trend signs that formed the line. These summarize only the three inputs, not every raw sample in the window. The Heaven and Earth quantum line has no observation statistics, and a saved compact record without retained inputs shows the domains without numbers. A Quantum cast shows its randomness provider in the Casting Record section instead.
 
 These are the most useful output options:
 
