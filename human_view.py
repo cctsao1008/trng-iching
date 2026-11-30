@@ -1,6 +1,7 @@
 """Render saved cast and no-hexagram outcomes; delegate integrity checks to records."""
 import json
 import logging
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -27,6 +28,18 @@ DATA = Path(__file__).resolve().parent / "data"
 # Local classical text and calendar presentation
 # ---------------------------------------------------------------------------
 
+def _width(text):
+    """Terminal columns, counting East Asian wide characters as two."""
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in text)
+
+
+def _block(prefix, text):
+    """Keep corpus line breaks; indent continuation rows under the first row's text."""
+    parts = text.split("\n")
+    pad = " " * _width(prefix)
+    return [prefix + parts[0]] + [pad + part for part in parts[1:]]
+
+
 def _variant_rows(entry):
     """Show the source page's variant-reading annotation without altering the base text."""
     annotated = entry.get("text_with_variants")
@@ -34,7 +47,7 @@ def _variant_rows(entry):
         return []
     if not isinstance(annotated, str):
         raise ValueError("Invalid classical variant annotation")
-    return [f"  Variants / 異文: {annotated}"]
+    return _block("  Variants / 異文: ", annotated)
 
 
 def _classical_rows(h):
@@ -55,19 +68,19 @@ def _classical_rows(h):
     primary, primary_source = lookup(h["primary"]["number"])
     relating, relating_source = lookup(h["relating"]["number"])
     rows = ["", "Classical Text / 周易",
-            f"本卦 {primary['number']:02d} {primary['name']}：{primary['judgment']}"]
+            *_block(f"本卦 {primary['number']:02d} {primary['name']}：", primary['judgment'])]
     for position in h["moving_lines"]:
         line = primary["lines"][position-1]
         if line["position"] != position:
             raise ValueError("Classical line position mismatch")
-        rows.append(f"{line['label']}：{line['text']}")
+        rows.extend(_block(f"{line['label']}：", line['text']))
         rows.extend(_variant_rows(line))
     if len(h["moving_lines"]) == 6 and primary["special_line"] is not None:
         special = primary["special_line"]
-        rows.append(f"{special['label']}：{special['text']}")
+        rows.extend(_block(f"{special['label']}：", special['text']))
         rows.extend(_variant_rows(special))
     if relating["number"] != primary["number"]:
-        rows.append(f"之卦 {relating['number']:02d} {relating['name']}：{relating['judgment']}")
+        rows.extend(_block(f"之卦 {relating['number']:02d} {relating['name']}：", relating['judgment']))
     rows.append("Source: Chinese Wikisource / 周易")
     rows.append(f"  {primary['name']}: {primary_source['url']}")
     if relating["number"] != primary["number"]:
@@ -166,16 +179,26 @@ _OUTCOME_REASONS = {
 }
 
 
+_TITLES = {
+    'quantum': 'Quantum Hexagram / 量子卦',
+    'manual': 'Manual Reference Hexagram / 手動參照卦',
+    'heaven-earth': 'Heaven and Earth Hexagram / 天地卦',
+    'mph': 'Myriad Phenomena Hexagram / 萬象卦',
+}
+
+
+def _field(label, value):
+    """One aligned Casting Record row."""
+    return _block(f"{label:<15}: ", value)
+
+
 def render_no_hexagram(outcome: dict) -> str:
     """Present an explicit outcome, without a fabricated hexagram or omen."""
     validate_no_hexagram(outcome)
-    methods = {'heaven-earth': 'Heaven and Earth / 天地卦',
-               'mph': 'Myriad Phenomena (MPH) / 萬象卦',
-               'physical': 'Myriad Phenomena (MPH) / 萬象卦',
-               'quantum': 'Quantum / 量子卦'}
+    methods = {'heaven-earth': _TITLES['heaven-earth'], 'mph': _TITLES['mph'],
+               'physical': _TITLES['mph'], 'quantum': _TITLES['quantum']}
     unresolved = outcome['status'] == 'unresolved'
-    rows = ['Hexagram Casting',
-            'Method: ' + methods[outcome['method']],
+    rows = [methods[outcome['method']], '',
             'Status: Unresolved (無卦)' if unresolved else 'Status: Error (異常)',
             '', 'Reason:']
     for reason in outcome['reasons']:
@@ -223,20 +246,29 @@ def render_human(record: dict, *, classical: bool = False) -> str:
     def stroke(yang):
         return "---------" if yang else "---- ----"
 
-    rows = [
-        "Hexagram Casting",
-        "Source: Six natural physical domains (experimental)" if myriad else
-        f"Source: {record['randomness']['source']} / {record['randomness']['raw_hex']}",
-        f"Mode: {record['mode']} | Status: {record['status']}",
-        "",
-    ]
+    yarrow = record["schema_version"] == "0.5.0"
+    manual = record.get('mode') == 'manual_reference_cast'
     if myriad:
-        rows[0] = 'Myriad Phenomena Hexagram / 萬象卦'
+        title = _TITLES['mph']
+        source = "six natural physical domains"
+        formation = "R-Trend (experimental)"
+        reference = "Myriad Phenomena request anchor"
     elif heaven_earth:
-        rows[0] = 'Heaven and Earth Hexagram / 天地卦'
-        rows[1] += ' (top line only; all 24 bits folded)' if record['schema_version'] == '0.5.0' else ' (top line only)'
-    if record["schema_version"] == "0.5.0":
-        rows.insert(2, "Quantum line distribution: Yarrow-stalk probabilities (24-bit)")
+        title = _TITLES['heaven-earth']
+        source = f"{record['randomness']['source']} / {record['randomness']['raw_hex']} (line 6) + five-phase observations"
+        formation = ("lines 1-5 R-Trend (experimental)\nline 6 "
+                     + ("yarrow-stalk probabilities (24-bit, folded)" if yarrow else "quantum (legacy grouping)"))
+        reference = "live common five-domain anchor\n(not QRNG receive time)"
+    else:
+        title = _TITLES['manual' if manual else 'quantum']
+        source = f"{record['randomness']['source']} / {record['randomness']['raw_hex']}"
+        formation = "yarrow-stalk probabilities (24-bit)" if yarrow else "three coins (18-bit, legacy record)"
+        if manual:
+            reference = "user-supplied --at time" if record.get("timestamp") else "not provided"
+        else:
+            reference = "QRNG reception time (client side)"
+
+    rows = [title, ""]
     moving = h["moving_lines"]
     primary_label = "Primary " if moving else "Primary"
     rows.append(f"{primary_label} {h['primary']['number']:02d}: {h['primary']['name']}")
@@ -264,16 +296,22 @@ def render_human(record: dict, *, classical: bool = False) -> str:
         for i in moving:
             change = "Old Yin -> Yang" if lines[i-1] == 6 else "Old Yang -> Yin"
             rows.append(f"* Line {i}: {change}")
-    rows.append("")
+
+    rows.extend(["", "Calendar / 天地曆象"])
+    rows.extend(_calendar_rows(record))
     if myriad:
         p = record['myriad_phenomena' if record['mode'] == MYRIAD_MODE else 'physical']
-        rows.append(f"Observation labels (UTC): {p['window_start_utc']} to {p['window_end_utc']}")
-        rows.append("Reference time: Myriad Phenomena request anchor; experimental label-mean trends")
-    elif heaven_earth:
-        rows.append("Reference time: live common five-domain anchor (not QRNG receive time)")
-    rows.extend(_calendar_rows(record))
-    if heaven_earth and record["status"] in ("partial", "private_context_partial"):
-        rows.append("Reference context partially unavailable (see JSON).")
+        rows.append(f"{'Observation':<13}: {p['window_start_utc']} to {p['window_end_utc']} (UTC labels)")
+
     if classical:
         rows.extend(_classical_rows(h))
+
+    if record.get("timestamp"):
+        reference = "UTC Time above = " + reference.replace("\n", "\n" + " " * len("UTC Time above = "))
+    rows.extend(["", "Casting Record / 起卦紀錄"])
+    for label, value in (("Source", source), ("Line formation", formation), ("Mode", record['mode']),
+                         ("Status", record['status']), ("Reference time", reference)):
+        rows.extend(_field(label, value))
+    if heaven_earth and record["status"] in ("partial", "private_context_partial"):
+        rows.append("Reference context partially unavailable (see JSON).")
     return "\n".join(rows) + "\n"
