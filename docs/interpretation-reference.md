@@ -1,6 +1,6 @@
 # Interpretation Research Reference / 解卦研究知識庫索引
 
-**Methodology:** v0.2.4 · [Revision discussion / 修訂討論](https://github.com/cctsao1008/trng-iching/issues/11)
+**Methodology:** v0.2.5 · [Revision discussion / 修訂討論](https://github.com/cctsao1008/trng-iching/issues/11)
 
 [English methodology](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.md) · [繁體中文方法論](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.zh-TW.md)
 
@@ -52,6 +52,7 @@ For a new reading, retrieve the current main-branch corpus and record its versio
 | [CR-33 v0.2](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971) | 完整方法論 / canonical research synthesis |
 | [Claude review, 2026-11-30](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258900587) | 早期多動爻規則建議 / historical proposal |
 | [Published-document review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) | 正式文件獨立審查 / comprehensive review |
+| [v0.2.5 review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269520432) | 補足獨立指引的術語定義 / standalone terminology completeness |
 | [v0.2.4 direction](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269472370) | 通用獨立指引、解除專案依賴 / standalone and general-purpose guide |
 | [v0.2.3 usage plan](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268878691) | 無須額外提示詞與多輪對話 / zero-prompt and multi-turn use |
 | [v0.2.3 review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268992461) | 對話流程審查 / conversation review |

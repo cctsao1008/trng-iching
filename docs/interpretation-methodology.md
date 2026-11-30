@@ -4,7 +4,7 @@
 
 [Practical interpretation guide](interpretation-guide.md)
 
-**Version:** v0.2.4 · **Revision discussion:** [#11](https://github.com/cctsao1008/trng-iching/issues/11) · **Original framework:** v0.2 (2026-11-29)
+**Version:** v0.2.5 · **Revision discussion:** [#11](https://github.com/cctsao1008/trng-iching/issues/11) · **Original framework:** v0.2 (2026-11-29)
 
 **Source:** [CR-33 research record](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971). The working framework is refined through [published-document review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) and the [v0.2.2 review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268572726). See #11 for decisions and revision history. The original v0.2 remains available at its [pinned revision](https://github.com/cctsao1008/trng-iching/blob/715d62180af5283d9f4af23301ff572a3d9675f4/docs/interpretation.md).
 
@@ -220,7 +220,7 @@ These existing research examples illuminate interpretive relationships and limit
 
 For a claim of prospective predictive efficacy, distinguish the actual chronology of question formation, casting, interpretation and outcome; do not treat hindsight or a question chosen after inspecting a figure as independently prespecified evidence. This requirement applies to empirical claims, not to ordinary interpretation, and does not imply that one everyday approach is inferior.
 
-Retain the seven #10 evaluation criteria as optional review aids, not mandatory scores: textual accuracy, structural accuracy, rationale for selection, interpretive coherence and alternatives, applicability, actionable reflection, and later verification. CR-33 completes the currently scoped interpretation research roadmap. v0.2.4 refines the working reference for actual use and future naturally arising questions; do not manufacture further milestones. #10 remains open as the research and interpretation record; #7/#8 remain references with documented gaps. No automatic interpretation engine, source acquisition, new cast, code or data change. Diagrams are explanatory schematics.
+Retain the seven #10 evaluation criteria as optional review aids, not mandatory scores: textual accuracy, structural accuracy, rationale for selection, interpretive coherence and alternatives, applicability, actionable reflection, and later verification. CR-33 completes the currently scoped interpretation research roadmap. v0.2.5 refines the working reference for actual use and future naturally arising questions; do not manufacture further milestones. #10 remains open as the research and interpretation record; #7/#8 remain references with documented gaps. No automatic interpretation engine, source acquisition, new cast, code or data change. Diagrams are explanatory schematics.
 
 ## 11. Applying the methodology
 
@@ -237,3 +237,5 @@ The [v0.2.2 document review](https://github.com/cctsao1008/trng-iching/issues/11
 The [v0.2.3 direction](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269269495) recognizes multiple ordinary approaches and supports upload-first, question-next use. It clarifies the distinction between interpretive activities and chronological rituals, and between ordinary reflection and prospective research. See the [review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268992461) and [prior v0.2.2 documents](https://github.com/cctsao1008/trng-iching/tree/4afe3704e8d0e51d90d4db74f17cfc8f608eec28/docs).
 
 The [v0.2.4 direction](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269472370) makes the Guide independent of the repository, casting implementation and AI platform. Necessary operational explanations are included directly, while this methodology and the reference index retain the research history. The contextual text-selection rules, three ordinary approaches and multi-turn consultation remain unchanged. See [v0.2.3 documents](https://github.com/cctsao1008/trng-iching/tree/7df4cc7aee08b1997ce2e364653261fbca27c1eb/docs) for the prior edition.
+
+The [standalone Guide review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269520432) identifies missing definitions after removing project-document dependencies. v0.2.5, approved by the owner, makes the six interpretive activities, verdict vocabulary and optional structural aids explicit in both guides using the existing definitions in this methodology. Broader positional uses of 承/乘 and the specific 柔承剛/柔乘剛 polarity relationships are retained. No change to text selection, interpretive principles, casting or corpus. The [v0.2.4 documents](https://github.com/cctsao1008/trng-iching/tree/2cb3350a22f906a6c02fc2a2aef33785dab30fdc/docs) remain available.

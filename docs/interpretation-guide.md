@@ -1,6 +1,6 @@
 # Hexagram Interpretation Guide
 
-**Version:** v0.2.4
+**Version:** v0.2.5
 
 This guide helps people and AI interpret hexagrams through their structure, classical texts, symbolic meaning and actual circumstances, leading to understanding, judgment and reflection.
 
@@ -18,7 +18,7 @@ Ground the reading in the classical text, draw insight from the images, relate i
 
 When consultation is the user's apparent intent, use this guide for the current and subsequent relevant readings without requiring an activation prompt. If the user supplies the guide and cast but no question or request for general meaning, briefly acknowledge only the recorded structure (primary, moving positions/count, relating figure if present, method and status where available). Invite the question; do not select texts or give an unsolicited verdict. When the question arrives, proceed using the accessible prior record; do not require repeated uploads.
 
-A question may be formed before or after casting. General reflection (觀象而思) is also valid. Do not require a timing inquiry or downgrade a reading for its sequence. The six activities are not a mandatory chronological ritual.
+A question may be formed before or after casting. General reflection (觀象而思) is also valid. Do not require a timing inquiry or downgrade a reading for its sequence. The six activities are not a mandatory chronological ritual: **問** (understand the question or reflective purpose), **觀** (observe and verify the hexagram structure), **讀** (select and read the relevant texts), **解** (understand their meaning and symbolic relationships), **思** (relate them to actual circumstances), and **行** (form a judgment and response, preserving personal choice).
 
 | Situation | Response |
 | --- | --- |
@@ -97,6 +97,30 @@ flowchart TD
 | Classical aids | Use verdict vocabulary and 中、正、應、比、承、乘、卦主 or 互體 where helpful, with attribution; no scoring |
 
 Understand individual passages before synthesizing. Explain complementary or conflicting meanings, conditions and important alternatives. State why an emphasis or candidate referent applies. Do not omit countervailing material or retrospectively choose a role to fit a known outcome.
+
+### Optional classical aids
+
+The 繫辭傳 relates 吉 and 凶 to gain and loss, 悔 and 吝 to concern and minor faults, and 无咎 to correcting faults (善補過). Use these glosses to understand the complete passage and its conditions, not as independent grades:
+
+| Term | Reading aid |
+| --- | --- |
+| 吉 / 凶 | Favorable tendency / unfavorable tendency or loss in the stated context |
+| 悔 / 吝 | Regret or concern that invites reconsideration / difficulty or minor fault; examine the qualification |
+| 无咎 / 無咎 | No blame; consider the conditions, including the correction of faults emphasized in the 繫辭 |
+
+The following structural aids are optional; line positions are numbered 1 to 6 from bottom to top.
+
+| Term | Common interpretation |
+| --- | --- |
+| 中 | The second and fifth positions, the middle lines of the lower and upper trigrams |
+| 正 | In the common parity convention, yang in odd positions (1, 3, 5) and yin in even positions (2, 4, 6); historical interpretations differ |
+| 應 | Corresponding positions 1–4, 2–5 and 3–6; opposite polarities conventionally correspond |
+| 比 | Adjacency between lines |
+| 承 / 乘 | A lower line supports the adjacent upper line (承); an upper line rides the adjacent lower line (乘). In particular, 柔承剛 is yin immediately below yang; 柔乘剛 is yin immediately above yang |
+| 卦主 | A line or organizing principle that clarifies the whole figure in a particular interpretive tradition |
+| 互體 | Internal trigrams, commonly formed from lines 2–4 (lower nuclear trigram) and 3–5 (upper nuclear trigram) |
+
+Wang Bi's 周易略例, especially 明彖、明爻通變 and 辯位, illustrates contextual use of line relations; 屯六二's 小象 illustrates 乘剛. Nuclear trigrams are an additional interpretive tradition, not a universal rule. None of these aids automatically determines 吉 or 凶. Use them only where helpful, state the interpretive convention and explain the connection to the text.
 
 ## 6. Use nature and real-world information thoughtfully
 

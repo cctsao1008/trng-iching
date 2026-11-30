@@ -4,7 +4,7 @@
 
 [解卦應用指引](interpretation-guide.zh-TW.md)
 
-**版本：** v0.2.4 · **修訂討論：** [#11](https://github.com/cctsao1008/trng-iching/issues/11) · **原始方法：** v0.2（2026-11-29）
+**版本：** v0.2.5 · **修訂討論：** [#11](https://github.com/cctsao1008/trng-iching/issues/11) · **原始方法：** v0.2（2026-11-29）
 
 **來源：** [CR-33 完整研究紀錄](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971)。依[正式文件獨立審查](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739)及[v0.2.2 審查](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268572726)持續精進原有架構；決策及版本歷程見 #11。[原始 v0.2](https://github.com/cctsao1008/trng-iching/blob/715d62180af5283d9f4af23301ff572a3d9675f4/docs/interpretation.zh-TW.md)仍可查閱；這不是新的起卦演算法或程式版本。
 
@@ -237,3 +237,5 @@ CR-31 的理想模型下，朱熹取之卦不動爻（K=4 或 5）的機率分�
 [v0.2.3 修訂方向](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269269495)承認多種日常解卦途徑，支援先提供資料再自然問事，並區分解卦活動與時間儀式、日常反思與前瞻研究。參見[審查意見](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268992461)及[v0.2.2 文件](https://github.com/cctsao1008/trng-iching/tree/4afe3704e8d0e51d90d4db74f17cfc8f608eec28/docs)。
 
 [v0.2.4 修訂方向](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269472370)將應用指引汎化為獨立於 Repository、起卦實作及 AI 平台的文件。必要的操作說明直接納入指引，研究歷程與文獻依據仍由方法論及研究索引保存。既有情境式取辭、三種日常解卦途徑及多輪對話方式不變。參見[v0.2.3 文件](https://github.com/cctsao1008/trng-iching/tree/7df4cc7aee08b1997ce2e364653261fbca27c1eb/docs)。
+
+[獨立指引審查](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269520432)指出移除專案文件依賴後，部分術語尚缺定義。v0.2.5 經核准後，將本方法論已有的六種解卦活動、經文判辭及選用卦爻結構工具的必要定義納入中英文指引。保留承乘廣義爻位關係及柔承剛、柔乘剛的陰陽條件，不改變取辭、解卦原則、起卦方式或經文資料。[v0.2.4 文件](https://github.com/cctsao1008/trng-iching/tree/2cb3350a22f906a6c02fc2a2aef33785dab30fdc/docs)仍可查閱。
