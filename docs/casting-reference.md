@@ -24,6 +24,8 @@ py -m pip install -r .\requirements.txt
 
 Quantum is the default casting method. Choose a quantum source, or select Heaven and Earth (`--method heaven-earth`) or Myriad Phenomena (`--method mph`).
 
+### Quantum command
+
 **[TRNG.info](https://trng.info/) — default**
 
 ```powershell
@@ -35,8 +37,6 @@ py .\main.py cast --view human --text
 ```powershell
 py .\main.py cast --source lfdr.de --view human --text
 ```
-
-Both quantum providers require no API key. A failed request stops the cast; the other provider is never selected automatically.
 
 ### Heaven and Earth command
 
@@ -84,9 +84,9 @@ For additional technical options, use `py .\main.py --help` or `py .\main.py cas
 
 | Framework | Approach | Status |
 | --- | --- | --- |
-| **Myriad Phenomena**<br>萬象卦 | Natural physical states, changes and relationships. | Experimental live casting; no QRNG |
 | **Quantum**<br>量子卦 | Quantum randomness with ideal yarrow-stalk (揲蓍) line probabilities. | Implemented |
-| **Heaven and Earth**<br>天地卦 | Five-phase observations combined with a quantum line. | Experimental live casting; provider-use conditions unresolved |
+| **Heaven and Earth**<br>天地卦 | Five-phase observations combined with a quantum line. | Experimental live casting |
+| **Myriad Phenomena**<br>萬象卦 | Natural physical states, changes and relationships. | Experimental live casting; no QRNG |
 
 Myriad Phenomena (萬象卦) observes six natural physical quantities using an experimental native-label trend profile. Heaven and Earth (天地卦) brings together Five Phase observations, human activity and quantum randomness: **天無定象，地有其形；人在其間，萬物相參。** The quantum top line symbolizes indeterminacy and possibility, not a scientific equivalence with the classical concept of Heaven. All three methods are executable in one casting application. The symbolic mappings do not establish predictive validity. See [Myriad Phenomena research #3](https://github.com/cctsao1008/trng-iching/issues/3), [Heaven and Earth research #4](https://github.com/cctsao1008/trng-iching/issues/4), [implementation #5](https://github.com/cctsao1008/trng-iching/issues/5), and [Myriad Phenomena integration #6](https://github.com/cctsao1008/trng-iching/issues/6).
 
@@ -101,11 +101,9 @@ Source IDs and native grids follow [method_profiles.py](../method_profiles.py); 
 | Time anchor | Client receipt of random sample |
 | Flags and limits | Default or `--method quantum`; accepts `--source`, `--hex`, `--at`; no automatic retry or fallback |
 
-**Quantum randomness.** [TRNG.info](https://trng.info/) (default) or [LfD QRNG](https://lfdr.de/QRNG/) supplies one physical random sample per live cast. Both providers describe their entropy source as quantum optical hardware. The user selects one provider before casting; their samples are never combined. 
+**Quantum randomness.** [TRNG.info](https://trng.info/) (default) or [LfD QRNG](https://lfdr.de/QRNG/) supplies one physical random sample per live cast. Both providers describe their entropy source as quantum optical hardware. The user selects one provider before casting; their samples are never combined. Both quantum providers require no API key. A failed request stops the cast; the other provider is never selected automatically.
 
 All 24 bits of the three-byte sample are split MSB-first into six four-bit values (0–15). Quantum maps these directly to bottom-to-top lines: 0 → 6, 1–5 → 7, 6–12 → 8, 13–15 → 9. 
-
-Heaven and Earth XOR-folds all six values into one four-bit value for the top line, after the five observation domains pass validation, and uses the same mapping. Every input bit participates. Under uniform independent input bits, XOR produces a uniform nibble; this uses all input bits but does not retain 24 bits of entropy in one four-bit value. 
 
 The mapping matches ideal yarrow-stalk line probabilities, not the physical stalk procedure. No pseudorandom fallback or automatic retry is used.
 
@@ -116,7 +114,7 @@ The mapping matches ideal yarrow-stalk line probabilities, not the physical stal
 | Inputs and sources | Five observation domains and one 24-bit quantum sample |
 | Line order and conversion | Water, Earth, Wood, Fire, Metal via R-Trend; XOR-folded quantum top line |
 | Time anchor | Common observation request anchor |
-| Flags and limits | `--method heaven-earth`, `--source`; rejects `--hex`, `--at`; exclusive `--view summary`; provider-use conditions unresolved |
+| Flags and limits | `--method heaven-earth`, `--source`; rejects `--hex`, `--at`; exclusive `--view summary`; integrated; provider-use authorization and domain-specific public release conditions remain under review |
 
 | Line | Domain | Source profile ID | Native grid |
 | --- | --- | --- | --- |
@@ -131,13 +129,15 @@ The mapping matches ideal yarrow-stalk line probabilities, not the physical stal
 
 This `mph-line-order-v2` mapping groups Earth-side observations and human activity in the lower trigram, upstream solar-wind observations and quantum randomness in the upper trigram. It is a symbolic convention, not a causal or historical claim. Records explicitly identify `heaven_earth.line_order_version` and `heaven_earth.domains_bottom_to_top`. The internal mapping identifier `mph-line-order-v2` remains unchanged. 
 
-The observation acquisition order and five observed-line encoders are unchanged. Each of the first five lines uses three exact observations on its native time grid or scheduled completed cash/night market observations. The signs of the two consecutive differences map to 6, 7, 8 or 9: (-,+), (+,+), (-,-), (+,-), respectively. A zero difference or invalid endpoint stops casting; no interpolation, alternative source or redraw is used. A single QRNG request follows successful five-domain validation. 
+The observation acquisition order and five observed-line encoders are unchanged. Each of the first five lines uses three exact observations on its native time grid or scheduled completed cash/night market observations, converted by the R-Trend rule in §5. A zero difference or invalid endpoint stops casting; no interpolation, alternative source or redraw is used. A single QRNG request follows successful five-domain validation.
+
+Heaven and Earth XOR-folds all six values into one four-bit value for the top line, after the five observation domains pass validation, and uses the same mapping. Every input bit participates. Under uniform independent input bits, XOR produces a uniform nibble; this uses all input bits but does not retain 24 bits of entropy in one four-bit value.
 
 Source labels, observation epochs and client receipt times do not establish publication finality or hardware generation time.
 
-The same JSON, Human View, classical text, audit and optional file-output interfaces are available. Omit `--view` for JSON. For the redacted acquisition diagnostic, use `--view summary` (a new cast) or `--audit` with the desired view (diagnostics on stderr). The default method remains Quantum. `--hex` and `--at` are Quantum-only.
+The JSON, Human View, classical text, audit and optional file-output interfaces are shared with Quantum (see §2). `--view summary` is a redacted acquisition diagnostic that makes a new cast; `--audit` with the desired view reports diagnostics on stderr.
 
-Heaven and Earth is integrated into the application; provider-use authorization is a separate unresolved release condition. Wood uses the official TWSE TAIEX Total Return Index and TAIFEX TX completed night-session observations without an API key. Night synthetic level = cash index × same-contract night last / regular last; the latest three completed scheduled observations feed R-Trend. Source: [TWSE](https://data.gov.tw/dataset/11871), [TAIFEX](https://data.gov.tw/dataset/11319). Provider-use review for the other domains and public release remains separate.
+Wood uses the official TWSE TAIEX Total Return Index and TAIFEX TX completed night-session observations without an API key. Night synthetic level = cash index × same-contract night last / regular last; the latest three completed scheduled observations feed R-Trend. Source: [TWSE](https://data.gov.tw/dataset/11871), [TAIFEX](https://data.gov.tw/dataset/11319).
 
 ### Myriad Phenomena
 
@@ -145,8 +145,8 @@ Heaven and Earth is integrated into the application; provider-use authorization 
 | --- | --- |
 | Inputs and sources | Six physical observation domains; no QRNG |
 | Line order and conversion | R-Trend on three 30-minute native-label means per domain |
-| Time anchor | Observation request anchor; bins end at least 30 minutes before request, on a half-hour boundary |
-| Flags and limits | `--method mph`; rejects `--source`, `--hex`, `--at`, `--view summary`; experimental research |
+| Time anchor | Observation request anchor; three fixed UTC bins end at least 30 minutes before request, on a half-hour boundary |
+| Flags and limits | `--method mph`; rejects `--source`, `--hex`, `--at`, `--view summary`; experimental noncommercial research only |
 
 | Line | Domain | Source profile ID | Native grid |
 | --- | --- | --- | --- |
@@ -157,15 +157,10 @@ Heaven and Earth is integrated into the application; provider-use authorization 
 | 5 | Solar-wind thermal pressure | D02:SOLAR1 | 1 min |
 | 6 | Solar-wind magnetic magnitude | D03:SOLAR1 | 1 min |
 
-Myriad Phenomena (MPH) uses six natural sources without QRNG: `py .\main.py cast --method mph --view human --text`. 
-
-Three fixed UTC 30-minute native-label bins end at the half-hour boundary at least 30 minutes before the request. 
-
 Complete eligible labels and two nonzero changes per domain are required; incomplete observations return no hexagram (exit 3). 
 
-The bottom-to-top order is water level, modeled tidal gravity, ground magnetic field (INTERMAGNET/BGS native BOUF, one-minute USGS observations), neutron rate, solar-wind thermal pressure and solar-wind magnetic magnitude. No fallback, redraw or calibrated uncertainty claim. Myriad Phenomena rejects `--source`, `--hex`, and `--at`. Experimental noncommercial research only.
+The geomagnetic input uses INTERMAGNET/BGS native BOUF, one-minute USGS observations. No fallback, redraw or calibrated uncertainty claim.
 
-Myriad Phenomena uses no quantum randomness and rejects `--source`, `--hex`, `--at` and `--view summary`. 
 
 ## 5. Yin, yang, line conversion and probabilities
 
@@ -224,11 +219,15 @@ Under the ideal independent-input assumptions, all three primary hexagrams are u
 
 **Limits of the IID assumption.** These figures are a benchmark for an idealized model, not measured frequencies of the live sources.
 
-- **Dependence in time.** Some physical series may be smooth or autocorrelated over the observation spacing. For such a series consecutive observations are not exchangeable, the table above need not hold, and how the line shares shift depends on the series. For example, if the signs of the two increments b − a and c − b are independent, each equally likely to be positive or negative, and never zero (as in an idealized symmetric random walk), each of the four lines has probability 1/4 and half of the lines move. Smooth, approximately monotonic segments over the span of the three observations more readily produce young yang (7) or young yin (8).
-- **Block means.** Myriad Phenomena compares 30-minute block means. Averaging can reduce short-term fluctuation within each block, but it does not by itself make neighbouring blocks correlated; whether neighbouring block means are related depends on the underlying series.
-- **Resolution and ties.** Sources report at finite resolution (for example millimetres or counts per second). A tie gives a zero change and leaves the domain unresolved, so formed hexagrams follow the distribution conditional on resolution, not the tables above.
-- **Dependence between domains.** Solar-wind field and pressure, the geomagnetic field and cosmic-ray flux are partly coupled physically, so the lines may not be independent and the moving-line counts and uniform hexagram frequencies above need not hold.
-- **No predictive claim.** The mapping from observation to line is symbolic and does not establish predictive validity.
+| Limitation | Effect | Consequence |
+| --- | --- | --- |
+| Dependence in time | Physical series may be smooth or autocorrelated; consecutive observations are not exchangeable in such a series | The theoretical table need not hold; changes in line shares depend on the series (see example below) |
+| Block means | Myriad Phenomena's 30-minute block means can reduce short-term fluctuation within blocks | Averaging does not itself make neighbouring blocks correlated; correlation depends on the underlying series |
+| Resolution and ties | Finite resolution (e.g., millimetres or counts per second) can yield ties, zero changes and unresolved domains | Formed hexagrams follow the distribution conditional on resolution, not the ideal tables |
+| Dependence between domains | Solar-wind field and pressure, geomagnetic field and cosmic-ray flux are partly coupled physically | Lines may not be independent; moving-line counts and uniform hexagram frequencies need not hold |
+| Predictive efficacy | Mapping observations to lines is symbolic | This does not establish predictive validity |
+
+For example, if the signs of the two increments b − a and c − b are independent, each equally likely to be positive or negative, and never zero (as in an idealized symmetric random walk), each of the four lines has probability 1/4 and half of the lines move. Smooth, approximately monotonic segments over the span of the three observations more readily produce young yang (7) or young yin (8).
 
 ## 6. Casting time, astronomy and calendar
 

@@ -18,7 +18,7 @@ These are project formulations, not quotations from the Zhouyi.
 
 **Status: working research-document revision, not a validated universal divination theory or software version.** Consolidates CR-29A–E and CR-30–32 into a practical reading framework. Personal research; the owner retains interpretation and decision responsibility. No new casting, code/data/README changes, blind testing, or mandatory validation program. The actual blind study remains deferred by owner decision.
 
-## 1. How the framework emerged
+## 1. Research foundations and framework development
 
 The framework grew from classical text comparison, historical readings and the problem of connecting a cast to an actual question. [CR-29A v0.1](https://github.com/cctsao1008/trng-iching/issues/8#issuecomment-7256174723) began with six stages; the following research explains why their boundaries matter. These are the documented foundations, not new validation results.
 
@@ -36,6 +36,8 @@ The framework grew from classical text comparison, historical readings and the p
 | [CR-32](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258295563) | Compare original reading and later outcome without hindsight substitution | One reported externally checked public market outcome; one unknown hidden-fact outcome |
 
 The revision is warranted by increased clarity, classical grounding and practical applicability, **not by demonstrated predictive improvement**. All earlier records and caveats remain authoritative for their scope. The prior partial historical census and source-critical gaps in #7/#8 remain open.
+
+The framework is grounded in [CR-33 v0.2 research synthesis](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971). Independent reviews, dispositions and published revisions are maintained in [#11](https://github.com/cctsao1008/trng-iching/issues/11); the [preceding documents](https://github.com/cctsao1008/trng-iching/tree/ed5b1e17f99a1971058e6a43535f45492b8aa1fc/docs) remain pinned for comparison. Revisions respond to practical questions, sources and clarity of reasoning, not demonstrated predictive efficacy.
 
 ## 2. Four principles and six interpretive activities
 
@@ -223,7 +225,3 @@ The seven evaluation criteria remain optional research aids: textual accuracy, s
 ## 11. Applying the methodology
 
 Use the [interpretation guide](interpretation-guide.md) for the shared practical workflow, required information, exceptions, reading format and optional AI prompt. The [research index](interpretation-reference.md) supports both documents. The guide operationalizes this methodology in a self-contained, casting-method-agnostic form, without requiring access to this repository or another project document. Its research provenance remains here and in the reference index; the Guide itself does not refer back to them. It still requires accurate hexagram information and reliable classical texts where needed. Human and AI readers need not produce identical interpretations.
-
-## 12. Research provenance
-
-The framework is grounded in [CR-33 v0.2 research synthesis](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971). Independent reviews, dispositions and published revisions are maintained in [#11](https://github.com/cctsao1008/trng-iching/issues/11); the [preceding documents](https://github.com/cctsao1008/trng-iching/tree/ed5b1e17f99a1971058e6a43535f45492b8aa1fc/docs) remain pinned for comparison. Revisions respond to practical questions, sources and clarity of reasoning, not demonstrated predictive efficacy.
