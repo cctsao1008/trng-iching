@@ -1,0 +1,864 @@
+{
+  "schema_version": "0.3.0",
+  "dataset": "bianzhan",
+  "conventions": [
+    {
+      "id": "zhu-xi-kaobianzhan",
+      "name": "朱熹《易學啟蒙・考變占》",
+      "status": "verified",
+      "source_refs": [
+        {
+          "source_id": "kr-KR1a0062-wyg",
+          "locator": "卷下 〈考變占第四〉 WYG 002-35a",
+          "location": {
+            "juan": "卷下",
+            "section": "考變占第四",
+            "page": "002-35a"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0117-wyg",
+          "locator": "卷二十 〈考變占第四〉 WYG 025-20a",
+          "location": {
+            "juan": "卷二十",
+            "section": "考變占第四",
+            "page": "025-20a"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "k0",
+          "status": "verified",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0062-wyg",
+              "locator": "卷下 〈考變占第四〉 WYG 002-36b",
+              "location": {
+                "juan": "卷下",
+                "section": "考變占第四",
+                "page": "002-36b"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0117-wyg",
+              "locator": "卷二十 〈考變占第四〉 WYG 025-20a",
+              "location": {
+                "juan": "卷二十",
+                "section": "考變占第四",
+                "page": "025-20a"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0094-wyg",
+              "locator": "卷三 〈考占變第四〉 WYG 003-2a",
+              "location": {
+                "juan": "卷三",
+                "section": "考占變第四",
+                "page": "003-2a"
+              }
+            }
+          ],
+          "when": {
+            "moving_count": 0
+          },
+          "selectors": [
+            {
+              "id": "judgment",
+              "figure": "primary",
+              "text_kind": "judgment"
+            }
+          ],
+          "priority": {
+            "mode": "inapplicable"
+          },
+          "passage_ids": [
+            "zhu-k0"
+          ],
+          "limitations": [
+            "「以内卦為貞外卦為悔」 assigns 貞/悔 to the inner and outer trigrams for reading the judgment; it is not a text-selection priority."
+          ]
+        },
+        {
+          "id": "k1",
+          "status": "verified",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0062-wyg",
+              "locator": "卷下 〈考變占第四〉 WYG 002-37a",
+              "location": {
+                "juan": "卷下",
+                "section": "考變占第四",
+                "page": "002-37a"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0117-wyg",
+              "locator": "卷二十 〈考變占第四〉 WYG 025-20b",
+              "location": {
+                "juan": "卷二十",
+                "section": "考變占第四",
+                "page": "025-20b"
+              }
+            }
+          ],
+          "when": {
+            "moving_count": 1
+          },
+          "selectors": [
+            {
+              "id": "moving",
+              "figure": "primary",
+              "text_kind": "line",
+              "lines": {
+                "kind": "moving"
+              }
+            }
+          ],
+          "priority": {
+            "mode": "inapplicable"
+          },
+          "passage_ids": [
+            "zhu-k1"
+          ],
+          "limitations": []
+        },
+        {
+          "id": "k2",
+          "status": "verified",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0117-wyg",
+              "locator": "卷二十 〈考變占第四〉 WYG 025-21a",
+              "location": {
+                "juan": "卷二十",
+                "section": "考變占第四",
+                "page": "025-21a"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0062-wyg",
+              "locator": "卷下 〈考變占第四〉 WYG 002-38a",
+              "location": {
+                "juan": "卷下",
+                "section": "考變占第四",
+                "page": "002-38a"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0094-wyg",
+              "locator": "卷三 〈考占變第四〉 WYG 003-10a",
+              "location": {
+                "juan": "卷三",
+                "section": "考占變第四",
+                "page": "003-10a"
+              }
+            }
+          ],
+          "when": {
+            "moving_count": 2
+          },
+          "selectors": [
+            {
+              "id": "moving",
+              "figure": "primary",
+              "text_kind": "line",
+              "lines": {
+                "kind": "moving"
+              }
+            }
+          ],
+          "priority": {
+            "mode": "line_position",
+            "selector_id": "moving",
+            "direction": "upper"
+          },
+          "passage_ids": [
+            "zhu-k2"
+          ],
+          "limitations": [
+            "朱熹 states that no classical text supports this rule; it is extrapolated by analogy (「經傳無文，今以例推之當如此」)."
+          ]
+        },
+        {
+          "id": "k3",
+          "status": "verified",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0117-wyg",
+              "locator": "卷二十 〈考變占第四〉 WYG 025-21a",
+              "location": {
+                "juan": "卷二十",
+                "section": "考變占第四",
+                "page": "025-21a"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0094-wyg",
+              "locator": "卷三 〈考占變第四〉 WYG 003-19a",
+              "location": {
+                "juan": "卷三",
+                "section": "考占變第四",
+                "page": "003-19a"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0062-wyg",
+              "locator": "卷下 〈考變占第四〉 WYG 002-38b",
+              "location": {
+                "juan": "卷下",
+                "section": "考變占第四",
+                "page": "002-38b"
+              }
+            }
+          ],
+          "when": {
+            "moving_count": 3
+          },
+          "selectors": [
+            {
+              "id": "primary_judgment",
+              "figure": "primary",
+              "text_kind": "judgment"
+            },
+            {
+              "id": "relating_judgment",
+              "figure": "relating",
+              "text_kind": "judgment"
+            }
+          ],
+          "priority": {
+            "mode": "unknown"
+          },
+          "passage_ids": [
+            "zhu-k3"
+          ],
+          "limitations": [
+            "The primary judgment is 貞 and the relating judgment 悔. Which leads (「前十卦主貞後十卦主悔」) depends on the order of 朱熹's 卦變圖, which has not been verified; priority is therefore unknown, not equal."
+          ]
+        },
+        {
+          "id": "k4",
+          "status": "verified",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0117-wyg",
+              "locator": "卷二十 〈考變占第四〉 WYG 025-21b",
+              "location": {
+                "juan": "卷二十",
+                "section": "考變占第四",
+                "page": "025-21b"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0062-wyg",
+              "locator": "卷下 〈考變占第四〉 WYG 002-39b",
+              "location": {
+                "juan": "卷下",
+                "section": "考變占第四",
+                "page": "002-39b"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0094-wyg",
+              "locator": "卷三 〈考占變第四〉 WYG 003-33a",
+              "location": {
+                "juan": "卷三",
+                "section": "考占變第四",
+                "page": "003-33a"
+              }
+            }
+          ],
+          "when": {
+            "moving_count": 4
+          },
+          "selectors": [
+            {
+              "id": "stable",
+              "figure": "relating",
+              "text_kind": "line",
+              "lines": {
+                "kind": "stable"
+              }
+            }
+          ],
+          "priority": {
+            "mode": "line_position",
+            "selector_id": "stable",
+            "direction": "lower"
+          },
+          "passage_ids": [
+            "zhu-k4"
+          ],
+          "limitations": [
+            "朱熹 states that no classical text supports this rule; it is extrapolated by analogy (「經傳無文，今以例推之當如此」)."
+          ]
+        },
+        {
+          "id": "k5",
+          "status": "verified",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0062-wyg",
+              "locator": "卷下 〈考變占第四〉 WYG 002-39b",
+              "location": {
+                "juan": "卷下",
+                "section": "考變占第四",
+                "page": "002-39b"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0117-wyg",
+              "locator": "卷二十 〈考變占第四〉 WYG 025-21b",
+              "location": {
+                "juan": "卷二十",
+                "section": "考變占第四",
+                "page": "025-21b"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0094-wyg",
+              "locator": "卷三 〈考占變第四〉 WYG 003-42a",
+              "location": {
+                "juan": "卷三",
+                "section": "考占變第四",
+                "page": "003-42a"
+              }
+            }
+          ],
+          "when": {
+            "moving_count": 5
+          },
+          "selectors": [
+            {
+              "id": "stable",
+              "figure": "relating",
+              "text_kind": "line",
+              "lines": {
+                "kind": "stable"
+              }
+            }
+          ],
+          "priority": {
+            "mode": "inapplicable"
+          },
+          "passage_ids": [
+            "zhu-k5"
+          ],
+          "limitations": []
+        },
+        {
+          "id": "k6_qian_kun",
+          "status": "verified",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0062-wyg",
+              "locator": "卷下 〈考變占第四〉 WYG 002-40a",
+              "location": {
+                "juan": "卷下",
+                "section": "考變占第四",
+                "page": "002-40a"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0117-wyg",
+              "locator": "卷二十 〈考變占第四〉 WYG 025-22a",
+              "location": {
+                "juan": "卷二十",
+                "section": "考變占第四",
+                "page": "025-22a"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0094-wyg",
+              "locator": "卷三 〈考占變第四〉 WYG 003-47a",
+              "location": {
+                "juan": "卷三",
+                "section": "考占變第四",
+                "page": "003-47a"
+              }
+            }
+          ],
+          "when": {
+            "moving_count": 6,
+            "primary_in": [
+              1,
+              2
+            ]
+          },
+          "selectors": [
+            {
+              "id": "special",
+              "figure": "primary",
+              "text_kind": "special_line"
+            }
+          ],
+          "priority": {
+            "mode": "inapplicable"
+          },
+          "passage_ids": [
+            "zhu-k6",
+            "zhu-yong"
+          ],
+          "limitations": []
+        },
+        {
+          "id": "k6_other",
+          "status": "verified",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0062-wyg",
+              "locator": "卷下 〈考變占第四〉 WYG 002-40a",
+              "location": {
+                "juan": "卷下",
+                "section": "考變占第四",
+                "page": "002-40a"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0117-wyg",
+              "locator": "卷二十 〈考變占第四〉 WYG 025-22a",
+              "location": {
+                "juan": "卷二十",
+                "section": "考變占第四",
+                "page": "025-22a"
+              }
+            },
+            {
+              "source_id": "kr-KR1a0094-wyg",
+              "locator": "卷三 〈考占變第四〉 WYG 003-47a",
+              "location": {
+                "juan": "卷三",
+                "section": "考占變第四",
+                "page": "003-47a"
+              }
+            }
+          ],
+          "when": {
+            "moving_count": 6,
+            "primary_not_in": [
+              1,
+              2
+            ]
+          },
+          "selectors": [
+            {
+              "id": "judgment",
+              "figure": "relating",
+              "text_kind": "judgment"
+            }
+          ],
+          "priority": {
+            "mode": "inapplicable"
+          },
+          "passage_ids": [
+            "zhu-k6"
+          ],
+          "limitations": []
+        }
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "zhu-k0",
+      "status": "verified",
+      "source_refs": [
+        {
+          "source_id": "kr-KR1a0062-wyg",
+          "locator": "卷下 〈考變占第四〉 WYG 002-36b",
+          "location": {
+            "juan": "卷下",
+            "section": "考變占第四",
+            "page": "002-36b"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0117-wyg",
+          "locator": "卷二十 〈考變占第四〉 WYG 025-20a",
+          "location": {
+            "juan": "卷二十",
+            "section": "考變占第四",
+            "page": "025-20a"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0094-wyg",
+          "locator": "卷三 〈考占變第四〉 WYG 003-2a",
+          "location": {
+            "juan": "卷三",
+            "section": "考占變第四",
+            "page": "003-2a"
+          }
+        }
+      ],
+      "attribution": {
+        "author": "朱熹",
+        "layer": "main_text"
+      },
+      "text": "凡卦六爻皆不變則占本卦彖辭而以内卦為貞外卦為悔",
+      "variants": []
+    },
+    {
+      "id": "zhu-k1",
+      "status": "verified",
+      "source_refs": [
+        {
+          "source_id": "kr-KR1a0062-wyg",
+          "locator": "卷下 〈考變占第四〉 WYG 002-37a",
+          "location": {
+            "juan": "卷下",
+            "section": "考變占第四",
+            "page": "002-37a"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0117-wyg",
+          "locator": "卷二十 〈考變占第四〉 WYG 025-20b",
+          "location": {
+            "juan": "卷二十",
+            "section": "考變占第四",
+            "page": "025-20b"
+          }
+        }
+      ],
+      "attribution": {
+        "author": "朱熹",
+        "layer": "main_text"
+      },
+      "text": "一爻變則以本卦變爻辭占",
+      "variants": [],
+      "notes": [
+        "The illustrative cases that follow differ between witnesses (通釋 「陳敬仲遇觀之否九四變也」, 折中 「六四變也」; 觀 line 4 is yin, so 六四 is correct). They are not part of the rule and are not encoded."
+      ]
+    },
+    {
+      "id": "zhu-k2",
+      "status": "verified",
+      "source_refs": [
+        {
+          "source_id": "kr-KR1a0117-wyg",
+          "locator": "卷二十 〈考變占第四〉 WYG 025-21a",
+          "location": {
+            "juan": "卷二十",
+            "section": "考變占第四",
+            "page": "025-21a"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0062-wyg",
+          "locator": "卷下 〈考變占第四〉 WYG 002-38a",
+          "location": {
+            "juan": "卷下",
+            "section": "考變占第四",
+            "page": "002-38a"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0094-wyg",
+          "locator": "卷三 〈考占變第四〉 WYG 003-10a",
+          "location": {
+            "juan": "卷三",
+            "section": "考占變第四",
+            "page": "003-10a"
+          }
+        }
+      ],
+      "attribution": {
+        "author": "朱熹",
+        "layer": "main_text"
+      },
+      "text": "二爻變則以本卦二變爻辭占仍以上爻為主經傳無文今以例推之當如此",
+      "variants": [
+        {
+          "text": "二爻變則以本卦二變爻辭占仍以上爻為主經𫝊無文今以例推之當如此",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0062-wyg",
+              "locator": "卷下 〈考變占第四〉 WYG 002-38a",
+              "location": {
+                "juan": "卷下",
+                "section": "考變占第四",
+                "page": "002-38a"
+              }
+            }
+          ],
+          "note": "𫝊: graphic variant of 傳"
+        },
+        {
+          "text": "二爻變則以本卦二變爻辭占仍以上爻為主",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0094-wyg",
+              "locator": "卷三 〈考占變第四〉 WYG 003-10a",
+              "location": {
+                "juan": "卷三",
+                "section": "考占變第四",
+                "page": "003-10a"
+              }
+            }
+          ],
+          "note": "韓邦奇 quotes the rule without the closing remark"
+        }
+      ]
+    },
+    {
+      "id": "zhu-k3",
+      "status": "verified",
+      "source_refs": [
+        {
+          "source_id": "kr-KR1a0117-wyg",
+          "locator": "卷二十 〈考變占第四〉 WYG 025-21a",
+          "location": {
+            "juan": "卷二十",
+            "section": "考變占第四",
+            "page": "025-21a"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0094-wyg",
+          "locator": "卷三 〈考占變第四〉 WYG 003-19a",
+          "location": {
+            "juan": "卷三",
+            "section": "考占變第四",
+            "page": "003-19a"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0062-wyg",
+          "locator": "卷下 〈考變占第四〉 WYG 002-38b",
+          "location": {
+            "juan": "卷下",
+            "section": "考變占第四",
+            "page": "002-38b"
+          }
+        }
+      ],
+      "attribution": {
+        "author": "朱熹",
+        "layer": "main_text"
+      },
+      "text": "三爻變則占本卦及之卦之彖辭而以本卦為貞之卦為悔前十卦主貞後十卦主悔",
+      "variants": [
+        {
+          "text": "三爻變則占本卦及之卦之彖辭即以本卦為貞之卦為悔前十卦主貞後十卦主悔",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0062-wyg",
+              "locator": "卷下 〈考變占第四〉 WYG 002-38b",
+              "location": {
+                "juan": "卷下",
+                "section": "考變占第四",
+                "page": "002-38b"
+              }
+            }
+          ],
+          "note": "通釋 reads 即 where 折中 and 啟蒙意見 read 而"
+        }
+      ],
+      "notes": [
+        "「前十卦」 and 「後十卦」 refer to the order of 朱熹's 卦變圖 (「凡三爻變者通二十卦有圖在後」); that diagram order has not been verified."
+      ]
+    },
+    {
+      "id": "zhu-k4",
+      "status": "verified",
+      "source_refs": [
+        {
+          "source_id": "kr-KR1a0117-wyg",
+          "locator": "卷二十 〈考變占第四〉 WYG 025-21b",
+          "location": {
+            "juan": "卷二十",
+            "section": "考變占第四",
+            "page": "025-21b"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0062-wyg",
+          "locator": "卷下 〈考變占第四〉 WYG 002-39b",
+          "location": {
+            "juan": "卷下",
+            "section": "考變占第四",
+            "page": "002-39b"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0094-wyg",
+          "locator": "卷三 〈考占變第四〉 WYG 003-33a",
+          "location": {
+            "juan": "卷三",
+            "section": "考占變第四",
+            "page": "003-33a"
+          }
+        }
+      ],
+      "attribution": {
+        "author": "朱熹",
+        "layer": "main_text"
+      },
+      "text": "四爻變則以之卦二不變爻占仍以下爻為主經傳亦無文今以例推之當如此",
+      "variants": [
+        {
+          "text": "四爻變則以之卦二不變爻占仍以下爻為主經𫝊亦無文今以例推之當如此",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0062-wyg",
+              "locator": "卷下 〈考變占第四〉 WYG 002-39b",
+              "location": {
+                "juan": "卷下",
+                "section": "考變占第四",
+                "page": "002-39b"
+              }
+            }
+          ],
+          "note": "𫝊: graphic variant of 傳"
+        },
+        {
+          "text": "四爻變則以之卦二不變爻占仍以下爻為主",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0094-wyg",
+              "locator": "卷三 〈考占變第四〉 WYG 003-33a",
+              "location": {
+                "juan": "卷三",
+                "section": "考占變第四",
+                "page": "003-33a"
+              }
+            }
+          ],
+          "note": "韓邦奇 quotes the rule without the closing remark"
+        }
+      ]
+    },
+    {
+      "id": "zhu-k5",
+      "status": "verified",
+      "source_refs": [
+        {
+          "source_id": "kr-KR1a0062-wyg",
+          "locator": "卷下 〈考變占第四〉 WYG 002-39b",
+          "location": {
+            "juan": "卷下",
+            "section": "考變占第四",
+            "page": "002-39b"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0117-wyg",
+          "locator": "卷二十 〈考變占第四〉 WYG 025-21b",
+          "location": {
+            "juan": "卷二十",
+            "section": "考變占第四",
+            "page": "025-21b"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0094-wyg",
+          "locator": "卷三 〈考占變第四〉 WYG 003-42a",
+          "location": {
+            "juan": "卷三",
+            "section": "考占變第四",
+            "page": "003-42a"
+          }
+        }
+      ],
+      "attribution": {
+        "author": "朱熹",
+        "layer": "main_text"
+      },
+      "text": "五爻變則以之卦不變爻占",
+      "variants": [],
+      "notes": [
+        "The rule is followed by the 穆姜 艮之八 case (左傳 襄公九年), which 朱熹 reads as a five-line change with 六二 unchanged. That reading of 艮之八 is disputed in later scholarship (#12) and is not encoded."
+      ]
+    },
+    {
+      "id": "zhu-k6",
+      "status": "verified",
+      "source_refs": [
+        {
+          "source_id": "kr-KR1a0062-wyg",
+          "locator": "卷下 〈考變占第四〉 WYG 002-40a",
+          "location": {
+            "juan": "卷下",
+            "section": "考變占第四",
+            "page": "002-40a"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0117-wyg",
+          "locator": "卷二十 〈考變占第四〉 WYG 025-22a",
+          "location": {
+            "juan": "卷二十",
+            "section": "考變占第四",
+            "page": "025-22a"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0094-wyg",
+          "locator": "卷三 〈考占變第四〉 WYG 003-47a",
+          "location": {
+            "juan": "卷三",
+            "section": "考占變第四",
+            "page": "003-47a"
+          }
+        }
+      ],
+      "attribution": {
+        "author": "朱熹",
+        "layer": "main_text"
+      },
+      "text": "六爻變則乾坤占二用餘卦占之卦彖辭",
+      "variants": [
+        {
+          "text": "六爻變則乾坤占二用餘占之卦彖辭",
+          "source_refs": [
+            {
+              "source_id": "kr-KR1a0094-wyg",
+              "locator": "卷三 〈考占變第四〉 WYG 003-47a",
+              "location": {
+                "juan": "卷三",
+                "section": "考占變第四",
+                "page": "003-47a"
+              }
+            }
+          ],
+          "note": "啟蒙意見 omits 卦 in 「餘卦」"
+        }
+      ]
+    },
+    {
+      "id": "zhu-yong",
+      "status": "verified",
+      "source_refs": [
+        {
+          "source_id": "kr-KR1a0062-wyg",
+          "locator": "卷下 〈考變占第四〉 WYG 002-35a",
+          "location": {
+            "juan": "卷下",
+            "section": "考變占第四",
+            "page": "002-35a"
+          }
+        },
+        {
+          "source_id": "kr-KR1a0094-wyg",
+          "locator": "卷三 〈考占變第四〉 WYG 003-1b",
+          "location": {
+            "juan": "卷三",
+            "section": "考占變第四",
+            "page": "003-1b"
+          }
+        }
+      ],
+      "attribution": {
+        "author": "朱熹",
+        "layer": "main_text"
+      },
+      "text": "用九用六者變卦之凡例也",
+      "variants": [],
+      "notes": [
+        "Context: 乾 用九 「見羣龍無首吉」 and 坤 用六 「利永貞」 are read when all six lines of 乾 or 坤 are 九 or 六 respectively."
+      ]
+    }
+  ]
+}

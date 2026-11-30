@@ -28,6 +28,12 @@ The original acquisition audit was a captured-source projection audit, not an in
 acquisition and audit tools remain available in Git history at
 `6f09df4a6c5aff6e3537e5e47fe7ec6c02963685`.
 
+## Bianzhan (變占)
+
+`bianzhan.json` encodes 朱熹's changing-line text-selection rules from 《易學啟蒙・考變占》 as selectors and priorities, with each rule sentence quoted as evidence. The work is public domain. Witnesses are Kanseki Repository transcriptions of three independent works quoting 朱熹, all in the 文淵閣四庫全書 base edition: 胡方平《易學啟蒙通釋》 (KR1a0062), 《御纂周易折中》 卷二十 (KR1a0117) and 韓邦奇《啟蒙意見》 (KR1a0094). Pinned commits, file hashes and page locators are in `bianzhan_sources.json`.
+
+The rights status of the Kanseki Repository transcription layer has not been established (recorded as `unknown`). Only the rule structure and the short rule sentences needed as evidence are included; no transcription is reproduced in bulk. Variant readings between witnesses are recorded with each passage. 朱熹's K = 3 priority depends on an unverified diagram order and is recorded as unknown.
+
 ## Other references
 
 - `de440s.bsp`: NASA JPL DE440s, https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp

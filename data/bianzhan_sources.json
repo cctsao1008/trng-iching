@@ -1,0 +1,96 @@
+{
+  "schema_version": "0.1.0",
+  "dataset": "bianzhan",
+  "sources": {
+    "kr-KR1a0062-wyg": {
+      "record_format": "edition-v1",
+      "title": "易學啟蒙通釋",
+      "edition": "文淵閣四庫全書本; 宋胡方平撰, quoting 朱熹《易學啟蒙》",
+      "url": "https://github.com/kanripo/KR1a0062",
+      "revision": "9698e0d4a539e3ff45830f372586cca4b2f5a731",
+      "acquired_at": "2026-11-30",
+      "licenses": {
+        "classical_text": {
+          "status": "public_domain",
+          "basis": "Pre-modern work; authors died before 1700."
+        },
+        "editorial_layer": {
+          "status": "unknown",
+          "notes": [
+            "No license file in this repository or in kanripo/KR-Catalog; kanripo.org states no transcription license (checked 2026-11-30).",
+            "An organization-level CC BY-SA 4.0 statement was reported in review (#15) but could not be confirmed from this environment and is not treated as covering this text.",
+            "Owner policy: ship only derived rule structure and short rule sentences needed as evidence."
+          ]
+        }
+      },
+      "normalization": "Kanripo master transcription of the 文淵閣四庫全書 base edition (normalized character forms per normlist-2016-02-05). Quotations here remove the line marks (¶), page markers (<pb:…>) and leading indentation; characters are unchanged unless a note says otherwise. One full-width indent marks the quoted 朱熹 text; parenthesised small print is 胡方平's 通釋.",
+      "artifacts": [
+        {
+          "url": "https://github.com/kanripo/KR1a0062/blob/9698e0d4a539e3ff45830f372586cca4b2f5a731/KR1a0062_002.txt",
+          "sha256": "fd03e6c9571da55fe08392d21f74f010dba1a0da48379b79b5b22cbb075692f0",
+          "locator": "卷下 〈考變占第四〉 WYG 002-35a–41b"
+        }
+      ]
+    },
+    "kr-KR1a0117-wyg": {
+      "record_format": "edition-v1",
+      "title": "御纂周易折中",
+      "edition": "文淵閣四庫全書本; 清李光地等奉敕撰; 卷二十 reproduces 《易學啟蒙》",
+      "url": "https://github.com/kanripo/KR1a0117",
+      "revision": "12b2ecc58e6d5b65451df64daec84546c8ffa13c",
+      "acquired_at": "2026-11-30",
+      "licenses": {
+        "classical_text": {
+          "status": "public_domain",
+          "basis": "Pre-modern work; authors died before 1700."
+        },
+        "editorial_layer": {
+          "status": "unknown",
+          "notes": [
+            "No license file in this repository or in kanripo/KR-Catalog; kanripo.org states no transcription license (checked 2026-11-30).",
+            "An organization-level CC BY-SA 4.0 statement was reported in review (#15) but could not be confirmed from this environment and is not treated as covering this text.",
+            "Owner policy: ship only derived rule structure and short rule sentences needed as evidence."
+          ]
+        }
+      },
+      "normalization": "Kanripo master transcription of the 文淵閣四庫全書 base edition (normalized character forms per normlist-2016-02-05). Quotations here remove the line marks (¶), page markers (<pb:…>) and leading indentation; characters are unchanged unless a note says otherwise.",
+      "artifacts": [
+        {
+          "url": "https://github.com/kanripo/KR1a0117/blob/12b2ecc58e6d5b65451df64daec84546c8ffa13c/KR1a0117_025.txt",
+          "sha256": "1d88a358777b761d0019c163a9421e0c8a568532ebafacb9749f1829d6576edc",
+          "locator": "卷二十 〈考變占第四〉 WYG 025-20a–22a"
+        }
+      ]
+    },
+    "kr-KR1a0094-wyg": {
+      "record_format": "edition-v1",
+      "title": "啟蒙意見",
+      "edition": "文淵閣四庫全書本; 明韓邦奇撰; quotes 《易學啟蒙》 rule by rule with his own comments",
+      "url": "https://github.com/kanripo/KR1a0094",
+      "revision": "24ed03396c40f62f0bf50d1e8cd60632817d6683",
+      "acquired_at": "2026-11-30",
+      "licenses": {
+        "classical_text": {
+          "status": "public_domain",
+          "basis": "Pre-modern work; authors died before 1700."
+        },
+        "editorial_layer": {
+          "status": "unknown",
+          "notes": [
+            "No license file in this repository or in kanripo/KR-Catalog; kanripo.org states no transcription license (checked 2026-11-30).",
+            "An organization-level CC BY-SA 4.0 statement was reported in review (#15) but could not be confirmed from this environment and is not treated as covering this text.",
+            "Owner policy: ship only derived rule structure and short rule sentences needed as evidence."
+          ]
+        }
+      },
+      "normalization": "Kanripo master transcription of the 文淵閣四庫全書 base edition (normalized character forms per normlist-2016-02-05). Quotations here remove the line marks (¶), page markers (<pb:…>) and leading indentation; characters are unchanged unless a note says otherwise.",
+      "artifacts": [
+        {
+          "url": "https://github.com/kanripo/KR1a0094/blob/24ed03396c40f62f0bf50d1e8cd60632817d6683/KR1a0094_003.txt",
+          "sha256": "88cddc92c7ead4b021e093cd74a510b004351357ff0d4c7dbab4da1ac58b09d9",
+          "locator": "卷三 〈考占變第四〉 WYG 003-2a–47a"
+        }
+      ]
+    }
+  }
+}
