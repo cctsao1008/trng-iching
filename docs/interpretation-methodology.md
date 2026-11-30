@@ -1,17 +1,24 @@
-# Hexagram Interpretation Methodology v0.2
+# Hexagram Interpretation Methodology
 
-[繁體中文](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation.zh-TW.md) · [Research reference index](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-reference.md)
+[繁體中文](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.zh-TW.md) · [Research reference index](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-reference.md)
 
-**Research version:** v0.2 (2026-11-29) · **Standalone document:** 2026-11-30
+[Practical interpretation guide](interpretation-guide.md)
 
-**Source:** [CR-33 research record](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971). This document preserves that working framework; editorial links and usage notes are added for portability.
+**Version:** v0.2.1 · **Revision discussion:** [#11](https://github.com/cctsao1008/trng-iching/issues/11) · **Original framework:** v0.2 (2026-11-29)
+
+**Source:** [CR-33 research record](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971). This revision retains the working framework and incorporates the [published-document review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) and owner-approved refinements in #11. The original v0.2 remains available at its [pinned revision](https://github.com/cctsao1008/trng-iching/blob/715d62180af5283d9f4af23301ff572a3d9675f4/docs/interpretation.md).
 
 **Status: working research-document revision, not a validated universal divination theory or software version.** Consolidates CR-29A–E and CR-30–32 into a practical reading framework. Personal research; the owner retains interpretation and decision responsibility. No new casting, code/data/README changes, blind testing, or mandatory validation program. The actual blind study remains deferred by owner decision.
 
 > 問天，觀象，思己。
+>
 > 觀象，以知萬物；察變，以明其勢；求真，以辨其理；思己，以正其行。
 
-## 1. Research lineage and warrant for revision
+These are project formulations, not quotations from the Zhouyi.
+
+Consider 蒙九二、上九→坤. One passage speaks of 包蒙, the other of 擊蒙. Patient instruction and correction can coexist, but their relationship is not obvious from the casting record alone. A reading needs to move from the structure and texts to the questioner's actual circumstances. The following framework explains that journey; the [guide](interpretation-guide.md) provides a compact procedure for applying it.
+
+## 1. How the framework emerged
 
 Reopened the #10 body and all current comment records, and the original [CR-29A v0.1](https://github.com/cctsao1008/trng-iching/issues/8#issuecomment-7256174723). This synthesis uses the previously documented source and calculation results; it does not re-audit all editions, rerun the numerical analyses, or independently re-fetch the market outcome.
 
@@ -45,7 +52,7 @@ flowchart TD
     N --> S
 ```
 
-應 is an optional feedback activity, not a compulsory seventh casting/reading step. The six steps are an aid to disciplined thought, not a checklist that every short reading must expose.
+應 is an optional feedback activity, not a compulsory seventh casting/reading step. The six steps are an aid to disciplined thought, not a checklist that every short reading must expose. The [繫辭傳](https://zh.wikisource.org/zh/繫辭傳) connects observing images, reading words and considering change. 蒙's judgment warns against importunate repeated consultation (初筮告，再三瀆，瀆則不告, in the project corpus). This supports preserving the original question and not recasting simply to reinterpret it or obtain a preferred answer; it does not forbid a later consultation with a genuine new question or changed circumstances.
 
 | Step | Practical operation | Output |
 |---|---|---|
@@ -58,7 +65,7 @@ flowchart TD
 
 If no valid hexagram forms, respect 無卦; do not fabricate a figure or treat an unresolved input as an omen without separate grounds. If the question is missing, provide a general reading rather than inventing circumstances. A complete casting record is useful but not a substitute for the original question.
 
-## 3. 觀 — structural reading
+## 3. What changes, and what remains? / 觀
 
 | Component | Role | Boundary |
 |---|---|---|
@@ -67,11 +74,11 @@ If no valid hexagram forms, respect 無卦; do not fabricate a figure or treat a
 | 不動爻 | Preserved polarity, positions, trigrams and relational context | Same polarity does not preserve textual meaning |
 | 之卦 | Reconfigured whole, comparison, conditional direction or contrast | Not automatically an inevitable future |
 
-Structural identity: R = P XOR M, with bottom-first polarities and a movement mask. A valid modern line-state record determines both figures; an ancient named pair does not recover the historical numerical procedure. Zero moves does not guarantee an unchanging world. Six moves gives polarity complement, not a total change of external circumstances.
+Structural identity: R = P XOR M, with bottom-first polarities and a movement mask. A valid modern line-state record determines both figures; an ancient named pair does not recover the historical numerical procedure. Zero moves does not guarantee an unchanging world. Six moves gives polarity complement, not a total change of external circumstances. In interpretation, explain the role or roles assigned to the relating hexagram and the grounds for them. A comparison may also suggest a conditional direction; the role need not be exclusive or fixed before reflection. Do not redefine it retrospectively to fit a known outcome.
 
-## 4. 讀 — source selection without monopoly
+## 4. Which texts should we read? / 讀
 
-**Recommended practical starting convention for v0.2:** retain the v0.1 contextual reading: primary whole context, primary moving-line statements (when present), and relating whole context; distinguish main from supplementary text. For K=0 use the primary judgment as main text and relevant images as context; do not invent a moving line. For K=1 use the primary moving-line text as the focal oracle. For K>=2 retain the relevant changed clauses; do not assign arbitrary priority or suppress inconvenient clauses. Compare an attributed alternative when material, particularly Zhu Xi for K>=3 and the special 乾坤 passages. This recommendation is a research convenience, not a proven superior rule. If a reading explicitly adopts 考變占, actually follow its selection and priority rather than claiming to use it while substituting another convention.
+**Recommended contextual convention (v0.2.1):** retain the v0.1 contextual reading: primary whole context, primary moving-line statements (when present), and relating whole context; distinguish main from supplementary text. For K=0 use the primary judgment as main text and relevant images as context; do not invent a moving line. For K=1 use the primary moving-line text as the focal oracle. For K>=2, retrieve and consider every primary moving-line statement in full at the reading step, including qualifications. At interpretation and reflection, weigh their relevance with reasons; they need not have equal weight. Do not assign arbitrary priority or omit contrary evidence. An explicitly chosen alternative convention may select different texts; distinguish its selection from the contextual default. Compare an attributed alternative when material, particularly Zhu Xi for K>=3 and the special 乾坤 passages. This recommendation is a research convenience, not a proven superior rule. If a reading explicitly adopts 考變占, actually follow its selection and priority rather than claiming to use it while substituting another convention.
 
 | K | Zhu Xi 考變占 (reference convention) |
 |---:|---|
@@ -96,7 +103,7 @@ flowchart LR
     E --> F
 ```
 
-## 5. 解 — textual layers and symbolic transformation
+## 5. How do texts and images become meaningful? / 解
 
 | Text | Main function |
 |---|---|
@@ -124,7 +131,25 @@ flowchart TD
 
 The contextual bridge is a separate project proposal, not an extra step attributed to the thesis. An isolated image is insufficient: wind/thunder in 恆 and 益 supports different readings, and wind's reach in 小畜/觀 illustrates a relational rather than dictionary mapping. Preserve the relation, state why it applies, identify the referent and conditions, acknowledge alternatives. Do not force a literal natural observation from the image.
 
-## 6. 思 — 天、地、人 without conflating kinds of evidence
+### Classical vocabulary and structural aids
+
+The [繫辭傳](https://zh.wikisource.org/zh/繫辭傳) connects 吉凶 with gain/loss, 悔吝 with concern or minor faults, and 无咎 with remedying faults. These are starting points for reading the whole clause, not independent scores or guaranteed outcomes.
+
+| Term | Reading aid |
+| --- | --- |
+| 吉 | Favorable tendency, in the stated context |
+| 凶 | Unfavorable tendency or loss, in context |
+| 悔 | Regret or cause for concern; examine what can change |
+| 吝 | Difficulty or minor fault; examine the qualification |
+| 无咎 / 無咎 | No blame; the 繫辭 emphasizes correcting faults |
+
+Read 厲 (danger/caution) and 貞 according to the actual passage and interpretive tradition, not as fixed numerical weights. Preserve conditions such as 貞吉, 利 or 不利; do not turn a favorable clause into an unconditional prediction.
+
+Line relations are optional analytical aids: 中 (positions 2 and 5), 正 (in the conventional parity model, yang in odd positions and yin in even positions), 應 (pairs 1–4, 2–5, 3–6; opposite polarities conventionally correspond), 比 (adjacency), 承 (a lower line supports a higher one), 乘 (a higher line rides a lower one), 卦主 (a line or organizing principle that clarifies the whole figure in a particular tradition). Wang Bi's [明彖](https://zh.wikisource.org/zh-hant/周易略例/明彖), [明爻通變](https://zh.wikisource.org/zh-hant/周易略例/明爻通變) and [辯位](https://zh.wikisource.org/zh-hant/周易略例/辯位) illustrate contextual and relational reading rather than a universal parity score; 辯位 also questions fixed yin/yang assignment at the first and top positions. The earlier CR-29B-3 conditional corpus analysis concerned literal 吉/凶 markers, not interpretation efficacy; it did not establish a further association for 應 or 比 beyond position/polarity in that analysis.
+
+互體 (nuclear trigrams) uses internal sets of three lines, conventionally 2–4 and 3–5. In the 左傳莊二十二 narrative (觀→否), the mountain image has been explained through lines 2–4 of 否 forming 艮. [容齋隨筆](https://ctext.org/wiki.pl?chapter=757111&if=gb) quotes Du Yu's explanation, and [春秋左傳要義](https://ctext.org/wiki.pl?chapter=74892&if=gb) preserves the related commentary. This is an attributed reading supported here by later quotations, not a direct collation of Du Yu's edition or proof that all early consultations used 互體. Use only when helpful and explain the connection.
+
+## 6. How do Heaven, Earth and humanity enter the reading? / 思
 
 ```mermaid
 flowchart TD
@@ -138,16 +163,16 @@ flowchart TD
     I --> J["Bounded judgment and choice"]
 ```
 
-Quantum, Heaven and Earth, and Myriad Phenomena remain unchanged. Time and astronomical metadata may be informative context without affecting formation; physical/market inputs can also form lines under the existing methods. Do not count an input twice as independent confirmation. R-Trend sign reversal is not necessarily a physical anomaly; measured and modelled quantities differ; classical correspondence is not an established physical mechanism. Cite the specific tradition when using 五行, 干支, seasons or other symbolic systems. Otherwise retain the context without forcing a verdict.
+Quantum, Heaven and Earth, and Myriad Phenomena remain unchanged. Time and astronomical metadata may be informative context without affecting formation; physical/market inputs can also form lines under the existing methods. Do not count an input twice as independent confirmation. R-Trend sign reversal is not necessarily a physical anomaly; measured and modelled quantities differ; classical correspondence is not an established physical mechanism. Cite the specific tradition when using 五行, 干支, seasons or other symbolic systems. Otherwise retain the context without forcing a verdict. DOMAIN labels identify formation sources; Heaven and Earth's phase labels also express the design's symbolic arrangement. Neither automatically determines the meaning of a moving line. Explore physical-domain and phase associations if useful, explaining the basis and distinguishing observed/modelled facts, attributed tradition and project hypothesis. Such associations are not established omen mappings.
 
-CR-31's ideal benchmark makes K=4/5 selection of relating stable lines under Zhu Xi approximately 3.74%, 51.03%, 59.26% for Quantum, Heaven and Earth, Myriad Phenomena respectively. These are conditional mathematical probabilities, not live frequencies; they make the choice of reading convention consequential, not a basis to prefer a casting method.
+CR-31's ideal benchmark makes K=4/5 selection of relating stable lines under Zhu Xi approximately 3.74%, 51.03%, 59.26% for Quantum, Heaven and Earth, Myriad Phenomena respectively. These are conditional mathematical probabilities, not live frequencies; they make the choice of reading convention consequential, not a basis to prefer a casting method. Under the same ideal models, P(K≥2) is about 46.6%, 96.5%, 98.2%; P(K=6) about 0.024%, 3.29%, 8.78%. For six changes, the contextual convention still considers all moving texts; compare Zhu Xi's 用九/用六 for 乾/坤 or relating judgment for other figures where material. These are reference conventions, not a change to the default or a reason to recast.
 
-## 7. 行 and optional 應 — answer the actual question
+## 7. What does the reading mean for the original question? / 行、應
 
 | Purpose | Reading output | What counts as later evidence |
 |---|---|---|
 | 求真 | Plausible possibilities; distinguish alternatives when justified; acknowledge unresolved facts | Independently confirmed fact and a prior discriminating claim |
-| 求勢 | Conditional direction, scenario and horizon if supportable; do not invent precision | Defined later outcome compared to original statement |
+| 求勢 | Conditional direction, scenario and horizon if supportable; include an observation that would count against the reading where meaningful; do not invent precision | Defined later outcome compared to original statement |
 | 求策 | Practical choices, conditions, risks and responsibilities | Actual decision and consequences, if known |
 
 In consequential matters, combine reading with independently available evidence and risk controls. Reflection can change a decision and the subsequent situation; this is distinct from predicting an independent event. Do not use a symbolic reading alone to identify a culprit, diagnose illness or generate a trading instruction.
@@ -159,13 +184,13 @@ When outcomes naturally become known, optionally classify the original claim as 
 **Short reading (default):**
 
 1. **卦象與核心判斷** — answer the question's main point; state the actual figure, changed lines, and the limits of the answer.
-2. **經文與象義** — cite the chosen oracle and relevant images; explain their relationship.
+2. **經文與象義** — state the convention, account for all moving texts under the contextual default, cite the main oracle and relevant images, and explain their relationship and emphasis.
 3. **情境解讀** — connect to actual circumstances; identify important alternative referents or interpretations.
 4. **啟示與應對** — explain actionable reflection, conditions, and what remains uncertain.
 
 For a detailed reading, use the full six steps; include time/nature where materially relevant, not merely because metadata exists. Use a compact note rather than a research report for ordinary divination. No obligatory numerical scores or extra casts.
 
-**Worked example, existing 晉九四→剝 (not a new forecast):** primary selected 九四「晉如鼫鼠，貞厲」; 小象「位不當也」; 晉/剝 whole images supplementary. Advancement can coexist with a mismatch of position or conditions. Possible referents include the situation or the decision-maker. Ask which actual conditions support advancement and whether the foundation is adequate. For the existing mixed market question, distinguish direction from exposure/decision guidance; CR-32 documents the earlier mixed-information forecast's directional consistency, but cannot separate oracle contribution from ordinary analysis. No specific trade derived from the symbol.
+**Worked example, existing 晉九四→剝 (not a new forecast):** primary selected 九四「晉如鼫鼠，貞厲」 (鼫 has the annotated variant 碩); 小象「位不當也」; 晉/剝 whole images supplementary. Advancement can coexist with a mismatch of position or conditions. Possible referents include the situation or the decision-maker. Ask which actual conditions support advancement and whether the foundation is adequate. For the existing mixed market question, distinguish direction from exposure/decision guidance; CR-32 documents the earlier mixed-information forecast's directional consistency, but cannot separate oracle contribution from ordinary analysis. No specific trade derived from the symbol.
 
 **Worked example, existing 蒙九二、上九→坤:** original question not recovered, so general interpretive comparison only. Both 包蒙 and 擊蒙 (bounded by 不利為寇，利禦寇) can contribute complementary reception and correction. Zhu's upper-priority convention and the contextual reading differ in emphasis; no claim one is superior or that this is a specific person's situation.
 
@@ -182,7 +207,7 @@ For a detailed reading, use the full six steps; include time/nature where materi
 | 思 | 將象義關係與真實情境連結，辨識所指對象、檢查條件及其他可能；適當參照天地曆象。 |
 | 行 | 回答原始占問，提出判斷、應對及限制；保留問卦者的選擇。 |
 
-應驗與事後觀察屬自然回饋：保留原始解讀，當結果可知時再比較，不事後改寫，不強求每次都有答案。
+結果比較與事後觀察屬自然回饋：保留原始解讀，當結果可知時再比較，不事後改寫，不強求每次都有答案。
 
 **原則：以經為據，以象為引，以事為境，以思為本。** 此為本專案的現代研究摘要，不是《周易》原文。
 
@@ -193,20 +218,14 @@ For a detailed reading, use the full six steps; include time/nature where materi
 - Working proposals: six-step v0.2, contextual bridge, suggested default selection and minimal outcome labels. Their practical superiority remains unverified.
 - Open: unique referent attribution, empirical divinatory information/efficacy, real observation distributions, celestial-human mechanisms, historical casting reconstruction and edition/census gaps. No assumption either for or against metaphysical possibility.
 
-Retain the seven #10 evaluation criteria as optional review aids, not mandatory scores. CR-33 completes the currently scoped interpretation research roadmap. v0.2 is a working reference for actual use and future naturally arising questions; do not manufacture further milestones. #10 remains open as the research and interpretation record; #7/#8 remain references with documented gaps. No automatic interpretation engine, source acquisition, new cast, code or data change. Diagrams are explanatory schematics.
+Retain the seven #10 evaluation criteria as optional review aids, not mandatory scores: textual accuracy, structural accuracy, rationale for selection, interpretive coherence and alternatives, applicability, actionable reflection, and later verification. CR-33 completes the currently scoped interpretation research roadmap. v0.2.1 refines the working reference for actual use and future naturally arising questions; do not manufacture further milestones. #10 remains open as the research and interpretation record; #7/#8 remain references with documented gaps. No automatic interpretation engine, source acquisition, new cast, code or data change. Diagrams are explanatory schematics.
 
-## 11. Using this document with an AI reader
+## 11. Applying the methodology
 
-Provide the original question, the actual casting JSON or Human View (including the method and line values when available), this document, and access to the relevant sources in the [reference index](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-reference.md). Do not create an additional cast merely to interpret an existing one. Use the original record's decoder and profile, not the latest profile by assumption. If the result is unresolved, respect it. If a source cannot be accessed, state that limit instead of implying it was read.
+Use the [interpretation guide](interpretation-guide.md) for the shared practical workflow, required information, exceptions, reading format and optional AI prompt. The [research index](interpretation-reference.md) supports both documents. The guide operationalizes this methodology; it does not replace its principles. Human and AI readers need not produce identical interpretations.
 
-Suggested prompt:
+## 12. How the methodology continues to evolve
 
-> Interpret the supplied cast and original question using Hexagram Interpretation Methodology v0.2. Consult the relevant classical texts and accessible research references. State the selection convention, distinguish textual evidence from contextual inference, and answer the original question with the four-part reading format. Preserve uncertainty and do not invent missing facts.
+[Claude's 2026-11-30 review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258900587) accepts the structure and conditional probabilities, but identifies residual selection ambiguity for multiple changes. For K=3, Ji Ben's explanation divides the 20 masks into 10 including the initial line (主貞) and 10 excluding it (主悔). This is operational **as Ji Ben's explanation**; the original Zhu diagram order remains unaudited. The reviewer also proposes fixing the convention before reading and retaining all changed statements with both judgments, with no arbitrary priority. That earlier proposal is retained as history. v0.2.1 adopts complete moving-text consideration under the contextual default and explicit reasons for emphasis, not a fixed convention per casting method or forced equal weighting. The review notes K=4/5 occurs in roughly 51% and 59% of ideal Heaven and Earth and Myriad Phenomena casts; the alternative conventions may materially differ in those cases. Do not confuse ideal probabilities with observed frequencies or use the review as evidence of efficacy.
 
-The methodology can be supplied as a UTF-8 Markdown file to another AI. A URL or index alone is not the source content: retrieve or supply the referenced material when relevant. No AI integration or automatic storage is required. The AI offers an interpretation; the reader makes the decision.
-
-## 12. Independent-review note — not a new rule
-
-[Claude's 2026-11-30 review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258900587) accepts the structure and conditional probabilities, but identifies residual selection ambiguity for multiple changes. For K=3, Ji Ben's explanation divides the 20 masks into 10 including the initial line (主貞) and 10 excluding it (主悔). This is operational **as Ji Ben's explanation**; the original Zhu diagram order remains unaudited. The reviewer also proposes fixing the convention before reading and retaining all changed statements with both judgments, with no arbitrary priority. This is a proposed refinement, not a newly adopted mandatory rule. The review notes K=4/5 occurs in roughly 51% and 59% of ideal Heaven and Earth and Myriad Phenomena casts; the alternative conventions may materially differ in those cases. Do not confuse ideal probabilities with observed frequencies or use the review as evidence of efficacy.
-
-For this standalone edition, the CR-33 default remains unchanged. Explain material differences between conventions and preserve selected clauses, including qualifications. Future changes to the default require an explicit research decision.
+The [second independent review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) and [#11](https://github.com/cctsao1008/trng-iching/issues/11) refine the wording, clarify reading vs weighting, preserve justified relating-figure roles, and add optional classical aids. No new casting or validation was performed. The CR-33 contextual approach remains the foundation. New questions can motivate further revisions; previous versions and disagreements remain traceable.

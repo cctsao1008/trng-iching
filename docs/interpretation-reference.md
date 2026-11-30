@@ -1,8 +1,10 @@
 # Interpretation Research Reference / 解卦研究知識庫索引
 
-**Methodology:** v0.2 · **Index date:** 2026-11-30
+**Methodology:** v0.2.1 · [Revision discussion / 修訂討論](https://github.com/cctsao1008/trng-iching/issues/11)
 
-[English methodology](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation.md) · [繁體中文方法論](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation.zh-TW.md)
+[English methodology](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.md) · [繁體中文方法論](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.zh-TW.md)
+
+[English guide](interpretation-guide.md) · [繁中應用指引](interpretation-guide.zh-TW.md)
 
 This index is a retrieval map, not a copy of the underlying knowledge or proof that a source has been read. 本文件用於引導人與 AI 查閱相關文獻、研究成果與卦例；不是完整文獻庫，也不是固定取辭規則。When a source is unavailable, disclose the limitation. Use only materials relevant to the actual question.
 
@@ -17,7 +19,8 @@ This index is a retrieval map, not a copy of the underlying knowledge or proof t
 | [Calendar reference](https://github.com/cctsao1008/trng-iching/blob/main/data/calendar_reference.json) | HKO calendar cache / 香港天文台曆法參考 |
 | [#7](https://github.com/cctsao1008/trng-iching/issues/7) | 天官書、天象與古代天文學 / celestial observation and history |
 | [#8](https://github.com/cctsao1008/trng-iching/issues/8) | 古典易學、歷史筮例與出土文獻 / classical and excavated evidence |
-| [#10](https://github.com/cctsao1008/trng-iching/issues/10) | 解卦方法、研究比較及案例 / interpretation research hub |
+| [#10](https://github.com/cctsao1008/trng-iching/issues/10) | 解卦研究歷程、研究比較及案例 / interpretation research history |
+| [#11](https://github.com/cctsao1008/trng-iching/issues/11) | 方法論審查、討論與修訂 / methodology review and refinement |
 
 ### Zhouyi corpus versions / 經文版本
 
@@ -28,7 +31,7 @@ This index is a retrieval map, not a copy of the underlying knowledge or proof t
 
 Changes: [402d3d5 — 剝 judgment punctuation](https://github.com/cctsao1008/trng-iching/commit/402d3d57b3be2780ddbedc791febfdba5e345db8) and [27b596f — conversion residues and transcription deviations](https://github.com/cctsao1008/trng-iching/commit/27b596fccf962007d24e5c232116b2153e1f7077). The corpus comparison identified 20 changed text fields across the two commits; 64 hexagrams, 384 ordinary line statements, and 44 annotated line statements remain. The latter comparison used [Kanseki Repository KR1a0001](https://github.com/kanripo/KR1a0001) and a Wang Bi transcription, with two auxiliary modern transcriptions. See source metadata and attribution above for scope and limitations. Neither version is asserted to be a definitive critical edition.
 
-For a new reading, retrieve the current main-branch corpus and record its version when material. For reproduction of earlier research, retain its original pinned baseline; do not silently substitute the newer text. 校勘改善經文依據，不變更解卦方法論 v0.2 或起卦規則；重現歷史研究時仍使用原基準。
+For a new reading, retrieve the current main-branch corpus and record its version when material. For reproduction of earlier research, retain its original pinned baseline; do not silently substitute the newer text. 當時校勘改善經文依據，未變更原 v0.2 方法論或起卦規則；重現歷史研究時仍使用原基準。
 
 ## 2. Research checkpoints / 研究索引
 
@@ -47,7 +50,10 @@ For a new reading, retrieve the current main-branch corpus and record its versio
 | [CR-31](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258152080) | 天文、曆法、自然及理論取辭分布 / celestial context |
 | [CR-32](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258295563) | 既有案例與應驗限制 / retrospective outcomes |
 | [CR-33 v0.2](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971) | 完整方法論 / canonical research synthesis |
-| [Claude review, 2026-11-30](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258900587) | 多動爻規則的補充建議，未正式採納 / proposed refinement |
+| [Claude review, 2026-11-30](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258900587) | 早期多動爻規則建議 / historical proposal |
+| [Published-document review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) | 正式文件獨立審查 / comprehensive review |
+| [#11 v0.2.1 scope](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268258007) | 修訂範圍、採納原則 / review disposition |
+| [Document architecture](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268355971) | Methodology / Guide / Reference |
 
 #7 related records: [TC-06](https://github.com/cctsao1008/trng-iching/issues/7#issuecomment-7243588705) and [source-critical supplement](https://github.com/cctsao1008/trng-iching/issues/7#issuecomment-7243728874). Earlier method names and encodings are historical, not current defaults.
 
@@ -56,6 +62,9 @@ For a new reading, retrieve the current main-branch corpus and record its versio
 | Source | Use and access / 用途及存取 |
 |---|---|
 | [周易 維基文庫](https://zh.wikisource.org/wiki/周易) | Received texts; consult corpus variants and source metadata |
+| [繫辭傳](https://zh.wikisource.org/zh/繫辭傳) | 吉凶、悔吝、无咎及觀象玩辭；電子文本局部查閱 / verdict vocabulary and reflection |
+| 王弼《周易略例》[明彖](https://zh.wikisource.org/zh-hant/周易略例/明彖)、[明爻通變](https://zh.wikisource.org/zh-hant/周易略例/明爻通變)、[辯位](https://zh.wikisource.org/zh-hant/周易略例/辯位) | 卦主、爻位及關係工具；非固定吉凶計分 / contextual structural aids |
+| [容齋隨筆](https://ctext.org/wiki.pl?chapter=757111&if=gb)、[春秋左傳要義](https://ctext.org/wiki.pl?chapter=74892&if=gb) | 觀之否互體解釋；後世轉引及注疏，尚未直接校勘杜預底本 / later quotations, not direct edition audit |
 | [史記・天官書](https://ctext.org/shiji/tian-guan-shu/zh) | 天象、知常察變、天人思想；#7 and CR-31 |
 | [左傳傳世電子文本](https://github.com/hanzhaodeng/chinese-ancient-text/blob/master/左傳.json) | Historical narratives; researched blob d87ab054af12b12491f83d27ac6af6bc6760691c; transcription artifacts, not a critical edition |
 | [國語卷十](https://zh.wikisource.org/wiki/國語/卷10) | 重耳貞屯悔豫；historic numeric procedure unresolved |
@@ -84,18 +93,18 @@ The actual PDFs must be supplied or made accessible to the reader; the index nei
 
 | Reading need | Start with |
 |---|---|
-| Any cast / 一般卦例 | Methodology + original question + cast + Zhouyi corpus |
+| Any cast / 一般卦例 | Methodology + Guide + original question + cast + Zhouyi corpus |
 | Multiple moving lines / 多動爻 | CR-29C-2 and CR-29E |
 | Textual disagreement / 經傳差異 | CR-29D |
 | Contextual meaning / 情境象義 | CR-30 and relevant thesis passages |
 | Calendar or physical domains / 天地曆象 | CR-31 and #7, original method profile |
 | Historical precedent / 歷史筮例 | #8 and the actual primary narrative |
-| Outcome comparison / 應驗 | CR-32 and original pre-event record |
-| Methodology limits / 方法限制 | CR-29B-3, CR-33, latest independent review |
+| Outcome comparison / 結果比較 | CR-32 and original pre-event record |
+| Methodology limits / 方法限制 | CR-29B-3, CR-33, #11 and latest independent review |
 
 ```mermaid
 flowchart TD
-    A["Question + actual casting record"] --> M["Methodology v0.2"]
+    A["Question + actual casting record"] --> M["Methodology + Guide"]
     M --> R["Select relevant reference"]
     R --> T["Classical text / historical sources"]
     R --> N["Astronomy / calendar / domain evidence"]
@@ -108,6 +117,6 @@ flowchart TD
 
 ## 5. Suggested Project Instructions / 建議專案指令
 
-> 解卦時以 trng-iching 解卦方法論 v0.2 為優先參考，依占問與實際起卦紀錄查閱相關經傳及研究知識庫索引。保留不同取辭傳統，區分經文、象義、現實資訊及推論。日常採四部分格式，複雜問題再展開六階段。無法取得資料時明示，不捏造卦象、情境或應驗。不以卦象單獨替代事實判斷與自主決定。
+> 解卦時以 trng-iching 最新方法論及應用指引為優先參考，依占問與實際起卦紀錄查閱相關經傳及研究知識庫索引。保留不同取辭傳統，區分經文、象義、現實資訊及推論。日常採四部分格式，複雜問題再展開六階段。無法取得資料時明示，不捏造卦象、情境或結果。不以卦象單獨替代事實判斷與自主決定。
 
 This is a suggested instruction for the owner to configure, not an instruction installed automatically by this document. No new blind testing, casting or empirical efficacy claim is implied.

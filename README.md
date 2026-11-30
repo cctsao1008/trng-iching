@@ -127,7 +127,7 @@ Getting a hexagram is only the beginning. What we do with it is a separate quest
 
 The local [Zhouyi text](data/zhouyi.json) includes the judgments, line statements, Tuan, Greater and Lesser Image, and Wenyan. It comes from Chinese Wikisource, with later corrections and a limited comparison across editions. The [source and attribution notes](data/LICENSE.md) explain the details.
 
-As part of our own reading, we have also put together an [interpretation reference (v0.2)](docs/interpretation.md), drawing on classical texts, historical cases and related studies. It is a way to organize our thinking, not a rule that everyone has to follow. The [research reference index](docs/interpretation-reference.md) points to the underlying materials.
+As part of our own reading, we have also put together an [interpretation methodology](docs/interpretation-methodology.md), drawing on classical texts, historical cases and related studies. It is a way to organize our thinking, not a rule that everyone has to follow. The [practical guide](docs/interpretation-guide.md) helps apply it, and the [research reference index](docs/interpretation-reference.md) points to the underlying materials.
 
 You can read the hexagram yourself, or, where source-use terms permit, share the JSON or Human View with an AI assistant along with the question you have in mind. The assistant can help bring the texts, circumstances and research together. There is no AI connection or automatic interpretation in the casting code.
 

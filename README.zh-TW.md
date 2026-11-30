@@ -124,7 +124,7 @@ Source: Chinese Wikisource / 周易
 
 本機的[《周易》經文資料](data/zhouyi.json)收錄卦辭、爻辭、彖傳、大象、小象與文言。經文以中文維基文庫為基礎，後續也做了部分修訂及跨版本比對，詳細情況記錄在[來源與授權說明](data/LICENSE.md)。
 
-閱讀古典經傳、歷史筮例及相關研究的過程中，我們整理了一份[解卦參考方法 v0.2](docs/interpretation.zh-TW.md)，幫助自己理清思路，而不是規定大家應該如何解卦。相關資料可以從[解卦研究知識庫索引](docs/interpretation-reference.md)找到。
+閱讀古典經傳、歷史筮例及相關研究的過程中，我們整理了一份[解卦方法論](docs/interpretation-methodology.zh-TW.md)，幫助自己理清思路，而不是規定大家應該如何解卦。實際解卦可參考[應用指引](docs/interpretation-guide.zh-TW.md)，相關資料可以從[解卦研究知識庫索引](docs/interpretation-reference.md)找到。
 
 你可以自行閱讀卦象，也可以在來源使用條款允許的情況下，將 JSON 或 Human View 與心中的問題一起提供給 AI 助理，參考經文、研究資料及當下的處境來思考。起卦程式本身不連接 AI，也不會自動解卦。
 
