@@ -3,8 +3,9 @@ import json
 import logging
 import unicodedata
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal, ROUND_HALF_EVEN
+from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 from pathlib import Path
+from statistics import mean
 
 from iching import line_from_trend
 from method_profiles import (
@@ -237,31 +238,43 @@ _TREND_LEGEND = "Trend: signs of the two successive changes, from the exact inpu
 
 
 def _number(value, digits):
-    """Compact display of an exact Decimal at a given number of significant digits."""
+    """Compact display of a Decimal, with explicit half-even rounding."""
     if value == 0:
         return "0"
     exponent = value.adjusted()
+    with localcontext() as ctx:
+        ctx.rounding = ROUND_HALF_EVEN
+        scientific = format(value, f".{digits-1}E")
     if exponent >= 6 or exponent < -3:
-        mantissa, power = format(value, f".{digits-1}E").split("E")
+        mantissa, power = scientific.split("E")
         if "." in mantissa:
             mantissa = mantissa.rstrip("0").rstrip(".")
         return f"{mantissa}E{power}"
-    text = format(value.quantize(Decimal(1).scaleb(exponent - digits + 1), rounding=ROUND_HALF_EVEN), "f")
+    text = format(Decimal(scientific), "f")
     return text.rstrip("0").rstrip(".") if "." in text else text
 
 
 def _observation_block(position, label, values, signs, unit):
     """Min/Avg/Max of the three ordered R-Trend inputs; signs come from exact inputs."""
     a, b, c = (Decimal(str(v)) for v in values)
-    digits = 6
-    # Never let rounding show a tie between consecutive inputs that actually differ.
-    while digits < 34 and any(x != y and _number(x, digits) == _number(y, digits)
-                              for x, y in ((a, b), (b, c), (a, c))):
-        digits += 1
-    show = lambda x: _number(x, digits)
+    inputs = (a, b, c)
+    for digits in range(6, 35):
+        # Compare numeric values, not strings, across notation boundaries.
+        if len({Decimal(_number(x, digits)) for x in inputs}) == len(set(inputs)):
+            show = lambda x: _number(x, digits)
+            break
+    else:
+        # Preserve distinct inputs even beyond the adaptive display precision cap.
+        digits = 34
+        show = str
+    # statistics.mean sums Decimal inputs exactly before rounding the result.
+    with localcontext() as ctx:
+        ctx.prec = digits
+        ctx.rounding = ROUND_HALF_EVEN
+        avg = mean(inputs)
     return [f"{position}  {label}",
             f"   Min    : {show(min(a, b, c))} {unit}",
-            f"   Avg    : {show((a + b + c) / 3)} {unit}",
+            f"   Avg    : {_number(avg, digits)} {unit}",
             f"   Max    : {show(max(a, b, c))} {unit}",
             f"   Values : {show(a)} -> {show(b)} -> {show(c)} {unit}",
             "   Trend  : " + " ".join("+" if s > 0 else "-" for s in signs)]
@@ -295,7 +308,8 @@ def _observation_rows(record, lines, *, myriad, domains=None, observations=None)
         raise ValueError("Observation inputs do not match the Heaven and Earth line order")
     legacy_wood = record[key]['upstream_contract_version'] != HEAVEN_EARTH_CONTRACT_VERSION
     rows = ["", "Domain Observations / 天地觀測",
-            "Statistics of three selected observation points (Wood: market composite)",
+            ("Statistics of three selected observation points (Wood: VTI adjusted close)"
+             if legacy_wood else "Statistics of three selected observation points (Wood: market composite)"),
             _TREND_LEGEND]
     for i in range(5, -1, -1):
         domain = domains[i]
