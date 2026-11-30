@@ -1132,7 +1132,7 @@
       "mh-shengshuai-2"
      ],
      "notes": [
-      "Juan 2 of the print reads 夏艮兌 (PDF p.60); juan 1 print, Wikisource juan 1 and juan 2 read 夏乾兌. 乾兌 encoded; the juan 2 print reading is an intra-witness discrepancy."
+      "乾兌 encoded as the reading of juan 1 〈卦氣衰〉 (print p.1 / PDF p.13, and Wikisource). Juan 2 〈體用總訣〉 of the print reads 夏艮兌 (PDF p.60), while Wikisource juan 2 reads 夏乾兌; kept as an intra-witness variant. Repeated readings within one work are not counted as independent support."
      ]
     },
     {
@@ -1285,7 +1285,7 @@
   "later_heaven_directions": {
    "status": "verified",
    "notes": [
-    "Cardinals verified; diagonals single-witness (see rows)."
+    "Cardinals from 〈八卦方位圖〉 text and diagram; diagonals from the diagram and the explicit 方道 entries (see rows)."
    ],
    "rows": [
     {
@@ -1399,7 +1399,7 @@
     {
      "trigram": "xun",
      "direction": "東南",
-     "status": "unverified",
+     "status": "verified",
      "source_refs": [
       {
        "source_id": "nlc-meihua-1925-wenming",
@@ -1409,19 +1409,45 @@
         "section": "八卦方位圖",
         "page": "22–23"
        }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦萬物類占〉 printed p.29–31 / PDF p.41–43",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物類占",
+        "page": "41–43"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈八卦萬物屬類〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物屬類"
+       }
+      },
+      {
+       "source_id": "ctext-meihua",
+       "locator": "卷一 §§241, 264 (owner capture; shared lineage)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物屬類"
+       }
       }
      ],
      "passage_ids": [
-      "mh-fangwei"
+      "mh-fangwei",
+      "mh-fangdao-xun"
      ],
      "notes": [
-      "Read from the printed diagram only (one witness in this collation); the Wikisource text names the cardinals only."
+      "Printed diagram (PDF p.22) and the explicit 【地理】/【方道】 entries of 〈八卦萬物類占〉 in the same print, with the Wikisource transcription of those entries. 說卦傳 is not cited: it names 巽 東南, 乾 西北, 艮 東北 but not 坤 西南."
      ]
     },
     {
      "trigram": "kun",
      "direction": "西南",
-     "status": "unverified",
+     "status": "verified",
      "source_refs": [
       {
        "source_id": "nlc-meihua-1925-wenming",
@@ -1431,19 +1457,45 @@
         "section": "八卦方位圖",
         "page": "22–23"
        }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦萬物類占〉 printed p.24–26 / PDF p.36–38",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物類占",
+        "page": "36–38"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈八卦萬物屬類〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物屬類"
+       }
+      },
+      {
+       "source_id": "ctext-meihua",
+       "locator": "卷一 §§179, 202 (owner capture; shared lineage)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物屬類"
+       }
       }
      ],
      "passage_ids": [
-      "mh-fangwei"
+      "mh-fangwei",
+      "mh-fangdao-kun"
      ],
      "notes": [
-      "Read from the printed diagram only (one witness in this collation); the Wikisource text names the cardinals only."
+      "Printed diagram (PDF p.22) and the explicit 【地理】/【方道】 entries of 〈八卦萬物類占〉 in the same print, with the Wikisource transcription of those entries. 說卦傳 is not cited: it names 巽 東南, 乾 西北, 艮 東北 but not 坤 西南."
      ]
     },
     {
      "trigram": "gen",
      "direction": "東北",
-     "status": "unverified",
+     "status": "verified",
      "source_refs": [
       {
        "source_id": "nlc-meihua-1925-wenming",
@@ -1453,19 +1505,45 @@
         "section": "八卦方位圖",
         "page": "22–23"
        }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦萬物類占〉 printed p.37–39 / PDF p.49–51",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物類占",
+        "page": "49–51"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈八卦萬物屬類〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物屬類"
+       }
+      },
+      {
+       "source_id": "ctext-meihua",
+       "locator": "卷一 §§333, 355 (owner capture; shared lineage)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物屬類"
+       }
       }
      ],
      "passage_ids": [
-      "mh-fangwei"
+      "mh-fangwei",
+      "mh-fangdao-gen"
      ],
      "notes": [
-      "Read from the printed diagram only (one witness in this collation); the Wikisource text names the cardinals only."
+      "Printed diagram (PDF p.22) and the explicit 【地理】/【方道】 entries of 〈八卦萬物類占〉 in the same print, with the Wikisource transcription of those entries. 說卦傳 is not cited: it names 巽 東南, 乾 西北, 艮 東北 but not 坤 西南."
      ]
     },
     {
      "trigram": "qian",
      "direction": "西北",
-     "status": "unverified",
+     "status": "verified",
      "source_refs": [
       {
        "source_id": "nlc-meihua-1925-wenming",
@@ -1475,13 +1553,39 @@
         "section": "八卦方位圖",
         "page": "22–23"
        }
+      },
+      {
+       "source_id": "nlc-meihua-1925-wenming",
+       "locator": "卷一 〈八卦萬物類占〉 printed p.21–23 / PDF p.33–35",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物類占",
+        "page": "33–35"
+       }
+      },
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈八卦萬物屬類〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物屬類"
+       }
+      },
+      {
+       "source_id": "ctext-meihua",
+       "locator": "卷一 §§148, 169 (owner capture; shared lineage)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物屬類"
+       }
       }
      ],
      "passage_ids": [
-      "mh-fangwei"
+      "mh-fangwei",
+      "mh-fangdao-qian"
      ],
      "notes": [
-      "Read from the printed diagram only (one witness in this collation); the Wikisource text names the cardinals only."
+      "Printed diagram (PDF p.22) and the explicit 【地理】/【方道】 entries of 〈八卦萬物類占〉 in the same print, with the Wikisource transcription of those entries. 說卦傳 is not cited: it names 巽 東南, 乾 西北, 艮 東北 but not 坤 西南."
      ]
     }
    ]
@@ -2683,7 +2787,167 @@
     }
    ],
    "notes": [
-    "Anomalous as geometry: juan 1 〈觀梅占〉 gives 革→咸 with mutuals 乾巽, and 恒 has mutuals 兌 (upper) 乾 (lower). Kept as printed; not used to validate the mutual rule."
+    "Status verified refers only to the transcription of the printed wording, not to the example as a rule.",
+    "Anomalous as geometry: juan 1 〈觀梅占〉 gives 革→咸 with mutuals 乾巽, while this juan 3 account names 恒 (mutuals 兌 upper, 乾 lower). The two accounts differ; this passage is not used to validate the mutual rule or the 觀梅 geometry."
+   ]
+  },
+  {
+   "id": "mh-fangdao-qian",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦萬物類占〉 printed p.21–23 / PDF p.33–35",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物類占",
+      "page": "33–35"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦萬物屬類〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物屬類"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§148, 169 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物屬類"
+     }
+    }
+   ],
+   "text": "地理　西北方　京都　大郡　形勝之地　高亢之所…方道　西北",
+   "variants": [],
+   "notes": [
+    "〈八卦萬物類占〉 乾卦: 【地理】 printed p.21 / PDF p.33; 【方道】 printed p.23 / PDF p.35. Wikisource heading reads 〈八卦萬物屬類〉."
+   ]
+  },
+  {
+   "id": "mh-fangdao-kun",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦萬物類占〉 printed p.24–26 / PDF p.36–38",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物類占",
+      "page": "36–38"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦萬物屬類〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物屬類"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§179, 202 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物屬類"
+     }
+    }
+   ],
+   "text": "地理　田野　鄉里　平地　西南方…方道　西南",
+   "variants": [
+    {
+     "text": "地理：田野、鄉裏、平地、西南方。",
+     "source_refs": [
+      {
+       "source_id": "ws-meihua",
+       "locator": "梅花易數/卷一 〈八卦萬物屬類〉 (oldid 13881655)",
+       "location": {
+        "juan": "卷一",
+        "section": "八卦萬物屬類"
+       }
+      }
+     ],
+     "note": "Wikisource 鄉裏 for the print's 鄉里 (conversion artifact)."
+    }
+   ],
+   "notes": [
+    "〈八卦萬物類占〉 坤卦: 【地理】 printed p.24 / PDF p.36; 【方道】 printed p.26 / PDF p.38. Wikisource heading reads 〈八卦萬物屬類〉."
+   ]
+  },
+  {
+   "id": "mh-fangdao-xun",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦萬物類占〉 printed p.29–31 / PDF p.41–43",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物類占",
+      "page": "41–43"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦萬物屬類〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物屬類"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§241, 264 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物屬類"
+     }
+    }
+   ],
+   "text": "地理　東南方之地　草木茂秀之所　花果菜園…方道　東南",
+   "variants": [],
+   "notes": [
+    "〈八卦萬物類占〉 巽卦: 【地理】 printed p.29 / PDF p.41; 【方道】 printed p.31 / PDF p.43. Wikisource heading reads 〈八卦萬物屬類〉."
+   ]
+  },
+  {
+   "id": "mh-fangdao-gen",
+   "status": "verified",
+   "source_refs": [
+    {
+     "source_id": "nlc-meihua-1925-wenming",
+     "locator": "卷一 〈八卦萬物類占〉 printed p.37–39 / PDF p.49–51",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物類占",
+      "page": "49–51"
+     }
+    },
+    {
+     "source_id": "ws-meihua",
+     "locator": "梅花易數/卷一 〈八卦萬物屬類〉 (oldid 13881655)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物屬類"
+     }
+    },
+    {
+     "source_id": "ctext-meihua",
+     "locator": "卷一 §§333, 355 (owner capture; shared lineage)",
+     "location": {
+      "juan": "卷一",
+      "section": "八卦萬物屬類"
+     }
+    }
+   ],
+   "text": "地理　山徑路　近山城　丘陵　墳墓　東北方…方道　東北方",
+   "variants": [],
+   "notes": [
+    "〈八卦萬物類占〉 艮卦: 【地理】 printed p.37 / PDF p.49; 【方道】 printed p.39 / PDF p.51. Wikisource heading reads 〈八卦萬物屬類〉."
    ]
   },
   {

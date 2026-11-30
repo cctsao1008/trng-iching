@@ -54,7 +54,7 @@ Witnesses (the work is pre-modern; the text is public domain):
 - Secondary: Chinese Wikisource juan 1–3 (CC BY-SA 4.0 editorial contributions), cited for variant readings.
 - Find aid only: the Chinese Text Project juan 1 transcription (rights not established; same e-text lineage as Wikisource).
 
-File hashes, page locators, variants and notes are in `meihua_sources.json` and `meihua.json`. Only tables, rule structure and short evidence sentences are included. Single-witness diagonal directions are marked unverified; the exact-multiple-of-6 moving line is left unknown.
+File hashes, page locators, variants and notes are in `meihua_sources.json` and `meihua.json`. Only tables, rule structure and short evidence sentences are included. Diagonal directions rest on the printed diagram and the explicit 方道 entries of 〈八卦萬物類占〉; the exact-multiple-of-6 moving line is left unknown.
 
 ## Other references
 
