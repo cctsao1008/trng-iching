@@ -52,15 +52,18 @@ For a new reading, retrieve the current main-branch corpus and record its versio
 | [CR-33 v0.2](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971) | 完整方法論 / canonical research synthesis |
 | [Claude review, 2026-11-30](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258900587) | 早期多動爻規則建議 / historical proposal |
 | [Published-document review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) | 正式文件獨立審查 / comprehensive review |
-| [v0.2.5 review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269520432) | 補足獨立指引的術語定義 / standalone terminology completeness |
-| [v0.2.4 direction](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269472370) | 通用獨立指引、解除專案依賴 / standalone and general-purpose guide |
-| [v0.2.3 usage plan](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268878691) | 無須額外提示詞與多輪對話 / zero-prompt and multi-turn use |
-| [v0.2.3 review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268992461) | 對話流程審查 / conversation review |
-| [v0.2.3 direction](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269269495) | 尊古而不泥古、三種解卦途徑 / owner-approved direction |
-| [v0.2.2 review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268572726) | 七份文件獨立審查 / independent document review |
-| [v0.2.2 plan](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268657173) | 修訂決策及範圍 / approved refinement |
-| [#11 v0.2.1 scope](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268258007) | 修訂範圍、採納原則 / review disposition |
-| [Document architecture](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268355971) | Methodology / Guide / Reference |
+
+### Published revisions / 正式版本
+
+| Version | Release commit | Review / direction | Focus |
+| --- | --- | --- | --- |
+| v0.2.1 | [9da9ad3](https://github.com/cctsao1008/trng-iching/commit/9da9ad323df14cbfc3eae98313489c3cdce0bcf7) | [#11](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268437057) | 方法論架構及文件分工 / architecture and refinement |
+| v0.2.2 | [4afe370](https://github.com/cctsao1008/trng-iching/commit/4afe3704e8d0e51d90d4db74f17cfc8f608eec28) | [#11](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268724661) | 古典依據與完整示例 / classical grounding and worked example |
+| v0.2.3 | [7df4cc7](https://github.com/cctsao1008/trng-iching/commit/7df4cc7aee08b1997ce2e364653261fbca27c1eb) | [#11](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269269495) | 多輪對話與開放原則 / multi-turn and openness |
+| v0.2.4 | [2cb3350](https://github.com/cctsao1008/trng-iching/commit/2cb3350a22f906a6c02fc2a2aef33785dab30fdc) | [#11](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269472370) | 獨立通用指引 / standalone Guide |
+| v0.2.5 | [ed5b1e1](https://github.com/cctsao1008/trng-iching/commit/ed5b1e17f99a1971058e6a43535f45492b8aa1fc) | [#11](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269520432) | 術語定義 / terminology completeness |
+
+[Editorial refactoring decision](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269846007) · [Full revision history](https://github.com/cctsao1008/trng-iching/issues/11). The method and standalone Guide remain v0.2.5.
 
 #7 related records: [TC-06](https://github.com/cctsao1008/trng-iching/issues/7#issuecomment-7243588705) and [source-critical supplement](https://github.com/cctsao1008/trng-iching/issues/7#issuecomment-7243728874). Earlier method names and encodings are historical, not current defaults.
 
@@ -127,8 +130,6 @@ flowchart TD
     I --> J["Reader's judgment"]
 ```
 
-## 5. Suggested Project Instructions / 建議專案指令
+## 5. Using the guide / 指引使用方式
 
-> 解卦時以 trng-iching 最新應用指引及方法論為參考，依實際起卦紀錄、占問或反思目的查閱相關經傳及研究知識庫索引。先問後卜、先卜後問、觀象而思皆可；若僅先提供指引及卦象，簡要確認結構並等待占問或一般卦義的要求，不提前判斷。後續依使用者所指卦例解讀，不要求重複提供已有資訊或另行起卦。保留不同取辭傳統，區分經文、象義、現實資訊及推論。日常採四部分格式，複雜問題再展開六階段。無法取得資料時明示，不捏造卦象、情境或結果。不以卦象單獨替代事實判斷與自主決定。
-
-This is a suggested instruction for the owner to configure, not an instruction installed automatically by this document. No new blind testing, casting or empirical efficacy claim is implied.
+Use the standalone [English Guide](interpretation-guide.md) or [繁體中文指引](interpretation-guide.zh-TW.md) directly. Its optional prompt and multi-turn guidance are maintained there, not repeated in this index. This reference remains optional for research and source retrieval.
