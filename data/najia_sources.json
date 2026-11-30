@@ -1,0 +1,232 @@
+{
+ "schema_version": "0.1.0",
+ "dataset": "najia",
+ "sources": {
+  "kr-KR3g0030-wyg": {
+   "record_format": "edition-v1",
+   "title": "京氏易傳",
+   "edition": "文淵閣四庫全書本; 漢京房撰, 吳陸績注",
+   "url": "https://github.com/kanripo/KR3g0030",
+   "revision": "WYG@98290d7ddb480dc0c80313dae265819bad4ee5ff",
+   "acquired_at": "2026-11-30",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work; authors died before 1800."
+    },
+    "editorial_layer": {
+     "status": "unknown",
+     "notes": [
+      "No license file in this repository; kanripo.org states no transcription license (checked 2026-11-30).",
+      "A collection-level CC BY-SA 4.0 statement on the Kanripo GitHub organization was located by the reviewer (#15); it could not be opened from this environment and is not treated as a blanket license for third-party contents.",
+      "Owner policy: derived mappings and short necessary evidence only."
+     ],
+     "evidence_url": "https://github.com/kanripo"
+    }
+   },
+   "normalization": "Kanripo transcription; quotations remove line marks (¶), page markers and indentation; characters unchanged.",
+   "artifacts": [
+    {
+     "url": "https://github.com/kanripo/KR3g0030/blob/98290d7ddb480dc0c80313dae265819bad4ee5ff/KR3g0030_003.txt",
+     "sha256": "ea6e97f4d874f15a946d4eb5e27ed98943881878595e4952bb3bc3fdf8b8c65f",
+     "locator": "卷上–卷下 (WYG branch; cite by page marker)"
+    }
+   ]
+  },
+  "kr-KR3g0030-sbck": {
+   "record_format": "edition-v1",
+   "title": "京氏易傳",
+   "edition": "四部叢刊本; 漢京房撰, 吳陸績注",
+   "url": "https://github.com/kanripo/KR3g0030",
+   "revision": "SBCK@b1e1d0d1dc1314d1c5814fedfa35563448513f9e",
+   "acquired_at": "2026-11-30",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work; authors died before 1800."
+    },
+    "editorial_layer": {
+     "status": "unknown",
+     "notes": [
+      "No license file in this repository; kanripo.org states no transcription license (checked 2026-11-30).",
+      "A collection-level CC BY-SA 4.0 statement on the Kanripo GitHub organization was located by the reviewer (#15); it could not be opened from this environment and is not treated as a blanket license for third-party contents.",
+      "Owner policy: derived mappings and short necessary evidence only."
+     ],
+     "evidence_url": "https://github.com/kanripo"
+    }
+   },
+   "normalization": "Kanripo transcription; quotations remove line marks (¶), page markers and indentation; characters unchanged.",
+   "artifacts": [
+    {
+     "url": "https://github.com/kanripo/KR3g0030/blob/b1e1d0d1dc1314d1c5814fedfa35563448513f9e/KR3g0030_001.txt",
+     "sha256": "2851652bf5f1773e2a5546bdd18d39934e94d1c8bdf5ad13ebe48b4b6fff220a",
+     "locator": "卷上"
+    },
+    {
+     "url": "https://github.com/kanripo/KR3g0030/blob/b1e1d0d1dc1314d1c5814fedfa35563448513f9e/KR3g0030_002.txt",
+     "sha256": "40448f4b6507421fb906d2f7cffe370975e99132b3d86368fa03bd31f7da3fb9",
+     "locator": "卷中"
+    },
+    {
+     "url": "https://github.com/kanripo/KR3g0030/blob/b1e1d0d1dc1314d1c5814fedfa35563448513f9e/KR3g0030_003.txt",
+     "sha256": "40fc11d64a6de3e6d6354d1b11507a434ba0a207ebca75388407bbc2e57a4508",
+     "locator": "卷下"
+    }
+   ]
+  },
+  "kr-KR3g0051-wyg": {
+   "record_format": "edition-v1",
+   "title": "欽定協紀辨方書",
+   "edition": "文淵閣四庫全書本",
+   "url": "https://github.com/kanripo/KR3g0051",
+   "revision": "master@8b5522eb0299afbd575f1cb556e972c71c40c42a",
+   "acquired_at": "2026-11-30",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work; authors died before 1800."
+    },
+    "editorial_layer": {
+     "status": "unknown",
+     "notes": [
+      "No license file in this repository; kanripo.org states no transcription license (checked 2026-11-30).",
+      "A collection-level CC BY-SA 4.0 statement on the Kanripo GitHub organization was located by the reviewer (#15); it could not be opened from this environment and is not treated as a blanket license for third-party contents.",
+      "Owner policy: derived mappings and short necessary evidence only."
+     ],
+     "evidence_url": "https://github.com/kanripo"
+    }
+   },
+   "normalization": "Kanripo transcription; quotations remove line marks (¶), page markers and indentation; characters unchanged.",
+   "artifacts": [
+    {
+     "url": "https://github.com/kanripo/KR3g0051/blob/8b5522eb0299afbd575f1cb556e972c71c40c42a/KR3g0051_001.txt",
+     "sha256": "fe400a1eecb1e4060984db0a8bb993578e575ca5e1cf4c2fa4caf293f5ea3cc2",
+     "locator": "卷一 〈納甲〉 WYG 001-69b–71a"
+    },
+    {
+     "url": "https://github.com/kanripo/KR3g0051/blob/8b5522eb0299afbd575f1cb556e972c71c40c42a/KR3g0051_007.txt",
+     "sha256": "2f0e4c0363754cbb50a52d188954d37b3904fa851580176753feafd90c649a35",
+     "locator": "卷七 〈旬中空亡〉 WYG 007-45b"
+    }
+   ]
+  },
+  "kr-KR3g0031-wyg": {
+   "record_format": "edition-v1",
+   "title": "六壬大全",
+   "edition": "文淵閣四庫全書本",
+   "url": "https://github.com/kanripo/KR3g0031",
+   "revision": "master@320cbc13a9048aa0f028d996ab32f8bf7b362ef7",
+   "acquired_at": "2026-11-30",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work; authors died before 1800."
+    },
+    "editorial_layer": {
+     "status": "unknown",
+     "notes": [
+      "No license file in this repository; kanripo.org states no transcription license (checked 2026-11-30).",
+      "A collection-level CC BY-SA 4.0 statement on the Kanripo GitHub organization was located by the reviewer (#15); it could not be opened from this environment and is not treated as a blanket license for third-party contents.",
+      "Owner policy: derived mappings and short necessary evidence only."
+     ],
+     "evidence_url": "https://github.com/kanripo"
+    }
+   },
+   "normalization": "Kanripo transcription; quotations remove line marks (¶), page markers and indentation; characters unchanged.",
+   "artifacts": [
+    {
+     "url": "https://github.com/kanripo/KR3g0031/blob/320cbc13a9048aa0f028d996ab32f8bf7b362ef7/KR3g0031_010.txt",
+     "sha256": "7ec91114fce506ec2e4ec63d62f9177355fa905806930fffd29e1bdae2e4542d",
+     "locator": "卷十 WYG 010-61b–62a"
+    }
+   ]
+  },
+  "dzg-zengshan-buyi": {
+   "record_format": "edition-v1",
+   "title": "增刪卜易",
+   "edition": "野鶴老人著; 殆知閣 digital transcription, underlying edition unidentified",
+   "url": "https://github.com/garychowcmu/daizhigev20",
+   "revision": "4a6d6f2088825f132521d848c2ea86cf9c9a7620",
+   "acquired_at": "2026-12-01",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work; authors died before 1800."
+    },
+    "editorial_layer": {
+     "status": "unknown",
+     "notes": [
+      "Aggregated web corpus (殆知閣) without edition statement or license file; simplified characters with modern punctuation and OCR errors.",
+      "Owner policy: derived mappings and short necessary evidence only."
+     ]
+    }
+   },
+   "normalization": "Quotations are copied from the simplified-character witness as transcribed (no conversion to traditional forms); OCR errors are recorded in notes, not silently corrected.",
+   "artifacts": [
+    {
+     "url": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/增删卜易.txt",
+     "sha256": "81d73e4aaf29a1a591250db9e43bb5d815b5ef4a06555c42c1087e9a3f3a3fa7",
+     "locator": "易藏/术数/增删卜易.txt"
+    }
+   ]
+  },
+  "dzg-buzhi-zhengzong": {
+   "record_format": "edition-v1",
+   "title": "卜筮正宗",
+   "edition": "王洪緒輯; 殆知閣 digital transcription, underlying edition unidentified",
+   "url": "https://github.com/garychowcmu/daizhigev20",
+   "revision": "4a6d6f2088825f132521d848c2ea86cf9c9a7620",
+   "acquired_at": "2026-12-01",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work; authors died before 1800."
+    },
+    "editorial_layer": {
+     "status": "unknown",
+     "notes": [
+      "Aggregated web corpus (殆知閣) without edition statement or license file; simplified characters with modern punctuation and OCR errors.",
+      "Owner policy: derived mappings and short necessary evidence only."
+     ]
+    }
+   },
+   "normalization": "Quotations are copied from the simplified-character witness as transcribed (no conversion to traditional forms); OCR errors are recorded in notes, not silently corrected.",
+   "artifacts": [
+    {
+     "url": "https://github.com/garychowcmu/daizhigev20/blob/4a6d6f2088825f132521d848c2ea86cf9c9a7620/易藏/术数/卜筮正宗.txt",
+     "sha256": "853fd81875ac01e472e2817b65420aa1d11093380ffe3883e4d6d1041ede0374",
+     "locator": "易藏/术数/卜筮正宗.txt"
+    }
+   ]
+  },
+  "ws-zengshan-buyi": {
+   "record_format": "edition-v1",
+   "title": "增刪卜易",
+   "edition": "Chinese Wikisource transcription; 野鶴老人著, 李文輝增刪, 李坦我平鑑定; underlying print unidentified; pp.3–6 contain modern additions by 原劍 (not classical text)",
+   "url": "https://zh.wikisource.org/w/index.php?title=增刪卜易&oldid=2572918",
+   "revision": "oldid 2572918",
+   "acquired_at": "2026-12-01",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work; authors died before 1800."
+    },
+    "editorial_layer": {
+     "status": "licensed",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "basis": "Wikisource editorial contributions",
+     "evidence_url": "https://zh.wikisource.org/wiki/Wikisource:版權信息"
+    }
+   },
+   "normalization": "Owner browser print of the pinned revision (145 pages). Not independent of the Wikisource revision itself. Locators are 1-based PDF pages.",
+   "artifacts": [
+    {
+     "url": "https://github.com/cctsao1008/trng-iching/issues/14#issuecomment-7284146549",
+     "sha256": "f353369943bfa5e237926e1ba063823ca3bc31b09a80dd915e15a4fe97aef52e",
+     "locator": "Owner browser print 「增刪卜易 - 维基文库，自由的图书馆.pdf」 of oldid 2572918, 145 pages, 2,075,141 bytes. The SHA-256 is of the PDF bytes, computed in the owner/ChatGPT capture; the PDF was not accessible to Claude. The URL is the capture report (locator), not a download."
+    }
+   ]
+  }
+ }
+}
