@@ -212,8 +212,8 @@ With the six lines of a hexagram also assumed independent, the moving-line propo
 | Method | Expected moving lines | Probability of no moving line |
 | --- | --- | --- |
 | Quantum (6 yarrow-probability lines) | 1.5 | (3/4)⁶ ≈ 17.8% |
-| Myriad Phenomena (6 R-Trend lines) | 4 | (1/3)⁶ = 1/729 ≈ 0.14% |
 | Heaven and Earth (5 R-Trend lines + 1 yarrow-probability quantum line) | 43/12 ≈ 3.58 | 1/324 ≈ 0.31% |
+| Myriad Phenomena (6 R-Trend lines) | 4 | (1/3)⁶ = 1/729 ≈ 0.14% |
 
 Under the ideal independent-input assumptions, all three primary hexagrams are uniform over the sixty-four (P(yang) = 1/2 per line). A quantum relating line is yang with probability 3/8 (6 or 7), whereas an R-Trend relating line is yang with probability 1/2. Thus Quantum and Heaven and Earth relating hexagrams are not uniform; Myriad Phenomena remains uniform under its IID benchmark. Moving-line probabilities and expected counts are unchanged from the former three-coin mapping.
 
