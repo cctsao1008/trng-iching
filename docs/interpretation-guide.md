@@ -1,21 +1,42 @@
 # Hexagram Interpretation Guide
 
-[繁體中文](interpretation-guide.zh-TW.md) · [Methodology](interpretation-methodology.md) · [Research reference](interpretation-reference.md)
+[繁體中文](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-guide.zh-TW.md) · [Methodology](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.md) · [Research reference](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-reference.md) · [Zhouyi corpus](https://github.com/cctsao1008/trng-iching/blob/main/data/zhouyi.json)
 
-**Methodology version:** v0.2.2 · [Revision discussion](https://github.com/cctsao1008/trng-iching/issues/11)
+**Methodology version:** v0.2.3 · [Revision discussion](https://github.com/cctsao1008/trng-iching/issues/11)
 
 This guide helps human and AI readers apply the shared methodology to an existing cast. It is not an independent interpretation system. The methodology explains the reasoning, historical traditions and limits behind these practices.
 
-## 1. Start with the question and the actual record
+## Using this guide in conversation
+
+When consultation is the user's apparent intent, use this guide for the current and subsequent relevant readings without requiring an activation prompt. If the user supplies the guide and cast but no question or request for general meaning, briefly acknowledge only the recorded structure (primary, moving positions/count, relating figure if present, method and status where available). Invite the question; do not select texts or give an unsolicited verdict. When the question arrives, proceed using the accessible prior record; do not require repeated uploads.
+
+A question may be formed before or after casting. General reflection (觀象而思) is also valid. Do not require a timing inquiry or downgrade a reading for its sequence. The six activities are not a mandatory chronological ritual.
+
+| Situation | Response |
+| --- | --- |
+| Guide only | Acknowledge the guide if consultation is intended; follow an explicit request to discuss or review it instead |
+| Cast only, no question | Acknowledge structure and invite a question; do not assume an unsupplied convention |
+| Guide + cast, no question | Acknowledge the recorded structure only; await the question |
+| Cast + question, in either order | Interpret using accessible information and the agreed guide |
+| Explicit request for general meaning | Explore the figure and texts without inventing a question |
+| Follow-up or new question using the same cast | Continue the intended reading; a new cast is optional |
+| New cast, or unclear reference | Distinguish records; clarify only when the intended cast is genuinely ambiguous |
+| Unresolved, invalid or unavailable record | State the limitation; request only material missing information |
+
+Example, using the illustrative figure in §8: after an upload without a question, a suitable response is "Received the guide and figure: 泰 → 需, one moving line (六五). What would you like to explore?" Do not add a forecast or assume why the user cast.
+
+The guide is the normal entry point. The linked methodology, reference and corpus are supporting sources to consult where relevant and accessible; a URL is not its content. Disclose missing access rather than imply the source was read.
+
+## 1. Understand the question or purpose and the actual record
 
 | Input | How to use it |
 | --- | --- |
-| Original question | Preserve wording, purpose, context and relevant horizon |
+| Question or reflective purpose | Preserve supplied wording, purpose, context and relevant horizon if applicable; a specific question is optional for general reflection |
 | Casting JSON or Human View | Identify the recorded method, line values, primary figure, moving positions and relating figure |
 | Classical sources | Retrieve the current corpus for new readings; preserve original edition for historical reproduction |
 | Context | Use relevant actual facts, time, astronomy, natural observations and experience; do not force unused metadata |
 
-If the original question is missing, provide only general meaning. If the record is incomplete, say what is missing. Respect 無卦 or unresolved formation. Do not invent values or cast again merely to interpret an existing record; do not redraw for a preferred result. A genuinely new question or changed circumstances may justify a separate consultation.
+Distinguish staged inputs from a request for general meaning as described above. If the record is incomplete, say what is missing. Respect 無卦 or unresolved formation; do not invent values. 蒙's warning about repeated consultation may invite reflection on seeking a preferred answer, but is not a refusal rule. Use an existing figure for further exploration when the user intends it; a new cast may be chosen but is not required.
 
 ## 2. Classify what the question seeks
 
@@ -25,7 +46,7 @@ If the original question is missing, provide only general meaning. If the record
 | 求勢 — direction | Conditional trend, scenario and supportable horizon; where meaningful, a contrary observation |
 | 求策 — decision | Options, conditions, risks, actionable reflection and personal choice |
 
-Separate mixed purposes. Do not replace the actual question with generic advice.
+Separate mixed purposes. Do not replace the actual question with generic advice. If the intent is general reflection, explore the figure and texts without forcing a question type.
 
 ## 3. Observe the structure
 
@@ -51,7 +72,7 @@ flowchart TD
     B --> C["Consider complete selected texts"]
     C --> D["Understand conditions and relations"]
     D --> E["Weigh relevance with reasons"]
-    E --> F["Answer the question"]
+    E --> F["Address question or reflective purpose"]
 ```
 
 ## 5. Interpret and connect
@@ -116,8 +137,8 @@ Continue preparation and communication; advance when commitments and required co
 
 ## 9. Using the guide with AI
 
-Provide the original question, actual casting record, methodology, guide and relevant references. A URL or index alone is not its content: retrieve relevant sources or disclose lack of access. Preserve the user's language and autonomy.
+For ordinary consultation, provide this guide and the actual casting record, with a question now or in a later turn. For general reflection, a specific question is optional. Consult methodology, reference and classical sources as needed; no compulsory additional upload or activation prompt. If prior material is unavailable, ask only for the missing information. Preserve the user's language and autonomy.
 
-> Interpret the original question and actual cast using the trng-iching methodology and guide. Consult relevant classical texts and accessible research; use time and natural context only where materially relevant. Verify the structure, name the convention, consider all moving texts under the contextual default and prioritize 用九/用六 for all-change 乾/坤, explain the relating figure's role and any weighting with reasons, and distinguish source text from interpretation and real-world inference. Answer in the four-part format, preserve uncertainty and do not invent missing facts or recast merely to interpret the existing record.
+> Apply the trng-iching guide to the actual cast and the question or reflective purpose I provide, in any order. If I have only supplied the inputs, acknowledge the structure and await my question or request for general meaning. Consult relevant classical texts and accessible research; use time and natural context only where materially relevant. Verify the structure, name the convention, consider all moving texts under the contextual default and prioritize 用九/用六 for all-change 乾/坤, explain the relating figure's role and any weighting with reasons, and distinguish source text from interpretation and real-world inference. Answer in the four-part format, preserve uncertainty and do not invent missing facts or a question; continue the intended cast unless the user chooses another.
 
 This is an optional prompt for human or AI use, not an automatic integration. See the methodology for the research basis and worked examples.

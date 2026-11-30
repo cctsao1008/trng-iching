@@ -1,6 +1,6 @@
 # Interpretation Research Reference / 解卦研究知識庫索引
 
-**Methodology:** v0.2.2 · [Revision discussion / 修訂討論](https://github.com/cctsao1008/trng-iching/issues/11)
+**Methodology:** v0.2.3 · [Revision discussion / 修訂討論](https://github.com/cctsao1008/trng-iching/issues/11)
 
 [English methodology](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.md) · [繁體中文方法論](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.zh-TW.md)
 
@@ -52,6 +52,9 @@ For a new reading, retrieve the current main-branch corpus and record its versio
 | [CR-33 v0.2](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971) | 完整方法論 / canonical research synthesis |
 | [Claude review, 2026-11-30](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258900587) | 早期多動爻規則建議 / historical proposal |
 | [Published-document review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) | 正式文件獨立審查 / comprehensive review |
+| [v0.2.3 usage plan](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268878691) | 無須額外提示詞與多輪對話 / zero-prompt and multi-turn use |
+| [v0.2.3 review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268992461) | 對話流程審查 / conversation review |
+| [v0.2.3 direction](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269269495) | 尊古而不泥古、三種解卦途徑 / owner-approved direction |
 | [v0.2.2 review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268572726) | 七份文件獨立審查 / independent document review |
 | [v0.2.2 plan](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268657173) | 修訂決策及範圍 / approved refinement |
 | [#11 v0.2.1 scope](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268258007) | 修訂範圍、採納原則 / review disposition |
@@ -68,6 +71,7 @@ For a new reading, retrieve the current main-branch corpus and record its versio
 | [周易函書約存卷七](https://www.shidianguji.com/zh/book/SK0144/chapter/1l9rkgqee1wdg) | 胡煦對二用為占辭的異議 / alternative historical view |
 | [易學象數論](https://zh.wikisource.org/zh-hant/易學象數論_(四庫全書本)/全覽) | 納甲、納支配置；與本專案五行設計不同 / traditional assignments |
 | [周易 維基文庫](https://zh.wikisource.org/wiki/周易) | Received texts; consult corpus variants and source metadata |
+| [周易正義・繫辭上](https://zh.wikisource.org/zh-hant/周易正義/07.02) | 觀象玩辭、觀變玩占；觀象而思的古典依據 / contemplation and consultation |
 | [繫辭傳](https://zh.wikisource.org/zh/繫辭傳) | 吉凶、悔吝、无咎及觀象玩辭；電子文本局部查閱 / verdict vocabulary and reflection |
 | 王弼《周易略例》[明彖](https://zh.wikisource.org/zh-hant/周易略例/明彖)、[明爻通變](https://zh.wikisource.org/zh-hant/周易略例/明爻通變)、[辯位](https://zh.wikisource.org/zh-hant/周易略例/辯位) | 卦主、爻位及關係工具；非固定吉凶計分 / contextual structural aids |
 | [容齋隨筆](https://ctext.org/wiki.pl?chapter=757111&if=gb)、[春秋左傳要義](https://ctext.org/wiki.pl?chapter=74892&if=gb) | 觀之否互體解釋；後世轉引及注疏，尚未直接校勘杜預底本 / later quotations, not direct edition audit |
@@ -99,7 +103,7 @@ The actual PDFs must be supplied or made accessible to the reader; the index nei
 
 | Reading need | Start with |
 |---|---|
-| Any cast / 一般卦例 | Methodology + Guide + original question + cast + Zhouyi corpus |
+| Any cast / 一般卦例 | Guide + actual cast; question or reflective purpose when supplied; methodology, Zhouyi corpus and other references as needed / 指引與卦象，按需查閱經文及方法論 |
 | Multiple moving lines / 多動爻 | CR-29C-2 and CR-29E |
 | Textual disagreement / 經傳差異 | CR-29D |
 | Contextual meaning / 情境象義 | CR-30 and relevant thesis passages |
@@ -110,7 +114,7 @@ The actual PDFs must be supplied or made accessible to the reader; the index nei
 
 ```mermaid
 flowchart TD
-    A["Question + actual casting record"] --> M["Methodology + Guide"]
+    A["Actual cast + question or reflection"] --> M["Guide · methodology as needed"]
     M --> R["Select relevant reference"]
     R --> T["Classical text / historical sources"]
     R --> N["Astronomy / calendar / domain evidence"]
@@ -123,6 +127,6 @@ flowchart TD
 
 ## 5. Suggested Project Instructions / 建議專案指令
 
-> 解卦時以 trng-iching 最新方法論及應用指引為優先參考，依占問與實際起卦紀錄查閱相關經傳及研究知識庫索引。保留不同取辭傳統，區分經文、象義、現實資訊及推論。日常採四部分格式，複雜問題再展開六階段。無法取得資料時明示，不捏造卦象、情境或結果。不以卦象單獨替代事實判斷與自主決定。
+> 解卦時以 trng-iching 最新應用指引及方法論為參考，依實際起卦紀錄、占問或反思目的查閱相關經傳及研究知識庫索引。先問後卜、先卜後問、觀象而思皆可；若僅先提供指引及卦象，簡要確認結構並等待占問或一般卦義的要求，不提前判斷。後續依使用者所指卦例解讀，不要求重複提供已有資訊或另行起卦。保留不同取辭傳統，區分經文、象義、現實資訊及推論。日常採四部分格式，複雜問題再展開六階段。無法取得資料時明示，不捏造卦象、情境或結果。不以卦象單獨替代事實判斷與自主決定。
 
 This is a suggested instruction for the owner to configure, not an instruction installed automatically by this document. No new blind testing, casting or empirical efficacy claim is implied.

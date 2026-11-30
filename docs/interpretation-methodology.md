@@ -4,7 +4,7 @@
 
 [Practical interpretation guide](interpretation-guide.md)
 
-**Version:** v0.2.2 · **Revision discussion:** [#11](https://github.com/cctsao1008/trng-iching/issues/11) · **Original framework:** v0.2 (2026-11-29)
+**Version:** v0.2.3 · **Revision discussion:** [#11](https://github.com/cctsao1008/trng-iching/issues/11) · **Original framework:** v0.2 (2026-11-29)
 
 **Source:** [CR-33 research record](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971). The working framework is refined through [published-document review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) and the [v0.2.2 review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268572726). See #11 for decisions and revision history. The original v0.2 remains available at its [pinned revision](https://github.com/cctsao1008/trng-iching/blob/715d62180af5283d9f4af23301ff572a3d9675f4/docs/interpretation.md).
 
@@ -13,6 +13,12 @@
 > 問天，觀象，思己。
 >
 > 觀象，以知萬物；察變，以明其勢；求真，以辨其理；思己，以正其行。
+
+> 尊古而不泥古，求新而不妄新。
+>
+> 有法而不拘法，觀變而不失其本。
+
+Respect antiquity without being bound by it; seek new understanding without inventing it. Use a method without being confined by it; observe change without losing its foundations.
 
 These are project formulations, not quotations from the Zhouyi.
 
@@ -37,12 +43,24 @@ The framework grew from classical text comparison, historical readings and the p
 
 The revision is warranted by increased clarity, classical grounding and practical applicability, **not by demonstrated predictive improvement**. All earlier records and caveats remain authoritative for their scope. The prior partial historical census and source-critical gaps in #7/#8 remain open.
 
-## 2. Four principles and six steps
+## 2. Four principles and six interpretive activities
+
+The four principles are 觀象、察變、求真、思己. The six activities support a reading, not a required chronological casting ritual. A person may start with a question, a cast, or reflection on a figure. All are legitimate approaches in ordinary use.
+
+| Approach | Starting point | Purpose |
+| --- | --- | --- |
+| 先問後卜 | Question → cast | Explore an existing question |
+| 先卜後問 | Cast → question | Explore a question supplied or formed after casting |
+| 觀象而思 | Figure → reflection | Study and reflect without a specific question |
+
+The [繫辭上, as transmitted in 周易正義](https://zh.wikisource.org/zh-hant/周易正義/07.02) says: 「是故君子居則觀其象而玩其辭，動則觀其變而玩其占。」 Its distinction between contemplation and consultation supports observing images and studying their texts in ordinary life, not only when a question arises. Our acceptance of either question/cast order is a contemporary interpretive choice; this passage does not itself prescribe that modern workflow.
+
+The diagram shows relations among activities during interpretation, rather than the chronological order of forming a question and casting.
 
 ```mermaid
 flowchart TD
-    Q["問 Question: what is being asked?"] --> O["觀 Observe: what structure was formed?"]
-    O --> R["讀 Read: which texts, under which convention?"]
+    Q["問 Question or reflective purpose"] --> R["讀 Read: which texts, under which convention?"]
+    O["觀 Observe: what structure was formed?"] --> R
     R --> I["解 Interpret: what do the texts and images suggest?"]
     I --> S["思 Reflect: how does this apply to this situation?"]
     S --> A["行 Act: judgment, choices, conditions"]
@@ -52,18 +70,18 @@ flowchart TD
     N --> S
 ```
 
-應 is an optional feedback activity, not a compulsory seventh casting/reading step. The six steps are an aid to disciplined thought, not a checklist that every short reading must expose. The [繫辭傳](https://zh.wikisource.org/zh/繫辭傳) connects observing images, reading words and considering change. 蒙's judgment warns against importunate repeated consultation (初筮告，再三瀆，瀆則不告, in the project corpus). This supports preserving the original question and not recasting simply to reinterpret it or obtain a preferred answer; it does not forbid a later consultation with a genuine new question or changed circumstances.
+應 is an optional feedback activity, not a compulsory seventh step. The six activities are an aid to disciplined thought, not a checklist that every short reading must expose. 蒙's judgment (初筮告，再三瀆，瀆則不告, in the project corpus) invites reflection on repeatedly consulting merely to obtain a preferred answer. It does not impose a universal one-cast-per-matter rule or require an AI to refuse a reading. Related or distinct questions may be explored with an existing figure when the user intends it; a new cast is also an option, not a prerequisite.
 
 | Step | Practical operation | Output |
 |---|---|---|
-| 問 | Preserve original question, purpose, relevant circumstances and horizon. Separate mixed questions. | 求真, 求勢, 求策 (or combination) |
+| 問 | Understand the question or reflective purpose as supplied, relevant circumstances and horizon if applicable. Separate mixed questions. | 求真, 求勢, 求策, or general reflection |
 | 觀 | Verify supplied cast, method, primary, moving positions, preserved structure and relating figure. Distinguish recorded time and formation evidence. | Verified structure, or explicit missing/unresolved status |
 | 讀 | Name the textual selection convention; identify main oracle text, supplementary texts and actual priority. | Traceable text basis |
 | 解 | Explain the symbolic relation, each text's scope/function/conditions, agreement or tension. | Source-grounded reading, alternatives where material |
 | 思 | Bridge that relation to actual context; identify candidate referents, known facts and uncertainty. | Conditional contextual judgment |
-| 行 | Address the original question directly where possible; distinguish advice, prediction and fact; retain freedom of decision. | Practical guidance and observation criteria where useful |
+| 行 | Address the question or reflective purpose directly; distinguish advice, prediction and fact; retain freedom of decision. | Practical guidance and observation criteria where useful |
 
-If no valid hexagram forms, respect 無卦; do not fabricate a figure or treat an unresolved input as an omen without separate grounds. If the question is missing, provide a general reading rather than inventing circumstances. A complete casting record is useful but not a substitute for the original question.
+If no valid hexagram forms, respect 無卦; do not fabricate a figure or treat an unresolved input as an omen without separate grounds. When a user is only providing the guide and figure, acknowledge the available structure and await the question or an explicit request for general meaning. General reflection needs no specific question. Do not invent missing questions or circumstances.
 
 ## 3. What changes, and what remains? / 觀
 
@@ -173,7 +191,7 @@ CR-31's ideal benchmark makes K=4/5 selection of relating stable lines under Zhu
 
 ## 7. What does the reading mean for the original question? / 行、應
 
-A reading that explains the text but leaves the original question unanswered has missed its purpose. 求真 seeks understanding of facts or distinguishable possibilities; 求勢 considers direction and conditions; 求策 concerns choices and consequences. These purposes call for different kinds of judgment and evidence. The [guide](interpretation-guide.md) specifies the practical answer and optional observation criteria. Clarity means a substantive judgment with reasons, not certainty or a universal favorable/unfavorable label.
+When a specific question is asked, a reading that explains the text but leaves that question unanswered has missed its purpose. General reflection can instead explore the figure and texts without inventing a question. 求真 seeks understanding of facts or distinguishable possibilities; 求勢 considers direction and conditions; 求策 concerns choices and consequences. These purposes call for different kinds of judgment and evidence. The [guide](interpretation-guide.md) specifies the practical answer and optional observation criteria. Clarity means a substantive judgment with reasons, not certainty or a universal favorable/unfavorable label.
 
 In consequential matters, combine reading with independently available evidence and risk controls. Reflection can change a decision and the subsequent situation; this is distinct from predicting an independent event. Do not use a symbolic reading alone to identify a culprit, diagnose illness or generate a trading instruction.
 
@@ -200,7 +218,9 @@ These existing research examples illuminate interpretive relationships and limit
 - Working proposals: six-step v0.2, contextual bridge, suggested default selection and minimal outcome labels. Their practical superiority remains unverified.
 - Open: unique referent attribution, empirical divinatory information/efficacy, real observation distributions, celestial-human mechanisms, historical casting reconstruction and edition/census gaps. No assumption either for or against metaphysical possibility.
 
-Retain the seven #10 evaluation criteria as optional review aids, not mandatory scores: textual accuracy, structural accuracy, rationale for selection, interpretive coherence and alternatives, applicability, actionable reflection, and later verification. CR-33 completes the currently scoped interpretation research roadmap. v0.2.2 refines the working reference for actual use and future naturally arising questions; do not manufacture further milestones. #10 remains open as the research and interpretation record; #7/#8 remain references with documented gaps. No automatic interpretation engine, source acquisition, new cast, code or data change. Diagrams are explanatory schematics.
+For a claim of prospective predictive efficacy, distinguish the actual chronology of question formation, casting, interpretation and outcome; do not treat hindsight or a question chosen after inspecting a figure as independently prespecified evidence. This requirement applies to empirical claims, not to ordinary interpretation, and does not imply that one everyday approach is inferior.
+
+Retain the seven #10 evaluation criteria as optional review aids, not mandatory scores: textual accuracy, structural accuracy, rationale for selection, interpretive coherence and alternatives, applicability, actionable reflection, and later verification. CR-33 completes the currently scoped interpretation research roadmap. v0.2.3 refines the working reference for actual use and future naturally arising questions; do not manufacture further milestones. #10 remains open as the research and interpretation record; #7/#8 remain references with documented gaps. No automatic interpretation engine, source acquisition, new cast, code or data change. Diagrams are explanatory schematics.
 
 ## 11. Applying the methodology
 
@@ -213,3 +233,5 @@ Use the [interpretation guide](interpretation-guide.md) for the shared practical
 The [second independent review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) and [#11](https://github.com/cctsao1008/trng-iching/issues/11) refine the wording, clarify reading vs weighting, preserve justified relating-figure roles, and add optional classical aids. No new casting or validation was performed. The CR-33 contextual approach remains the foundation. New questions can motivate further revisions; previous versions and disagreements remain traceable.
 
 The [v0.2.2 document review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268572726) led to clearer classical relationships, explicit special passages for all-change 乾/坤, separation of the project phase design from 納甲, and clearer ownership of procedure by the guide. See [the approved plan](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268657173); the [v0.2.1 documents](https://github.com/cctsao1008/trng-iching/tree/9da9ad323df14cbfc3eae98313489c3cdce0bcf7/docs) remain available for comparison.
+
+The [v0.2.3 direction](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7269269495) recognizes multiple ordinary approaches and supports upload-first, question-next use. It clarifies the distinction between interpretive activities and chronological rituals, and between ordinary reflection and prospective research. See the [review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268992461) and [prior v0.2.2 documents](https://github.com/cctsao1008/trng-iching/tree/4afe3704e8d0e51d90d4db74f17cfc8f608eec28/docs).
