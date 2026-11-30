@@ -10,7 +10,7 @@ This document retains the detailed usage, calculations, source requirements, mod
 | --- | --- | --- |
 | **Myriad Phenomena**<br>萬象卦 | Natural physical states, changes and relationships. | Experimental live casting; no QRNG |
 | **Quantum**<br>量子卦 | Quantum randomness with ideal yarrow-stalk (揲蓍) line probabilities. | Implemented |
-| **Heaven and Earth**<br>天地卦 | Five-phase observations combined with a quantum line. | Implemented |
+| **Heaven and Earth**<br>天地卦 | Five-phase observations combined with a quantum line. | Experimental live casting; provider-use conditions unresolved |
 
 Myriad Phenomena (萬象卦) observes six natural physical quantities using an experimental native-label trend profile. Heaven and Earth (天地卦) brings together Five Phase observations, human activity and quantum randomness: **天無定象，地有其形；人在其間，萬物相參。** The quantum top line symbolizes indeterminacy and possibility, not a scientific equivalence with the classical concept of Heaven. All three methods are executable in one casting application. The symbolic mappings do not establish predictive validity. See [Myriad Phenomena research #3](https://github.com/cctsao1008/trng-iching/issues/3), [Heaven and Earth research #4](https://github.com/cctsao1008/trng-iching/issues/4), [implementation #5](https://github.com/cctsao1008/trng-iching/issues/5), and [Myriad Phenomena integration #6](https://github.com/cctsao1008/trng-iching/issues/6).
 
@@ -163,7 +163,7 @@ py .\main.py cast --method mph --view human --text
 
 Myriad Phenomena uses no quantum randomness and rejects `--source`, `--hex`, `--at` and `--view summary`. Sampling and limitations are described in System Architecture.
 
-### An example
+### Manual reference input (not a live cast)
 
 The following synthetic reference input illustrates the current 24-bit encoder: 巽之泰, with lines 1, 5 and 6 changing. It requires no QRNG request. Add `--text` to display classical passages, or `--at` with an explicit reference time to include calendar and astronomical context.
 
@@ -198,7 +198,7 @@ Local Time   : not provided
 
 **Replay compatibility.** `cast --hex` always uses the current Quantum encoder. It reproduces the six lines of a Quantum 0.5.0 record from its raw hex, but does not restore the original live acquisition provenance. For saved historical 0.4.0 Quantum or Heaven and Earth records, use `py .\main.py view --input cast.json --text` to validate and display the original encoding. A raw hex alone does not reproduce the five observed lines of Heaven and Earth.
 
-When no lines change, the human view displays only the primary hexagram. When lines change, it displays the primary and relating hexagrams side by side, marking the changing lines. The human view shows the Gregorian date, traditional Chinese lunar date (including leap months), UTC and local date/time, solar term and four pillars when available. The JSON retains the original numeric calendar fields and full timestamp precision. The terminal also displays the classical source links. This fixed example illustrates the output format; live casts are never selected or redrawn for a favorable result.
+When no lines change, the human view displays only the primary hexagram. When lines change, it displays the primary and relating hexagrams side by side, marking the changing lines. The human view shows the Gregorian date, traditional Chinese lunar date (including leap months), UTC and local date/time, solar term and four pillars when available. The JSON retains the original numeric calendar fields and full timestamp precision. With `--text`, the terminal displays the classical source links and a `Variants / 異文` row when an applicable passage has an annotated variant. This fixed example illustrates the output format; live casts are never selected or redrawn for a favorable result.
 
 For a separate historical three-coin reference reading in Traditional Chinese, English, or both languages, see [Reference Interpretation — Meng to Kun (蒙之坤)](https://github.com/cctsao1008/trng-iching/issues/1#issuecomment-7153460638). These readings are examples, not prescribed interpretations.
 
@@ -332,7 +332,7 @@ For internal names, serialized identifiers and schema relationships, see [Mainte
 
 ### 🧠 Asking through the hexagram (依卦問事)
 
-Cast once, then, where the applicable source-use terms permit sharing, provide the resulting JSON to an AI assistant such as ChatGPT and ask your question. The assistant can interpret the hexagram in the context of the question, the classical text and present circumstances. The optional human view provides the relevant classical passages for reference.
+Cast once, then, where the applicable source-use terms permit sharing, provide the resulting JSON to an AI assistant such as ChatGPT and ask your question. The assistant can interpret the hexagram in the context of the question, the classical text and present circumstances. The optional human view provides the relevant classical passages for reference. See the [interpretation guide](interpretation-guide.md) for the reading workflow, example and optional AI prompt.
 
 Interpretation takes place outside the application. No AI connection, fixed mapping between hexagrams and modern events, or automatic judgment is built into the casting tool.
 

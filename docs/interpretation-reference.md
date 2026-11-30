@@ -1,6 +1,6 @@
 # Interpretation Research Reference / 解卦研究知識庫索引
 
-**Methodology:** v0.2.1 · [Revision discussion / 修訂討論](https://github.com/cctsao1008/trng-iching/issues/11)
+**Methodology:** v0.2.2 · [Revision discussion / 修訂討論](https://github.com/cctsao1008/trng-iching/issues/11)
 
 [English methodology](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.md) · [繁體中文方法論](https://github.com/cctsao1008/trng-iching/blob/main/docs/interpretation-methodology.zh-TW.md)
 
@@ -52,6 +52,8 @@ For a new reading, retrieve the current main-branch corpus and record its versio
 | [CR-33 v0.2](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258392971) | 完整方法論 / canonical research synthesis |
 | [Claude review, 2026-11-30](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7258900587) | 早期多動爻規則建議 / historical proposal |
 | [Published-document review](https://github.com/cctsao1008/trng-iching/issues/10#issuecomment-7268090739) | 正式文件獨立審查 / comprehensive review |
+| [v0.2.2 review](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268572726) | 七份文件獨立審查 / independent document review |
+| [v0.2.2 plan](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268657173) | 修訂決策及範圍 / approved refinement |
 | [#11 v0.2.1 scope](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268258007) | 修訂範圍、採納原則 / review disposition |
 | [Document architecture](https://github.com/cctsao1008/trng-iching/issues/11#issuecomment-7268355971) | Methodology / Guide / Reference |
 
@@ -61,6 +63,10 @@ For a new reading, retrieve the current main-branch corpus and record its versio
 
 | Source | Use and access / 用途及存取 |
 |---|---|
+| [周易傳注卷一](https://zh.wikisource.org/wiki/周易傳注_(四庫全書本)/卷1) | 承乘廣義及屯六二乘剛例 / positional and polarity relations |
+| [左傳杜林合注卷43](https://zh.wikisource.org/zh-hant/左傳杜林合注_(四庫全書本)/卷43) | 昭29 蔡墨論乾之坤用九 / received narrative and commentary |
+| [周易函書約存卷七](https://www.shidianguji.com/zh/book/SK0144/chapter/1l9rkgqee1wdg) | 胡煦對二用為占辭的異議 / alternative historical view |
+| [易學象數論](https://zh.wikisource.org/zh-hant/易學象數論_(四庫全書本)/全覽) | 納甲、納支配置；與本專案五行設計不同 / traditional assignments |
 | [周易 維基文庫](https://zh.wikisource.org/wiki/周易) | Received texts; consult corpus variants and source metadata |
 | [繫辭傳](https://zh.wikisource.org/zh/繫辭傳) | 吉凶、悔吝、无咎及觀象玩辭；電子文本局部查閱 / verdict vocabulary and reflection |
 | 王弼《周易略例》[明彖](https://zh.wikisource.org/zh-hant/周易略例/明彖)、[明爻通變](https://zh.wikisource.org/zh-hant/周易略例/明爻通變)、[辯位](https://zh.wikisource.org/zh-hant/周易略例/辯位) | 卦主、爻位及關係工具；非固定吉凶計分 / contextual structural aids |
