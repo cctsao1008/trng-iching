@@ -267,35 +267,46 @@ py .\main.py cast --method mph --view human --text
 
 ### 手動參考輸入（非即時起卦）
 
-以下合成參考輸入展示現行 24-bit 編碼：巽之泰，初爻、五爻及上爻變動，不會向 QRNG 發出請求。加入 `--text` 可顯示經文；加入 `--at` 並指定含時區的參考時間可取得曆象背景。
+以下合成參考輸入展示現行 24-bit 編碼：升之泰，初爻變動（「允升，大吉」），不會向 QRNG 發出請求。`--text` 顯示經文；加入 `--at` 並指定含時區的參考時間可取得曆象背景。
 
 ```powershell
-py .\main.py cast --hex 0126df --view human
+py .\main.py cast --hex 012678 --view human --text
 ```
 
 ```text
-Hexagram Casting
-Source: user_provided_reference / 0126df
-Quantum line distribution: Yarrow-stalk probabilities (24-bit)
-Mode: manual_reference_cast | Status: cast_only
+Manual Reference Hexagram / 手動參照卦
 
-Primary  57: 巽為風
+Primary  46: 地風升
 Relating 11: 地天泰
 
    PRIMARY            RELATING
-6  ---------  *       ---- ----
-5  ---------  *       ---- ----
+6  ---- ----          ---- ----
+5  ---- ----          ---- ----
 4  ---- ----          ---- ----
 3  ---------          ---------
 2  ---------          ---------
 1  ---- ----  *       ---------
 
 * Line 1: Old Yin -> Yang
-* Line 5: Old Yang -> Yin
-* Line 6: Old Yang -> Yin
 
+Calendar / 天地曆象
 UTC Time     : not provided
 Local Time   : not provided
+
+Classical Text / 周易
+本卦 46 升：元亨，用見大人，勿恤，南征吉。
+初六：允升，大吉。
+之卦 11 泰：小往大來，吉亨。
+Source: Chinese Wikisource / 周易
+  升: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%8D%87&oldid=10646879
+  泰: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E6%B3%B0&oldid=2106138
+
+Casting Record / 起卦紀錄
+Source         : user_provided_reference / 012678
+Line formation : yarrow-stalk probabilities (24-bit)
+Mode           : manual_reference_cast
+Status         : cast_only
+Reference time : not provided
 ```
 
 **重播相容性。** `cast --hex` 一律採用現行量子卦編碼。它可由量子卦 0.5.0 紀錄的 raw hex 重現六爻，但不會還原原始即時取得的來源履歷。舊版 0.4.0 量子卦或天地卦已存紀錄，請使用 `py .\main.py view --input cast.json --text` 依原編碼驗證並顯示。僅有 raw hex 無法重現天地卦的五條觀測爻。
