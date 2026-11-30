@@ -267,35 +267,46 @@ No casting record is stored unless the user explicitly requests it. There is no 
 
 ### Manual reference input (not a live cast)
 
-The following synthetic reference input illustrates the current 24-bit encoder: 巽之泰, with lines 1, 5 and 6 changing. It requires no QRNG request. Add `--text` to display classical passages, or `--at` with an explicit reference time to include calendar and astronomical context.
+The following synthetic reference input illustrates the current 24-bit encoder: 升之泰, with line 1 changing (「允升，大吉」). It requires no QRNG request. `--text` displays classical passages; add `--at` with an explicit reference time to include calendar and astronomical context.
 
 ```powershell
-py .\main.py cast --hex 0126df --view human
+py .\main.py cast --hex 012678 --view human --text
 ```
 
 ```text
-Hexagram Casting
-Source: user_provided_reference / 0126df
-Quantum line distribution: Yarrow-stalk probabilities (24-bit)
-Mode: manual_reference_cast | Status: cast_only
+Manual Reference Hexagram / 手動參照卦
 
-Primary  57: 巽為風
+Primary  46: 地風升
 Relating 11: 地天泰
 
    PRIMARY            RELATING
-6  ---------  *       ---- ----
-5  ---------  *       ---- ----
+6  ---- ----          ---- ----
+5  ---- ----          ---- ----
 4  ---- ----          ---- ----
 3  ---------          ---------
 2  ---------          ---------
 1  ---- ----  *       ---------
 
 * Line 1: Old Yin -> Yang
-* Line 5: Old Yang -> Yin
-* Line 6: Old Yang -> Yin
 
+Calendar / 天地曆象
 UTC Time     : not provided
 Local Time   : not provided
+
+Classical Text / 周易
+本卦 46 升：元亨，用見大人，勿恤，南征吉。
+初六：允升，大吉。
+之卦 11 泰：小往大來，吉亨。
+Source: Chinese Wikisource / 周易
+  升: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%8D%87&oldid=10646879
+  泰: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E6%B3%B0&oldid=2106138
+
+Casting Record / 起卦紀錄
+Source         : user_provided_reference / 012678
+Line formation : yarrow-stalk probabilities (24-bit)
+Mode           : manual_reference_cast
+Status         : cast_only
+Reference time : not provided
 ```
 
 **Replay compatibility.** `cast --hex` always uses the current Quantum encoder. It reproduces the six lines of a Quantum 0.5.0 record from its raw hex, but does not restore the original live acquisition provenance. For saved historical 0.4.0 Quantum or Heaven and Earth records, use `py .\main.py view --input cast.json --text` to validate and display the original encoding. A raw hex alone does not reproduce the five observed lines of Heaven and Earth.
