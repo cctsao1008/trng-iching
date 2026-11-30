@@ -427,7 +427,7 @@ The human-readable display presents the primary judgment, the moving-line statem
 
 These passages are references, not compulsory rules for reading a hexagram. Different interpretive traditions, personal reflection, and AI-assisted study remain open to the reader.
 
-The Chinese text is based on [Wikisource — Zhouyi](https://zh.wikisource.org/wiki/周易). Captured-source checks, variant-note separation and a bounded cross-edition comparison have been performed. There are 44 ordinary line statements with variant annotations. On 2026-11-30 the 剝 judgment punctuation and 19 other text strings were corrected. See [source revisions](../data/sources.json), [attribution and collation scope](../data/LICENSE.md), and [research corpus versions](interpretation-reference.md). This is not a comprehensive critical edition.
+The Chinese text is based on [Wikisource — Zhouyi](https://zh.wikisource.org/wiki/周易). Captured-source checks, variant-note separation and a bounded cross-edition comparison have been performed. There are 44 ordinary line statements with variant annotations. On 2026-11-30 the 剝 judgment punctuation and 19 other text strings were corrected. See [source revisions](../data/zhouyi_sources.json), [attribution and collation scope](../data/LICENSE.md), and [research corpus versions](interpretation-reference.md). This is not a comprehensive critical edition.
 
 ## 10. Troubleshooting
 

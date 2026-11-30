@@ -55,7 +55,7 @@ def _variant_rows(entry):
 
 def _classical_rows(h):
     corpus = json.loads((DATA / "zhouyi.json").read_text(encoding="utf-8"))
-    sources = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
+    sources = json.loads((DATA / "zhouyi_sources.json").read_text(encoding="utf-8"))
     if corpus["schema_version"] != "0.1.0":
         raise ValueError("Unsupported classical text schema")
     records = corpus["hexagrams"]

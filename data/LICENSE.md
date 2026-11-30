@@ -8,7 +8,7 @@ The ancient work is public domain. Applicable modern editorial contributions
 and this adapted transcription are distributed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 Attribution: Chinese Wikisource contributors; see each pinned page URL in
-`sources.json` for source and revision history. Changes: extraction from HTML,
+`zhouyi_sources.json` for source and revision history. Changes: extraction from HTML,
 separation of headings and passages, outer whitespace trimming, newline
 joining, structured JSON arrangement; source characters and punctuation
 retained where extracted. No endorsement is implied.
