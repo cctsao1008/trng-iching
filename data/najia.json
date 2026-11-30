@@ -5800,8 +5800,19 @@
         "element_from": "branch_elements",
         "relative_from": "six_relatives",
         "frame": "own_palace",
-        "note": "dzg-zengshan-buyi 〈八宮圖第三〉 reads 「五上」/「丑上」 here; normalized to 丑土 by the trigram rule and the dzg-buzhi-zhengzong chart. Apparent OCR issue of the digital witness."
-       }
+        "note": "1925 print (PDF p.28) reads 丑土 官鬼 for 明夷 lines 2 and 4; the 殆知閣 「五上」/「丑上」 is an e-text error. Stems derived; not printed in the chart."
+       },
+       "source_refs": [
+        {
+         "source_id": "nlc-zengshan-1925-wenming",
+         "locator": "卷一 〈坎宮八卦全圖〉 printed p.8 / PDF p.28",
+         "location": {
+          "juan": "卷一",
+          "section": "坎宮八卦全圖",
+          "page": "28"
+         }
+        }
+       ]
       },
       {
        "position": 3,
@@ -5829,8 +5840,19 @@
         "element_from": "branch_elements",
         "relative_from": "six_relatives",
         "frame": "own_palace",
-        "note": "dzg-zengshan-buyi 〈八宮圖第三〉 reads 「五上」/「丑上」 here; normalized to 丑土 by the trigram rule and the dzg-buzhi-zhengzong chart. Apparent OCR issue of the digital witness."
-       }
+        "note": "1925 print (PDF p.28) reads 丑土 官鬼 for 明夷 lines 2 and 4; the 殆知閣 「五上」/「丑上」 is an e-text error. Stems derived; not printed in the chart."
+       },
+       "source_refs": [
+        {
+         "source_id": "nlc-zengshan-1925-wenming",
+         "locator": "卷一 〈坎宮八卦全圖〉 printed p.8 / PDF p.28",
+         "location": {
+          "juan": "卷一",
+          "section": "坎宮八卦全圖",
+          "page": "28"
+         }
+        }
+       ]
       },
       {
        "position": 5,
@@ -7503,8 +7525,19 @@
         "element_from": "branch_elements",
         "relative_from": "six_relatives",
         "frame": "own_palace",
-        "note": "dzg-zengshan-buyi 〈八宮圖第三〉 reads 卯木 here. 京氏易傳 WYG (世-line 戊寅木), the dzg-buzhi-zhengzong 困 chart (寅 財) and the trigram rule give 寅; recorded as an apparent transcription error of the digital witness, not a proven error of a printed edition."
-       }
+        "note": "1925 print (PDF p.34) reads 寅木 妻財 for 困 line 1; its 困→恒 example (PDF p.64) also shows 寅 財. 卯木 in the 殆知閣 file is an e-text error. Stem derived; not printed in the chart."
+       },
+       "source_refs": [
+        {
+         "source_id": "nlc-zengshan-1925-wenming",
+         "locator": "卷一 〈兌宮八卦全圖〉 printed p.14 / PDF p.34",
+         "location": {
+          "juan": "卷一",
+          "section": "兌宮八卦全圖",
+          "page": "34"
+         }
+        }
+       ]
       },
       {
        "position": 2,
@@ -11085,6 +11118,15 @@
         "location": {
          "section": "六親歌章第五"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷一 〈六親歌第五〉 printed p.26 / PDF p.46",
+        "location": {
+         "juan": "卷一",
+         "section": "六親歌第五",
+         "page": "46"
+        }
        }
       ],
       "passage_ids": [
@@ -11109,6 +11151,15 @@
         "locator": "〈六親歌章第五〉",
         "location": {
          "section": "六親歌章第五"
+        }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷一 〈六親歌第五〉 printed p.26 / PDF p.46",
+        "location": {
+         "juan": "卷一",
+         "section": "六親歌第五",
+         "page": "46"
         }
        }
       ],
@@ -11135,6 +11186,15 @@
         "location": {
          "section": "六親歌章第五"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷一 〈六親歌第五〉 printed p.26 / PDF p.46",
+        "location": {
+         "juan": "卷一",
+         "section": "六親歌第五",
+         "page": "46"
+        }
        }
       ],
       "passage_ids": [
@@ -11160,6 +11220,15 @@
         "location": {
          "section": "六親歌章第五"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷一 〈六親歌第五〉 printed p.26 / PDF p.46",
+        "location": {
+         "juan": "卷一",
+         "section": "六親歌第五",
+         "page": "46"
+        }
        }
       ],
       "passage_ids": [
@@ -11184,6 +11253,15 @@
         "locator": "〈六親歌章第五〉",
         "location": {
          "section": "六親歌章第五"
+        }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷一 〈六親歌第五〉 printed p.26 / PDF p.46",
+        "location": {
+         "juan": "卷一",
+         "section": "六親歌第五",
+         "page": "46"
         }
        }
       ],
@@ -11216,6 +11294,15 @@
        "locator": "〈六獸起例〉",
        "location": {
         "section": "六獸起例"
+       }
+      },
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷二 〈六神章第十八〉 printed p.1 / PDF p.71",
+       "location": {
+        "juan": "卷二",
+        "section": "六神章第十八",
+        "page": "71"
        }
       }
      ],
@@ -11568,6 +11655,15 @@
         "location": {
          "page": "010-61b"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈旬空章第二十六〉 printed p.23 / PDF p.93",
+        "location": {
+         "juan": "卷二",
+         "section": "旬空章第二十六",
+         "page": "93"
+        }
        }
       ],
       "passage_ids": [
@@ -11617,6 +11713,15 @@
         "locator": "卷十 WYG 010-61b",
         "location": {
          "page": "010-61b"
+        }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈旬空章第二十六〉 printed p.23 / PDF p.93",
+        "location": {
+         "juan": "卷二",
+         "section": "旬空章第二十六",
+         "page": "93"
         }
        }
       ],
@@ -11668,6 +11773,15 @@
         "location": {
          "page": "010-61b"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈旬空章第二十六〉 printed p.23 / PDF p.93",
+        "location": {
+         "juan": "卷二",
+         "section": "旬空章第二十六",
+         "page": "93"
+        }
        }
       ],
       "passage_ids": [
@@ -11717,6 +11831,15 @@
         "locator": "卷十 WYG 010-61b",
         "location": {
          "page": "010-61b"
+        }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈旬空章第二十六〉 printed p.23 / PDF p.93",
+        "location": {
+         "juan": "卷二",
+         "section": "旬空章第二十六",
+         "page": "93"
         }
        }
       ],
@@ -11768,6 +11891,15 @@
         "location": {
          "page": "010-61b"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈旬空章第二十六〉 printed p.23 / PDF p.93",
+        "location": {
+         "juan": "卷二",
+         "section": "旬空章第二十六",
+         "page": "93"
+        }
        }
       ],
       "passage_ids": [
@@ -11818,6 +11950,15 @@
         "location": {
          "page": "010-61b"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈旬空章第二十六〉 printed p.23 / PDF p.93",
+        "location": {
+         "juan": "卷二",
+         "section": "旬空章第二十六",
+         "page": "93"
+        }
        }
       ],
       "passage_ids": [
@@ -11848,6 +11989,15 @@
         "location": {
          "section": "刑，沖，破，穿，合"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六沖章第二十〉 printed p.10 / PDF p.80",
+        "location": {
+         "juan": "卷二",
+         "section": "六沖章第二十",
+         "page": "80"
+        }
        }
       ]
      },
@@ -11871,6 +12021,15 @@
         "locator": "〈刑，沖，破，穿，合〉",
         "location": {
          "section": "刑，沖，破，穿，合"
+        }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六沖章第二十〉 printed p.10 / PDF p.80",
+        "location": {
+         "juan": "卷二",
+         "section": "六沖章第二十",
+         "page": "80"
         }
        }
       ]
@@ -11896,6 +12055,15 @@
         "location": {
          "section": "刑，沖，破，穿，合"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六沖章第二十〉 printed p.10 / PDF p.80",
+        "location": {
+         "juan": "卷二",
+         "section": "六沖章第二十",
+         "page": "80"
+        }
        }
       ]
      },
@@ -11919,6 +12087,15 @@
         "locator": "〈刑，沖，破，穿，合〉",
         "location": {
          "section": "刑，沖，破，穿，合"
+        }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六沖章第二十〉 printed p.10 / PDF p.80",
+        "location": {
+         "juan": "卷二",
+         "section": "六沖章第二十",
+         "page": "80"
         }
        }
       ]
@@ -11944,6 +12121,15 @@
         "location": {
          "section": "刑，沖，破，穿，合"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六沖章第二十〉 printed p.10 / PDF p.80",
+        "location": {
+         "juan": "卷二",
+         "section": "六沖章第二十",
+         "page": "80"
+        }
        }
       ]
      },
@@ -11967,6 +12153,15 @@
         "locator": "〈刑，沖，破，穿，合〉",
         "location": {
          "section": "刑，沖，破，穿，合"
+        }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六沖章第二十〉 printed p.10 / PDF p.80",
+        "location": {
+         "juan": "卷二",
+         "section": "六沖章第二十",
+         "page": "80"
         }
        }
       ]
@@ -11992,6 +12187,15 @@
         "location": {
          "section": "六合章第十九"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六合章第十九〉 printed p.3 / PDF p.73",
+        "location": {
+         "juan": "卷二",
+         "section": "六合章第十九",
+         "page": "73"
+        }
        }
       ]
      },
@@ -12015,6 +12219,15 @@
         "locator": "〈六合章第十九〉 subpage 增刪卜易/19",
         "location": {
          "section": "六合章第十九"
+        }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六合章第十九〉 printed p.3 / PDF p.73",
+        "location": {
+         "juan": "卷二",
+         "section": "六合章第十九",
+         "page": "73"
         }
        }
       ]
@@ -12040,6 +12253,15 @@
         "location": {
          "section": "六合章第十九"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六合章第十九〉 printed p.3 / PDF p.73",
+        "location": {
+         "juan": "卷二",
+         "section": "六合章第十九",
+         "page": "73"
+        }
        }
       ]
      },
@@ -12063,6 +12285,15 @@
         "locator": "〈六合章第十九〉 subpage 增刪卜易/19",
         "location": {
          "section": "六合章第十九"
+        }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六合章第十九〉 printed p.3 / PDF p.73",
+        "location": {
+         "juan": "卷二",
+         "section": "六合章第十九",
+         "page": "73"
         }
        }
       ]
@@ -12088,6 +12319,15 @@
         "location": {
          "section": "六合章第十九"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六合章第十九〉 printed p.3 / PDF p.73",
+        "location": {
+         "juan": "卷二",
+         "section": "六合章第十九",
+         "page": "73"
+        }
        }
       ]
      },
@@ -12112,6 +12352,15 @@
         "location": {
          "section": "六合章第十九"
         }
+       },
+       {
+        "source_id": "nlc-zengshan-1925-wenming",
+        "locator": "卷二 〈六合章第十九〉 printed p.3 / PDF p.73",
+        "location": {
+         "juan": "卷二",
+         "section": "六合章第十九",
+         "page": "73"
+        }
        }
       ]
      }
@@ -12133,6 +12382,15 @@
       {
        "source_id": "kr-KR3g0030-wyg",
        "locator": "64/64 sections"
+      },
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷一 〈世應章第六〉 printed p.27 / PDF p.47",
+       "location": {
+        "juan": "卷一",
+        "section": "世應章第六",
+        "page": "47"
+       }
       }
      ],
      "applicability": {
@@ -12177,6 +12435,24 @@
        "locator": "〈第二問 何以謂之回頭克〉",
        "location": {
         "section": "第二問 何以謂之回頭克"
+       }
+      },
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷一 〈八宮八卦全圖・姤卦例〉 printed p.25 / PDF p.45",
+       "location": {
+        "juan": "卷一",
+        "section": "八宮八卦全圖・姤卦例",
+        "page": "45"
+       }
+      },
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷一 〈動變章第七〉 printed p.28 / PDF p.48",
+       "location": {
+        "juan": "卷一",
+        "section": "動變章第七",
+        "page": "48"
        }
       }
      ],
@@ -12261,6 +12537,15 @@
        "location": {
         "section": "卦變生克墓絕章第二十四"
        }
+      },
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷二 〈卦變生尅墓絕章第二十四〉 printed p.16–17 / PDF p.86–87",
+       "location": {
+        "juan": "卷二",
+        "section": "卦變生尅墓絕章第二十四",
+        "page": "86–87"
+       }
       }
      ],
      "applicability": {
@@ -12295,6 +12580,15 @@
         "section": "動變生克沖合章第十五",
         "page": "16"
        }
+      },
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷一 〈動變生尅沖合章第十五〉 printed p.38–39 / PDF p.58–59",
+       "location": {
+        "juan": "卷一",
+        "section": "動變生尅沖合章第十五",
+        "page": "58–59"
+       }
       }
      ],
      "applicability": {
@@ -12324,6 +12618,15 @@
        "locator": "〈六甲旬空起例〉",
        "location": {
         "section": "六甲旬空起例"
+       }
+      },
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷二 〈旬空章第二十六〉 printed p.23 / PDF p.93",
+       "location": {
+        "juan": "卷二",
+        "section": "旬空章第二十六",
+        "page": "93"
        }
       }
      ],
@@ -12363,6 +12666,15 @@
        "location": {
         "section": "六獸起例"
        }
+      },
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷二 〈六神章第十八〉 printed p.1 / PDF p.71",
+       "location": {
+        "juan": "卷二",
+        "section": "六神章第十八",
+        "page": "71"
+       }
       }
      ],
      "applicability": {
@@ -12400,6 +12712,15 @@
        "locator": "〈月破定例〉",
        "location": {
         "section": "月破定例"
+       }
+      },
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷二 〈月破章第二十七〉 printed p.33–34 / PDF p.103–104",
+       "location": {
+        "juan": "卷二",
+        "section": "月破章第二十七",
+        "page": "103–104"
        }
       }
      ],
@@ -12453,6 +12774,15 @@
        "location": {
         "page": "33"
        }
+      },
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷二 〈飛伏神章第二十八〉 printed p.38–39 / PDF p.108–109",
+       "location": {
+        "juan": "卷二",
+        "section": "飛伏神章第二十八",
+        "page": "108–109"
+       }
       }
      ],
      "applicability": {
@@ -12504,6 +12834,15 @@
      "location": {
       "section": "渾天甲子章第四"
      }
+    },
+    {
+     "source_id": "nlc-zengshan-1925-wenming",
+     "locator": "卷一 〈渾天甲子章第四〉 printed p.25 / PDF p.45",
+     "location": {
+      "juan": "卷一",
+      "section": "渾天甲子章第四",
+      "page": "45"
+     }
     }
    ],
    "attribution": {
@@ -12514,7 +12853,8 @@
    "variants": [],
    "notes": [
     "Witness OCR errors in this chapter (original glyphs): 「辰在内」 for 艮, 「高在内」 for 離, 「于水」 for 子水. The Wikisource transcription shares 「辰在內」, showing a common e-text lineage.",
-    "Normalized transcription (Simplified → Traditional, see source normalization); not verbatim."
+    "Normalized transcription (Simplified → Traditional, see source normalization); not verbatim.",
+    "1925 print (PDF p.45) reads 「艮在內卦辰土午火申金」, 「艮在外卦戌土子水寅木」, 「離在內卦卯木丑土亥水」 and 「乾在內卦子水」, so 「辰在内」, 「高在内」 and 「于水」 are e-text errors."
    ]
   },
   {
@@ -12527,6 +12867,15 @@
      "location": {
       "section": "六親歌章第五"
      }
+    },
+    {
+     "source_id": "nlc-zengshan-1925-wenming",
+     "locator": "卷一 〈六親歌第五〉 printed p.26 / PDF p.46",
+     "location": {
+      "juan": "卷一",
+      "section": "六親歌第五",
+      "page": "46"
+     }
     }
    ],
    "attribution": {
@@ -12534,7 +12883,23 @@
     "layer": "main_text"
    },
    "text": "乾兌宮金兄、土父、木財、火鬼、水子。",
-   "variants": [],
+   "variants": [
+    {
+     "text": "乾兌金兄土父傳木財火鬼水子然",
+     "source_refs": [
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷一 〈六親歌第五〉 printed p.26 / PDF p.46",
+       "location": {
+        "juan": "卷一",
+        "section": "六親歌第五",
+        "page": "46"
+       }
+      }
+     ],
+     "note": "1925 print gives the verse form (heading 〈六親歌第五〉, with small notes 乾宮八卦 兌宮八卦 俱屬金); the digital line is a prose rendering of the same mapping."
+    }
+   ],
    "notes": [
     "Normalized transcription (Simplified → Traditional, see source normalization); not verbatim."
    ]
@@ -12571,6 +12936,15 @@
      "location": {
       "section": "世應章第六"
      }
+    },
+    {
+     "source_id": "nlc-zengshan-1925-wenming",
+     "locator": "卷一 〈世應章第六〉 printed p.27 / PDF p.47",
+     "location": {
+      "juan": "卷一",
+      "section": "世應章第六",
+      "page": "47"
+     }
     }
    ],
    "attribution": {
@@ -12601,6 +12975,15 @@
       "section": "動變章第七",
       "page": "13"
      }
+    },
+    {
+     "source_id": "nlc-zengshan-1925-wenming",
+     "locator": "卷一 〈動變章第七〉 printed p.28 / PDF p.48",
+     "location": {
+      "juan": "卷一",
+      "section": "動變章第七",
+      "page": "48"
+     }
     }
    ],
    "attribution": {
@@ -12621,6 +13004,21 @@
       }
      ],
      "note": "Wikisource reads 安 where 殆知閣 reads 按."
+    },
+    {
+     "text": "變出之爻安六親者仍照正卦而安餘卦做此",
+     "source_refs": [
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷一 〈動變章第七〉 printed p.28 / PDF p.48",
+       "location": {
+        "juan": "卷一",
+        "section": "動變章第七",
+        "page": "48"
+       }
+      }
+     ],
+     "note": "1925 print: 安 … 安 … 做 (做 = 倣) where 殆知閣 reads 按 … 推 … 仿 and Wikisource 安 … 推 … 仿. Same frame rule."
     }
    ],
    "notes": [
@@ -12645,6 +13043,15 @@
       "section": "八宮圖第三",
       "page": "11"
      }
+    },
+    {
+     "source_id": "nlc-zengshan-1925-wenming",
+     "locator": "卷一 〈八宮八卦全圖・姤卦例〉 printed p.25 / PDF p.45",
+     "location": {
+      "juan": "卷一",
+      "section": "八宮八卦全圖・姤卦例",
+      "page": "45"
+     }
     }
    ],
    "attribution": {
@@ -12652,7 +13059,23 @@
     "layer": "main_text"
    },
    "text": "六親須照前卦而按前卦澤天夬土為兄弟，所以變卦之丑、戌二土也寫兄弟。",
-   "variants": [],
+   "variants": [
+    {
+     "text": "安六親者姤卦之丑土戌土原是父母今俱寫兄弟者何也六親須照前卦而論也前卦澤天夬土爲兄弟所以變卦之丑戌二土亦寫兄弟餘卦做此",
+     "source_refs": [
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷一 〈八宮八卦全圖・姤卦例〉 printed p.25 / PDF p.45",
+       "location": {
+        "juan": "卷一",
+        "section": "八宮八卦全圖・姤卦例",
+        "page": "45"
+       }
+      }
+     ],
+     "note": "1925 print: 「六親須照前卦而論也」 where the digital witness reads 「照前卦而按」; 亦寫 for 也寫. The print gives no numbered chapter heading here; the section name is descriptive."
+    }
+   ],
    "notes": [
     "Normalized transcription (Simplified → Traditional, see source normalization); not verbatim."
    ]
@@ -12719,6 +13142,15 @@
       "section": "六神章第十八",
       "page": "20–21"
      }
+    },
+    {
+     "source_id": "nlc-zengshan-1925-wenming",
+     "locator": "卷二 〈六神章第十八〉 printed p.1 / PDF p.71",
+     "location": {
+      "juan": "卷二",
+      "section": "六神章第十八",
+      "page": "71"
+     }
     }
    ],
    "attribution": {
@@ -12729,7 +13161,8 @@
    "variants": [],
    "notes": [
     "Table printed line 6 to line 1; bottom row 青龍 朱雀 勾陳 滕蛇 白虎 元武. 元武 = 玄武 (taboo form); 滕蛇 = 螣蛇.",
-    "Normalized transcription (Simplified → Traditional, see source normalization); not verbatim."
+    "Normalized transcription (Simplified → Traditional, see source normalization); not verbatim.",
+    "1925 print (PDF p.71): same table, line 6 to line 1; glyphs read 螣蛇 and 元武 (taboo form of 玄武)."
    ]
   },
   {
@@ -12765,6 +13198,15 @@
      "location": {
       "section": "動變生克沖合章第十五"
      }
+    },
+    {
+     "source_id": "nlc-zengshan-1925-wenming",
+     "locator": "卷一 〈動變生尅沖合章第十五〉 printed p.38–39 / PDF p.58–59",
+     "location": {
+      "juan": "卷一",
+      "section": "動變生尅沖合章第十五",
+      "page": "58–59"
+     }
     }
    ],
    "attribution": {
@@ -12772,7 +13214,23 @@
     "layer": "main_text"
    },
    "text": "卦有動爻，動而必變，夫變出之爻能生克沖合本位之動爻，不能生克他爻，而他爻與本位之動爻，亦不能生克變爻。",
-   "variants": [],
+   "variants": [
+    {
+     "text": "卦有動爻動而必變夫變出之爻能生尅沖合本位之動爻不能生尅他爻而他爻與本位之動爻亦不能生尅他變爻",
+     "source_refs": [
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷一 〈動變生尅沖合章第十五〉 printed p.38–39 / PDF p.58–59",
+       "location": {
+        "juan": "卷一",
+        "section": "動變生尅沖合章第十五",
+        "page": "58–59"
+       }
+      }
+     ],
+     "note": "1925 print: 「亦不能生尅他變爻」 where Wikisource reads 「亦不能生克變爻」. The print continues (PDF p.59) 「然則變爻誰能制之惟日月能生之尅之沖之合之」. Rule scope unchanged."
+    }
+   ],
    "notes": [
     "The 殆知閣 file has only the chapter title in its table of contents; this text is from the Wikisource subpage."
    ]
@@ -12794,6 +13252,15 @@
      "location": {
       "section": "卦變生克墓絕章第二十四"
      }
+    },
+    {
+     "source_id": "nlc-zengshan-1925-wenming",
+     "locator": "卷二 〈卦變生尅墓絕章第二十四〉 printed p.16–17 / PDF p.86–87",
+     "location": {
+      "juan": "卷二",
+      "section": "卦變生尅墓絕章第二十四",
+      "page": "86–87"
+     }
     }
    ],
    "attribution": {
@@ -12801,7 +13268,23 @@
     "layer": "main_text"
    },
    "text": "此乃震卦化乾卦，震木變乾金謂之化克，金回頭以克木",
-   "variants": [],
+   "variants": [
+    {
+     "text": "震木變乾金謂之化尅金回頭以尅木也卽以凶推",
+     "source_refs": [
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷二 〈卦變生尅墓絕章第二十四〉 printed p.16–17 / PDF p.86–87",
+       "location": {
+        "juan": "卷二",
+        "section": "卦變生尅墓絕章第二十四",
+        "page": "86–87"
+       }
+      }
+     ],
+     "note": "1925 print: the diagram caption reads 「此乃震木化乾金」, not 「此乃震卦化乾卦」. Its other examples on PDF pp.86–87 (巽→坎, 離→坎) are also pure-hexagram changes."
+    }
+   ],
    "notes": [
     "Normalized transcription (Simplified → Traditional, see source normalization); not verbatim."
    ]
@@ -12824,6 +13307,15 @@
       "section": "旬空章第二十六",
       "page": "27–28"
      }
+    },
+    {
+     "source_id": "nlc-zengshan-1925-wenming",
+     "locator": "卷二 〈旬空章第二十六〉 printed p.23 / PDF p.93",
+     "location": {
+      "juan": "卷二",
+      "section": "旬空章第二十六",
+      "page": "93"
+     }
     }
    ],
    "attribution": {
@@ -12831,7 +13323,23 @@
     "layer": "main_text"
    },
    "text": "如甲子至癸酉日為一旬，此十日之內，並無戌亥，以爻逢戌亥為空亡",
-   "variants": [],
+   "variants": [
+    {
+     "text": "如甲子至癸酉日爲一旬此十日之內並無戌亥所以爻逢戌亥爲空亡",
+     "source_refs": [
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷二 〈旬空章第二十六〉 printed p.23 / PDF p.93",
+       "location": {
+        "juan": "卷二",
+        "section": "旬空章第二十六",
+        "page": "93"
+       }
+      }
+     ],
+     "note": "1925 print: 「所以爻逢戌亥」."
+    }
+   ],
    "notes": [
     "Normalized transcription (Simplified → Traditional, see source normalization); not verbatim."
    ]
@@ -12892,6 +13400,15 @@
      "location": {
       "section": "月破章第二十七"
      }
+    },
+    {
+     "source_id": "nlc-zengshan-1925-wenming",
+     "locator": "卷二 〈月破章第二十七〉 printed p.33–34 / PDF p.103–104",
+     "location": {
+      "juan": "卷二",
+      "section": "月破章第二十七",
+      "page": "103–104"
+     }
     }
    ],
    "attribution": {
@@ -12922,6 +13439,15 @@
       "section": "飛伏神章第二十八",
       "page": "32"
      }
+    },
+    {
+     "source_id": "nlc-zengshan-1925-wenming",
+     "locator": "卷二 〈飛伏神章第二十八〉 printed p.38 / PDF p.108",
+     "location": {
+      "juan": "卷二",
+      "section": "飛伏神章第二十八",
+      "page": "108"
+     }
     }
    ],
    "attribution": {
@@ -12939,6 +13465,21 @@
       }
      ],
      "note": "Wikisource reads 「則本宮首卦」 where 殆知閣 reads 「則于宮首卦」."
+    },
+    {
+     "text": "凡用神不現卽以日月爲用神倘日月非用神者須於本宮首卦尋之因本宮首卦父子財官六親俱備之故耳",
+     "source_refs": [
+      {
+       "source_id": "nlc-zengshan-1925-wenming",
+       "locator": "卷二 〈飛伏神章第二十八〉 printed p.38 / PDF p.108",
+       "location": {
+        "juan": "卷二",
+        "section": "飛伏神章第二十八",
+        "page": "108"
+       }
+      }
+     ],
+     "note": "1925 print: 「須於本宮首卦」 and 「俱備」, against 殆知閣 「則于宮首卦」 / 「俱全」 and Wikisource 「則本宮首卦」 / 「俱全」. The digital quotation is kept with its own refs."
     }
    ],
    "notes": [

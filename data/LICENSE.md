@@ -42,6 +42,7 @@ Witnesses (all pre-modern works; the ancient text is public domain):
 - 《京氏易傳》 (四部叢刊 and 文淵閣四庫全書), 《欽定協紀辨方書》 and 《六壬大全》 (文淵閣四庫全書): Kanseki Repository transcriptions. Transcription-layer rights not established beyond a collection-level CC BY-SA 4.0 statement reported in review.
 - 《增刪卜易》 and 《卜筮正宗》: 殆知閣 digital corpus (https://github.com/garychowcmu/daizhigev20). Underlying editions unidentified, rights unknown.
 - 《增刪卜易》 Chinese Wikisource revision 2572918: CC BY-SA 4.0 editorial contributions, cited through an owner capture. Modern additions in that transcription are not used.
+- 《增刪卜易》 1925 上海文明書局 print: National Library of China scan hosted on Wikimedia Commons, which tags it public domain (PD-China). Cited for page locators and variant readings on the collated pages only.
 
 Pinned commits, file hashes, locators and notes are in `najia_sources.json`. Only rule structure, derived mappings and short evidence sentences are included; no transcription is reproduced in bulk. The unverified rule (增刪卜易's moving-line interaction scope) and the single-work 六合 pairs are marked as such; trigram-level 回頭克 is verified only for pure-hexagram changes. No day boundary is asserted; the 月破 month boundary follows the source's solar 節.
 

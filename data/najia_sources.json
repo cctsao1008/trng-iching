@@ -275,6 +275,33 @@
      "locator": "增刪卜易/7 wikitext (〈動變章第七〉)"
     }
    ]
+  },
+  "nlc-zengshan-1925-wenming": {
+   "record_format": "edition-v1",
+   "title": "增刪卜易",
+   "edition": "上海文明書局印行, 民國十四年 (1925) per the NLC/Commons catalog (秦慎安校勘 per catalog; call number MG/B992.2). Printed attribution, juan 1 and 2 heads: 野鶴老人著, 楚江李坦我平鑒定, 湖南李文輝覺子增刪, 陳文吉茂生 / 茹芝山秀 同校閱; 引言 dated 民國乙丑年秋七月編者識; cover 上冊. Scan NLC416-12jh005345-45344.",
+   "url": "https://commons.wikimedia.org/wiki/File:NLC416-12jh005345-45344_增刪卜易.pdf",
+   "revision": "Commons upload 2023-04-24 (PencakeBot batch); file revision ID not captured",
+   "acquired_at": "2026-12-01",
+   "licenses": {
+    "classical_text": {
+     "status": "public_domain",
+     "basis": "Pre-modern work; authors died before 1800."
+    },
+    "editorial_layer": {
+     "status": "public_domain",
+     "basis": "1925 typeset edition; the Commons file description tags the scan PD-scan (PD-China) / PD China (read via a mirror of that page on 2026-12-01). Recorded as the host's classification, not an independent legal opinion.",
+     "evidence_url": "https://commons.wikimedia.org/wiki/File:NLC416-12jh005345-45344_增刪卜易.pdf"
+    }
+   },
+   "normalization": "Printed witness of the same work as the 殆知閣 and Wikisource e-texts; it does not by itself broaden any rule's scope. Variant readings are transcribed by Claude from the page images, with printed glyphs kept (卽 爲 尅 做) and 句讀 circles omitted. Locators give the printed page (restarting each juan; PDF page = printed + 20 in juan 1, + 70 in juan 2) and the 1-based PDF page. Only the pages cited were collated; not a full 394-page audit.",
+   "artifacts": [
+    {
+     "url": "https://github.com/cctsao1008/trng-iching/issues/14#issuecomment-7287236663",
+     "sha256": "caac111bc5c5b1c08fd27b3828e7cf6b5430503800f2427d8f2b28809022abaa",
+     "locator": "Owner-supplied PDF 「NLC416-12jh005345-45344_增刪卜易.pdf」, 394 pages, 11,089,308 bytes; hash recomputed by Claude on the owner-attached file (matches the #14 review). Not independently downloaded from Commons."
+    }
+   ]
   }
  }
 }
