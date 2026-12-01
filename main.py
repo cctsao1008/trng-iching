@@ -692,7 +692,8 @@ def _heaven_earth_run(args):
             if args.view == 'human':
                 phase = 'human_view'
                 # Display-only: already validated inputs, not added to the saved record.
-                human = render_human(record, classical=args.text, observations=formed['records'])
+                human = render_human(record, classical=args.text, observations=formed['records'],
+                                     traditions=args.traditions)
                 summary['events'].append('human_view_pass')
                 if args.text:
                     summary['classical_text'] = 'PASS'
@@ -842,7 +843,7 @@ def _myriad_run(args: argparse.Namespace) -> int:
             with args.json_out.open('x', encoding='utf-8', newline='\n') as output:
                 output.write(payload)
         if args.view == 'human':
-            human = render_human(record, classical=args.text)
+            human = render_human(record, classical=args.text, traditions=args.traditions)
             if args.audit and args.json_out is None:
                 sys.stdout.write(payload + '\n')
             _write_human(human)
@@ -951,6 +952,8 @@ def _build_parser() -> argparse.ArgumentParser:
                              help="Emit redacted execution diagnostics to stderr")
     for command in (cast_parser, view):
         command.add_argument("--text", action="store_true", help="Show local classical text in Human View")
+        command.add_argument("--traditions", action="store_true",
+                             help="Show Interpretation References (source lookups, no judgment) in Human View")
 
     return parser
 
@@ -975,6 +978,8 @@ def _validate_cast_args(parser: argparse.ArgumentParser, args: argparse.Namespac
             parser.error("Summary view is Heaven and Earth only")
         if args.text and args.view != "human":
             parser.error("--text requires --view human")
+        if args.traditions and args.view != "human":
+            parser.error("--traditions requires --view human")
         if args.json_out is not None and args.json_out.exists():
             parser.error("--json-out must be a new file; existing records are not overwritten")
 
@@ -993,7 +998,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "view":
             result = json.loads(args.input.read_text(encoding="utf-8-sig"))
-            _write_human(render_human(result, classical=args.text))
+            _write_human(render_human(result, classical=args.text, traditions=args.traditions))
             return 0
         if args.command == "astronomy":
             if not 1 <= args.days <= 400:
@@ -1055,7 +1060,7 @@ def main(argv: list[str] | None = None) -> int:
                 sys.stdout.write(payload + "\n")
                 sys.stdout.flush()
             try:
-                human = render_human(result, classical=args.text)
+                human = render_human(result, classical=args.text, traditions=args.traditions)
             except Exception:
                 # The cast is already formed. Expose it even if optional
                 # presentation fails, without saving or requesting entropy again.

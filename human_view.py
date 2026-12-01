@@ -326,7 +326,8 @@ def _observation_rows(record, lines, *, myriad, domains=None, observations=None)
     return rows
 
 
-def render_human(record: dict, *, classical: bool = False, observations=None) -> str:
+def render_human(record: dict, *, classical: bool = False, observations=None,
+                 traditions: bool = False) -> str:
     """Render a validated record; ``observations`` may carry live Heaven and Earth
     inputs transiently for display. They are checked, never saved."""
     _LOG.debug("Human View validation started classical=%s", classical)
@@ -406,6 +407,9 @@ def render_human(record: dict, *, classical: bool = False, observations=None) ->
 
     if classical:
         rows.extend(_classical_rows(h))
+    if traditions:
+        from reference_view import reference_rows
+        rows.extend(reference_rows(record, text_shown=classical))
 
     if record.get("timestamp"):
         reference = "UTC Time above = " + reference.replace("\n", "\n" + " " * len("UTC Time above = "))

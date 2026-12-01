@@ -160,6 +160,7 @@ These are the most useful output options:
 | Omit `--view human --text` | JSON for further study or sharing |
 | `--view human` | Hexagrams without classical passages |
 | `--view human --text` | Hexagrams with classical passages |
+| `--view human --traditions` | Adds Interpretation References: passages selected by Zhu Xi's 考變占, Meihua mutual and body/use trigrams, and a Najia chart (lookups only, no judgment) |
 | `--audit` | Include additional source and calculation details |
 | `--json-out <new-file>` | Save the formed casting record without overwriting an existing file |
 

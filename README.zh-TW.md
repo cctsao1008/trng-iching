@@ -158,6 +158,7 @@ Reference time : UTC Time above = Myriad Phenomena request anchor
 | 省略 `--view human --text` | 輸出 JSON，供後續研究或分享 |
 | `--view human` | 顯示卦象，不附經文 |
 | `--view human --text` | 顯示卦象與經文 |
+| `--view human --traditions` | 加上解卦參考：朱熹考變占所取經文、梅花易數互卦與體用、納甲排盤（僅查表推導，不作判斷） |
 | `--audit` | 提供更多來源與計算細節 |
 | `--json-out <new-file>` | 儲存已成卦紀錄，不覆寫既有檔案 |
 

@@ -10,6 +10,8 @@ and same-run observation checks, and re-exports historical source APIs.
 `method_profiles.py` owns frozen line-order, evidence contracts and product profiles. `iching.py` owns deterministic line/hexagram operations (including a historical
 synthetic research helper). `records.py` checks record consistency without requesting
 fresh observations, and `human_view.py` delegates validation and renders the record.
+`reference_view.py` renders the optional `--traditions` section from the published reference
+datasets only; it never alters records or selects a 用神.
 Astronomy and lunar-calendar context remain separate. The existing historical research
 imports are compatibility aliases, not current method names.
 

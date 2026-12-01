@@ -63,6 +63,7 @@ Choose one of the following live commands (Quantum by default; `--method heaven-
 | `cast --view human` | Hexagrams | Quickly viewing the primary and relating hexagrams |
 | `cast --view human --text` | Hexagrams and classical passages | Personal reflection and traditional interpretation |
 | `cast --audit --view human --text` | Full JSON followed by hexagrams and classical passages | In-depth AI-assisted interpretation with classical references and full provenance |
+| `cast --view human --traditions` | Hexagrams and Interpretation References (see §9) | Consulting traditional selection rules and charts without automated judgment |
 
 Quantum and Heaven and Earth live commands accept `--source trng.info` or `--source lfdr.de`; the default is TRNG.info. Myriad Phenomena rejects `--source`.
 
@@ -426,6 +427,15 @@ The local reference includes:
 The human-readable display presents the primary judgment, the moving-line statements, and the relating judgment when different, with the special passage for Qian or Kun when applicable.
 
 These passages are references, not compulsory rules for reading a hexagram. Different interpretive traditions, personal reflection, and AI-assisted study remain open to the reader.
+
+`--traditions` (with `--view human`, on `cast` or `view`, combinable with `--text`) adds **Interpretation References / 解卦參考**, built only from the published reference data and its source files:
+
+- Zhu Xi's 考變占: the rule for the number of moving lines, the selected passages with 彖/大象 or 小象, its stated priority (K=3 unknown) and caveats; a link to 文言 for 乾/坤 instead of its full text.
+- 梅花易數: mutual trigrams for every cast; body/use, their mutual trigrams and the source's relation phrase only when exactly one line moves. No seasonal strength.
+- 京房八宮納甲: palace, 世/應, six relatives, stems and branches, six spirits, changed lines in the primary palace's frame with same-position 回頭生/剋, and structural hidden-spirit candidates. 旬空 and 月破 are shown as membership only, from the record's stored pillars; missing pillars are reported as unavailable and late-Zi casts are flagged.
+- A source list naming the records and locators actually used.
+
+It is one convention per tradition, not a complete charting system: it does not choose a 用神, weigh strength, apply 六合 or general line interactions, or give a verdict. The cast record and JSON are unchanged.
 
 The Chinese text is based on [Wikisource — Zhouyi](https://zh.wikisource.org/wiki/周易). Captured-source checks, variant-note separation and a bounded cross-edition comparison have been performed. There are 44 ordinary line statements with variant annotations. On 2026-11-30 the 剝 judgment punctuation and 19 other text strings were corrected. See [source revisions](../data/zhouyi_sources.json), [attribution and collation scope](../data/LICENSE.md), and [research corpus versions](interpretation-reference.md). This is not a comprehensive critical edition.
 
