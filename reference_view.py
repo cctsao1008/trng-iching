@@ -59,12 +59,12 @@ class _Refs:
                 self.used.append(pid)
                 self.add(self.passages[pid]["source_refs"])
 
-    def summary(self):
-        """Short work list: each title once, with the source IDs cited for it."""
+    def summary(self, ids=False):
+        """Short work list: each title once; with ``ids``, the source IDs cited for it."""
         works = {}
         for sid in self.items:
             works.setdefault(self.sources[sid]["title"], []).append(sid)
-        return "; ".join(f"{title} [{', '.join(ids)}]" for title, ids in works.items())
+        return "; ".join(f"{title} [{', '.join(i)}]" if ids else title for title, i in works.items())
 
     def detail(self):
         """Every locator on its own row, grouped by source, then the passages used."""
@@ -99,6 +99,25 @@ def _table(header, body):
     widths = [max(_width(row[i]) for row in [header, *body]) for i in range(len(header))]
     return [("  " + "  ".join(c + " " * (widths[i] - _width(c)) for i, c in enumerate(row))).rstrip()
             for row in [header, *body]]
+
+
+def _status(status):
+    """Dataset status means verification against the cited sources, not divinatory efficacy."""
+    return f"source-{status}" if status in ("verified", "unverified") else status
+
+
+# Shorter display wording for Bianzhan limitations; the dataset keeps the full text.
+_CAVEAT = {
+    "朱熹 states that no classical text supports this rule; it is extrapolated by analogy"
+    " (「經傳無文，今以例推之當如此」).":
+        "Zhu Xi's extrapolation by analogy: 「經傳無文，今以例推之當如此」",
+    "「以内卦為貞外卦為悔」 assigns 貞/悔 to the inner and outer trigrams for reading the judgment;"
+    " it is not a text-selection priority.":
+        "「以内卦為貞外卦為悔」: inner/outer trigram as 貞/悔 for reading; not a selection priority",
+    "The primary judgment is 貞 and the relating judgment 悔. Which leads (「前十卦主貞後十卦主悔」) depends on"
+    " the order of 朱熹's 卦變圖, which has not been verified; priority is therefore unknown, not equal.":
+        "本卦 is 貞, 之卦 悔; which leads (「前十卦主貞後十卦主悔」) depends on 朱熹's 卦變圖 order, not yet verified",
+}
 
 
 def _bits(values, *, relating=False):
@@ -147,65 +166,78 @@ def _bianzhan_rows(h, text_shown, footer):
             shown.add(("special", numbers["primary"], None))
 
     K = len(moving)
-    selected, texts, figures = [], [], []
+    selected, texts, figures, line_sets = [], [], [], {}
+    in_text = " — in Classical Text"
     for selector in rule["selectors"]:
         number = numbers[selector["figure"]]
         entry = corpus["hexagrams"][number - 1]
         figure = f"{_FIGURE[selector['figure']]} {number:02d} {entry['name']}"
         figures.append(number)
         kind = selector["text_kind"]
+        # A passage Classical Text already prints, with its commentary, is listed by
+        # label only; everything else is printed in full with its commentary.
         if kind == "judgment":
-            selected.append(f"{figure} 卦辭")
             seen = ("judgment", number, None) in shown
-            texts.extend(_block(f"  {figure} 卦辭：", "(shown in Classical Text)" if seen else entry["judgment"]))
-            texts.extend(_block("      彖：", entry["tuan"]))
-            texts.extend(_block("      象：", entry["image"]))
+            selected.append(f"{figure} 卦辭" + (in_text if seen else ""))
+            if not seen:
+                texts.extend(_block(f"  {figure} 卦辭：", entry["judgment"]))
+                texts.extend(_block("      彖：", entry["tuan"]))
+                texts.extend(_block("      象：", entry["image"]))
         elif kind == "special_line":
             special = entry["special_line"]
             if special is None:
                 raise ValueError("Selected special line is missing")
-            selected.append(f"{figure} {special['label']}")
             seen = ("special", number, None) in shown
-            texts.extend(_block(f"  {figure} {special['label']}：",
-                                "(shown in Classical Text)" if seen else special["text"]))
+            selected.append(f"{figure} {special['label']}" + (in_text if seen else ""))
             if not seen:
+                texts.extend(_block(f"  {figure} {special['label']}：", special["text"]))
                 texts.extend("    " + r for r in _variant_rows(special))
-            texts.extend(_block("      象：", special["image"]))
+                texts.extend(_block("      象：", special["image"]))
         elif kind == "line":
             stable = selector["lines"]["kind"] != "moving"
             positions = [p for p in range(1, 7) if p not in moving] if stable else moving
-            selected.append(f"{figure} " + "、".join(entry["lines"][p - 1]["label"] for p in positions)
-                            + (" (stable lines)" if stable else " (moving lines)"))
+            labels = [entry["lines"][p - 1]["label"] for p in positions]
+            line_sets[selector["id"]] = (entry, positions)
+            seen_all = all(("line", number, p) in shown for p in positions)
+            selected.append(f"{figure} " + "、".join(labels)
+                            + (" (stable lines)" if stable else " (moving lines)") + (in_text if seen_all else ""))
             for p in positions:
                 line = entry["lines"][p - 1]
                 if line["position"] != p:
                     raise ValueError("Classical line position mismatch")
-                seen = ("line", number, p) in shown
-                texts.extend(_block(f"  {line['label']}：", "(shown in Classical Text)" if seen else line["text"]))
-                if not seen:
-                    texts.extend("    " + r for r in _variant_rows(line))
+                if ("line", number, p) in shown:
+                    continue
+                texts.extend(_block(f"  {line['label']}：", line["text"]))
+                texts.extend("    " + r for r in _variant_rows(line))
                 texts.extend(_block("      象：", entry["line_images"][p - 1]))
         else:
             raise ValueError("Unsupported Bianzhan selector")
     priority = rule["priority"]
-    priority_text = {"line_position": f"{priority.get('direction')} selected line leads",
-                     "unknown": "unknown in the source (not equal weight)"}.get(priority["mode"],
-                                                                                "N/A (single selection)")
+    if priority["mode"] == "line_position":
+        entry, positions = line_sets[priority["selector_id"]]
+        order = sorted(positions, reverse=priority["direction"] == "upper")
+        labels = [entry["lines"][p - 1]["label"] for p in order]
+        priority_text = (f"{entry['name']} {labels[0]} leads, then {'、'.join(labels[1:])}"
+                         f" ({priority['direction']} line first)")
+    else:
+        priority_text = {"unknown": "unknown in the source (not equal weight)"}.get(priority["mode"],
+                                                                                   "N/A (single selection)")
     rows = ["", "Bianzhan / 變占"]
     rows += _kv("Convention", f"{convention['name']} (one convention)")
-    rows += _kv("Rule", f"{rule['id']} · {K} moving line{'s' if K != 1 else ''} · {rule['status']}")
+    rows += _kv("Rule", f"{rule['id']} · {K} moving line{'s' if K != 1 else ''} · {_status(rule['status'])}")
     for i, item in enumerate(selected):
         rows += _kv("Selected" if i == 0 else "", item)
     rows += _kv("Priority", priority_text)
     for note in rule.get("limitations", []):
-        rows += _kv("Caveat", note)
+        rows += _kv("Caveat", _CAVEAT.get(note, note))
     for number in dict.fromkeys(n for n in figures if n in (1, 2)):
         rows += _kv("文言", f"not shown — {pages[number - 1]['url']}")
-    rows += [""] + texts
-    footer.append(("Zhouyi / 周易", "; ".join(f"Chinese Wikisource 周易 {corpus['hexagrams'][n - 1]['name']}"
-                                              f" (oldid {pages[n - 1]['revision']})"
-                                              for n in dict.fromkeys(figures)), None))
-    footer.append(("Bianzhan / 變占", refs.summary(), refs))
+    if texts:
+        rows += [""] + texts
+    footer.append(("Zhouyi / 周易", "see Classical Text" if text_shown else "; ".join(
+        f"Chinese Wikisource 周易 {corpus['hexagrams'][n - 1]['name']} (oldid {pages[n - 1]['revision']})"
+        for n in dict.fromkeys(figures)), None))
+    footer.append(("Bianzhan / 變占", refs, refs))
     return rows
 
 
@@ -237,7 +269,7 @@ def _meihua_rows(h, footer):
     rows = ["", "Meihua / 梅花易數"]
     rows += _kv("Convention", convention["name"])
     rows += _kv("Mutual 互卦", f"上互 {name(upper_mutual)} · 下互 {name(lower_mutual)}"
-                               f" (all casts; {rules['mutual_trigrams']['status']})")
+                               f" (all casts; {_status(rules['mutual_trigrams']['status'])})")
     refs.record(rules["mutual_trigrams"])
     if len(moving) != 1:
         rows += _kv("Body/use 體用", f"N/A — {len(moving)} moving lines; defined only for exactly one moving line")
@@ -254,7 +286,7 @@ def _meihua_rows(h, footer):
                     "body_generates_use" if (a, b) in generates else "use_generates_body")
         row = relations[relation]
         rows += _kv("Body 體", f"{name(body)} ({'upper' if body_is_upper else 'lower'} trigram; no moving line)"
-                               f" · {rules['body_use']['status']}")
+                               f" · {_status(rules['body_use']['status'])}")
         rows += _kv("Use 用", f"{name(use)} ({'lower' if body_is_upper else 'upper'} trigram; moving line {position})")
         rows += _kv("體互 / 用互", f"{name(body_mutual)} / {name(use_mutual)}")
         rows += _kv("Changed 變", name(result))
@@ -270,7 +302,7 @@ def _meihua_rows(h, footer):
                                        " (priority unknown; not combined with 體互/用互)")
             refs.record(alt)
     rows += _kv("Season 旺衰", "not evaluated — no sourced month-to-season mapping")
-    footer.append(("Meihua / 梅花易數", refs.summary(), refs))
+    footer.append(("Meihua / 梅花易數", refs, refs))
     return rows
 
 
@@ -401,7 +433,7 @@ def _najia_rows(record, h, footer):
                 f"unavailable — day pillar {pillar_state('day', day)}")
     rows += _kv("月破 Break", f"{broken} (month {pillars['month']})" if broken else
                 f"unavailable — month pillar {pillar_state('month', month)}")
-    rows += [""] + _table(["爻", "六神", "六親", "干支", "世應", "動", "變爻", "回頭", "旬空/月破"], table)
+    rows += [""] + _table(["爻", "六神", "六親", "干支五行", "世應", "動", "變爻", "回頭", "旬空/月破"], table)
     rows.append("")
     if moving:
         for rid in ("transformed_line_relative", "huitou_sheng_ke"):
@@ -427,10 +459,11 @@ def _najia_rows(record, h, footer):
     context = [f"Day {pillar_state('day', day)} · month {pillar_state('month', month)}"
                " — as stored in the record, not recomputed."]
     if day is not None or month is not None:
-        context.append("Read under the project convention (solar 節 months, 00:00 day rollover);"
-                       " not verified for externally supplied records. Source day boundary unknown.")
+        context.append("Project convention: solar 節 months, 00:00 day rollover; external records"
+                       " unchecked; source day boundary unknown.")
     if day is None or month is None:
-        context.append("Fields that need a missing or invalid pillar are omitted (六神 shown as —).")
+        context.append("Fields needing a missing or invalid pillar are omitted"
+                       + (" (六神 shown as —)." if day is None else "."))
     if not isinstance(stamp, str):
         context.append("Cast time unknown: late-Zi (23:00–23:59) ambiguity cannot be excluded.")
     elif late_zi and day is not None:
@@ -438,7 +471,7 @@ def _najia_rows(record, h, footer):
     for i, text in enumerate(context):
         rows += _kv("Context" if i == 0 else "", text)
     rows += _kv("Not provided", "用神, strength, 六合, general line interactions, verdicts")
-    footer.append(("Najia / 納甲", refs.summary(), refs))
+    footer.append(("Najia / 納甲", refs, refs))
     return rows
 
 
@@ -456,6 +489,8 @@ def reference_rows(record, *, text_shown, include=None, details=False):
     h = record["hexagram"]
     footer = []
     rows = ["", "Interpretation References / 解卦參考", "Reference information, not interpretation."]
+    if include & {"bianzhan", "meihua"}:  # the sections that display a status
+        rows.append("source-verified: checked against the cited sources, not a claim of divinatory efficacy.")
     if "bianzhan" in include:
         rows.extend(_bianzhan_rows(h, text_shown, footer))
     if "meihua" in include:
@@ -465,7 +500,7 @@ def reference_rows(record, *, text_shown, include=None, details=False):
     sources = ["", "Sources / 文獻來源"]
     width = max(_width(title) for title, _, _ in footer)
     for title, summary, _ in footer:
-        sources += _kv(title, summary, width=width)
+        sources += _kv(title, summary if isinstance(summary, str) else summary.summary(ids=details), width=width)
     if details:
         sources += ["", "Detailed provenance / 出處明細"]
         for title, _, refs in footer:

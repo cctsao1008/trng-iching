@@ -71,20 +71,28 @@ def _classical_rows(h, details=False):
 
     primary, primary_source = lookup(h["primary"]["number"])
     relating, relating_source = lookup(h["relating"]["number"])
+    # Each passage is followed by its own commentary: 彖 and 大象 after a judgment,
+    # 小象 after a line (including 用九/用六).
+    def judgment(prefix, entry):
+        return [*_block(prefix, entry['judgment']),
+                *_block("    彖：", entry['tuan']), *_block("    象：", entry['image'])]
+
     rows = ["", "Classical Text / 周易",
-            *_block(f"本卦 {primary['number']:02d} {primary['name']}：", primary['judgment'])]
+            *judgment(f"本卦 {primary['number']:02d} {primary['name']}：", primary)]
     for position in h["moving_lines"]:
         line = primary["lines"][position-1]
         if line["position"] != position:
             raise ValueError("Classical line position mismatch")
         rows.extend(_block(f"{line['label']}：", line['text']))
         rows.extend(_variant_rows(line))
+        rows.extend(_block("    象：", primary['line_images'][position-1]))
     if len(h["moving_lines"]) == 6 and primary["special_line"] is not None:
         special = primary["special_line"]
         rows.extend(_block(f"{special['label']}：", special['text']))
         rows.extend(_variant_rows(special))
+        rows.extend(_block("    象：", special['image']))
     if relating["number"] != primary["number"]:
-        rows.extend(_block(f"之卦 {relating['number']:02d} {relating['name']}：", relating['judgment']))
+        rows.extend(judgment(f"之卦 {relating['number']:02d} {relating['name']}：", relating))
     rows.append("Source: Chinese Wikisource / 周易")
     shown = [(primary, primary_source)]
     if relating["number"] != primary["number"]:
@@ -278,11 +286,9 @@ def _observation_block(position, label, values, signs, unit):
         ctx.rounding = ROUND_HALF_EVEN
         avg = mean(inputs)
     return [f"{position}  {label}",
-            f"   Min    : {show(min(a, b, c))} {unit}",
-            f"   Avg    : {_number(avg, digits)} {unit}",
-            f"   Max    : {show(max(a, b, c))} {unit}",
-            f"   Values : {show(a)} -> {show(b)} -> {show(c)} {unit}",
-            "   Trend  : " + " ".join("+" if s > 0 else "-" for s in signs)]
+            f"   Values      : {show(a)} -> {show(b)} -> {show(c)} {unit}",
+            f"   Min/Avg/Max : {show(min(a, b, c))} / {_number(avg, digits)} / {show(max(a, b, c))} {unit}",
+            "   Trend       : " + " ".join("+" if s > 0 else "-" for s in signs)]
 
 
 def _checked_inputs(item, line):

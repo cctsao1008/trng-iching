@@ -83,46 +83,34 @@ Statistics of three 30-minute means
 Trend: signs of the two successive changes, from the exact inputs
 
 6  Solar-wind magnetic field (太陽風磁場)
-   Min    : 6.12 nT
-   Avg    : 6.46333 nT
-   Max    : 6.82 nT
-   Values : 6.82 -> 6.45 -> 6.12 nT
-   Trend  : - -
+   Values      : 6.82 -> 6.45 -> 6.12 nT
+   Min/Avg/Max : 6.12 / 6.46333 / 6.82 nT
+   Trend       : - -
 
 5  Solar-wind thermal pressure (太陽風熱壓力)
-   Min    : 0.0049026 nPa
-   Avg    : 0.00550437 nPa
-   Max    : 0.0061234 nPa
-   Values : 0.0061234 -> 0.0054871 -> 0.0049026 nPa
-   Trend  : - -
+   Values      : 0.0061234 -> 0.0054871 -> 0.0049026 nPa
+   Min/Avg/Max : 0.0049026 / 0.00550437 / 0.0061234 nPa
+   Trend       : - -
 
 4  Cosmic rays (宇宙射線)
-   Min    : 99.951 counts/s
-   Avg    : 100.762 counts/s
-   Max    : 101.462 counts/s
-   Values : 101.462 -> 100.873 -> 99.951 counts/s
-   Trend  : - -
+   Values      : 101.462 -> 100.873 -> 99.951 counts/s
+   Min/Avg/Max : 99.951 / 100.762 / 101.462 counts/s
+   Trend       : - -
 
 3  Geomagnetic field (地磁)
-   Min    : 51987.4 nT
-   Avg    : 51990.4 nT
-   Max    : 51993.6 nT
-   Values : 51987.4 -> 51990.1 -> 51993.6 nT
-   Trend  : + +
+   Values      : 51987.4 -> 51990.1 -> 51993.6 nT
+   Min/Avg/Max : 51987.4 / 51990.4 / 51993.6 nT
+   Trend       : + +
 
 2  Tidal gravity (日月差分引力)
-   Min    : -84.3127 microGal
-   Avg    : -70.4135 microGal
-   Max    : -55.8812 microGal
-   Values : -84.3127 -> -71.0465 -> -55.8812 microGal
-   Trend  : + +
+   Values      : -84.3127 -> -71.0465 -> -55.8812 microGal
+   Min/Avg/Max : -84.3127 / -70.4135 / -55.8812 microGal
+   Trend       : + +
 
 1  Ocean water level (海洋水位)
-   Min    : 1046.5 mm
-   Avg    : 1109.83 mm
-   Max    : 1180.2 mm
-   Values : 1180.2 -> 1046.5 -> 1102.8 mm
-   Trend  : - +
+   Values      : 1180.2 -> 1046.5 -> 1102.8 mm
+   Min/Avg/Max : 1046.5 / 1109.83 / 1180.2 mm
+   Trend       : - +
 
 Calendar / 天地曆象
 Gregorian    : 2026-11-30 (Monday)
@@ -135,8 +123,13 @@ Observation  : 2026-11-29T14:30:00.000000Z to 2026-11-29T16:00:00.000000Z (UTC l
 
 Classical Text / 周易
 本卦 46 升：元亨，用見大人，勿恤，南征吉。
+    彖：柔以時升，巽而順，剛中而應，是以大亨。用見大人，勿恤；有慶也。南征吉，志行也。
+    象：地中生木，升；君子以順德，積小以高大。
 初六：允升，大吉。
+    象：允升大吉，上合志也。
 之卦 11 泰：小往大來，吉亨。
+    彖：泰，小往大來，吉亨。則是天地交而萬物通也，上下交而其志同也。內陽而外陰，內健而外順，內君子而外小人，君子道長，小人道消也。
+    象：天地交，泰；后以財成天地之道，輔相天地之宜，以左右民。
 Source: Chinese Wikisource / 周易
   升: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%8D%87&oldid=10646879
   泰: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E6%B3%B0&oldid=2106138
@@ -149,7 +142,7 @@ Status         : complete
 Reference time : UTC Time above = Myriad Phenomena request anchor
 ```
 
-六爻由下往上讀。本卦是原有的卦象，標記的動爻改變後形成之卦。沒有動爻時，只會顯示本卦。萬象卦與天地卦會在卦象之後列出觀測區塊（Domain Observations），由第六爻至初爻標示各爻的觀測領域，並列出三個成爻輸入值的最小值、平均值、最大值、依時間順序的輸入值，以及形成該爻的兩個趨勢符號。這些數字只統計三個成爻輸入值，不是觀測時窗內全部原始資料。天地卦的量子上爻沒有觀測統計；未保留輸入值的精簡紀錄只列出領域，不顯示數字。量子卦則在起卦紀錄區塊顯示亂數來源。
+六爻由下往上讀。本卦是原有的卦象，標記的動爻改變後形成之卦。沒有動爻時，只會顯示本卦。萬象卦與天地卦會在卦象之後列出觀測區塊（Domain Observations），由第六爻至初爻標示各爻的觀測領域，並列出依時間順序的三個成爻輸入值、同列的最小值／平均值／最大值，以及形成該爻的兩個趨勢符號。這些數字只統計三個成爻輸入值，不是觀測時窗內全部原始資料。天地卦的量子上爻沒有觀測統計；未保留輸入值的精簡紀錄只列出領域，不顯示數字。量子卦則在起卦紀錄區塊顯示亂數來源。
 
 實際起卦時，可以依需要選擇輸出方式：
 
@@ -157,10 +150,10 @@ Reference time : UTC Time above = Myriad Phenomena request anchor
 | --- | --- |
 | 省略 `--view human --text` | 輸出 JSON，供後續研究或分享 |
 | `--view human` | 顯示卦象，不附經文 |
-| `--view human --text` | 顯示卦象與經文 |
+| `--view human --text` | 顯示卦象與經文，並附彖、象傳 |
 | `--view human --traditions` | 加上解卦參考：朱熹考變占所取經文、梅花易數互卦與體用、納甲排盤（僅查表推導，不作判斷） |
 | `--traditions najia` | 只顯示指定段落（`bianzhan`、`meihua`、`najia`，可列多個） |
-| `--source-details` | 搭配 `--text` 或 `--traditions`：完整文獻出處（版本、位置、引文段落） |
+| `--source-details` | 搭配 `--text` 或 `--traditions`：來源 ID 及完整文獻出處（版本、位置、引文段落） |
 | `--audit` | 提供更多來源與計算細節 |
 | `--json-out <new-file>` | 儲存已成卦紀錄，不覆寫既有檔案 |
 

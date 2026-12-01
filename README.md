@@ -85,46 +85,34 @@ Statistics of three 30-minute means
 Trend: signs of the two successive changes, from the exact inputs
 
 6  Solar-wind magnetic field (太陽風磁場)
-   Min    : 6.12 nT
-   Avg    : 6.46333 nT
-   Max    : 6.82 nT
-   Values : 6.82 -> 6.45 -> 6.12 nT
-   Trend  : - -
+   Values      : 6.82 -> 6.45 -> 6.12 nT
+   Min/Avg/Max : 6.12 / 6.46333 / 6.82 nT
+   Trend       : - -
 
 5  Solar-wind thermal pressure (太陽風熱壓力)
-   Min    : 0.0049026 nPa
-   Avg    : 0.00550437 nPa
-   Max    : 0.0061234 nPa
-   Values : 0.0061234 -> 0.0054871 -> 0.0049026 nPa
-   Trend  : - -
+   Values      : 0.0061234 -> 0.0054871 -> 0.0049026 nPa
+   Min/Avg/Max : 0.0049026 / 0.00550437 / 0.0061234 nPa
+   Trend       : - -
 
 4  Cosmic rays (宇宙射線)
-   Min    : 99.951 counts/s
-   Avg    : 100.762 counts/s
-   Max    : 101.462 counts/s
-   Values : 101.462 -> 100.873 -> 99.951 counts/s
-   Trend  : - -
+   Values      : 101.462 -> 100.873 -> 99.951 counts/s
+   Min/Avg/Max : 99.951 / 100.762 / 101.462 counts/s
+   Trend       : - -
 
 3  Geomagnetic field (地磁)
-   Min    : 51987.4 nT
-   Avg    : 51990.4 nT
-   Max    : 51993.6 nT
-   Values : 51987.4 -> 51990.1 -> 51993.6 nT
-   Trend  : + +
+   Values      : 51987.4 -> 51990.1 -> 51993.6 nT
+   Min/Avg/Max : 51987.4 / 51990.4 / 51993.6 nT
+   Trend       : + +
 
 2  Tidal gravity (日月差分引力)
-   Min    : -84.3127 microGal
-   Avg    : -70.4135 microGal
-   Max    : -55.8812 microGal
-   Values : -84.3127 -> -71.0465 -> -55.8812 microGal
-   Trend  : + +
+   Values      : -84.3127 -> -71.0465 -> -55.8812 microGal
+   Min/Avg/Max : -84.3127 / -70.4135 / -55.8812 microGal
+   Trend       : + +
 
 1  Ocean water level (海洋水位)
-   Min    : 1046.5 mm
-   Avg    : 1109.83 mm
-   Max    : 1180.2 mm
-   Values : 1180.2 -> 1046.5 -> 1102.8 mm
-   Trend  : - +
+   Values      : 1180.2 -> 1046.5 -> 1102.8 mm
+   Min/Avg/Max : 1046.5 / 1109.83 / 1180.2 mm
+   Trend       : - +
 
 Calendar / 天地曆象
 Gregorian    : 2026-11-30 (Monday)
@@ -137,8 +125,13 @@ Observation  : 2026-11-29T14:30:00.000000Z to 2026-11-29T16:00:00.000000Z (UTC l
 
 Classical Text / 周易
 本卦 46 升：元亨，用見大人，勿恤，南征吉。
+    彖：柔以時升，巽而順，剛中而應，是以大亨。用見大人，勿恤；有慶也。南征吉，志行也。
+    象：地中生木，升；君子以順德，積小以高大。
 初六：允升，大吉。
+    象：允升大吉，上合志也。
 之卦 11 泰：小往大來，吉亨。
+    彖：泰，小往大來，吉亨。則是天地交而萬物通也，上下交而其志同也。內陽而外陰，內健而外順，內君子而外小人，君子道長，小人道消也。
+    象：天地交，泰；后以財成天地之道，輔相天地之宜，以左右民。
 Source: Chinese Wikisource / 周易
   升: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%8D%87&oldid=10646879
   泰: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E6%B3%B0&oldid=2106138
@@ -151,7 +144,7 @@ Status         : complete
 Reference time : UTC Time above = Myriad Phenomena request anchor
 ```
 
-The six lines are read from the bottom upward. The primary hexagram is the original configuration; marked moving lines change to form the relating hexagram. When no lines move, only the primary hexagram is shown. For Myriad Phenomena and Heaven and Earth, a Domain Observations section follows the hexagram: for each line (6 to 1) it names the observation domain and shows the minimum, average and maximum of the three casting inputs, the inputs in chronological order and the two trend signs that formed the line. These summarize only the three inputs, not every raw sample in the window. The Heaven and Earth quantum line has no observation statistics, and a saved compact record without retained inputs shows the domains without numbers. A Quantum cast shows its randomness provider in the Casting Record section instead.
+The six lines are read from the bottom upward. The primary hexagram is the original configuration; marked moving lines change to form the relating hexagram. When no lines move, only the primary hexagram is shown. For Myriad Phenomena and Heaven and Earth, a Domain Observations section follows the hexagram: for each line (6 to 1) it names the observation domain and shows the three casting inputs in chronological order, their minimum, average and maximum on one row, and the two trend signs that formed the line. These summarize only the three inputs, not every raw sample in the window. The Heaven and Earth quantum line has no observation statistics, and a saved compact record without retained inputs shows the domains without numbers. A Quantum cast shows its randomness provider in the Casting Record section instead.
 
 These are the most useful output options:
 
@@ -159,10 +152,10 @@ These are the most useful output options:
 | --- | --- |
 | Omit `--view human --text` | JSON for further study or sharing |
 | `--view human` | Hexagrams without classical passages |
-| `--view human --text` | Hexagrams with classical passages |
+| `--view human --text` | Hexagrams with classical passages and their 彖/象 commentary |
 | `--view human --traditions` | Adds Interpretation References: passages selected by Zhu Xi's 考變占, Meihua mutual and body/use trigrams, and a Najia chart (lookups only, no judgment) |
 | `--traditions najia` | Only the named sections (`bianzhan`, `meihua`, `najia`; one or more) |
-| `--source-details` | With `--text` or `--traditions`: full literary provenance (revisions, locators, passages) |
+| `--source-details` | With `--text` or `--traditions`: source IDs and full literary provenance (revisions, locators, passages) |
 | `--audit` | Include additional source and calculation details |
 | `--json-out <new-file>` | Save the formed casting record without overwriting an existing file |
 
