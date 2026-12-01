@@ -76,7 +76,7 @@ Relating 11: 地天泰
 2  ---------          ---------
 1  ---- ----  *       ---------
 
-* Line 1: Old Yin -> Yang
+* 初六 動：老陰變陽
 
 Domain Observations / 萬象觀測
 Statistics of three 30-minute means
@@ -130,19 +130,16 @@ Classical Text / 周易
 之卦 11 泰：小往大來，吉亨。
     彖：泰，小往大來，吉亨。則是天地交而萬物通也，上下交而其志同也。內陽而外陰，內健而外順，內君子而外小人，君子道長，小人道消也。
     象：天地交，泰；后以財成天地之道，輔相天地之宜，以左右民。
-Source: Chinese Wikisource / 周易
-  升: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%8D%87&oldid=10646879
-  泰: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E6%B3%B0&oldid=2106138
+出處：維基文庫《周易》
+  升 https://zh.wikisource.org/w/index.php?title=周易/升&oldid=10646879
+  泰 https://zh.wikisource.org/w/index.php?title=周易/泰&oldid=2106138
 
 Casting Record / 起卦紀錄
-Source         : six natural physical domains
-Line formation : R-Trend (experimental)
-Mode           : live_myriad_phenomena_cast
-Status         : complete
-Reference time : UTC Time above = Myriad Phenomena request anchor
+方式：萬象卦（六個自然觀測領域，見觀測資料）
+成爻：R-Trend（實驗性）
 ```
 
-六爻由下往上讀。本卦是原有的卦象，標記的動爻改變後形成之卦。沒有動爻時，只會顯示本卦。萬象卦與天地卦會在卦象之後列出觀測區塊（Domain Observations），由第六爻至初爻標示各爻的觀測領域，並列出依時間順序的三個成爻輸入值、同列的最小值／平均值／最大值，以及形成該爻的兩個趨勢符號。這些數字只統計三個成爻輸入值，不是觀測時窗內全部原始資料。天地卦的量子上爻沒有觀測統計；未保留輸入值的精簡紀錄只列出領域，不顯示數字。量子卦則在起卦紀錄區塊顯示亂數來源。
+六爻由下往上讀。本卦是原有的卦象，標記的動爻改變後形成之卦。沒有動爻時，只會顯示本卦。萬象卦與天地卦會在卦象之後列出觀測區塊（Domain Observations），由第六爻至初爻標示各爻的觀測領域，並列出依時間順序的三個成爻輸入值、同列的最小值／平均值／最大值，以及形成該爻的兩個趨勢符號。這些數字只統計三個成爻輸入值，不是觀測時窗內全部原始資料。天地卦的量子上爻沒有觀測統計；未保留輸入值的精簡紀錄只列出領域，不顯示數字。起卦紀錄列出起卦方式及其輸入（量子卦為亂數來源與樣本）。
 
 實際起卦時，可以依需要選擇輸出方式：
 
@@ -153,7 +150,7 @@ Reference time : UTC Time above = Myriad Phenomena request anchor
 | `--view human --text` | 顯示卦象與經文，並附彖、象傳 |
 | `--view human --traditions` | 加上解卦參考：朱熹考變占所取經文、梅花易數互卦與體用、納甲排盤（僅查表推導，不作判斷） |
 | `--traditions najia` | 只顯示指定段落（`bianzhan`、`meihua`、`najia`，可列多個） |
-| `--source-details` | 搭配 `--text` 或 `--traditions`：來源 ID 及完整文獻出處（版本、位置、引文段落） |
+| `--source-details` | 搭配 `--traditions`：每項參考的書名、卷篇及印本頁碼 |
 | `--audit` | 提供更多來源與計算細節 |
 | `--json-out <new-file>` | 儲存已成卦紀錄，不覆寫既有檔案 |
 

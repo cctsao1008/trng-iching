@@ -65,7 +65,7 @@ py .\main.py cast --method mph --view human --text
 | `cast --audit --view human --text` | 完整 JSON、卦象及經文 | 具有完整來源資訊及經文參考的 AI 輔助研究 |
 | `cast --view human --traditions` | 卦象及解卦參考（見第 9 節） | 參照傳統取辭規則與排盤，不作自動判斷 |
 | `cast --view human --traditions bianzhan najia` | 只顯示指定的參考段落（`bianzhan`、`meihua`、`najia`） | 專注於單一傳統 |
-| `cast --view human --text --traditions --source-details` | 另加完整文獻出處 | 查核版本、出處位置與引文段落 |
+| `cast --view human --text --traditions --source-details` | 每項參考另列書名、卷篇及印本頁碼 | 到原書查找段落 |
 
 量子卦與天地卦的即時指令可加入 `--source trng.info` 或 `--source lfdr.de` 選擇亂數來源，預設 TRNG.info。萬象卦不接受 `--source`。
 
@@ -78,7 +78,7 @@ py .\main.py cast --method mph --view human --text
 - 選項必須完整拼寫，不接受 `--trad` 之類的縮寫。
 - `--traditions` 的名稱取自單次出現：同一次中重複的名稱會忽略；若此選項出現多次，只採用最後一次。
 - `--audit`（起卦 JSON 中的技術取數依據）與 `--source-details`（Human View 中的文獻出處）彼此獨立，互不隱含。
-- 不合法的組合會在任何取數或寫檔之前拒絕：`--at` 未搭配 `--hex`、未用 `--view human` 卻要求呈現選項、`--source-details` 未搭配 `--text` 或 `--traditions`。
+- 不合法的組合會在任何取數或寫檔之前拒絕：`--at` 未搭配 `--hex`、未用 `--view human` 卻要求呈現選項、`--source-details` 未搭配 `--traditions`。
 - stdout 輸出以下其中之一：
   - 起卦 JSON；
   - Human View；
@@ -312,7 +312,7 @@ Relating 11: 地天泰
 2  ---------          ---------
 1  ---- ----  *       ---------
 
-* Line 1: Old Yin -> Yang
+* 初六 動：老陰變陽
 
 Calendar / 天地曆象
 UTC Time     : not provided
@@ -327,21 +327,18 @@ Classical Text / 周易
 之卦 11 泰：小往大來，吉亨。
     彖：泰，小往大來，吉亨。則是天地交而萬物通也，上下交而其志同也。內陽而外陰，內健而外順，內君子而外小人，君子道長，小人道消也。
     象：天地交，泰；后以財成天地之道，輔相天地之宜，以左右民。
-Source: Chinese Wikisource / 周易
-  升: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%8D%87&oldid=10646879
-  泰: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E6%B3%B0&oldid=2106138
+出處：維基文庫《周易》
+  升 https://zh.wikisource.org/w/index.php?title=周易/升&oldid=10646879
+  泰 https://zh.wikisource.org/w/index.php?title=周易/泰&oldid=2106138
 
 Casting Record / 起卦紀錄
-Source         : user_provided_reference / 012678
-Line formation : yarrow-stalk probabilities (24-bit)
-Mode           : manual_reference_cast
-Status         : cast_only
-Reference time : not provided
+方式：手動參照（固定輸入 012678，非即時起卦）
+成爻：蓍草法機率
 ```
 
 **重播相容性。** `cast --hex` 一律採用現行量子卦編碼。它可由量子卦 0.5.0 紀錄的 raw hex 重現六爻，但不會還原原始即時取得的來源履歷。舊版 0.4.0 量子卦或天地卦已存紀錄，請使用 `py .\main.py view --input cast.json --text` 依原編碼驗證並顯示。僅有 raw hex 無法重現天地卦的五條觀測爻。
 
-沒有動爻時，Human View 僅顯示本卦；有動爻時，並列本卦與之卦，並標示動爻。萬象卦與天地卦隨後列出 `Domain Observations` 觀測區塊：由第六爻至初爻標示領域，再以三列列出三個 R-Trend 輸入值：依時間順序的數值、最小值／平均值／最大值，以及兩個趨勢符號（萬象卦為三個 30 分鐘平均值；天地卦為三個選定觀測點，木為市場合成值）。這些並非全部原始資料的統計。數值以六位有效數字顯示，必要時增加位數以免呈現不實的相等；紀錄保留精確數值。天地卦量子上爻沒有統計；未保留稽核輸入值的天地卦精簡紀錄只列出領域，不顯示數字。Human View 亦會在資料可用時呈現西曆、傳統農曆日期（含閏月）、UTC 與本地日期時間、節氣及四柱。JSON 保留原始數值欄位及完整時間戳精度。加入 `--text` 時，卦辭後附〈彖〉及〈大象〉，動爻（乾、坤六爻皆動時含用九／用六）後附〈小象〉，並顯示經文來源連結；適用經文有異文註記時亦會顯示 `Variants / 異文`。此固定範例用於展示輸出格式，不代表即時起卦會挑選或重抽吉利卦象。
+沒有動爻時，Human View 僅顯示本卦；有動爻時，並列本卦與之卦，並標示動爻。萬象卦與天地卦隨後列出 `Domain Observations` 觀測區塊：由第六爻至初爻標示領域，再以三列列出三個 R-Trend 輸入值：依時間順序的數值、最小值／平均值／最大值，以及兩個趨勢符號（萬象卦為三個 30 分鐘平均值；天地卦為三個選定觀測點，木為市場合成值）。這些並非全部原始資料的統計。數值以六位有效數字顯示，必要時增加位數以免呈現不實的相等；紀錄保留精確數值。天地卦量子上爻沒有統計；未保留稽核輸入值的天地卦精簡紀錄只列出領域，不顯示數字。Human View 亦會在資料可用時呈現西曆、傳統農曆日期（含閏月）、UTC 與本地日期時間、節氣及四柱。JSON 保留原始數值欄位及完整時間戳精度。加入 `--text` 時，卦辭後附〈彖〉及〈大象〉，動爻（乾、坤六爻皆動時含用九／用六）後附〈小象〉，並顯示可讀的維基文庫連結；適用經文有異文註記時亦會顯示 `Variants / 異文`。此固定範例用於展示輸出格式，不代表即時起卦會挑選或重抽吉利卦象。
 
 另一則歷史三銅錢法的中文、英文及中英對照解讀，可參考[蒙之坤解卦範例](https://github.com/cctsao1008/trng-iching/issues/1#issuecomment-7153460638)。這些是參考範例，而非規定的解卦方法。
 
@@ -461,11 +458,12 @@ flowchart TD
 
 `--traditions`（搭配 `--view human`，`cast` 與 `view` 皆可用，可與 `--text` 併用）會加上 **Interpretation References / 解卦參考**，內容只取自已發布的參考資料及其來源檔：
 
-- 朱熹考變占：依動爻數取用的規則、所取經文及其彖、大象或小象、具體的優先順序（例如「復 六二 leads, then 六三」；三爻變為 unknown）與簡短但書；乾、坤附文言出處連結，不列全文。併用 `--text` 時，經文區已呈現的段落只列標籤（「— in Classical Text」），僅完整列出經文區沒有的部分，例如四、五爻變的之卦靜爻。
-- `source-verified` 指已對照所引文獻核實，並非占驗效力的主張。
+- 變占（朱熹考變占）：一行寫出依動爻數取用的規則（用朱熹原話）、所取經文（有主爻時先列主爻），二爻變、四爻變另附朱熹自言「經傳無文，以例推之」。經文區未列出的段落連同彖、大象或小象一併列出；乾、坤附〈文言〉連結，不列全文。
 - 梅花易數：每卦皆列互卦；僅在一爻動時列體用、體互用互及原書的生剋用語，不論旺衰。
-- 京房八宮納甲：卦宮、世應、六親、干支五行、六神、以本卦宮位判定六親的變爻及同位回頭生剋，以及結構性伏神候選。旬空、月破依紀錄中已存的四柱標示，僅表示「落入」；缺少四柱時標示 unavailable，晚子時起卦另加標註。
-- 起卦紀錄之後列出 **Sources / 文獻來源**（所引著作書名；併用 `--text` 時周易標示「see Classical Text」）。加上 `--source-details` 時，另列來源 ID 及 **Detailed provenance / 出處明細**（實際使用的每一出處位置與引文段落）。
+- 京房八宮納甲：卦宮與世代、日柱月柱及旬空月破，再以爻名列表（六神、六親、干支、世應、動爻、變爻、回頭生剋、旬空月破），其後列伏神。
+- 起卦紀錄之後列出 **Sources / 文獻來源**（所引著作）。加上 `--source-details` 時，另列 **Detailed provenance / 出處明細**：每個顯示欄位的書名、卷、篇，以及有印本時的頁碼。
+
+畫面上不重複說明的約定：四柱依紀錄所存讀取（節氣定月、子正 00:00 換日），不重新計算，亦不核對外部紀錄；晚子時（23:00–23:59）起卦另加提示，因有以次日論者。旬空、月破僅表示地支落入。變爻六親依本卦宮位。伏神為取自本宮首卦的結構候選。來源 ID、版本、轉錄說明與核實狀態保留在 `data/*_sources.json` 及資料集中。
 
 每一傳統只呈現一種慣例，並非完整排盤系統：不選用神、不論旺衰、不套用六合或一般爻間作用，也不下吉凶判斷。起卦紀錄與 JSON 均不變。
 

@@ -78,7 +78,7 @@ Relating 11: 地天泰
 2  ---------          ---------
 1  ---- ----  *       ---------
 
-* Line 1: Old Yin -> Yang
+* 初六 動：老陰變陽
 
 Domain Observations / 萬象觀測
 Statistics of three 30-minute means
@@ -132,19 +132,16 @@ Classical Text / 周易
 之卦 11 泰：小往大來，吉亨。
     彖：泰，小往大來，吉亨。則是天地交而萬物通也，上下交而其志同也。內陽而外陰，內健而外順，內君子而外小人，君子道長，小人道消也。
     象：天地交，泰；后以財成天地之道，輔相天地之宜，以左右民。
-Source: Chinese Wikisource / 周易
-  升: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%8D%87&oldid=10646879
-  泰: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E6%B3%B0&oldid=2106138
+出處：維基文庫《周易》
+  升 https://zh.wikisource.org/w/index.php?title=周易/升&oldid=10646879
+  泰 https://zh.wikisource.org/w/index.php?title=周易/泰&oldid=2106138
 
 Casting Record / 起卦紀錄
-Source         : six natural physical domains
-Line formation : R-Trend (experimental)
-Mode           : live_myriad_phenomena_cast
-Status         : complete
-Reference time : UTC Time above = Myriad Phenomena request anchor
+方式：萬象卦（六個自然觀測領域，見觀測資料）
+成爻：R-Trend（實驗性）
 ```
 
-The six lines are read from the bottom upward. The primary hexagram is the original configuration; marked moving lines change to form the relating hexagram. When no lines move, only the primary hexagram is shown. For Myriad Phenomena and Heaven and Earth, a Domain Observations section follows the hexagram: for each line (6 to 1) it names the observation domain and shows the three casting inputs in chronological order, their minimum, average and maximum on one row, and the two trend signs that formed the line. These summarize only the three inputs, not every raw sample in the window. The Heaven and Earth quantum line has no observation statistics, and a saved compact record without retained inputs shows the domains without numbers. A Quantum cast shows its randomness provider in the Casting Record section instead.
+The six lines are read from the bottom upward. The primary hexagram is the original configuration; marked moving lines change to form the relating hexagram. When no lines move, only the primary hexagram is shown. For Myriad Phenomena and Heaven and Earth, a Domain Observations section follows the hexagram: for each line (6 to 1) it names the observation domain and shows the three casting inputs in chronological order, their minimum, average and maximum on one row, and the two trend signs that formed the line. These summarize only the three inputs, not every raw sample in the window. The Heaven and Earth quantum line has no observation statistics, and a saved compact record without retained inputs shows the domains without numbers. The Casting Record names the method and its input (for Quantum, the randomness provider and sample).
 
 These are the most useful output options:
 
@@ -155,7 +152,7 @@ These are the most useful output options:
 | `--view human --text` | Hexagrams with classical passages and their 彖/象 commentary |
 | `--view human --traditions` | Adds Interpretation References: passages selected by Zhu Xi's 考變占, Meihua mutual and body/use trigrams, and a Najia chart (lookups only, no judgment) |
 | `--traditions najia` | Only the named sections (`bianzhan`, `meihua`, `najia`; one or more) |
-| `--source-details` | With `--text` or `--traditions`: source IDs and full literary provenance (revisions, locators, passages) |
+| `--source-details` | With `--traditions`: the work, chapter and printed page behind each reference |
 | `--audit` | Include additional source and calculation details |
 | `--json-out <new-file>` | Save the formed casting record without overwriting an existing file |
 

@@ -54,7 +54,13 @@ def _variant_rows(entry):
     return _block("  Variants / 異文: ", annotated)
 
 
-def _classical_rows(h, details=False):
+def _readable_url(url):
+    """Decode percent-encoded characters so the page title is readable; still a valid link."""
+    from urllib.parse import unquote
+    return unquote(url)
+
+
+def _classical_rows(h):
     corpus = json.loads((DATA / "zhouyi.json").read_text(encoding="utf-8"))
     sources = json.loads((DATA / "zhouyi_sources.json").read_text(encoding="utf-8"))
     if corpus["schema_version"] != "0.1.0":
@@ -93,14 +99,14 @@ def _classical_rows(h, details=False):
         rows.extend(_block("    象：", special['image']))
     if relating["number"] != primary["number"]:
         rows.extend(judgment(f"之卦 {relating['number']:02d} {relating['name']}：", relating))
-    rows.append("Source: Chinese Wikisource / 周易")
+    rows.append("出處：維基文庫《周易》")
     shown = [(primary, primary_source)]
     if relating["number"] != primary["number"]:
         shown.append((relating, relating_source))
+    width = max(_width(entry["name"]) for entry, _ in shown)
     for entry, source in shown:
-        rows.append(f"  {entry['name']}: {source['url']}")
-        if details:
-            rows.append(f"    revision {source['revision']} · HTML SHA-256 {source['html_sha256']}")
+        pad = " " * (width - _width(entry["name"]))
+        rows.append(f"  {entry['name']}{pad} {_readable_url(source['url'])}")
     return rows
 
 
@@ -201,11 +207,6 @@ _TITLES = {
     'heaven-earth': 'Heaven and Earth Hexagram / 天地卦',
     'mph': 'Myriad Phenomena Hexagram / 萬象卦',
 }
-
-
-def _field(label, value):
-    """One aligned Casting Record row."""
-    return _block(f"{label:<15}: ", value)
 
 
 def render_no_hexagram(outcome: dict) -> str:
@@ -337,6 +338,17 @@ def _observation_rows(record, lines, *, myriad, domains=None, observations=None)
     return rows
 
 
+_POSITION = ("初", "二", "三", "四", "五", "上")
+
+
+def line_name(position, yang):
+    """Traditional line name, e.g. 初九, 六二, 上六."""
+    number = "九" if yang else "六"
+    if position in (1, 6):
+        return _POSITION[position - 1] + number
+    return number + _POSITION[position - 1]
+
+
 def render_human(record: dict, *, classical: bool = False, observations=None,
                  traditions=None, source_details: bool = False) -> str:
     """Render a validated record; ``observations`` may carry live Heaven and Earth
@@ -368,23 +380,20 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
     manual = record.get('mode') == 'manual_reference_cast'
     if myriad:
         title = _TITLES['mph']
-        source = "six natural physical domains"
-        formation = "R-Trend (experimental)"
-        reference = "Myriad Phenomena request anchor"
+        method = "萬象卦（六個自然觀測領域，見觀測資料）"
+        formation = "R-Trend（實驗性）"
     elif heaven_earth:
         title = _TITLES['heaven-earth']
-        source = f"{record['randomness']['source']} / {record['randomness']['raw_hex']} (line 6) + five-phase observations"
-        formation = ("lines 1-5 R-Trend (experimental)\nline 6 "
-                     + ("yarrow-stalk probabilities (24-bit, folded)" if yarrow else "quantum (legacy grouping)"))
-        reference = "live common five-domain anchor\n(not QRNG receive time)"
+        method = (f"天地卦（一至五爻：五行觀測，見觀測資料；"
+                  f"上爻：量子亂數 {record['randomness']['source']}，樣本 {record['randomness']['raw_hex']}）")
+        formation = "一至五爻 R-Trend（實驗性）；上爻 " + ("蓍草法機率" if yarrow else "量子（舊版分組）")
     else:
         title = _TITLES['manual' if manual else 'quantum']
-        source = f"{record['randomness']['source']} / {record['randomness']['raw_hex']}"
-        formation = "yarrow-stalk probabilities (24-bit)" if yarrow else "three coins (18-bit, legacy record)"
         if manual:
-            reference = "user-supplied --at time" if record.get("timestamp") else "not provided"
+            method = f"手動參照（固定輸入 {record['randomness']['raw_hex']}，非即時起卦）"
         else:
-            reference = "QRNG reception time (client side)"
+            method = f"量子卦（亂數來源 {record['randomness']['source']}，樣本 {record['randomness']['raw_hex']}）"
+        formation = "蓍草法機率" if yarrow else "三枚銅錢（舊版紀錄）"
 
     rows = [title, ""]
     moving = h["moving_lines"]
@@ -403,11 +412,11 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
             rows.append(f"{i+1}  {primary_stroke}")
     rows.append("")
     if not moving:
-        rows.append("Moving lines: none")
+        rows.append("無動爻")
     else:
         for i in moving:
-            change = "Old Yin -> Yang" if lines[i-1] == 6 else "Old Yang -> Yin"
-            rows.append(f"* Line {i}: {change}")
+            change = "老陰變陽" if lines[i-1] == 6 else "老陽變陰"
+            rows.append(f"* {line_name(i, lines[i-1] == 9)} 動：{change}")
 
     if myriad or heaven_earth:
         rows.extend(_observation_rows(record, lines, myriad=myriad,
@@ -421,7 +430,7 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
         rows.append(f"{'Observation':<13}: {p['window_start_utc']} to {p['window_end_utc']} (UTC labels)")
 
     if classical:
-        rows.extend(_classical_rows(h, details=source_details))
+        rows.extend(_classical_rows(h))
     source_rows = []
     if traditions is not None and traditions is not False:
         from reference_view import reference_rows
@@ -430,13 +439,8 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
                                                      details=source_details)
         rows.extend(reference_part)
 
-    if record.get("timestamp"):
-        reference = "UTC Time above = " + reference.replace("\n", "\n" + " " * len("UTC Time above = "))
-    rows.extend(["", "Casting Record / 起卦紀錄"])
-    for label, value in (("Source", source), ("Line formation", formation), ("Mode", record['mode']),
-                         ("Status", record['status']), ("Reference time", reference)):
-        rows.extend(_field(label, value))
-    if heaven_earth and record["status"] in ("partial", "private_context_partial"):
-        rows.append("Reference context partially unavailable (see JSON).")
+    rows.extend(["", "Casting Record / 起卦紀錄", f"方式：{method}", f"成爻：{formation}"])
+    if record["status"] in ("partial", "private_context_partial"):
+        rows.append("曆象：部分資料無法取得")
     rows.extend(source_rows)
     return "\n".join(rows) + "\n"

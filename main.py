@@ -962,7 +962,7 @@ def _build_parser() -> argparse.ArgumentParser:
                              help="Show Interpretation References in Human View (source lookups, no"
                                   " judgment): bianzhan, meihua, najia; no name shows all three")
         command.add_argument("--source-details", action="store_true",
-                             help="Add detailed literary provenance for --text/--traditions output")
+                             help="With --traditions: cite the work, chapter and page behind each reference")
 
     return parser
 
@@ -971,8 +971,8 @@ def _validate_cast_args(parser: argparse.ArgumentParser, args: argparse.Namespac
     """Reject incompatible options before any acquisition or file write."""
     if args.command in ("cast", "view"):
         traditions = args.traditions is not None
-        if args.source_details and not (args.text or traditions):
-            parser.error("--source-details requires --text or --traditions")
+        if args.source_details and not traditions:
+            parser.error("--source-details requires --traditions")
     if args.command == "cast":
         if args.view is None:
             args.view = "json"

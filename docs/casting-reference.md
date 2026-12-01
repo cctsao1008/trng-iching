@@ -65,7 +65,7 @@ Choose one of the following live commands (Quantum by default; `--method heaven-
 | `cast --audit --view human --text` | Full JSON followed by hexagrams and classical passages | In-depth AI-assisted interpretation with classical references and full provenance |
 | `cast --view human --traditions` | Hexagrams and Interpretation References (see §9) | Consulting traditional selection rules and charts without automated judgment |
 | `cast --view human --traditions bianzhan najia` | Only the named reference sections (`bianzhan`, `meihua`, `najia`) | Focusing on one tradition |
-| `cast --view human --text --traditions --source-details` | Adds detailed literary provenance | Checking editions, locators and passages |
+| `cast --view human --text --traditions --source-details` | Adds, for each reference, the work, chapter and printed page | Finding the passage in the original book |
 
 Quantum and Heaven and Earth live commands accept `--source trng.info` or `--source lfdr.de`; the default is TRNG.info. Myriad Phenomena rejects `--source`.
 
@@ -78,7 +78,7 @@ File output is optional: add `--json-out <new-file>` if desired. Existing files 
 - Options must be written in full; abbreviations such as `--trad` are rejected.
 - `--traditions` takes its names from one occurrence: duplicate names in it are ignored, and if the option is given more than once, only the last occurrence applies.
 - `--audit` (technical acquisition evidence in the cast JSON) and `--source-details` (literary provenance in Human View) are independent; neither implies the other.
-- Invalid combinations are rejected before any acquisition or file write: `--at` without `--hex`, presentation options without `--view human`, and `--source-details` without `--text` or `--traditions`.
+- Invalid combinations are rejected before any acquisition or file write: `--at` without `--hex`, presentation options without `--view human`, and `--source-details` without `--traditions`.
 - stdout carries one of:
   - the cast JSON;
   - Human View;
@@ -312,7 +312,7 @@ Relating 11: 地天泰
 2  ---------          ---------
 1  ---- ----  *       ---------
 
-* Line 1: Old Yin -> Yang
+* 初六 動：老陰變陽
 
 Calendar / 天地曆象
 UTC Time     : not provided
@@ -327,21 +327,18 @@ Classical Text / 周易
 之卦 11 泰：小往大來，吉亨。
     彖：泰，小往大來，吉亨。則是天地交而萬物通也，上下交而其志同也。內陽而外陰，內健而外順，內君子而外小人，君子道長，小人道消也。
     象：天地交，泰；后以財成天地之道，輔相天地之宜，以左右民。
-Source: Chinese Wikisource / 周易
-  升: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E5%8D%87&oldid=10646879
-  泰: https://zh.wikisource.org/w/index.php?title=%E5%91%A8%E6%98%93%2F%E6%B3%B0&oldid=2106138
+出處：維基文庫《周易》
+  升 https://zh.wikisource.org/w/index.php?title=周易/升&oldid=10646879
+  泰 https://zh.wikisource.org/w/index.php?title=周易/泰&oldid=2106138
 
 Casting Record / 起卦紀錄
-Source         : user_provided_reference / 012678
-Line formation : yarrow-stalk probabilities (24-bit)
-Mode           : manual_reference_cast
-Status         : cast_only
-Reference time : not provided
+方式：手動參照（固定輸入 012678，非即時起卦）
+成爻：蓍草法機率
 ```
 
 **Replay compatibility.** `cast --hex` always uses the current Quantum encoder. It reproduces the six lines of a Quantum 0.5.0 record from its raw hex, but does not restore the original live acquisition provenance. For saved historical 0.4.0 Quantum or Heaven and Earth records, use `py .\main.py view --input cast.json --text` to validate and display the original encoding. A raw hex alone does not reproduce the five observed lines of Heaven and Earth.
 
-When no lines change, the human view displays only the primary hexagram. When lines change, it displays the primary and relating hexagrams side by side, marking the changing lines. For Myriad Phenomena and Heaven and Earth, a `Domain Observations` section follows: for each line from 6 to 1, the domain, then three rows for the three R-Trend inputs: chronological values, minimum/average/maximum, and the two trend signs (MPH: three 30-minute means; Heaven and Earth: three selected observation points, Wood as its market composite). These are not statistics of every raw sample. Values are shown at six significant digits or more when needed to avoid a false tie; records keep the exact values. The Heaven and Earth quantum line has no statistics; saved compact Heaven and Earth records without retained audit inputs list the domains without numbers. The human view shows the Gregorian date, traditional Chinese lunar date (including leap months), UTC and local date/time, solar term and four pillars when available. The JSON retains the original numeric calendar fields and full timestamp precision. With `--text`, the terminal displays each judgment followed by its 彖 and 大象 commentary, each moving line (and 用九/用六 when all six lines of 乾/坤 move) followed by its 小象, the classical source links, and a `Variants / 異文` row when an applicable passage has an annotated variant. This fixed example illustrates the output format; live casts are never selected or redrawn for a favorable result.
+When no lines change, the human view displays only the primary hexagram. When lines change, it displays the primary and relating hexagrams side by side, marking the changing lines. For Myriad Phenomena and Heaven and Earth, a `Domain Observations` section follows: for each line from 6 to 1, the domain, then three rows for the three R-Trend inputs: chronological values, minimum/average/maximum, and the two trend signs (MPH: three 30-minute means; Heaven and Earth: three selected observation points, Wood as its market composite). These are not statistics of every raw sample. Values are shown at six significant digits or more when needed to avoid a false tie; records keep the exact values. The Heaven and Earth quantum line has no statistics; saved compact Heaven and Earth records without retained audit inputs list the domains without numbers. The human view shows the Gregorian date, traditional Chinese lunar date (including leap months), UTC and local date/time, solar term and four pillars when available. The JSON retains the original numeric calendar fields and full timestamp precision. With `--text`, the terminal displays each judgment followed by its 彖 and 大象 commentary, each moving line (and 用九/用六 when all six lines of 乾/坤 move) followed by its 小象, readable links to the Wikisource pages, and a `Variants / 異文` row when an applicable passage has an annotated variant. This fixed example illustrates the output format; live casts are never selected or redrawn for a favorable result.
 
 For a separate historical three-coin reference reading in Traditional Chinese, English, or both languages, see [Reference Interpretation — Meng to Kun (蒙之坤)](https://github.com/cctsao1008/trng-iching/issues/1#issuecomment-7153460638). These readings are examples, not prescribed interpretations.
 
@@ -459,13 +456,14 @@ These passages are references, not compulsory rules for reading a hexagram. Diff
 
 `--traditions` (with `--view human`, on `cast` or `view`, combinable with `--text`) adds **Interpretation References / 解卦參考**, built only from the published reference data and its source files:
 
-- Zhu Xi's 考變占: the rule for the number of moving lines, the selected passages with 彖/大象 or 小象, the concrete priority (e.g. 「復 六二 leads, then 六三」; K=3 unknown) and short caveats; a link to 文言 for 乾/坤 instead of its full text. With `--text`, passages Classical Text already shows are listed by label only (「— in Classical Text」); only the rest, such as K=4/5 stable lines, is printed in full.
-- `source-verified` means checked against the cited sources, not a claim of divinatory efficacy.
-- 梅花易數: mutual trigrams for every cast; body/use, their mutual trigrams and the source's relation phrase only when exactly one line moves. No seasonal strength.
-- 京房八宮納甲: palace, 世/應, six relatives, stems and branches with their elements (干支五行), six spirits, changed lines in the primary palace's frame with same-position 回頭生/剋, and structural hidden-spirit candidates. 旬空 and 月破 are shown as membership only, from the record's stored pillars; missing pillars are reported as unavailable and late-Zi casts are flagged.
-- After Casting Record: **Sources / 文獻來源**, the titles of the works cited (Zhouyi: 「see Classical Text」 when `--text` is given). `--source-details` adds the source IDs and **Detailed provenance / 出處明細** with every locator and passage actually used.
+- 變占 (Zhu Xi's 考變占): one line naming the rule for the number of moving lines in Zhu Xi's terms, the passages it selects (the leading line first where he states one), and his own caveat 「經傳無文，以例推之」 for two and four moving lines. Selected passages not already in Classical Text are printed with their 彖/大象 or 小象; for 乾/坤 a link to 〈文言〉 is given instead of its text.
+- 梅花易數: mutual trigrams for every cast; 體, 用, 體互/用互, the changed trigram and the source's 體用 phrase only when exactly one line moves.
+- 京房八宮納甲: palace and generation, the day and month pillars with 旬空 and 月破, and a table by line name (六神, 六親, 干支, 世應, moving mark, changed line, 回頭生/剋, 旬空/月破), followed by any 伏神.
+- After Casting Record: **Sources / 文獻來源**, the works cited. `--source-details` adds **Detailed provenance / 出處明細**: for each displayed field, the work, 卷, 〈篇〉 and page of the printed edition where one is available.
 
-It is one convention per tradition, not a complete charting system: it does not choose a 用神, weigh strength, apply 六合 or general line interactions, or give a verdict. The cast record and JSON are unchanged.
+Conventions not repeated on screen: pillars are read as stored in the record (solar 節 months, day changes at 00:00), never recomputed, and pillars in records made elsewhere are not checked; late-Zi casts (23:00–23:59) are flagged because some practice counts them as the next day. 旬空 and 月破 mark branch membership only. Changed lines take their 六親 from the primary palace. 伏神 are structural candidates from the palace's head hexagram. Source IDs, revisions, transcription notes and verification status stay in `data/*_sources.json` and the datasets.
+
+It is one convention per tradition, not a complete charting system: it does not choose a 用神, weigh strength or seasonal 旺衰, apply 六合 or general line interactions, or give a verdict. The cast record and JSON are unchanged.
 
 The Chinese text is based on [Wikisource — Zhouyi](https://zh.wikisource.org/wiki/周易). Captured-source checks, variant-note separation and a bounded cross-edition comparison have been performed. There are 44 ordinary line statements with variant annotations. On 2026-11-30 the 剝 judgment punctuation and 19 other text strings were corrected. See [source revisions](../data/zhouyi_sources.json), [attribution and collation scope](../data/LICENSE.md), and [research corpus versions](interpretation-reference.md). This is not a comprehensive critical edition.
 
