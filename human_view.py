@@ -25,6 +25,7 @@ validate_physical_record = validate_myriad_record
 _LOG = logging.getLogger("trng_iching."+__name__)
 
 DATA = Path(__file__).resolve().parent / "data"
+TRADITIONS = ("bianzhan", "meihua", "najia")  # Interpretation References sections, in display order
 
 
 # ---------------------------------------------------------------------------
@@ -53,7 +54,7 @@ def _variant_rows(entry):
     return _block("  Variants / 異文: ", annotated)
 
 
-def _classical_rows(h):
+def _classical_rows(h, details=False):
     corpus = json.loads((DATA / "zhouyi.json").read_text(encoding="utf-8"))
     sources = json.loads((DATA / "zhouyi_sources.json").read_text(encoding="utf-8"))
     if corpus["schema_version"] != "0.1.0":
@@ -85,9 +86,13 @@ def _classical_rows(h):
     if relating["number"] != primary["number"]:
         rows.extend(_block(f"之卦 {relating['number']:02d} {relating['name']}：", relating['judgment']))
     rows.append("Source: Chinese Wikisource / 周易")
-    rows.append(f"  {primary['name']}: {primary_source['url']}")
+    shown = [(primary, primary_source)]
     if relating["number"] != primary["number"]:
-        rows.append(f"  {relating['name']}: {relating_source['url']}")
+        shown.append((relating, relating_source))
+    for entry, source in shown:
+        rows.append(f"  {entry['name']}: {source['url']}")
+        if details:
+            rows.append(f"    revision {source['revision']} · HTML SHA-256 {source['html_sha256']}")
     return rows
 
 
@@ -327,9 +332,13 @@ def _observation_rows(record, lines, *, myriad, domains=None, observations=None)
 
 
 def render_human(record: dict, *, classical: bool = False, observations=None,
-                 traditions: bool = False) -> str:
+                 traditions=None, source_details: bool = False) -> str:
     """Render a validated record; ``observations`` may carry live Heaven and Earth
-    inputs transiently for display. They are checked, never saved."""
+    inputs transiently for display. They are checked, never saved.
+
+    ``traditions``: None/False for none, True or an empty list for all, or a list
+    of names from TRADITIONS. ``source_details`` adds detailed literary provenance.
+    """
     _LOG.debug("Human View validation started classical=%s", classical)
     if isinstance(record, dict) and record.get('schema_version') == 'cast-outcome-v1':
         return render_no_hexagram(record)
@@ -406,11 +415,13 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
         rows.append(f"{'Observation':<13}: {p['window_start_utc']} to {p['window_end_utc']} (UTC labels)")
 
     if classical:
-        rows.extend(_classical_rows(h))
+        rows.extend(_classical_rows(h, details=source_details))
     source_rows = []
-    if traditions:
+    if traditions is not None and traditions is not False:
         from reference_view import reference_rows
-        reference_part, source_rows = reference_rows(record, text_shown=classical)
+        include = set(TRADITIONS) if traditions is True or not traditions else set(traditions)
+        reference_part, source_rows = reference_rows(record, text_shown=classical, include=include,
+                                                     details=source_details)
         rows.extend(reference_part)
 
     if record.get("timestamp"):

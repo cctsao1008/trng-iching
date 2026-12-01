@@ -442,25 +442,34 @@ def _najia_rows(record, h, footer):
     return rows
 
 
-def reference_rows(record, *, text_shown):
+def reference_rows(record, *, text_shown, include=None, details=False):
     """Return (reference rows, source rows) for a validated formed record.
 
-    Human View prints the reference rows after Classical Text and the source rows
-    after Casting Record, so the cast itself is not buried under provenance.
+    ``include`` selects sections ("bianzhan", "meihua", "najia"; default all),
+    always shown in that order. Human View prints the reference rows after
+    Classical Text and the source rows after Casting Record. Detailed provenance
+    is added only when ``details`` is set; the summary is always shown.
     """
+    include = {"bianzhan", "meihua", "najia"} if include is None else set(include)
+    if not include or include - {"bianzhan", "meihua", "najia"}:
+        raise ValueError("Unsupported tradition selection")
     h = record["hexagram"]
     footer = []
     rows = ["", "Interpretation References / 解卦參考", "Reference information, not interpretation."]
-    rows.extend(_bianzhan_rows(h, text_shown, footer))
-    rows.extend(_meihua_rows(h, footer))
-    rows.extend(_najia_rows(record, h, footer))
+    if "bianzhan" in include:
+        rows.extend(_bianzhan_rows(h, text_shown, footer))
+    if "meihua" in include:
+        rows.extend(_meihua_rows(h, footer))
+    if "najia" in include:
+        rows.extend(_najia_rows(record, h, footer))
     sources = ["", "Sources / 文獻來源"]
     width = max(_width(title) for title, _, _ in footer)
     for title, summary, _ in footer:
         sources += _kv(title, summary, width=width)
-    sources += ["", "Detailed provenance / 出處明細"]
-    for title, _, refs in footer:
-        if refs is not None:
-            sources.append(f"  {title}")
-            sources.extend(refs.detail())
+    if details:
+        sources += ["", "Detailed provenance / 出處明細"]
+        for title, _, refs in footer:
+            if refs is not None:
+                sources.append(f"  {title}")
+                sources.extend(refs.detail())
     return rows, sources

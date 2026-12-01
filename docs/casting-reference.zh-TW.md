@@ -64,12 +64,34 @@ py .\main.py cast --method mph --view human --text
 | `cast --view human --text` | 卦象與經文 | 自我反思與傳統解卦 |
 | `cast --audit --view human --text` | 完整 JSON、卦象及經文 | 具有完整來源資訊及經文參考的 AI 輔助研究 |
 | `cast --view human --traditions` | 卦象及解卦參考（見第 9 節） | 參照傳統取辭規則與排盤，不作自動判斷 |
+| `cast --view human --traditions bianzhan najia` | 只顯示指定的參考段落（`bianzhan`、`meihua`、`najia`） | 專注於單一傳統 |
+| `cast --view human --text --traditions --source-details` | 另加完整文獻出處 | 查核版本、出處位置與引文段落 |
 
 量子卦與天地卦的即時指令可加入 `--source trng.info` 或 `--source lfdr.de` 選擇亂數來源，預設 TRNG.info。萬象卦不接受 `--source`。
 
 每次即時起卦指令只嘗試成卦一次，所得卦象不必與先前不同。使用前確認結果完整，不要為了繞過失敗而重新起卦。`--view summary` 為天地卦的診斷選項，不能與 Audit 或檔案輸出合併使用。
 
-如需儲存檔案，可選擇加入 `--json-out <new-file>`，不會覆寫既有檔案。若卦已形成但 Human View 呈現失敗，既有 JSON 會輸出至 stdout，錯誤則輸出至 stderr，不會重新起卦。已明確儲存的紀錄可透過 `py .\main.py view --input cast.json --text` 再次顯示，無須重新起卦。
+如需儲存檔案，可選擇加入 `--json-out <new-file>`，不會覆寫既有檔案。若卦已形成但 Human View 呈現失敗，既有 JSON 會輸出至 stdout，錯誤則輸出至 stderr，不會重新起卦。已明確儲存的紀錄可透過 `py .\main.py view --input cast.json --text` 再次顯示，無須重新起卦；`view` 同樣接受 `--text`、`--traditions [NAME ...]` 及 `--source-details`。
+
+**命令列約定。**
+
+- 選項必須完整拼寫，不接受 `--trad` 之類的縮寫。
+- 不合法的組合會在任何取數或寫檔之前拒絕：`--at` 未搭配 `--hex`、未用 `--view human` 卻要求呈現選項、`--source-details` 未搭配 `--text` 或 `--traditions`。
+- stdout 輸出以下其中之一：
+  - 起卦 JSON；
+  - Human View；
+  - 使用 `--audit --view human` 且未指定 `--json-out` 時，先 JSON、空一行，再 Human View；
+  - 天地卦 `summary` 診斷；
+  - 未成卦結果。
+- stderr 輸出 `--debug` 記錄、天地卦診斷（`--audit` 或失敗時）及 `ERROR` 訊息。
+- `--json-out` 只寫入已成卦紀錄，寫入一次，且必須是新檔案。
+
+| 結束碼 | 意義 |
+| --- | --- |
+| 0 | 完成（已成卦並輸出） |
+| 1 | 錯誤，包括已成卦但輸出失敗（其 JSON 仍在 stdout） |
+| 2 | 命令列不合法；未取數、未寫檔 |
+| 3 | 未決：觀測未能成卦 |
 
 <a id="依卦問事"></a>
 

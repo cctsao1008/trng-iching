@@ -18,7 +18,7 @@ from iching import cast_from_hex, top_line_entropy, YARROW_METHOD, YARROW_TOP_ME
 from method_profiles import (
     HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
 )
-from human_view import render_human, render_no_hexagram
+from human_view import TRADITIONS, render_human, render_no_hexagram
 from lunisolar import calculate_four_pillars, lookup_hko_date, sync_hko_years
 from transport import QRNG_ENDPOINTS, TransportError, acquire_trng_bytes
 
@@ -693,6 +693,7 @@ def _heaven_earth_run(args):
                 phase = 'human_view'
                 # Display-only: already validated inputs, not added to the saved record.
                 human = render_human(record, classical=args.text, observations=formed['records'],
+                                     source_details=args.source_details,
                                      traditions=args.traditions)
                 summary['events'].append('human_view_pass')
                 if args.text:
@@ -843,7 +844,8 @@ def _myriad_run(args: argparse.Namespace) -> int:
             with args.json_out.open('x', encoding='utf-8', newline='\n') as output:
                 output.write(payload)
         if args.view == 'human':
-            human = render_human(record, classical=args.text, traditions=args.traditions)
+            human = render_human(record, classical=args.text, traditions=args.traditions,
+                                 source_details=args.source_details)
             if args.audit and args.json_out is None:
                 sys.stdout.write(payload + '\n')
             _write_human(human)
@@ -872,11 +874,14 @@ def _myriad_run(args: argparse.Namespace) -> int:
 
 def _build_parser() -> argparse.ArgumentParser:
     """Define the shared casting, reference and read-only view commands."""
-    parser = argparse.ArgumentParser(description="TRNG I Ching deterministic research CLI")
+    # Abbreviated options are rejected: a new option must never change what an
+    # existing abbreviation means (or turn a typo into a live cast).
+    parser = argparse.ArgumentParser(description="TRNG I Ching deterministic research CLI",
+                                     allow_abbrev=False)
     commands = parser.add_subparsers(dest="command", required=True)
 
     astronomy = commands.add_parser(
-        "astronomy", help="Compute astronomical reference data without acquiring TRNG"
+        "astronomy", allow_abbrev=False, help="Compute astronomical reference data without acquiring TRNG"
     )
     astronomy.add_argument(
         "--at", required=True,
@@ -894,26 +899,27 @@ def _build_parser() -> argparse.ArgumentParser:
     )
 
     sync = commands.add_parser(
-        "calendar-sync", help="Explicitly sync HKO year tables to a compact local reference"
+        "calendar-sync", allow_abbrev=False, help="Explicitly sync HKO year tables to a compact local reference"
     )
     sync.add_argument("--years", type=int, nargs="+", required=True)
     sync.add_argument("--reference", type=Path, default=ROOT / "data" / "calendar_reference.json")
 
     lookup = commands.add_parser(
-        "calendar", help="Lookup an official Chinese lunar date without HTTP or astronomy"
+        "calendar", allow_abbrev=False, help="Lookup an official Chinese lunar date without HTTP or astronomy"
     )
     lookup.add_argument("--date", required=True, help="Gregorian date YYYY-MM-DD")
     lookup.add_argument("--reference", type=Path, default=ROOT / "data" / "calendar_reference.json")
 
     cast_parser = commands.add_parser(
-        "cast", help="Casting methods and local calendar/JPL context"
+        "cast", allow_abbrev=False, help="Casting methods and local calendar/JPL context",
+        epilog="Exit status: 0 completed; 1 error (a formed cast's JSON is still printed); "
+               "2 invalid command line, nothing acquired; 3 unresolved, no hexagram. "
+               "Options must be spelled in full.",
     )
     cast_parser.add_argument(
         "--method", choices=("quantum", "heaven-earth", "mph"), default="quantum",
         help="quantum: Quantum; heaven-earth: five-phase observations and quantum; mph: six natural observations",
     )
-    cast_parser.add_argument("--allow-private-evaluation", action="store_true",
-                             help=argparse.SUPPRESS)
     cast_input = cast_parser.add_mutually_exclusive_group()
     cast_input.add_argument(
         "--source", choices=tuple(QRNG_ENDPOINTS),
@@ -945,21 +951,28 @@ def _build_parser() -> argparse.ArgumentParser:
                              help="Default JSON; summary is a redacted Heaven and Earth diagnostic")
     cast_parser.add_argument("--json-out", type=Path,
                              help="Optionally save the same cast JSON to a new file")
-    view = commands.add_parser("view", help="Render a saved cast without TRNG")
+    view = commands.add_parser("view", allow_abbrev=False, help="Render a saved cast without TRNG")
     view.add_argument("--input", type=Path, required=True)
     for command in (astronomy, sync, lookup, cast_parser, view):
         command.add_argument("--debug", action="store_true",
                              help="Emit redacted execution diagnostics to stderr")
     for command in (cast_parser, view):
         command.add_argument("--text", action="store_true", help="Show local classical text in Human View")
-        command.add_argument("--traditions", action="store_true",
-                             help="Show Interpretation References (source lookups, no judgment) in Human View")
+        command.add_argument("--traditions", nargs="*", choices=TRADITIONS, metavar="NAME",
+                             help="Show Interpretation References in Human View (source lookups, no"
+                                  " judgment): bianzhan, meihua, najia; no name shows all three")
+        command.add_argument("--source-details", action="store_true",
+                             help="Add detailed literary provenance for --text/--traditions output")
 
     return parser
 
 
 def _validate_cast_args(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
     """Reject incompatible options before any acquisition or file write."""
+    if args.command in ("cast", "view"):
+        traditions = args.traditions is not None
+        if args.source_details and not (args.text or traditions):
+            parser.error("--source-details requires --text or --traditions")
     if args.command == "cast":
         if args.view is None:
             args.view = "json"
@@ -967,19 +980,22 @@ def _validate_cast_args(parser: argparse.ArgumentParser, args: argparse.Namespac
             # Physical observations cannot be replaced by quantum or manual input.
             if args.source is not None or args.reference_hex is not None or args.at is not None:
                 parser.error("Myriad Phenomena does not accept --source, --hex or --at")
-            if args.allow_private_evaluation or args.view == "summary":
+            if args.view == "summary":
                 parser.error("Summary view is Heaven and Earth only")
         elif args.method == "heaven-earth":
             if args.reference_hex is not None or args.at is not None:
                 parser.error("Heaven and Earth does not accept --hex or --at")
             if args.view == "summary" and (args.audit or args.json_out is not None):
                 parser.error("Heaven and Earth summary view cannot be combined with audit or saving")
-        elif args.allow_private_evaluation or args.view == "summary":
-            parser.error("Summary view is Heaven and Earth only")
-        if args.text and args.view != "human":
-            parser.error("--text requires --view human")
-        if args.traditions and args.view != "human":
-            parser.error("--traditions requires --view human")
+        else:
+            if args.view == "summary":
+                parser.error("Summary view is Heaven and Earth only")
+            if args.at is not None and args.reference_hex is None:
+                parser.error("--at requires --hex; live casts use actual TRNG receive time")
+        for flag, used in (("--text", args.text), ("--traditions", traditions),
+                           ("--source-details", args.source_details)):
+            if used and args.view != "human":
+                parser.error(f"{flag} requires --view human")
         if args.json_out is not None and args.json_out.exists():
             parser.error("--json-out must be a new file; existing records are not overwritten")
 
@@ -998,7 +1014,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "view":
             result = json.loads(args.input.read_text(encoding="utf-8-sig"))
-            _write_human(render_human(result, classical=args.text, traditions=args.traditions))
+            _write_human(render_human(result, classical=args.text, traditions=args.traditions,
+                                      source_details=args.source_details))
             return 0
         if args.command == "astronomy":
             if not 1 <= args.days <= 400:
@@ -1060,7 +1077,8 @@ def main(argv: list[str] | None = None) -> int:
                 sys.stdout.write(payload + "\n")
                 sys.stdout.flush()
             try:
-                human = render_human(result, classical=args.text, traditions=args.traditions)
+                human = render_human(result, classical=args.text, traditions=args.traditions,
+                                     source_details=args.source_details)
             except Exception:
                 # The cast is already formed. Expose it even if optional
                 # presentation fails, without saving or requesting entropy again.

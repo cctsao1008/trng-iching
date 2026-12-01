@@ -159,6 +159,8 @@ Reference time : UTC Time above = Myriad Phenomena request anchor
 | `--view human` | 顯示卦象，不附經文 |
 | `--view human --text` | 顯示卦象與經文 |
 | `--view human --traditions` | 加上解卦參考：朱熹考變占所取經文、梅花易數互卦與體用、納甲排盤（僅查表推導，不作判斷） |
+| `--traditions najia` | 只顯示指定段落（`bianzhan`、`meihua`、`najia`，可列多個） |
+| `--source-details` | 搭配 `--text` 或 `--traditions`：完整文獻出處（版本、位置、引文段落） |
 | `--audit` | 提供更多來源與計算細節 |
 | `--json-out <new-file>` | 儲存已成卦紀錄，不覆寫既有檔案 |
 

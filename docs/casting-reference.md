@@ -64,12 +64,34 @@ Choose one of the following live commands (Quantum by default; `--method heaven-
 | `cast --view human --text` | Hexagrams and classical passages | Personal reflection and traditional interpretation |
 | `cast --audit --view human --text` | Full JSON followed by hexagrams and classical passages | In-depth AI-assisted interpretation with classical references and full provenance |
 | `cast --view human --traditions` | Hexagrams and Interpretation References (see §9) | Consulting traditional selection rules and charts without automated judgment |
+| `cast --view human --traditions bianzhan najia` | Only the named reference sections (`bianzhan`, `meihua`, `najia`) | Focusing on one tradition |
+| `cast --view human --text --traditions --source-details` | Adds detailed literary provenance | Checking editions, locators and passages |
 
 Quantum and Heaven and Earth live commands accept `--source trng.info` or `--source lfdr.de`; the default is TRNG.info. Myriad Phenomena rejects `--source`.
 
 Each live command attempts one cast; its hexagram need not differ from previous results. Confirm that the result is complete before using it; do not redraw to bypass a failure. `--view summary` is a Heaven and Earth–only diagnostic and cannot be combined with audit or file output.
 
-File output is optional: add `--json-out <new-file>` if desired. Existing files are not overwritten. If Human View rendering fails after a cast is formed, the existing JSON is exposed on stdout and the error is reported on stderr; no new cast is made. An explicitly saved record can be displayed with `py .\main.py view --input cast.json --text` without casting again.
+File output is optional: add `--json-out <new-file>` if desired. Existing files are not overwritten. If Human View rendering fails after a cast is formed, the existing JSON is exposed on stdout and the error is reported on stderr; no new cast is made. An explicitly saved record can be displayed with `py .\main.py view --input cast.json --text` without casting again; `view` accepts the same `--text`, `--traditions [NAME ...]` and `--source-details` options.
+
+**Command-line contract.**
+
+- Options must be written in full; abbreviations such as `--trad` are rejected.
+- Invalid combinations are rejected before any acquisition or file write: `--at` without `--hex`, presentation options without `--view human`, and `--source-details` without `--text` or `--traditions`.
+- stdout carries one of:
+  - the cast JSON;
+  - Human View;
+  - with `--audit --view human` and no `--json-out`, the JSON, a blank line, then Human View;
+  - the Heaven and Earth `summary` diagnostic;
+  - a no-hexagram outcome.
+- stderr carries `--debug` logs, Heaven and Earth diagnostics (with `--audit` or on failure) and `ERROR` messages.
+- `--json-out` writes formed records only, once, to a new file.
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | Completed (hexagram formed and output) |
+| 1 | Error, including a formed cast whose output failed (its JSON is still on stdout) |
+| 2 | Invalid command line; nothing was acquired or written |
+| 3 | Unresolved: no hexagram formed from the observations |
 
 <a id="-asking-through-the-hexagram-依卦問事"></a>
 
