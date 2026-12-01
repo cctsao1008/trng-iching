@@ -68,3 +68,10 @@ individual cast records are archived by this maintenance change.
 
 `pandas` is declared directly because the application imports it; its version
 remains subject to the existing pinned exchange-calendars dependency constraints.
+
+## Collaboration and issue history
+
+Shared collaboration guidelines are in [AGENTS.md](AGENTS.md). The original bodies of the
+standing issues #2, #3, #8 and #10 are archived verbatim in [archive/issues/](archive/issues/),
+with a SHA-256 [manifest](archive/issues/manifest.json); they are historical evidence, not
+active instructions.

@@ -42,7 +42,7 @@ Human–AI collaborative research, development, and repository management guidel
 - Follow the repository's established development workflow.
 - Coordinate changes to avoid conflicting or concurrent writes.
 - Check the latest state before writing and verify changes afterwards.
-- Keep changes focused and attributable to the relevant task and collaborator.
+- Keep changes focused on the relevant task.
 - Identify the contributor in comments and commits when authorship is not otherwise clear, especially when using another person's account.
 - Do not expose secrets or sensitive personal information.
 - Perform destructive or irreversible operations only with explicit owner authorization.
