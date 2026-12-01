@@ -198,27 +198,28 @@ config:
     fontSize: "16px"
   flowchart:
     htmlLabels: false
-    nodeSpacing: 20
-    rankSpacing: 32
+    minNodeWidth: 160
+    nodeSpacing: 24
+    rankSpacing: 36
     diagramPadding: 8
 ---
 flowchart TD
-    F["萬象卦<br/>Myriad Phenomena"] --> H["Form the hexagram"]
+    F["萬象卦<br/>Myriad Phenomena"] --> H["Form the<br/>hexagram"]
     M["量子卦<br/>Quantum"] --> H
     E["天地卦<br/>Heaven and Earth"] --> H
     E ~~~ T["Time context<br/>JPL / HKO"]
 
-    H --> R["Casting record"]
+    H --> R["Casting<br/>record"]
     T --> R
 
-    R --> J["JSON"]
+    R --> J["JSON<br/>Casting data"]
     R --> V["Human View<br/>Optional Zhouyi text"]
-    R ~~~ S["Question, classical texts<br/>and research"]
+    R ~~~ S["Question, classical<br/>texts and research"]
 
     J -. "Read or share" .-> I["Human / external AI<br/>interpretation"]
     V -. "Read or share" .-> I
     S --> I
-    I --> O["Reflection and personal choice"]
+    I --> O["Reflection and<br/>personal choice"]
 
     classDef randomness fill:#e8f1fa,stroke:#4786c6,color:#173b60
     classDef science fill:#e5f3ed,stroke:#468e78,color:#194c3c

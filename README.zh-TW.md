@@ -195,27 +195,28 @@ config:
     fontSize: "16px"
   flowchart:
     htmlLabels: false
-    nodeSpacing: 20
-    rankSpacing: 32
+    minNodeWidth: 160
+    nodeSpacing: 24
+    rankSpacing: 36
     diagramPadding: 8
 ---
 flowchart TD
-    F["萬象卦"] --> H["形成卦象"]
-    M["量子卦"] --> H
-    E["天地卦"] --> H
+    F["萬象卦<br/>自然觀測"] --> H["形成<br/>六爻卦象"]
+    M["量子卦<br/>量子亂數"] --> H
+    E["天地卦<br/>五行與量子"] --> H
     E ~~~ T["時間與曆象<br/>JPL / HKO"]
 
-    H --> R["起卦紀錄"]
+    H --> R["起卦紀錄<br/>卦象與時間"]
     T --> R
 
-    R --> J["JSON"]
+    R --> J["JSON<br/>紀錄資料"]
     R --> V["Human View<br/>可附周易經文"]
     R ~~~ S["占問、經傳<br/>與研究資料"]
 
-    J -. "閱讀或分享" .-> I["人或外部 AI 解卦"]
+    J -. "閱讀或分享" .-> I["人或外部 AI<br/>解卦"]
     V -. "閱讀或分享" .-> I
     S --> I
-    I --> O["反思與自主選擇"]
+    I --> O["反思<br/>與自主選擇"]
 
     classDef randomness fill:#e8f1fa,stroke:#4786c6,color:#173b60
     classDef science fill:#e5f3ed,stroke:#468e78,color:#194c3c
