@@ -187,7 +187,43 @@ Reference time : UTC Time above = Myriad Phenomena request anchor
 
 下面這張圖呈現自然觀測、起卦紀錄、古典經文及解卦思考之間的關係。
 
-![它是如何運作的](assets/how-it-works.zh-TW.svg)
+```mermaid
+---
+config:
+  layout: elk
+  flowchart:
+    curve: stepAfter
+---
+flowchart TD
+    F["<div style='width:140px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>萬象卦</span><span>自然觀測</span></div>"] --> H
+    M["<div style='width:140px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>量子卦</span><span>量子亂數</span></div>"] --> H
+    E["<div style='width:140px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>天地卦</span><span>五行與量子</span></div>"] --> H
+    T["<div style='width:140px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>時間與曆象</span><span>JPL / HKO</span></div>"] --> R
+
+    H["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>形成卦象</span></div>"] --> R["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>起卦紀錄</span></div>"]
+
+    R --> J["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>JSON</span></div>"]
+    R --> V["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>Human View</span><span>可附周易經文</span></div>"]
+    S["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>占問、經傳</span><span>與研究資料</span></div>"]
+
+    J -.-> I
+    V -.-> I
+    S --> I
+
+    I["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>人或外部 AI</span><span>解卦</span></div>"] --> O["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>反思與</span><span>自主選擇</span></div>"]
+
+    classDef randomness fill:#e8f1fa,stroke:#4786c6,color:#173b60
+    classDef science fill:#e5f3ed,stroke:#468e78,color:#194c3c
+    classDef record fill:#f0f0f0,stroke:#888,color:#333
+    classDef references fill:#faf1df,stroke:#b58b4b,color:#604414
+    classDef reflection fill:#f0eaf8,stroke:#8c72b5,color:#49336e
+
+    class M randomness
+    class F,E,T science
+    class H,R,J,V record
+    class S references
+    class I,O reflection
+```
 
 起卦與解卦彼此獨立。已有的卦象可以再次查看或分享，不必重新起卦；心中所問的事也不會傳送給亂數供應者。
 

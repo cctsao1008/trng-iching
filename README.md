@@ -190,7 +190,43 @@ Whether a hexagram can tell us anything about the future remains an open questio
 
 Here is how the observations, casting records, classical texts and reflection fit together.
 
-![How It Works](assets/how-it-works.svg)
+```mermaid
+---
+config:
+  layout: elk
+  flowchart:
+    curve: stepAfter
+---
+flowchart TD
+    F["<div style='width:140px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>萬象卦</span><span>Myriad Phenomena</span></div>"] --> H
+    M["<div style='width:140px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>量子卦</span><span>Quantum</span></div>"] --> H
+    E["<div style='width:140px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>天地卦</span><span>Heaven and Earth</span></div>"] --> H
+    T["<div style='width:140px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>Time context</span><span>JPL / HKO</span></div>"] --> R
+
+    H["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>Form the hexagram</span></div>"] --> R["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>Casting record</span></div>"]
+
+    R --> J["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>JSON</span></div>"]
+    R --> V["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>Human View</span><span>Optional Zhouyi text</span></div>"]
+    S["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>Question, classical</span><span>texts and research</span></div>"]
+
+    J -.-> I
+    V -.-> I
+    S --> I
+
+    I["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>Human / external AI</span><span>interpretation</span></div>"] --> O["<div style='width:185px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center'><span>Reflection and</span><span>personal choice</span></div>"]
+
+    classDef randomness fill:#e8f1fa,stroke:#4786c6,color:#173b60
+    classDef science fill:#e5f3ed,stroke:#468e78,color:#194c3c
+    classDef record fill:#f0f0f0,stroke:#888,color:#333
+    classDef references fill:#faf1df,stroke:#b58b4b,color:#604414
+    classDef reflection fill:#f0eaf8,stroke:#8c72b5,color:#49336e
+
+    class M randomness
+    class F,E,T science
+    class H,R,J,V record
+    class S references
+    class I,O reflection
+```
 
 The casting code and interpretation are separate. A record can be examined or shared without casting again, and the question itself is not sent to the randomness provider.
 
