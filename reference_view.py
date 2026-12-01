@@ -212,15 +212,16 @@ def _meihua_rows(h, footer):
     else:
         position = moving[0]
         lower, upper = trigrams[tuple(lines[:3])], trigrams[tuple(lines[3:])]
-        body, use = (upper, lower) if position <= 3 else (lower, upper)
-        body_mutual, use_mutual = (upper_mutual, lower_mutual) if body is upper else (lower_mutual, upper_mutual)
+        body_is_upper = position <= 3  # 動者為用: the half without the moving line is 體
+        body, use = (upper, lower) if body_is_upper else (lower, upper)
+        body_mutual, use_mutual = (upper_mutual, lower_mutual) if body_is_upper else (lower_mutual, upper_mutual)
         result = trigrams[tuple(changed[:3])] if position <= 3 else trigrams[tuple(changed[3:])]
         a, b = body["element"], use["element"]
         relation = ("same" if a == b else "body_overcomes_use" if (a, b) in overcomes else
                     "use_overcomes_body" if (b, a) in overcomes else
                     "body_generates_use" if (a, b) in generates else "use_generates_body")
         row = relations[relation]
-        rows.append(f"  體 {name(body)}  用 {name(use)}  ({'upper' if body is upper else 'lower'} trigram is 體)"
+        rows.append(f"  體 {name(body)}  用 {name(use)}  ({'upper' if body_is_upper else 'lower'} trigram is 體)"
                     f"  [{rules['body_use']['status']}]")
         rows.append(f"  體互 {name(body_mutual)}  用互 {name(use_mutual)}  變 {name(result)}")
         rows.append(f"  {row['label']} — source phrase: 「{row['source_text']}」")
