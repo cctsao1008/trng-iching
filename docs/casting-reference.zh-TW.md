@@ -76,6 +76,8 @@ py .\main.py cast --method mph --view human --text
 **命令列約定。**
 
 - 選項必須完整拼寫，不接受 `--trad` 之類的縮寫。
+- `--traditions` 的名稱取自單次出現：同一次中重複的名稱會忽略；若此選項出現多次，只採用最後一次。
+- `--audit`（起卦 JSON 中的技術取數依據）與 `--source-details`（Human View 中的文獻出處）彼此獨立，互不隱含。
 - 不合法的組合會在任何取數或寫檔之前拒絕：`--at` 未搭配 `--hex`、未用 `--view human` 卻要求呈現選項、`--source-details` 未搭配 `--text` 或 `--traditions`。
 - stdout 輸出以下其中之一：
   - 起卦 JSON；

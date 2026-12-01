@@ -76,6 +76,8 @@ File output is optional: add `--json-out <new-file>` if desired. Existing files 
 **Command-line contract.**
 
 - Options must be written in full; abbreviations such as `--trad` are rejected.
+- `--traditions` takes its names from one occurrence: duplicate names in it are ignored, and if the option is given more than once, only the last occurrence applies.
+- `--audit` (technical acquisition evidence in the cast JSON) and `--source-details` (literary provenance in Human View) are independent; neither implies the other.
 - Invalid combinations are rejected before any acquisition or file write: `--at` without `--hex`, presentation options without `--view human`, and `--source-details` without `--text` or `--traditions`.
 - stdout carries one of:
   - the cast JSON;
