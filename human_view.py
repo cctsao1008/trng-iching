@@ -407,9 +407,11 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
 
     if classical:
         rows.extend(_classical_rows(h))
+    source_rows = []
     if traditions:
         from reference_view import reference_rows
-        rows.extend(reference_rows(record, text_shown=classical))
+        reference_part, source_rows = reference_rows(record, text_shown=classical)
+        rows.extend(reference_part)
 
     if record.get("timestamp"):
         reference = "UTC Time above = " + reference.replace("\n", "\n" + " " * len("UTC Time above = "))
@@ -419,4 +421,5 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
         rows.extend(_field(label, value))
     if heaven_earth and record["status"] in ("partial", "private_context_partial"):
         rows.append("Reference context partially unavailable (see JSON).")
+    rows.extend(source_rows)
     return "\n".join(rows) + "\n"

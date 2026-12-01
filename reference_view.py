@@ -59,22 +59,46 @@ class _Refs:
                 self.used.append(pid)
                 self.add(self.passages[pid]["source_refs"])
 
-    def rows(self, title):
+    def summary(self):
+        """Short work list: each title once, with the source IDs cited for it."""
+        works = {}
+        for sid in self.items:
+            works.setdefault(self.sources[sid]["title"], []).append(sid)
+        return "; ".join(f"{title} [{', '.join(ids)}]" for title, ids in works.items())
+
+    def detail(self):
+        """Every locator on its own row, grouped by source, then the passages used."""
         rows = []
-        pad = " " * (_width(title) + 4)
         for source_id, locators in self.items.items():
-            rows.extend(_block(f"  {title}: " if not rows else pad, f"{source_id} — " + "; ".join(locators)))
+            rows.append(f"    {source_id} — {self.sources[source_id]['title']}")
+            rows.extend(f"      {locator}" for locator in locators)
         if self.used:
-            notes = []
+            rows.append("    Passages")
             for pid in self.used:
                 passage, tags = self.passages[pid], []
                 if any("Normalized transcription" in n for n in passage.get("notes", [])):
                     tags.append("normalized transcription")
                 if passage.get("variants"):
-                    tags.append(f"{len(passage['variants'])} variant(s)")
-                notes.append(pid + (f" ({', '.join(tags)})" if tags else ""))
-            rows.extend(_block(pad + "passages: ", "; ".join(notes)))
+                    count = len(passage["variants"])
+                    tags.append(f"{count} variant{'s' if count > 1 else ''}")
+                rows.append(f"      {pid}" + (f" ({', '.join(tags)})" if tags else ""))
         return rows
+
+
+_LABEL = 13  # display columns for aligned field labels
+
+
+def _kv(label, value, indent=2, width=_LABEL):
+    """One aligned "label : value" row; an empty label continues the previous field."""
+    head = " " * indent + label + " " * max(width - _width(label), 0)
+    return _block(head + (": " if label else "  "), value)
+
+
+def _table(header, body):
+    """Fixed columns measured in terminal display width (East Asian wide = 2)."""
+    widths = [max(_width(row[i]) for row in [header, *body]) for i in range(len(header))]
+    return [("  " + "  ".join(c + " " * (widths[i] - _width(c)) for i, c in enumerate(row))).rstrip()
+            for row in [header, *body]]
 
 
 def _bits(values, *, relating=False):
@@ -122,59 +146,66 @@ def _bianzhan_rows(h, text_shown, footer):
         if len(moving) == 6:
             shown.add(("special", numbers["primary"], None))
 
-    rows = ["", f"{convention['name']} — one convention · rule {rule['id']} (K={len(moving)}) [{rule['status']}]"]
-    figures, wenyan = [], False
+    K = len(moving)
+    selected, texts, figures = [], [], []
     for selector in rule["selectors"]:
         number = numbers[selector["figure"]]
         entry = corpus["hexagrams"][number - 1]
-        prefix = f"  {_FIGURE[selector['figure']]} {number:02d} {entry['name']}"
+        figure = f"{_FIGURE[selector['figure']]} {number:02d} {entry['name']}"
         figures.append(number)
-        wenyan = wenyan or number in (1, 2)
         kind = selector["text_kind"]
         if kind == "judgment":
-            rows.append(prefix + " 卦辭" + (" (shown above)" if ("judgment", number, None) in shown else ""))
-            if ("judgment", number, None) not in shown:
-                rows.extend(_block("    ", entry["judgment"]))
-            rows.extend(_block("    彖：", entry["tuan"]))
-            rows.extend(_block("    象：", entry["image"]))
+            selected.append(f"{figure} 卦辭")
+            seen = ("judgment", number, None) in shown
+            texts.extend(_block(f"  {figure} 卦辭：", "(shown in Classical Text)" if seen else entry["judgment"]))
+            texts.extend(_block("      彖：", entry["tuan"]))
+            texts.extend(_block("      象：", entry["image"]))
         elif kind == "special_line":
             special = entry["special_line"]
             if special is None:
                 raise ValueError("Selected special line is missing")
-            rows.append(f"{prefix} {special['label']}" + (" (shown above)" if ("special", number, None) in shown else ""))
-            if ("special", number, None) not in shown:
-                rows.extend(_block("    ", special["text"]))
-                rows.extend("  " + r for r in _variant_rows(special))
-            rows.extend(_block("    象：", special["image"]))
+            selected.append(f"{figure} {special['label']}")
+            seen = ("special", number, None) in shown
+            texts.extend(_block(f"  {figure} {special['label']}：",
+                                "(shown in Classical Text)" if seen else special["text"]))
+            if not seen:
+                texts.extend("    " + r for r in _variant_rows(special))
+            texts.extend(_block("      象：", special["image"]))
         elif kind == "line":
-            positions = (moving if selector["lines"]["kind"] == "moving"
-                         else [p for p in range(1, 7) if p not in moving])
-            rows.append(prefix + " " + "、".join(entry["lines"][p - 1]["label"] for p in positions))
+            stable = selector["lines"]["kind"] != "moving"
+            positions = [p for p in range(1, 7) if p not in moving] if stable else moving
+            selected.append(f"{figure} " + "、".join(entry["lines"][p - 1]["label"] for p in positions)
+                            + (" (stable lines)" if stable else " (moving lines)"))
             for p in positions:
                 line = entry["lines"][p - 1]
                 if line["position"] != p:
                     raise ValueError("Classical line position mismatch")
-                if ("line", number, p) in shown:
-                    rows.append(f"    {line['label']} (shown above)")
-                else:
-                    rows.extend(_block(f"    {line['label']}：", line["text"]))
-                    rows.extend("  " + r for r in _variant_rows(line))
-                rows.extend(_block("      象：", entry["line_images"][p - 1]))
+                seen = ("line", number, p) in shown
+                texts.extend(_block(f"  {line['label']}：", "(shown in Classical Text)" if seen else line["text"]))
+                if not seen:
+                    texts.extend("    " + r for r in _variant_rows(line))
+                texts.extend(_block("      象：", entry["line_images"][p - 1]))
         else:
             raise ValueError("Unsupported Bianzhan selector")
     priority = rule["priority"]
-    if priority["mode"] == "line_position":
-        rows.append(f"  Priority: {'lower' if priority['direction'] == 'lower' else 'upper'} selected line leads")
-    elif priority["mode"] == "unknown":
-        rows.append("  Priority: unknown in the source (not equal weight)")
+    priority_text = {"line_position": f"{priority.get('direction')} selected line leads",
+                     "unknown": "unknown in the source (not equal weight)"}.get(priority["mode"],
+                                                                                "N/A (single selection)")
+    rows = ["", "Bianzhan / 變占"]
+    rows += _kv("Convention", f"{convention['name']} (one convention)")
+    rows += _kv("Rule", f"{rule['id']} · {K} moving line{'s' if K != 1 else ''} · {rule['status']}")
+    for i, item in enumerate(selected):
+        rows += _kv("Selected" if i == 0 else "", item)
+    rows += _kv("Priority", priority_text)
     for note in rule.get("limitations", []):
-        rows.extend(_block("  Note: ", note))
-    if wenyan:
-        for number in dict.fromkeys(n for n in figures if n in (1, 2)):
-            rows.append(f"  文言 (not shown): {pages[number - 1]['url']}")
-    footer.append(("周易", [f"Chinese Wikisource {corpus['hexagrams'][n - 1]['name']} oldid {pages[n - 1]['revision']}"
-                           for n in dict.fromkeys(figures)]))
-    footer.append(("考變占", refs))
+        rows += _kv("Caveat", note)
+    for number in dict.fromkeys(n for n in figures if n in (1, 2)):
+        rows += _kv("文言", f"not shown — {pages[number - 1]['url']}")
+    rows += [""] + texts
+    footer.append(("Zhouyi / 周易", "; ".join(f"Chinese Wikisource 周易 {corpus['hexagrams'][n - 1]['name']}"
+                                              f" (oldid {pages[n - 1]['revision']})"
+                                              for n in dict.fromkeys(figures)), None))
+    footer.append(("Bianzhan / 變占", refs.summary(), refs))
     return rows
 
 
@@ -203,12 +234,13 @@ def _meihua_rows(h, footer):
         return trigrams[tuple(bits[2:5])], trigrams[tuple(bits[1:4])]
 
     upper_mutual, lower_mutual = mutual(lines)
-    rows = ["", f"{convention['name']}",
-            f"  互卦 (all K): 上互 {name(upper_mutual)}  下互 {name(lower_mutual)}"
-            f"  [{rules['mutual_trigrams']['status']}]"]
+    rows = ["", "Meihua / 梅花易數"]
+    rows += _kv("Convention", convention["name"])
+    rows += _kv("Mutual 互卦", f"上互 {name(upper_mutual)} · 下互 {name(lower_mutual)}"
+                               f" (all casts; {rules['mutual_trigrams']['status']})")
     refs.record(rules["mutual_trigrams"])
     if len(moving) != 1:
-        rows.append(f"  體用: not applicable (K={len(moving)}; encoded only for exactly one moving line)")
+        rows += _kv("Body/use 體用", f"N/A — {len(moving)} moving lines; defined only for exactly one moving line")
     else:
         position = moving[0]
         lower, upper = trigrams[tuple(lines[:3])], trigrams[tuple(lines[3:])]
@@ -221,10 +253,12 @@ def _meihua_rows(h, footer):
                     "use_overcomes_body" if (b, a) in overcomes else
                     "body_generates_use" if (a, b) in generates else "use_generates_body")
         row = relations[relation]
-        rows.append(f"  體 {name(body)}  用 {name(use)}  ({'upper' if body_is_upper else 'lower'} trigram is 體)"
-                    f"  [{rules['body_use']['status']}]")
-        rows.append(f"  體互 {name(body_mutual)}  用互 {name(use_mutual)}  變 {name(result)}")
-        rows.append(f"  {row['label']} — source phrase: 「{row['source_text']}」")
+        rows += _kv("Body 體", f"{name(body)} ({'upper' if body_is_upper else 'lower'} trigram; no moving line)"
+                               f" · {rules['body_use']['status']}")
+        rows += _kv("Use 用", f"{name(use)} ({'lower' if body_is_upper else 'upper'} trigram; moving line {position})")
+        rows += _kv("體互 / 用互", f"{name(body_mutual)} / {name(use_mutual)}")
+        rows += _kv("Changed 變", name(result))
+        rows += _kv("Relation", f"{row['label']} — source phrase 「{row['source_text']}」")
         for rid in ("body_use", "body_use_roles", "body_use_mutual", "body_use_relations"):
             refs.record(rules[rid])
         refs.record(data["element_relations"])
@@ -232,11 +266,11 @@ def _meihua_rows(h, footer):
         if h["primary"]["number"] in (1, 2):
             alt = rules["mutual_qian_kun_relating"]
             relating_upper, relating_lower = mutual(changed)
-            rows.append(f"  Alternative (乾坤無互，互其變卦; priority unknown, not combined with 體互/用互):"
-                        f" 上互 {name(relating_upper)}  下互 {name(relating_lower)}")
+            rows += _kv("Alternative", f"乾坤無互，互其變卦 → 上互 {name(relating_upper)} · 下互 {name(relating_lower)}"
+                                       " (priority unknown; not combined with 體互/用互)")
             refs.record(alt)
-    rows.append("  Seasonal 旺/衰 not applied (no sourced month-to-season mapping).")
-    footer.append(("梅花易數", refs))
+    rows += _kv("Season 旺衰", "not evaluated — no sourced month-to-season mapping")
+    footer.append(("Meihua / 梅花易數", refs.summary(), refs))
     return rows
 
 
@@ -309,6 +343,12 @@ def _najia_rows(record, h, footer):
     day, month = _pillar(pillars.get("day")), _pillar(pillars.get("month"))
     stamp = record.get("timestamp")
     late_zi = isinstance(stamp, str) and datetime.fromisoformat(stamp.replace("Z", "+00:00")).hour == 23
+
+    def pillar_state(key, index):
+        value = pillars.get(key)
+        if index is not None:
+            return value
+        return "absent" if value is None else f"invalid ({value!r})"
     spirits = void = broken = None
     if day is not None:
         order = tables["six_spirits"]["order"]
@@ -329,87 +369,98 @@ def _najia_rows(record, h, footer):
         refs.record(clash)
 
     def flags(branch):
-        marks = [m for m, hit in (("旬空", void and branch in void), ("月破", broken == branch)) if hit]
-        return marks
+        return [m for m, hit in (("旬空", void and branch in void), ("月破", broken == branch)) if hit]
 
-    title = profile["name"]
-    rows = ["", title,
-            f"  {h['primary']['name']} — {_PALACE[palace['id']]}宮 {_STAGE[primary['palace_stage']]}"
-            f" ({_ELEMENT[palace['element']]}) · 世{primary['shi_position']} 應{primary['ying_position']}"]
+    table = []
     for line in reversed(primary["lines"]):
         p = line["position"]
         line_evidence(primary, line, relation_to_palace(line["element"]))
-        mark = "世" if p == primary["shi_position"] else "應" if p == primary["ying_position"] else "  "
-        spirit = _SPIRIT[spirits[p - 1]] if spirits else "--  "
-        row = f"  {p} {spirit} {_RELATIVE[line['relative']]} {line['stem']}{line['branch']}{_ELEMENT[line['element']]} {mark}"
+        mark = "世" if p == primary["shi_position"] else "應" if p == primary["ying_position"] else ""
+        spirit = _SPIRIT[spirits[p - 1]] if spirits else "—"
         marks = flags(line["branch"])
+        move = changed_text = turn = ""
         if p in moving:
             changed = relating["lines"][p - 1]
-            symbol = "○" if values[p - 1] == 9 else "×"
+            move = "○" if values[p - 1] == 9 else "×"
             a, b = changed["element"], line["element"]
             turn = "回頭生" if (a, b) in generates else "回頭剋" if (a, b) in overcomes else "—"
             relation = relation_to_palace(changed["element"])
             line_evidence(relating, changed, relation)
-            row += (f" {symbol}→ {_RELATIVE[relation_rows[relation]['relative']]} "
-                    f"{changed['stem']}{changed['branch']}{_ELEMENT[changed['element']]} {turn}")
-            changed_marks = flags(changed["branch"])
-            if changed_marks:
-                marks.append(f"changed {changed['branch']} in {'・'.join(changed_marks)}")
-        if marks:
-            row += "  [" + "・".join(marks) + "]"
-        rows.append(row.rstrip())
+            changed_text = (f"{_RELATIVE[relation_rows[relation]['relative']]} "
+                            f"{changed['stem']}{changed['branch']}{_ELEMENT[changed['element']]}")
+            marks += [f"變{m}" for m in flags(changed["branch"])]
+        table.append([str(p), spirit, _RELATIVE[line["relative"]],
+                      f"{line['stem']}{line['branch']}{_ELEMENT[line['element']]}", mark, move,
+                      changed_text, turn, "・".join(marks)])
+
+    rows = ["", "Najia / 納甲"]
+    rows += _kv("Profile", profile["name"])
+    rows += _kv("Chart", f"{h['primary']['name']} — {_PALACE[palace['id']]}宮 {_STAGE[primary['palace_stage']]}"
+                         f" ({_ELEMENT[palace['element']]}) · 世{primary['shi_position']} 應{primary['ying_position']}")
+    rows += _kv("旬空 Void", "".join(void) + f" (day {pillars['day']})" if void else
+                f"unavailable — day pillar {pillar_state('day', day)}")
+    rows += _kv("月破 Break", f"{broken} (month {pillars['month']})" if broken else
+                f"unavailable — month pillar {pillar_state('month', month)}")
+    rows += [""] + _table(["爻", "六神", "六親", "干支", "世應", "動", "變爻", "回頭", "旬空/月破"], table)
+    rows.append("")
     if moving:
         for rid in ("transformed_line_relative", "huitou_sheng_ke"):
             refs.record(rules[rid])
         refs.record(tables["element_relations"])
         half_evidence(relating)
-        rows.append("  ○ old yang (9)  × old yin (6); changed lines use the primary palace's relatives.")
+        rows += _kv("Notation", "動: ○ old yang (9) · × old yin (6). 變爻 uses the primary palace's relatives;"
+                                " 回頭 is the changed line acting on the same position.")
         if primary["palace_stage"] == "pure" and relating["palace_stage"] == "pure":
             changed_palace = palaces[relating["palace_id"]]
             if (changed_palace["element"], palace["element"]) in overcomes:
-                rows.append(f"  卦之回頭克 (pure-hexagram scope): {h['primary']['name']}→{h['relating']['name']}")
+                rows += _kv("卦之回頭克", f"{h['primary']['name']}→{h['relating']['name']} (pure-hexagram scope)")
                 refs.record(rules["huitou_trigram"])
-    for candidate in primary["hidden_candidates"]:
-        rows.append(f"  Structural candidate (伏神): {_RELATIVE[candidate['relative']]} "
+    rows += _kv("Membership", "旬空/月破 (變 = changed line) mark branch membership only; effect not assessed.")
+    for i, candidate in enumerate(primary["hidden_candidates"]):
+        rows += _kv("伏神" if i == 0 else "",
+                    f"structural candidate {_RELATIVE[candidate['relative']]} "
                     f"{candidate['stem']}{candidate['branch']}{_ELEMENT[candidate['element']]} under line "
                     f"{candidate['position']} (palace head, line {candidate['head_line_position']})")
         refs.record(candidate)
     if primary["hidden_candidates"]:
         refs.record(rules["hidden_candidate"])
-    def state(key, index):
-        value = pillars.get(key)
-        if index is not None:
-            return value
-        return "absent" if value is None else f"invalid ({value!r})"
-
-    rows.append(f"  Day {state('day', day)} · month {state('month', month)} — as stored in the record,"
-                " not recomputed.")
+    context = [f"Day {pillar_state('day', day)} · month {pillar_state('month', month)}"
+               " — as stored in the record, not recomputed."]
     if day is not None or month is not None:
-        rows.append("  Read under the project convention (solar 節 months, 00:00 day rollover);"
-                    " not verified for externally supplied records. Source day boundary unknown.")
+        context.append("Read under the project convention (solar 節 months, 00:00 day rollover);"
+                       " not verified for externally supplied records. Source day boundary unknown.")
     if day is None or month is None:
-        rows.append("  Fields that need a missing or invalid pillar are omitted.")
+        context.append("Fields that need a missing or invalid pillar are omitted (六神 shown as —).")
     if not isinstance(stamp, str):
-        rows.append("  Cast time unknown: late-Zi (23:00–23:59) ambiguity cannot be excluded.")
+        context.append("Cast time unknown: late-Zi (23:00–23:59) ambiguity cannot be excluded.")
     elif late_zi and day is not None:
-        rows.append("  Late Zi (23:00–23:59): day-dependent fields are ambiguous.")
-    rows.append("  旬空/月破 marks are membership only. Not provided: 用神, strength, 六合, general interactions, verdicts.")
-    footer.append(("納甲", refs))
+        context.append("Late Zi (23:00–23:59): day-dependent fields are ambiguous.")
+    for i, text in enumerate(context):
+        rows += _kv("Context" if i == 0 else "", text)
+    rows += _kv("Not provided", "用神, strength, 六合, general line interactions, verdicts")
+    footer.append(("Najia / 納甲", refs.summary(), refs))
     return rows
 
 
 def reference_rows(record, *, text_shown):
-    """Return Human View rows for a validated formed record."""
+    """Return (reference rows, source rows) for a validated formed record.
+
+    Human View prints the reference rows after Classical Text and the source rows
+    after Casting Record, so the cast itself is not buried under provenance.
+    """
     h = record["hexagram"]
     footer = []
     rows = ["", "Interpretation References / 解卦參考", "Reference information, not interpretation."]
     rows.extend(_bianzhan_rows(h, text_shown, footer))
     rows.extend(_meihua_rows(h, footer))
     rows.extend(_najia_rows(record, h, footer))
-    rows.extend(["", "Sources"])
-    for title, refs in footer:
-        if isinstance(refs, _Refs):
-            rows.extend(refs.rows(title))
-        else:
-            rows.extend(_block(f"  {title}: ", "; ".join(refs)))
-    return rows
+    sources = ["", "Sources / 文獻來源"]
+    width = max(_width(title) for title, _, _ in footer)
+    for title, summary, _ in footer:
+        sources += _kv(title, summary, width=width)
+    sources += ["", "Detailed provenance / 出處明細"]
+    for title, _, refs in footer:
+        if refs is not None:
+            sources.append(f"  {title}")
+            sources.extend(refs.detail())
+    return rows, sources

@@ -433,7 +433,7 @@ These passages are references, not compulsory rules for reading a hexagram. Diff
 - Zhu Xi's 考變占: the rule for the number of moving lines, the selected passages with 彖/大象 or 小象, its stated priority (K=3 unknown) and caveats; a link to 文言 for 乾/坤 instead of its full text.
 - 梅花易數: mutual trigrams for every cast; body/use, their mutual trigrams and the source's relation phrase only when exactly one line moves. No seasonal strength.
 - 京房八宮納甲: palace, 世/應, six relatives, stems and branches, six spirits, changed lines in the primary palace's frame with same-position 回頭生/剋, and structural hidden-spirit candidates. 旬空 and 月破 are shown as membership only, from the record's stored pillars; missing pillars are reported as unavailable and late-Zi casts are flagged.
-- A source list naming the records and locators actually used.
+- After Casting Record: **Sources / 文獻來源**, a short list of the works cited, then **Detailed provenance / 出處明細** with every locator and passage actually used.
 
 It is one convention per tradition, not a complete charting system: it does not choose a 用神, weigh strength, apply 六合 or general line interactions, or give a verdict. The cast record and JSON are unchanged.
 
