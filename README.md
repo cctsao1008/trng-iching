@@ -190,49 +190,7 @@ Whether a hexagram can tell us anything about the future remains an open questio
 
 Here is how the observations, casting records, classical texts and reflection fit together.
 
-```mermaid
----
-config:
-  htmlLabels: false
-  themeVariables:
-    fontSize: "16px"
-  flowchart:
-    htmlLabels: false
-    minNodeWidth: 160
-    nodeSpacing: 24
-    rankSpacing: 36
-    diagramPadding: 8
----
-flowchart TD
-    F["萬象卦<br/>Myriad Phenomena"] --> H["Form the<br/>hexagram"]
-    M["量子卦<br/>Quantum"] --> H
-    E["天地卦<br/>Heaven and Earth"] --> H
-    E ~~~ T["Time context<br/>JPL / HKO"]
-
-    H --> R["Casting<br/>record"]
-    T --> R
-
-    R --> J["JSON<br/>Casting data"]
-    R --> V["Human View<br/>Optional Zhouyi text"]
-    R ~~~ S["Question, classical<br/>texts and research"]
-
-    J -. "Read or share" .-> I["Human / external AI<br/>interpretation"]
-    V -. "Read or share" .-> I
-    S --> I
-    I --> O["Reflection and<br/>personal choice"]
-
-    classDef randomness fill:#e8f1fa,stroke:#4786c6,color:#173b60
-    classDef science fill:#e5f3ed,stroke:#468e78,color:#194c3c
-    classDef record fill:#f0f0f0,stroke:#888,color:#333
-    classDef references fill:#faf1df,stroke:#b58b4b,color:#604414
-    classDef reflection fill:#f0eaf8,stroke:#8c72b5,color:#49336e
-
-    class M randomness
-    class F,E,T science
-    class H,R,J,V record
-    class S references
-    class I,O reflection
-```
+![How It Works](assets/how-it-works.svg)
 
 The casting code and interpretation are separate. A record can be examined or shared without casting again, and the question itself is not sent to the randomness provider.
 

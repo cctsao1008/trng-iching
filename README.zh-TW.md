@@ -187,49 +187,7 @@ Reference time : UTC Time above = Myriad Phenomena request anchor
 
 下面這張圖呈現自然觀測、起卦紀錄、古典經文及解卦思考之間的關係。
 
-```mermaid
----
-config:
-  htmlLabels: false
-  themeVariables:
-    fontSize: "16px"
-  flowchart:
-    htmlLabels: false
-    minNodeWidth: 160
-    nodeSpacing: 24
-    rankSpacing: 36
-    diagramPadding: 8
----
-flowchart TD
-    F["萬象卦<br/>自然觀測"] --> H["形成<br/>六爻卦象"]
-    M["量子卦<br/>量子亂數"] --> H
-    E["天地卦<br/>五行與量子"] --> H
-    E ~~~ T["時間與曆象<br/>JPL / HKO"]
-
-    H --> R["起卦紀錄<br/>卦象與時間"]
-    T --> R
-
-    R --> J["JSON<br/>紀錄資料"]
-    R --> V["Human View<br/>可附周易經文"]
-    R ~~~ S["占問、經傳<br/>與研究資料"]
-
-    J -. "閱讀或分享" .-> I["人或外部 AI<br/>解卦"]
-    V -. "閱讀或分享" .-> I
-    S --> I
-    I --> O["反思<br/>與自主選擇"]
-
-    classDef randomness fill:#e8f1fa,stroke:#4786c6,color:#173b60
-    classDef science fill:#e5f3ed,stroke:#468e78,color:#194c3c
-    classDef record fill:#f0f0f0,stroke:#888,color:#333
-    classDef references fill:#faf1df,stroke:#b58b4b,color:#604414
-    classDef reflection fill:#f0eaf8,stroke:#8c72b5,color:#49336e
-
-    class M randomness
-    class F,E,T science
-    class H,R,J,V record
-    class S references
-    class I,O reflection
-```
+![它是如何運作的](assets/how-it-works.zh-TW.svg)
 
 起卦與解卦彼此獨立。已有的卦象可以再次查看或分享，不必重新起卦；心中所問的事也不會傳送給亂數供應者。
 

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="510" viewBox="0 0 720 510" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans CJK TC', sans-serif" font-size="13" font-weight="500">
+  <title id="title">它是如何運作的</title>
+  <desc id="desc">三種起卦方式形成卦象，時間與曆象另外納入起卦紀錄。JSON 或 Human View 可供閱讀或分享，結合占問、經傳與研究資料，由人或外部 AI 解卦，最後反思與自主選擇。虛線代表可選擇閱讀或分享。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6Z" fill="#888"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#arrow)">
+    <path id="F-H" d="M90 64 V82 H250 V100"/>
+    <path id="M-H" d="M270 64 V100"/>
+    <path id="E-H" d="M450 64 V82 H290 V100"/>
+    <path id="H-R" d="M270 154 V190"/>
+    <path id="T-R" d="M630 64 V174 H330 V190"/>
+    <path id="R-J" d="M270 244 V262 H180 V280"/>
+    <path id="R-V" d="M270 244 V262 H360 V280"/>
+    <path id="S-I" d="M540 334 V352 H420 V370"/>
+    <path id="I-O" d="M360 424 V450"/>
+    <path id="J-I" d="M180 334 V352 H300 V370" stroke-dasharray="4 4"/>
+    <path id="V-I" d="M360 334 V370" stroke-dasharray="4 4"/>
+  </g>
+  <g id="F">
+    <rect x="10" y="10" width="160" height="54" rx="3" fill="#e5f3ed" stroke="#468e78"/>
+    <text x="90" y="33" text-anchor="middle" fill="#194c3c">萬象卦</text>
+    <text x="90" y="51" text-anchor="middle" fill="#194c3c">自然觀測</text>
+  </g>
+  <g id="M">
+    <rect x="190" y="10" width="160" height="54" rx="3" fill="#e8f1fa" stroke="#4786c6"/>
+    <text x="270" y="33" text-anchor="middle" fill="#173b60">量子卦</text>
+    <text x="270" y="51" text-anchor="middle" fill="#173b60">量子亂數</text>
+  </g>
+  <g id="E">
+    <rect x="370" y="10" width="160" height="54" rx="3" fill="#e5f3ed" stroke="#468e78"/>
+    <text x="450" y="33" text-anchor="middle" fill="#194c3c">天地卦</text>
+    <text x="450" y="51" text-anchor="middle" fill="#194c3c">五行與量子</text>
+  </g>
+  <g id="T">
+    <rect x="550" y="10" width="160" height="54" rx="3" fill="#e5f3ed" stroke="#468e78"/>
+    <text x="630" y="33" text-anchor="middle" fill="#194c3c">時間與曆象</text>
+    <text x="630" y="51" text-anchor="middle" fill="#194c3c">JPL / HKO</text>
+  </g>
+  <g id="H">
+    <rect x="190" y="100" width="160" height="54" rx="3" fill="#f0f0f0" stroke="#888888"/>
+    <text x="270" y="132" text-anchor="middle" fill="#333333">形成卦象</text>
+  </g>
+  <g id="R">
+    <rect x="190" y="190" width="160" height="54" rx="3" fill="#f0f0f0" stroke="#888888"/>
+    <text x="270" y="222" text-anchor="middle" fill="#333333">起卦紀錄</text>
+  </g>
+  <g id="J">
+    <rect x="100" y="280" width="160" height="54" rx="3" fill="#f0f0f0" stroke="#888888"/>
+    <text x="180" y="312" text-anchor="middle" fill="#333333">JSON</text>
+  </g>
+  <g id="V">
+    <rect x="280" y="280" width="160" height="54" rx="3" fill="#f0f0f0" stroke="#888888"/>
+    <text x="360" y="303" text-anchor="middle" fill="#333333">Human View</text>
+    <text x="360" y="321" text-anchor="middle" fill="#333333">可附周易經文</text>
+  </g>
+  <g id="S">
+    <rect x="460" y="280" width="160" height="54" rx="3" fill="#faf1df" stroke="#b58b4b"/>
+    <text x="540" y="303" text-anchor="middle" fill="#604414">占問、經傳</text>
+    <text x="540" y="321" text-anchor="middle" fill="#604414">與研究資料</text>
+  </g>
+  <g id="I">
+    <rect x="280" y="370" width="160" height="54" rx="3" fill="#f0eaf8" stroke="#8c72b5"/>
+    <text x="360" y="393" text-anchor="middle" fill="#49336e">人或外部 AI</text>
+    <text x="360" y="411" text-anchor="middle" fill="#49336e">解卦</text>
+  </g>
+  <g id="O">
+    <rect x="280" y="450" width="160" height="54" rx="3" fill="#f0eaf8" stroke="#8c72b5"/>
+    <text x="360" y="473" text-anchor="middle" fill="#49336e">反思與</text>
+    <text x="360" y="491" text-anchor="middle" fill="#49336e">自主選擇</text>
+  </g>
+</svg>
