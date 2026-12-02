@@ -1,0 +1,102 @@
+{
+  "schema_version": "0.1.0",
+  "dataset": "xici",
+  "sources": {
+    "wikisource-2611140": {
+      "record_format": "edition-v1",
+      "title": "易傳/繫辭上",
+      "edition": "Chinese Wikisource pinned transcription; underlying edition unverified",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2611140",
+      "revision": "2611140",
+      "revision_timestamp": "2025-11-02T05:36:59Z",
+      "acquisition": "Owner-provided ws_out_3.zip",
+      "licenses": {
+        "classical_text": {
+          "status": "public_domain",
+          "basis": "Ancient work"
+        },
+        "editorial_layer": {
+          "status": "applicable_cc_by_sa_4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "policy_url": "https://zh.wikisource.org/wiki/Wikisource:版權信息",
+          "attribution": "Chinese Wikisource contributors; see pinned revision and history",
+          "notes": [
+            "Wikimedia Foundation Terms of Use, section 7, reviewed 2026-12-02: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use. Attribution by pinned page link; adapted transcription under CC BY-SA 4.0.",
+            "Individual page footer/history/talk and any imported editorial material were not independently verified; pinned pages and local copyright-policy page could not be retrieved. No claim of source-specific legal clearance."
+          ],
+          "license": "CC BY-SA 4.0 for applicable Wikisource editorial contributions and adapted transcription"
+        }
+      },
+      "normalization": "Source-faithful transcription from owner-provided Wikitext. Convert CRLF to LF; remove page navigation/header templates, section heading markup, indentation markers, gap templates and bold markup; resolve explicit wiki link labels and literal language-conversion wrappers; trim outer whitespace per source line. Retain source glyphs and punctuation, including classical character variants; no general orthographic conversion or silent textual correction. Source lines are preserved as ordered passages, not asserted as authoritative paragraph boundaries.",
+      "artifacts": [
+        {
+          "format": "wikitext",
+          "filename": "易傳_繫辭上.wikitext",
+          "sha256": "9508017c95ea4c05b246d51343a2bc469a8c14d18df1c804396c29852c0dec61",
+          "sha256_basis": "UTF-8 bytes with LF line endings",
+          "captured_file_sha256": "60fec792e5272303c8f3d85df0d11582f97a05ed08bd46573b5b348e1feb88e9"
+        },
+        {
+          "format": "html",
+          "filename": "易傳_繫辭上.html",
+          "sha256": "10d2db2cfd3c41e3b4543b93426a60132d1d5ae03c317e6ece99cbd2fa9a9690",
+          "sha256_basis": "UTF-8 bytes with LF line endings",
+          "captured_file_sha256": "a30ab2b9a997a25f75978d3ac3a8f896e51cec9beb1b51d29924deb2fd3f1c3a"
+        }
+      ],
+      "notes": [
+        "Pinned revision and timestamp from the supplied manifest; not independently re-fetched.",
+        "Underlying printed edition and traditional authorship have not been independently established."
+      ]
+    },
+    "wikisource-2611136": {
+      "record_format": "edition-v1",
+      "title": "易傳/繫辭下",
+      "edition": "Chinese Wikisource pinned transcription; underlying edition unverified",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2611136",
+      "revision": "2611136",
+      "revision_timestamp": "2025-11-02T05:29:36Z",
+      "acquisition": "Owner-provided ws_out_3.zip",
+      "licenses": {
+        "classical_text": {
+          "status": "public_domain",
+          "basis": "Ancient work"
+        },
+        "editorial_layer": {
+          "status": "applicable_cc_by_sa_4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "policy_url": "https://zh.wikisource.org/wiki/Wikisource:版權信息",
+          "attribution": "Chinese Wikisource contributors; see pinned revision and history",
+          "notes": [
+            "Wikimedia Foundation Terms of Use, section 7, reviewed 2026-12-02: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use. Attribution by pinned page link; adapted transcription under CC BY-SA 4.0.",
+            "Individual page footer/history/talk and any imported editorial material were not independently verified; pinned pages and local copyright-policy page could not be retrieved. No claim of source-specific legal clearance."
+          ],
+          "license": "CC BY-SA 4.0 for applicable Wikisource editorial contributions and adapted transcription"
+        }
+      },
+      "normalization": "Source-faithful transcription from owner-provided Wikitext. Convert CRLF to LF; remove page navigation/header templates, section heading markup, indentation markers, gap templates and bold markup; resolve explicit wiki link labels and literal language-conversion wrappers; trim outer whitespace per source line. Retain source glyphs and punctuation, including classical character variants; no general orthographic conversion or silent textual correction. Source lines are preserved as ordered passages, not asserted as authoritative paragraph boundaries.",
+      "artifacts": [
+        {
+          "format": "wikitext",
+          "filename": "易傳_繫辭下.wikitext",
+          "sha256": "15c150d7c7c32ddd0cb859bdb01dd54d22d3e5fe9658ce65c93d6e7c5580b652",
+          "sha256_basis": "UTF-8 bytes with LF line endings",
+          "captured_file_sha256": "b328ede53310939eda6eea3527ec98dc15108e4629d62891e3438623df2e3e05"
+        },
+        {
+          "format": "html",
+          "filename": "易傳_繫辭下.html",
+          "sha256": "be46264f89aa921f6cb26f62cef3276b5f11ddfbd96fd65b78046fd072324288",
+          "sha256_basis": "UTF-8 bytes with LF line endings",
+          "captured_file_sha256": "ae6dd8e3f2b0b2d8a9d931ee1a1bf45d195f9119219b025502a4e580deeecafa"
+        }
+      ],
+      "notes": [
+        "Pinned revision and timestamp from the supplied manifest; not independently re-fetched.",
+        "Underlying printed edition and traditional authorship have not been independently established.",
+        "The captured lower text is divided into nine chapters; preserve source segmentation without assuming that other editions use the same numbering.",
+        "Chapter 2 ends with an unlabeled link [[周易/夬]]; captured HTML displays 周易/夬, while this transcription uses the linked hexagram name 夬. This is a disclosed editorial link-label normalization, not a verified textual emendation."
+      ]
+    }
+  }
+}

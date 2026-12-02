@@ -57,6 +57,39 @@ Witnesses (the work is pre-modern; the text is public domain):
 
 File hashes, page locators, variants and notes are in `meihua_sources.json` and `meihua.json`. Only tables, rule structure and short evidence sentences are included. Diagonal directions rest on the printed diagram and the explicit 方道 entries of 〈八卦萬物類占〉; the exact-multiple-of-6 moving line is left unknown.
 
+## Additional Ten Wings texts (說卦傳、繫辭傳、序卦傳、雜卦傳)
+
+`shuogua.json`, `xici.json`, `xugua.json` and `zagua.json` are structured
+transcriptions of five owner-captured Chinese Wikisource pages. Together with
+the Tuan, Image and Wenyan material in `zhouyi.json`, they provide received
+Ten Wings textual coverage for research. They are captured references, not a
+critical edition or verified ancient authorship. The ancient works are public
+domain; applicable Wikisource editorial contributions and these adaptations
+are distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Attribution: Chinese Wikisource contributors, through the pinned revision URLs
+and source history in the four paired `*_sources.json` files.
+
+Source-use basis: [Wikimedia Foundation Terms of Use, section 7](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use)
+(reviewed 2026-12-02). Individual source-page footer, history, talk-page and
+imported editorial-material rights were not independently verified; pinned
+pages and the local copyright-policy page could not be re-fetched. No claim
+of source-specific legal clearance. The separate Zagua 校詁版 has unverified
+editorial responsibility and underlying witness; it is labeled as an
+alternate source reading and must not be merged with the base text.
+
+2026-12-02 capture/projection audit (#24): ten Wikitext/HTML manifest digests
+match after CRLF-to-LF normalization. The 36 captured sections and 205 ordered
+text units match the Wikitext projection; 35 sections agree with HTML after
+whitespace normalization. The remaining difference is the unlabeled
+`[[周易/夬]]` link in Xici lower chapter 2, normalized to 夬 rather than the
+HTML page-name display. Changes: remove navigation/markup, resolve links,
+trim line edges, and structure the captured section headings and text units.
+Preserve glyphs, punctuation, source chapter divisions (including the nine
+lower Xici chapters) and explicitly separated variants. No general character
+conversion or cross-edition textual emendation. Raw and LF-normalized source
+hashes are recorded separately. No inferred trigram lexicon, interpretive
+rules or research results are added to these textual datasets.
+
 ## Other references
 
 - `de440s.bsp`: NASA JPL DE440s, https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp

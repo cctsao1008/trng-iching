@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1.0",
+  "dataset": "xugua",
+  "sources": {
+    "wikisource-2611127": {
+      "record_format": "edition-v1",
+      "title": "易傳/序卦",
+      "edition": "Chinese Wikisource pinned transcription; underlying edition unverified",
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2611127",
+      "revision": "2611127",
+      "revision_timestamp": "2025-11-02T04:54:19Z",
+      "acquisition": "Owner-provided ws_out_3.zip",
+      "licenses": {
+        "classical_text": {
+          "status": "public_domain",
+          "basis": "Ancient work"
+        },
+        "editorial_layer": {
+          "status": "applicable_cc_by_sa_4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "policy_url": "https://zh.wikisource.org/wiki/Wikisource:版權信息",
+          "attribution": "Chinese Wikisource contributors; see pinned revision and history",
+          "notes": [
+            "Wikimedia Foundation Terms of Use, section 7, reviewed 2026-12-02: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use. Attribution by pinned page link; adapted transcription under CC BY-SA 4.0.",
+            "Individual page footer/history/talk and any imported editorial material were not independently verified; pinned pages and local copyright-policy page could not be retrieved. No claim of source-specific legal clearance."
+          ],
+          "license": "CC BY-SA 4.0 for applicable Wikisource editorial contributions and adapted transcription"
+        }
+      },
+      "normalization": "Source-faithful transcription from owner-provided Wikitext. Convert CRLF to LF; remove page navigation/header templates, section heading markup, indentation markers, gap templates and bold markup; resolve explicit wiki link labels and literal language-conversion wrappers; trim outer whitespace per source line. Retain source glyphs and punctuation, including classical character variants; no general orthographic conversion or silent textual correction. Source lines are preserved as ordered passages, not asserted as authoritative paragraph boundaries.",
+      "artifacts": [
+        {
+          "format": "wikitext",
+          "filename": "易傳_序卦.wikitext",
+          "sha256": "ef7cf749e2ec0f36a49d95160e88d5bc0411f4ef10689c2b193065cb103c6bc1",
+          "sha256_basis": "UTF-8 bytes with LF line endings",
+          "captured_file_sha256": "399455eb8518554578008054b0f80121c6489560864fe51d4ccf23d01fd60cfa"
+        },
+        {
+          "format": "html",
+          "filename": "易傳_序卦.html",
+          "sha256": "39d2083627a4433ae593ba76a914cd39165dd9267f40975c1588c7b8563202b1",
+          "sha256_basis": "UTF-8 bytes with LF line endings",
+          "captured_file_sha256": "3a59b2b7e50a1144867646d9d150244dee300cfd3e9204c1590cb491d70b285f"
+        }
+      ],
+      "notes": [
+        "Pinned revision and timestamp from the supplied manifest; not independently re-fetched.",
+        "Underlying printed edition and traditional authorship have not been independently established."
+      ]
+    }
+  }
+}

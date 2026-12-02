@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.1.0",
+  "dataset": "zagua",
+  "title": "雜卦傳",
+  "status": "captured_reference",
+  "sections": [
+    {
+      "id": "zagua-main-01",
+      "part": "main",
+      "part_title": "正文及校詁版",
+      "heading": "一篇",
+      "source_refs": [
+        {
+          "source_id": "wikisource-2611129",
+          "locator": "正文及校詁版・一篇"
+        }
+      ],
+      "passages": [
+        {
+          "id": "zagua-main-01-p01",
+          "text": "乾剛坤柔，比樂師憂。"
+        },
+        {
+          "id": "zagua-main-01-p02",
+          "text": "臨、觀之義，或與或求。"
+        },
+        {
+          "id": "zagua-main-01-p03",
+          "text": "屯見而不失其居，蒙雜而著。"
+        },
+        {
+          "id": "zagua-main-01-p04",
+          "text": "震起也，艮止也。"
+        },
+        {
+          "id": "zagua-main-01-p05",
+          "text": "損、益，盛衰之始也。"
+        },
+        {
+          "id": "zagua-main-01-p06",
+          "text": "大畜時也，无妄災也。"
+        },
+        {
+          "id": "zagua-main-01-p07",
+          "text": "萃聚，而升不來也。"
+        },
+        {
+          "id": "zagua-main-01-p08",
+          "text": "謙輕，而豫怠也。"
+        },
+        {
+          "id": "zagua-main-01-p09",
+          "text": "噬嗑食也，賁无色也。"
+        },
+        {
+          "id": "zagua-main-01-p10",
+          "text": "兌見，而巽伏也。"
+        },
+        {
+          "id": "zagua-main-01-p11",
+          "text": "隨无故也，蠱則飭也。"
+        },
+        {
+          "id": "zagua-main-01-p12",
+          "text": "剝爛也，復反也。"
+        },
+        {
+          "id": "zagua-main-01-p13",
+          "text": "晉晝也，明夷誅也。"
+        },
+        {
+          "id": "zagua-main-01-p14",
+          "text": "井通，而困相遇也。"
+        },
+        {
+          "id": "zagua-main-01-p15",
+          "text": "咸速也，恒久也。"
+        },
+        {
+          "id": "zagua-main-01-p16",
+          "text": "渙離也，節止也。"
+        },
+        {
+          "id": "zagua-main-01-p17",
+          "text": "解緩也，蹇難也。"
+        },
+        {
+          "id": "zagua-main-01-p18",
+          "text": "睽外也，家人內也。"
+        },
+        {
+          "id": "zagua-main-01-p19",
+          "text": "否、泰，反其類也。"
+        },
+        {
+          "id": "zagua-main-01-p20",
+          "text": "大壯則止，遯則退也。"
+        },
+        {
+          "id": "zagua-main-01-p21",
+          "text": "大有眾也，同人親也。"
+        },
+        {
+          "id": "zagua-main-01-p22",
+          "text": "革去故也，鼎取新也。"
+        },
+        {
+          "id": "zagua-main-01-p23",
+          "text": "小過過也，中孚信也。"
+        },
+        {
+          "id": "zagua-main-01-p24",
+          "text": "豐多故也，親寡旅也。"
+        },
+        {
+          "id": "zagua-main-01-p25",
+          "text": "離上，而坎下也。"
+        },
+        {
+          "id": "zagua-main-01-p26",
+          "text": "小畜寡也，履不處也。"
+        },
+        {
+          "id": "zagua-main-01-p27",
+          "text": "需不進也，訟不親也。"
+        },
+        {
+          "id": "zagua-main-01-p28",
+          "text": "大過顛也，姤遇也，柔遇剛也。"
+        },
+        {
+          "id": "zagua-main-01-p29",
+          "text": "漸女歸待男行也，頤養正也，既濟定也。"
+        },
+        {
+          "id": "zagua-main-01-p30",
+          "text": "歸妹女之終也，未濟男之窮也。"
+        },
+        {
+          "id": "zagua-main-01-p31",
+          "text": "夬決也，剛決柔也。君子道長，小人道消也。"
+        }
+      ],
+      "text_role": "base_source_reading"
+    },
+    {
+      "id": "zagua-main-02",
+      "part": "main",
+      "part_title": "正文及校詁版",
+      "heading": "校詁版",
+      "source_refs": [
+        {
+          "source_id": "wikisource-2611129",
+          "locator": "正文及校詁版・校詁版"
+        }
+      ],
+      "passages": [
+        {
+          "id": "zagua-main-02-p01",
+          "text": "乾剛坤柔。比樂師憂。臨觀之義。或與或求。屯見而不失其居。蒙稚而著。震起也。艮止也。損益。盛衰之始也。大畜。時也。無妄。災也。萃聚而升不來也。謙輕而豫怠也。噬嗑。食也。賁。無色也。兌見而巽伏也。隨。無事也。蠱則飭也。剝。爛也。復。反也。晉。晝也。明夷。誅也。井通而困相遇也。咸。速也。恆。久也。渙。離也。節。止也。解。緩也。蹇。難也。睽。外也。家人。內也。否泰。反其類也。大壯則止。遯則退也。大有。眾也。同人。親也。革去故也。鼎取新也。小過過也。中孚信也。豐多故也。旅寡親也。離上而坎下也。小畜。寡也。履。不處也。需。不進也。訟。不親也。大過。顛也。姤。遇也。柔遇剛也。漸。女歸待男行也。頤。養正也。既濟。定也。歸妹。女之終也。未濟。男之窮也。夬。決也。剛決柔也。君子道長。小人道憂也。"
+        }
+      ],
+      "text_role": "alternate_source_reading"
+    }
+  ]
+}
