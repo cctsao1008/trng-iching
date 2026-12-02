@@ -424,7 +424,10 @@ In Quantum, astronomical and calendrical context describes the moment without in
 
 | Module | Responsibility |
 | --- | --- |
-| `main.py` | CLI, method dispatch, validation, casting coordination and JSON output |
+| `main.py` | CLI: argument parsing and validation, method dispatch, all terminal output, `--json-out` and exit codes |
+| `casting.py` | Shared casting core: reference context, public JSON projection, formation guard, no-hexagram outcomes, Quantum and manual casts |
+| `heaven_earth.py` | Heaven and Earth transaction: five-domain acquisition, single QRNG request, assembly and record projection |
+| `myriad_cast.py` | Myriad Phenomena transaction: six natural sources, assembly and record projection |
 | `transport.py` | Strict HTTP transport, QRNG/observation acquisition, provider endpoints and payload validation |
 | `observations/` | Native parsing, market adapter, natural-domain selection and shared evidence helpers |
 | `sources.py` | Heaven and Earth normalization, observation preflight and historical source API facade |
