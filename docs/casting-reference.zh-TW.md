@@ -430,7 +430,7 @@ flowchart TD
 | --- | --- |
 | `main.py` | CLI：參數解析與驗證、方法分派、所有終端輸出、`--json-out` 及結束碼 |
 | `casting.py` | 共用起卦核心：曆象參照、公開 JSON 投影、成卦時刻防重、未成卦結果、量子卦與手動參照 |
-| `heaven_earth.py` | 天地卦流程：五域取樣、單次 QRNG、成卦與紀錄投影 |
+| `heaven_earth_cast.py` | 天地卦流程：五域取樣、單次 QRNG、成卦與紀錄投影 |
 | `myriad_cast.py` | 萬象卦流程：六個自然來源、成卦與紀錄投影 |
 | `transport.py` | 嚴格 HTTP 傳輸、QRNG／觀測擷取、供應者端點與回應驗證 |
 | `observations/` | 原生資料解析、市場資料轉接、自然領域取樣及共用證據工具 |

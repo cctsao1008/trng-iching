@@ -5,7 +5,7 @@
 `main.py` is the command-line interface: parsing, dispatch, all stdout/stderr output, `--json-out`
 and exit codes. `casting.py` owns the shared casting core (reference context, public JSON
 projection, the process-local formation guard, no-hexagram outcomes, Quantum and manual
-reference casts); `heaven_earth.py` and `myriad_cast.py` own their method transactions. None of
+reference casts); `heaven_earth_cast.py` and `myriad_cast.py` own their method transactions. None of
 these three writes to stdout, and a formed cast is always returned to the CLI for display. `transport.py` owns HTTP
 mechanics, one-shot HTTP/QRNG acquisition and response validation. `observations/`
 separates common evidence helpers, native NOAA parsing, the market adapter, and

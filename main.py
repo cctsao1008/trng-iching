@@ -1,6 +1,6 @@
 """Command-line interface: argument parsing, method dispatch and all terminal output.
 
-Casting itself lives in casting.py (shared core, Quantum/manual), heaven_earth.py and
+Casting itself lives in casting.py (shared core, Quantum/manual), heaven_earth_cast.py and
 myriad_cast.py; this module owns stdout/stderr, --json-out and exit codes.
 Optional astronomy/calendar failures never trigger a redraw or erase a valid cast.
 """
@@ -14,7 +14,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-import heaven_earth
+import heaven_earth_cast
 import myriad_cast
 from astronomy import PinnedEphemeris, calculate_reference
 from casting import (
@@ -107,16 +107,16 @@ def _heaven_earth_run(args):
     phase = 'preflight'
     try:
         # Fail before loading the kernel or requesting any source.
-        heaven_earth.check_dependencies()
+        heaven_earth_cast.check_dependencies()
         with PinnedEphemeris(args.ephemeris) as session:
-            summary, formed = heaven_earth.observe_and_cast(source=summary['source'],
-                                                     session=session, audit=args.audit)
+            summary, formed = heaven_earth_cast.observe_and_cast(source=summary['source'],
+                                                                 session=session, audit=args.audit)
             summary['mode'] = HEAVEN_EARTH_MODE
             if formed is not None:
                 phase = 'projection'
-                record = heaven_earth.project(formed, summary, ephemeris=args.ephemeris,
-                                             reference=args.reference, audit=args.audit,
-                                             session=session)
+                record = heaven_earth_cast.project(formed, summary, ephemeris=args.ephemeris,
+                                                  reference=args.reference, audit=args.audit,
+                                                  session=session)
                 validate_heaven_earth_record(record)
                 payload = json.dumps(record, ensure_ascii=True, indent=2, allow_nan=False) + '\n'
                 summary['reference_context'] = ('COMPLETE' if record['status'] == 'complete' else 'PARTIAL')
@@ -170,7 +170,7 @@ def _heaven_earth_run(args):
             summary['hexagram_assembled'] = True
             # Recover the formed record if projection fails, except in summary view.
             if args.view != 'summary' and not output_attempted:
-                recovery = payload or json.dumps(heaven_earth.assembly_only_record(formed), ensure_ascii=True, indent=2) + '\n'
+                recovery = payload or json.dumps(heaven_earth_cast.assembly_only_record(formed), ensure_ascii=True, indent=2) + '\n'
                 sys.stdout.write(recovery)
     # Keep diagnostics separate from the normal JSON or Human View output.
     summary['disclosure'] = 'Redacted diagnostic summary; no raw entropy, observed values, lines or hexagram'
@@ -179,7 +179,7 @@ def _heaven_earth_run(args):
                summary['status'], summary['qrng_logical_attempts'],
                summary['hexagram_assembled'])
     if formed is None:
-        outcome = heaven_earth.no_hexagram_outcome(summary)
+        outcome = heaven_earth_cast.no_hexagram_outcome(summary)
         if args.view == 'summary':
             outcome['diagnostics'] = summary
         elif args.audit or args.debug:
