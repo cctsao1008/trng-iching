@@ -16,7 +16,7 @@ from method_profiles import WOOD_COMPOSITE_PROFILE
 from observations.common import base, epoch, number
 from transport import MAX_BYTES, TransportError, _decode_response, default_fetch, iso, utcnow
 
-_LOG = logging.getLogger("trng_iching.sources")
+_LOG = logging.getLogger("trng_iching."+__name__)
 
 # ---------------------------------------------------------------------------
 # Historical VTI Wood adapter (retained for research and record compatibility)

@@ -17,10 +17,11 @@ from casting import (
 )
 from iching import top_line_entropy, YARROW_TOP_METHOD
 from method_profiles import (
-    HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE, SOURCE_POLICY_REVIEW,
+    HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
+    SOURCE_POLICY_REVIEW,
 )
 from timeutil import iso_utc, parse_iso
-from transport import transport_label
+from transport import QRNG_ENDPOINTS, acquire_trng_bytes, transport_label, utcnow
 
 _LOG = logging.getLogger("trng_iching."+__name__)
 
@@ -72,7 +73,7 @@ def observe_and_cast(*, source, session, audit=False):
     The returned redacted diagnostic is separate from the in-process cast.
     Assembly success is not a claim of complete reference or presentation.
     """
-    import sources as s
+    from observations import heaven_earth as observed  # lazy: keeps Quantum startup free of market deps
     from astronomy import JPL_DE440S_SHA256, EARTH_SKYFIELD_VERSION
     from iching import cast_from_lines
 
@@ -84,14 +85,14 @@ def observe_and_cast(*, source, session, audit=False):
     phase = 'input'
     formed = None
     try:
-        _require(source in s.QRNG_ENDPOINTS, 'invalid QRNG source')
+        _require(source in QRNG_ENDPOINTS, 'invalid QRNG source')
         phase = 'dependency_preflight'
         check_dependencies()
         _require(session.kernel is not None and session.ts is not None
                      and session.digest == JPL_DE440S_SHA256
                      and session.skyfield_version == EARTH_SKYFIELD_VERSION, 'verified open kernel required')
         # Freeze a single anchor for every observation domain in this cast.
-        anchor = _utc(s.utcnow())
+        anchor = _utc(utcnow())
         summary['anchor_utc'] = anchor.isoformat()
         phase = 'casting_time_guard'
         check_casting_time(anchor)
@@ -104,11 +105,11 @@ def observe_and_cast(*, source, session, audit=False):
             try:
                 if domain == 'Earth':
                     rows, digest = session.earth_observations(anchor)
-                    r = s.normalize(domain, rows, anchor, digest, 'local_model_candidate')
-                    r.update(computed_at=_utc(s.utcnow()).isoformat(), model_reproduction_verified=False)
+                    r = observed.normalize(domain, rows, anchor, digest, 'local_model_candidate')
+                    r.update(computed_at=_utc(utcnow()).isoformat(), model_reproduction_verified=False)
                 else:
                     summary['five_domain_http_attempts'] += 1
-                    r = s.observe_domain(domain, anchor)
+                    r = observed.observe_domain(domain, anchor)
             except Exception as exc:
                 debug_failure(domain, exc)
                 detail = failure_reason(exc)
@@ -122,7 +123,7 @@ def observe_and_cast(*, source, session, audit=False):
                                            http_status=(r.get('failure_detail') or r.get('transport') or {}).get('http_status'),
                                            error_type=r.get('error_type'),
                                            **({'failure_detail': r['failure_detail']} if 'failure_detail' in r else {})))
-        completed = _utc(s.utcnow())
+        completed = _utc(utcnow())
         summary['five_domain_completed_at_utc'] = completed.isoformat()
         summary['resolved_domains'] = sum(r['status'] == 'candidate_resolved' for r in records)
         phase = 'five_domain_preflight'
@@ -141,13 +142,13 @@ def observe_and_cast(*, source, session, audit=False):
                 return summary, None
             raise ValueError('incomplete five-domain evaluation')
         # Reject unresolved or inconsistent observations before consuming entropy.
-        lines_by_domain = {domain: s.validate_selected_observation(r, domain, anchor, completed)
+        lines_by_domain = {domain: observed.validate_selected_observation(r, domain, anchor, completed)
                            for r, domain in zip(records, _HEAVEN_EARTH_ACQUISITION_DOMAINS)}
         records_by_domain = dict(zip(_HEAVEN_EARTH_ACQUISITION_DOMAINS, records))
         # Keep lines, selected evidence and audit evidence in the same symbolic order.
         lines = [lines_by_domain[domain] for domain in _HEAVEN_EARTH_DOMAINS]
         records = [records_by_domain[domain] for domain in _HEAVEN_EARTH_DOMAINS]
-        before = _utc(s.utcnow())
+        before = _utc(utcnow())
         _require(before >= completed, 'preflight chronology')
         summary['preflight_completed_at_utc'] = before.isoformat()
         summary['events'].append('five_domain_preflight_pass')
@@ -156,13 +157,13 @@ def observe_and_cast(*, source, session, audit=False):
         summary['events'].append(phase)
         summary['qrng_logical_attempts'] = 1
         _LOG.debug("Heaven and Earth preflight passed; QRNG acquisition started provider=%s", source)
-        sample = s.acquire_trng_bytes(source)
-        after = _utc(s.utcnow())
+        sample = acquire_trng_bytes(source)
+        after = _utc(utcnow())
         phase = 'qrng_response_validation'
         summary['events'].append(phase)
         transport = transport_label()
         _require(type(sample) is dict and sample['source'] == source
-                     and sample['source_endpoint'] == s.QRNG_ENDPOINTS[source]
+                     and sample['source_endpoint'] == QRNG_ENDPOINTS[source]
                      and sample['source_transport'] == transport
                      and sample['timestamp_semantics'] == _HEAVEN_EARTH_TIMESTAMP_SEMANTICS, 'QRNG identity')
         req, rec = _utc(sample['request_time_utc']), _utc(sample['receive_time_utc'])
@@ -206,7 +207,6 @@ _HEAVEN_EARTH_BOUNDARY = 'selected_endpoints_not_full_history_or_independent_pro
 
 def project(formed, summary, *, ephemeris, reference, audit, session):
     """Project the already formed cast; never acquire again."""
-    import sources as s
 
     context = cast_context(sample=formed['sample'], cast=formed['cast'],
                             cast_time=formed['anchor'], ephemeris_path=ephemeris,
@@ -228,7 +228,7 @@ def project(formed, summary, *, ephemeris, reference, audit, session):
     entropy = top_line_entropy(raw, method=formed['cast']['method'])
     group = entropy['top_line_bits']
     record['heaven_earth'] = dict(source_kind='fresh_observation',
-                         upstream_contract_version=s.HEAVEN_EARTH_CONTRACT_VERSION,
+                         upstream_contract_version=HEAVEN_EARTH_CONTRACT_VERSION,
                          line_order_version=HEAVEN_EARTH_LINE_ORDER_VERSION,
                          domains_bottom_to_top=[*_HEAVEN_EARTH_DOMAINS, 'Quantum'],
                          request_anchor_utc=summary['anchor_utc'],

@@ -12,11 +12,6 @@ from decimal import Decimal, InvalidOperation
 
 _LOG = logging.getLogger("trng_iching."+__name__)
 
-# Compatibility imports for historical research scripts; live policy lives in method_profiles.
-from method_profiles import (  # noqa: F401
-    HEAVEN_EARTH_LINE_ORDERS as MPH_LINE_ORDERS,
-    HEAVEN_EARTH_LINE_ORDER_VERSION as MPH_LINE_ORDER_VERSION,
-)
 
 
 # ---------------------------------------------------------------------------

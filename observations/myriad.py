@@ -11,11 +11,11 @@ from urllib.parse import urlencode
 from iching import line_from_trend
 from method_profiles import MYRIAD_PRODUCTS
 from observations.common import aware, grid_floor, number, utc_label
-from observations.native import parse_solar_product, parse_water
+from observations.noaa import parse_solar_product, parse_water
 from transport import (MAX_BYTES, TIMEOUT, TransportError, _decode_response,
                        acquire_observation, default_fetch, iso, utcnow, windows_fetch, urllib_fetch)
 
-_LOG = logging.getLogger("trng_iching.sources")
+_LOG = logging.getLogger("trng_iching."+__name__)
 
 # ---------------------------------------------------------------------------
 # Myriad Phenomena source acquisition, native-label selection and R-Trend mapping

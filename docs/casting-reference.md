@@ -431,8 +431,7 @@ In Quantum, astronomical and calendrical context describes the moment without in
 | `heaven_earth_cast.py` | Heaven and Earth transaction: five-domain acquisition, single QRNG request, assembly and record projection |
 | `myriad_cast.py` | Myriad Phenomena transaction: six natural sources, assembly and record projection |
 | `transport.py` | Strict HTTP transport, QRNG/observation acquisition, provider endpoints and payload validation |
-| `observations/` | Native parsing, market adapter, natural-domain selection and shared evidence helpers |
-| `sources.py` | Heaven and Earth normalization, observation preflight and historical source API facade |
+| `observations/` | `common` evidence helpers, `noaa` NOAA parsing, `market` Wood adapter, `myriad` Myriad Phenomena selection, `heaven_earth` Heaven and Earth normalization and preflight |
 | `method_profiles.py` | Method identities, line orders and frozen source profiles |
 | `iching.py` | Pure quantum/trend line conversion and common hexagram assembly |
 | `astronomy.py` | Pinned JPL session, Earth observation model and astronomical context |
@@ -440,7 +439,7 @@ In Quantum, astronomical and calendrical context describes the moment without in
 | `records.py` | Saved-record integrity checks, including the timestamp and calendar fields every reader checks, and historical compatibility |
 | `human_view.py` | Hexagram display and optional classical passages; delegates validation |
 | `traditions.py` | Interpretation References derivation: what each tradition selects, as plain data with its evidence |
-| `reference_view.py` | Renders `--traditions` Interpretation References and their reader citations |
+| `traditions_view.py` | Renders `--traditions` Interpretation References and their reader citations |
 | `display_text.py` | Terminal text helpers shared by the two views (display width, indentation, line names) |
 | `timeutil.py` | Shared ISO 8601 parsing and UTC formatting |
 | `data/` | Local ephemeris, lunar calendar and Zhouyi references |

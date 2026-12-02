@@ -3,7 +3,7 @@
 Reads the published reference datasets (bianzhan, meihua, najia) and returns plain data
 keyed by dataset identifiers, together with the evidence behind each derived field. It
 never changes the cast record, selects a 用神, weighs strength or issues a verdict, and it
-holds no display wording: ``reference_view`` renders this data for the terminal, and any
+holds no display wording: ``traditions_view`` renders this data for the terminal, and any
 other client can use the same data.
 """
 import json

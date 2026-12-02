@@ -8,22 +8,22 @@ projection, the process-local formation guard, no-hexagram outcomes, Quantum and
 reference casts); `heaven_earth_cast.py` and `myriad_cast.py` own their method transactions. None of
 these three writes to stdout, and a formed cast is always returned to the CLI for display. `transport.py` owns HTTP
 mechanics, one-shot HTTP/QRNG acquisition and response validation. `observations/`
-separates common evidence helpers, native NOAA parsing, the market adapter, and
-Myriad Phenomena source selection. `sources.py` owns Heaven and Earth normalization
-and same-run observation checks, and re-exports historical source APIs.
+holds the observation side: `common` (evidence helpers), `noaa` (NOAA native parsing),
+`market` (Wood adapter), `myriad` (Myriad Phenomena source selection) and `heaven_earth`
+(Heaven and Earth normalization and the same-run evidence checks run before the QRNG request).
 `method_profiles.py` owns frozen line-order, evidence contracts and product profiles. `iching.py` owns deterministic line/hexagram operations (including a historical
 synthetic research helper). `records.py` checks record consistency without requesting
 fresh observations, including the timestamp and calendar fields every reader of a saved
 record must check; `human_view.py` delegates validation and renders the record.
 `traditions.py` derives what each tradition selects from the published reference datasets
 only, as plain data keyed by dataset identifiers plus the evidence behind each field; it never
-alters records or selects a 用神. `reference_view.py` renders that data as the optional
+alters records or selects a 用神. `traditions_view.py` renders that data as the optional
 `--traditions` section and its reader citations. `display_text.py` holds the terminal
 text helpers both views share, and `timeutil.py` the shared ISO 8601 parsing and UTC
 formatting; `transport.utcnow` remains the single clock and `transport.transport_label()` /
 `default_fetch()` the single platform transport choice.
-Astronomy and lunar-calendar context remain separate. The existing historical research
-imports are compatibility aliases, not current method names.
+Astronomy and lunar-calendar context remain separate. Modules expose current names only;
+historical serialized identifiers (modes, keys, profile IDs) are unchanged.
 
 ## Naming and serialized contracts
 
@@ -73,10 +73,13 @@ source/QC policies, record formats and failure semantics. Do not remove legacy
 read support solely because historical comparison research has stopped.
 The historical VTI Wood adapter and synthetic candidate encoder remain available
 for research and compatibility. The unused private CLI synthetic wrapper was removed
-following a reference scan of all 37 tracked research Python scripts. Legacy public
-source imports are supported; dependency injection/patching of implementation globals
-belongs in the owning module (transport, observations.market or observations.myriad). No research history or
-individual cast records are archived by this maintenance change.
+following a reference scan of all 37 tracked research Python scripts. Legacy Python import
+aliases (the former `sources.py` facade and the compatibility names in `iching` and
+`human_view`) were removed on owner decision (2026-12-02); research scripts that pin
+historical file blobs run against their pinned commit. Dependency injection/patching of
+implementation globals belongs in the owning module (transport, observations.market,
+observations.myriad or observations.heaven_earth). No research history or individual cast
+records are archived by this maintenance change.
 
 `pandas` is declared directly because the application imports it; its version
 remains subject to the existing pinned exchange-calendars dependency constraints.

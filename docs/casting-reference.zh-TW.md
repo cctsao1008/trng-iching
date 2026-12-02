@@ -433,8 +433,7 @@ flowchart TD
 | `heaven_earth_cast.py` | 天地卦流程：五域取樣、單次 QRNG、成卦與紀錄投影 |
 | `myriad_cast.py` | 萬象卦流程：六個自然來源、成卦與紀錄投影 |
 | `transport.py` | 嚴格 HTTP 傳輸、QRNG／觀測擷取、供應者端點與回應驗證 |
-| `observations/` | 原生資料解析、市場資料轉接、自然領域取樣及共用證據工具 |
-| `sources.py` | 天地卦觀測正規化、成卦前證據檢查及歷史介面相容層 |
+| `observations/` | `common` 共用證據工具、`noaa` NOAA 原生解析、`market` 木行市場轉接、`myriad` 萬象卦取樣、`heaven_earth` 天地卦正規化與成卦前檢查 |
 | `method_profiles.py` | 方法識別、爻序及固定來源規格 |
 | `iching.py` | 量子及趨勢成爻演算法、共用成卦引擎 |
 | `astronomy.py` | 固定 JPL 星曆 Session、土行模型及天文參照 |
@@ -442,7 +441,7 @@ flowchart TD
 | `records.py` | 紀錄一致性驗證（含所有讀取端都須檢查的時間戳與曆法欄位）及歷史相容性 |
 | `human_view.py` | 呈現卦象及選用經文；驗證交由 records |
 | `traditions.py` | 解卦參考的推導：各傳統取用的內容，以純資料及其依據回傳 |
-| `reference_view.py` | 將 `--traditions` 解卦參考及出處排成文字 |
+| `traditions_view.py` | 將 `--traditions` 解卦參考及出處排成文字 |
 | `display_text.py` | 兩種顯示共用的終端文字工具（顯示寬度、縮排、爻名） |
 | `timeutil.py` | 共用的 ISO 8601 解析與 UTC 格式化 |
 | `data/` | 本機星曆、農曆資料與周易經文 |

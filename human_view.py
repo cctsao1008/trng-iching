@@ -13,17 +13,13 @@ from method_profiles import (
     HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE,
     MYRIAD_MODE, MYRIAD_PREVIOUS_MODE,
 )
-from reference_view import reference_rows
+from traditions_view import reference_rows
 from traditions import TRADITIONS
 from records import (
     heaven_earth_record_domains, validate_cast_schema, validate_heaven_earth_record,
     validate_myriad_record, validate_no_hexagram, validate_quantum_record,
     validate_record_lunar, validate_record_timestamp,
 )
-
-# Compatibility for callers of the original validation entry points.
-validate_mph_record = validate_heaven_earth_record
-validate_physical_record = validate_myriad_record
 
 _LOG = logging.getLogger("trng_iching."+__name__)
 

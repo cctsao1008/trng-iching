@@ -1,7 +1,8 @@
-"""Heaven and Earth observation adapters and historical source API facade.
+"""Heaven and Earth observations: per-domain acquisition, normalization to one line,
+and the same-run evidence validation run before the single QRNG request.
 
-Provider transport, market adapters, native parsing and Myriad Phenomena acquisition
-are separate modules. Legacy source imports remain available to research scripts.
+Provider transport (transport), the Wood market adapter (observations.market) and NOAA
+parsing (observations.noaa) are separate modules.
 """
 from __future__ import annotations
 
@@ -14,32 +15,17 @@ from decimal import Decimal
 
 from iching import line_from_trend
 from timeutil import parse_iso
-from method_profiles import (HEAVEN_EARTH_CONTRACT_VERSION, EARTH_KERNEL_SHA256,
-                             HEAVEN_EARTH_PROFILES, WOOD_COMPOSITE_SOURCE,
-                             WOOD_COMPOSITE_PROFILE, MYRIAD_PROFILE, MYRIAD_ORDER,
-                             MYRIAD_PRODUCTS)
-from transport import (
-    TRNG_API_URL, QRNG_ENDPOINTS, _HEX_3_BYTES, QRNG_MAX_BYTES, MAX_BYTES,
-    TIMEOUT, UA, SOURCES, SOLAR, WATER, WOOD, TransportError, transport_failure,
-    NoRedirect, utcnow, iso, endpoint, WINDOWS_SCRIPT, windows_fetch,
-    urllib_fetch, _decode_response, validate_payload, acquire_observation,
-    acquire_trng_bytes,
-)
-from observations.common import epoch, aware, number, grid_floor, base, utc_label
+from method_profiles import (EARTH_KERNEL_SHA256, HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_PROFILES,
+                             WOOD_COMPOSITE_PROFILE)
+from transport import _decode_response, acquire_observation, endpoint
+from observations.common import aware, base, epoch, grid_floor, number
 from observations.market import (
-    LEGACY_WOOD_PROFILE, LEGACY_WOOD_SOURCE, LEGACY_WOOD_PRICE_FIELD,
-    TWSE_INDEX, TAIFEX_TX, reject, evaluate_wood, wood_schedule, wood_requests,
-    parse_twse_index, _TAIFEX_TX_COLUMNS, _check_taifex_tx_header, parse_taifex_tx,
-    replay_wood_composite, observe_wood_composite,
+    LEGACY_WOOD_PROFILE, LEGACY_WOOD_SOURCE, evaluate_wood, observe_wood_composite,
+    replay_wood_composite, wood_requests,
 )
-from observations.native import FLAGS, parse_solar, parse_solar_product, parse_water
-from observations.myriad import (
-    NATIVE_RESEARCH_SOURCE_IDS, _native_bounds, native_source_url, parse_usgs_geomag,
-    parse_nmdb_nest, inspect_native_rows, acquire_native_observation, myriad_window,
-    myriad_block_trend, parse_intermagnet_iaga, acquire_intermagnet, observe_myriad_domain,
-)
+from observations.noaa import FLAGS, parse_solar, parse_water
 
-_LOG = logging.getLogger("trng_iching.sources")
+_LOG = logging.getLogger("trng_iching."+__name__)
 
 HEAVEN_EARTH_HTTP={'Metal':'metal','Wood':'wood-demo','Water':'water','Fire':'fire'}
 
@@ -300,28 +286,3 @@ def validate_selected_observation(record, domain, anchor, completed):
     for key in ('line', 'values', 'deltas', 'signs'):
         _require_observation(json.dumps(replay[key]) == json.dumps(r[key]), 'endpoint replay mismatch: ' + key)
     return r['line']
-
-
-# Historical research imports. Keep serialized identifiers and legacy callable names stable.
-PHYSICAL_PROFILE = MYRIAD_PROFILE
-PHYSICAL_ORDER = MYRIAD_ORDER
-PHYSICAL_PRODUCTS = MYRIAD_PRODUCTS
-physical_window = myriad_window
-physical_block_trend = myriad_block_trend
-observe_physical_domain = observe_myriad_domain
-PROFILE = LEGACY_WOOD_PROFILE
-SOURCE = LEGACY_WOOD_SOURCE
-PRICE = LEGACY_WOOD_PRICE_FIELD
-VERSION = HEAVEN_EARTH_CONTRACT_VERSION
-KERNEL = EARTH_KERNEL_SHA256
-PROFILES = HEAVEN_EARTH_PROFILES
-HTTP = HEAVEN_EARTH_HTTP
-PHYSICAL_SOURCE_IDS = NATIVE_RESEARCH_SOURCE_IDS
-_physical_bounds = _native_bounds
-physical_source_url = native_source_url
-parse_physical_geomag = parse_usgs_geomag
-parse_physical_nest = parse_nmdb_nest
-inspect_physical_rows = inspect_native_rows
-acquire_physical_observation = acquire_native_observation
-parse_physical_iaga = parse_intermagnet_iaga
-acquire_physical_intermagnet = acquire_intermagnet
