@@ -2,7 +2,7 @@
 
 > **Current naming (owner decision, 2026-11-29):** Heaven and Earth (天地卦, `--method heaven-earth`) uses five-phase observations plus the quantum top line; Myriad Phenomena (萬象卦, `--method mph`) uses six natural physical observations without QRNG. Quantum is unchanged. Historical research labels and profile IDs below are retained as evidence, not current command names. The approved line orders, encoders, sources and timing are unchanged. See [Issue #7](https://github.com/cctsao1008/trng-iching/issues/7) and the main README.
 
-Single entry point for [Issue #6](https://github.com/cctsao1008/trng-iching/issues/6). Read this before opening individual scripts or searching the entire issue history. Inventory: 37 retained tools/documents organized into nine semantic packages/directories, excluding this index, migration manifest and archive. Snapshot: 2026-11-28. Historical baseline commit `ff3cd1c1c9a8bc8cda0ad4ad353b24b8246b5f69`.
+Single entry point for [Issue #6](https://github.com/cctsao1008/trng-iching/issues/6). Read this before opening individual scripts or searching the entire issue history. Inventory: 37 retained tools/documents organized into nine semantic packages/directories, excluding this index and migration manifest. Snapshot: 2026-11-28. Historical baseline commit `ff3cd1c1c9a8bc8cda0ad4ad353b24b8246b5f69`.
 
 ## Dependencies
 
@@ -21,7 +21,6 @@ Research scripts are not part of the CLI install. Beyond `requirements.txt` they
 | `solar_wind/` | Magnetic field and plasma | D03 / D02 |
 | `planetary_motion/` | Planetary and lunar geometry | COSM astronomical candidates |
 | `classical_mapping/` | Classical sources and symbolic semantics | COSM |
-| `archive/` | Immutable retired tools | Historical names retained |
 
 See [migration.json](migration.json) for every old path, new path, and both Git blob IDs. Historical source/domain IDs, result names, SHA256 pins and issue links remain unchanged. Use meaningful names for new code; do not rename pinned provider data or results. Use Git commits for versioning.
 
@@ -349,7 +348,7 @@ Role labels: **DOC** = research reference; **REPLAY** = completed diagnostic ret
 
 | File | Role | Use / evidence boundary | Issue evidence |
 |---|---|---|---|
-| [cosmic_ray/counting_uncertainty.py](cosmic_ray/counting_uncertainty.py) | SHARED | Conditional counting/pressure sensitivity; archived correction chain imports it | [#7223407815](https://github.com/cctsao1008/trng-iching/issues/6#issuecomment-7223407815) |
+| [cosmic_ray/counting_uncertainty.py](cosmic_ray/counting_uncertainty.py) | SHARED | Conditional counting/pressure sensitivity; the retired D26 correction tools imported it | [#7223407815](https://github.com/cctsao1008/trng-iching/issues/6#issuecomment-7223407815) |
 
 ### Solar wind — MAG and SWiPS
 
@@ -404,7 +403,7 @@ Use absolute imports (`research.<domain>.<module>`) and module execution. The di
 - D06 operator -> native capture -> native audit.
 - Tide background -> tide residual -> D12 support / uncertainty.
 - M01 math -> vectors -> margin; joint also supports vector replay. Lunar, Moshier, projection and elastic tools consume the pinned owner vector JSON separately.
-- D26 counting -> archived correction v0.1 -> v0.2 -> archived correction audit. Preserve exact archived blobs and use the pinned pre-migration checkout described in the archive README.
+- D26 counting -> correction v0.1 -> v0.2 -> correction audit. The correction and SWiPS L2 capture tools are retired and no longer on main; read them at `49a90e5` and replay them at the pinned pre-migration commit `ff3cd1c1c9a8bc8cda0ad4ad353b24b8246b5f69`.
 
 ## 5. Offline replay (Windows PowerShell)
 
