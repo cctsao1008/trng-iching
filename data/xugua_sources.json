@@ -46,7 +46,10 @@
       ],
       "notes": [
         "Pinned revision and timestamp from the supplied manifest; not independently re-fetched.",
-        "Underlying printed edition and traditional authorship have not been independently established."
+        "Underlying printed edition and traditional authorship have not been independently established.",
+        "2026-12-02 #24 collation: one non-shipped comparison witness, Kanripo KR1a0001, BASEEDITION tls, commit 8284adbf9e3435d713180e24f05bf75f8b7d1d96. Claude independently confirmed all 10 capture digests and the Wikitext projection (36 sections / 205 passages), including F1–F7 as capture-level divergences (https://github.com/cctsao1008/trng-iching/issues/24#issuecomment-7349167980); earlier witness inventory: https://github.com/cctsao1008/trng-iching/issues/24#issuecomment-7348655989. The following are differences from one witness, not established textual errors or permission to redistribute its transcription. Captured text, source hashes and rights limitations are unchanged.",
+        "F6 — xugua-main-02-p01: capture 禮儀有所錯; witness 禮義有所錯 (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_068.txt#L113). Preserve the capture.",
+        "Other reported differences: 穉/稺, 后/後, 無/无, particles 也、以、所、物、其/於; the capture lacks 履者禮也 after 故受之以履, attested in the witness (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_068.txt#L41-L43). No harmonization."
       ]
     }
   }

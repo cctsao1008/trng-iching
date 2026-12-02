@@ -46,7 +46,11 @@
       ],
       "notes": [
         "Pinned revision and timestamp from the supplied manifest; not independently re-fetched.",
-        "Underlying printed edition and traditional authorship have not been independently established."
+        "Underlying printed edition and traditional authorship have not been independently established.",
+        "2026-12-02 #24 collation: one non-shipped comparison witness, Kanripo KR1a0001, BASEEDITION tls, commit 8284adbf9e3435d713180e24f05bf75f8b7d1d96. Claude independently confirmed all 10 capture digests and the Wikitext projection (36 sections / 205 passages), including F1–F7 as capture-level divergences (https://github.com/cctsao1008/trng-iching/issues/24#issuecomment-7349167980); earlier witness inventory: https://github.com/cctsao1008/trng-iching/issues/24#issuecomment-7348655989. The following are differences from one witness, not established textual errors or permission to redistribute its transcription. Captured text, source hashes and rights limitations are unchanged.",
+        "F1 — shuogua-main-11-p05: capture 為馵足，為的顙 lacks 為作足; witness inserts 為作足 between them (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_067.txt#L204-L206). Preserve the capture; do not silently add the witness reading.",
+        "Qualifier punctuation: the capture uses commas in shuogua-main-11-p17 and p22. Witness has 為大腹。 before the subsequent entries (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_067.txt#L264-L271) and 為剛鹵。 before 妾/羊 (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_067.txt#L296-L299); these are explicit collation observations, not historical scope determinations. The witness also contains the 坎 qualifier sequences at lines 237–255. CR-34 must declare its scope convention separately.",
+        "Other differences reported in Claude's first review: 卦/封, 潔/絜, 敷/旉, 涂/塗, 寡髮/宣髮. No character harmonization. The capture has 11 sections, corresponding to the commonly used 本義 division; exact printed edition unverified."
       ]
     }
   }

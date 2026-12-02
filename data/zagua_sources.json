@@ -47,7 +47,10 @@
       "notes": [
         "Pinned revision and timestamp from the supplied manifest; not independently re-fetched.",
         "Underlying printed edition and traditional authorship have not been independently established.",
-        "The page contains 一篇 and 校詁版; the latter is retained as a separately labeled source reading, with editorial responsibility and underlying witness unverified. Do not concatenate it with the base text."
+        "The page contains 一篇 and 校詁版; the latter is retained as a separately labeled source reading, with editorial responsibility and underlying witness unverified. Do not concatenate it with the base text.",
+        "2026-12-02 #24 collation: one non-shipped comparison witness, Kanripo KR1a0001, BASEEDITION tls, commit 8284adbf9e3435d713180e24f05bf75f8b7d1d96. Claude independently confirmed all 10 capture digests and the Wikitext projection (36 sections / 205 passages), including F1–F7 as capture-level divergences (https://github.com/cctsao1008/trng-iching/issues/24#issuecomment-7349167980); earlier witness inventory: https://github.com/cctsao1008/trng-iching/issues/24#issuecomment-7348655989. The following are differences from one witness, not established textual errors or permission to redistribute its transcription. Captured text, source hashes and rights limitations are unchanged.",
+        "F7 — zagua-main-01-p31: captured base reading 君子道長，小人道消也; witness 小人道憂也 (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_069.txt#L109); the capture's separate 校詁版 (zagua-main-02-p01) also reads 憂. Preserve both captured readings.",
+        "Corrected independent review: base differs from this witness in 恒/恆 and the final 消/憂 reading; alternate 校詁版 has distinct readings including 蒙稚/蒙雜, 無事/无故, 旅寡親也/親寡旅也 and script variants. These are reported comparison observations, not grounds to merge sections or establish a critical edition. The alternate edition's editorial responsibility and source-specific rights remain unverified."
       ]
     }
   }

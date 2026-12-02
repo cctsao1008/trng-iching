@@ -46,7 +46,11 @@
       ],
       "notes": [
         "Pinned revision and timestamp from the supplied manifest; not independently re-fetched.",
-        "Underlying printed edition and traditional authorship have not been independently established."
+        "Underlying printed edition and traditional authorship have not been independently established.",
+        "2026-12-02 #24 collation: one non-shipped comparison witness, Kanripo KR1a0001, BASEEDITION tls, commit 8284adbf9e3435d713180e24f05bf75f8b7d1d96. Claude independently confirmed all 10 capture digests and the Wikitext projection (36 sections / 205 passages), including F1–F7 as capture-level divergences (https://github.com/cctsao1008/trng-iching/issues/24#issuecomment-7349167980); earlier witness inventory: https://github.com/cctsao1008/trng-iching/issues/24#issuecomment-7348655989. The following are differences from one witness, not established textual errors or permission to redistribute its transcription. Captured text, source hashes and rights limitations are unchanged.",
+        "F5 — xici-upper-01-p01: capture 八卦相荡; witness 八卦相盪 (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_065.txt#L31). Capture-level orthographic residue; preserved.",
+        "Arrangement observation: the capture's upper part places 天一地二 and 天數五 material before 大衍之數 (xici-upper-09); the witness has 大衍之數 first, then 天數五 after 再扐 (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_065.txt#L389-L403), and 天一 / 地二 later (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_065.txt#L466-L467). This is consistent with a 本義-type arrangement of the upper part, not identification of the underlying printed edition.",
+        "Other differences reported in Claude's first review across Xici (upper and lower): 羣/群, 聦/聰, 槨/椁, 偶/耦, 途/塗, 辨/辯, 祇/衹, 恒/恆, 無/无; 莫大乎蓍龜/莫善乎, 知小而謀大/知少而謀大, 立成器/立功成器, presence/absence of 焉 in 繫辭焉以盡其言, and 廣大配天地 present in capture but absent in witness. Reported inventory, not a comprehensive critical collation."
       ]
     },
     "wikisource-2611136": {
@@ -95,7 +99,12 @@
         "Pinned revision and timestamp from the supplied manifest; not independently re-fetched.",
         "Underlying printed edition and traditional authorship have not been independently established.",
         "The captured lower text is divided into nine chapters; preserve source segmentation without assuming that other editions use the same numbering.",
-        "Chapter 2 ends with an unlabeled link [[周易/夬]]; captured HTML displays 周易/夬, while this transcription uses the linked hexagram name 夬. This is a disclosed editorial link-label normalization, not a verified textual emendation."
+        "Chapter 2 ends with an unlabeled link [[周易/夬]]; captured HTML displays 周易/夬, while this transcription uses the linked hexagram name 夬. This is a disclosed editorial link-label normalization, not a verified textual emendation.",
+        "2026-12-02 #24 collation: one non-shipped comparison witness, Kanripo KR1a0001, BASEEDITION tls, commit 8284adbf9e3435d713180e24f05bf75f8b7d1d96. Claude independently confirmed all 10 capture digests and the Wikitext projection (36 sections / 205 passages), including F1–F7 as capture-level divergences (https://github.com/cctsao1008/trng-iching/issues/24#issuecomment-7349167980); earlier witness inventory: https://github.com/cctsao1008/trng-iching/issues/24#issuecomment-7348655989. The following are differences from one witness, not established textual errors or permission to redistribute its transcription. Captured text, source hashes and rights limitations are unchanged.",
+        "F2 — xici-lower-06-p03: capture 長裕而不没; witness 長裕而不設 (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_066.txt#L383). Preserve the capture.",
+        "F3 — xici-lower-08-p01: capture 不利近者 and 其遇不同; witness 不利遠者 and no 其遇不同 (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_066.txt#L437-L450). Preserve both capture readings.",
+        "F4 — xici-lower-04-p04: capture 履校滅趾; witness 屨校滅趾 (https://github.com/kanripo/KR1a0001/blob/8284adbf9e3435d713180e24f05bf75f8b7d1d96/KR1a0001_066.txt#L225); the existing repository Zhouyi 噬嗑 初九 also reads 屨校滅趾. Preserve the capture; record the discrepancy.",
+        "Arrangement observation: lower part has nine page-specific sections, not the twelve-chapter 本義 division; passage IDs are local identifiers, not portable scholarly chapter numbers. See upper source record for reported cross-part variant inventory."
       ]
     }
   }
