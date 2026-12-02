@@ -65,7 +65,7 @@
       "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824",
       "reviewed_commit": "2d8b7773da536cca597bfb6b8474a9b30a04faf0",
       "reviewer": "Claude",
-      "status": "review_received_reconciled_pending_owner_acceptance",
+      "status": "accepted_qa_prime_concluded",
       "limitations": "Claude explicitly did not independently check the listed H2 commentary citations; ChatGPT checked them during drafting. Same source/training and historical textual dependence remain limitations."
     }
   },
