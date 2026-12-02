@@ -12,6 +12,8 @@ import math
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
+from timeutil import iso_utc
+
 _LOG = logging.getLogger("trng_iching."+__name__)
 
 
@@ -77,9 +79,7 @@ def validate_earth_endpoint(endpoint):
 def _iso_utc(value: datetime) -> str:
     if value.tzinfo is None or value.utcoffset() is None:
         raise ValueError("An aware datetime is required")
-    return value.astimezone(timezone.utc).isoformat(timespec="microseconds").replace(
-        "+00:00", "Z"
-    )
+    return iso_utc(value)
 
 
 def _event_time(value: datetime) -> dict[str, str]:

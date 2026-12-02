@@ -4,13 +4,14 @@ These checks verify internal consistency, not independent provider authenticity.
 """
 import json
 from datetime import datetime, timedelta
+from timeutil import parse_iso
 
 from iching import (cast_from_lines, line_from_trend, cast_from_hex, top_line_entropy,
                     LEGACY_COIN_METHOD, YARROW_METHOD, LEGACY_TOP_METHOD, YARROW_TOP_METHOD)
 from method_profiles import (
     HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_MODE,
     HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE,
-    MYRIAD_MODE, MYRIAD_PREVIOUS_MODE,
+    MYRIAD_MODE, MYRIAD_PREVIOUS_MODE, SOURCE_POLICY_REVIEW,
 )
 
 
@@ -38,7 +39,7 @@ def validate_heaven_earth_record(record: dict) -> None:
             raise ValueError(message)
 
     def utc(value):
-        instant = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        instant = parse_iso(value)
         require(instant.utcoffset() == timedelta(0), 'Heaven and Earth evidence must use UTC')
         return instant
 
@@ -70,7 +71,7 @@ def validate_heaven_earth_record(record: dict) -> None:
             'Inconsistent Heaven and Earth top line')
     require(m['source_kind'] == ('fresh_private_observation' if legacy else 'fresh_observation') and m['upstream_contract_version'] in (HEAVEN_EARTH_CONTRACT_VERSION, 'mph-data-contract-candidate-v0.2'), 'Invalid Heaven and Earth contract')
     require(all(m[k] is False for k in ('actual_source_use_approved', 'ready_for_production'))
-            and m['source_policy_review'] == 'DEFERRED_TO_P3_NOT_APPROVED'
+            and m['source_policy_review'] == SOURCE_POLICY_REVIEW
             and (m['ready_for_cast'] is False if legacy else 'ready_for_cast' not in m), 'Invalid Heaven and Earth release flags')
     require(type(m['five_domain_http_attempts']) is int and m['five_domain_http_attempts'] == 4
             and type(m['qrng_logical_attempts']) is int and m['qrng_logical_attempts'] == 1,
@@ -178,11 +179,11 @@ def validate_myriad_record(record):
             or p.get('experimental') is not True
             or p.get('domains_bottom_to_top') != list(MYRIAD_ORDER)):
         raise ValueError('Invalid Myriad Phenomena profile')
-    anchor = datetime.fromisoformat(p['request_anchor_utc'].replace('Z', '+00:00'))
+    anchor = parse_iso(p['request_anchor_utc'])
     start, end = myriad_window(anchor)
     if (datetime.fromisoformat(record['timestamp']) != anchor
-            or datetime.fromisoformat(p['window_start_utc'].replace('Z', '+00:00')) != start
-            or datetime.fromisoformat(p['window_end_utc'].replace('Z', '+00:00')) != end
+            or parse_iso(p['window_start_utc']) != start
+            or parse_iso(p['window_end_utc']) != end
             or p.get('block_seconds') != 1800 or p.get('fixed_lag_seconds') != 1800):
         raise ValueError('Invalid Myriad Phenomena window')
     evidence = p['domain_evidence']
@@ -251,3 +252,41 @@ def validate_no_hexagram(outcome):
         raise ValueError('Invalid no-hexagram outcome')
     if outcome.get('method') not in {'heaven-earth', 'mph', 'physical', 'quantum'}:
         raise ValueError('Unknown outcome method')
+
+
+# ---------------------------------------------------------------------------
+# Fields every reader of a saved cast record must check (used by Human View)
+# ---------------------------------------------------------------------------
+
+def validate_cast_schema(record):
+    """Formed cast records readable today: schema v0.4.0 (Myriad) or v0.5.0."""
+    if not isinstance(record, dict) or record.get("schema_version") not in ("0.4.0", "0.5.0"):
+        raise ValueError("Human View requires a v0.4.0 or v0.5.0 cast record")
+
+
+def validate_record_timestamp(stamp):
+    """Return the cast instant, or None; it must be ISO 8601 at the UTC+08:00 reference offset."""
+    if stamp is None:
+        return None
+    if not isinstance(stamp, str):
+        raise ValueError("Invalid cast timestamp: expected an ISO 8601 string")
+    instant = parse_iso(stamp)
+    if instant.utcoffset() != timedelta(hours=8):
+        raise ValueError("Cast timestamp must use the UTC+08:00 reference offset")
+    return instant
+
+
+def validate_record_lunar(calendar):
+    """Return the lunar date object, or None; every field must be in range."""
+    if calendar is None:
+        return None
+    if not isinstance(calendar, dict) or not isinstance(calendar.get("lunar"), dict):
+        raise ValueError("Invalid calendar: expected a lunar object")
+    lunar = calendar["lunar"]
+    for key, low, high in (("year", 1900, 2100), ("month", 1, 12), ("day", 1, 30)):
+        value = lunar.get(key)
+        if type(value) is not int or not low <= value <= high:
+            raise ValueError(f"Invalid lunar {key}: expected integer in {low}..{high}")
+    if type(lunar.get("is_leap_month")) is not bool:
+        raise ValueError("Invalid lunar leap-month flag: expected boolean")
+    return lunar

@@ -8,12 +8,12 @@ rule IDs) never reach the reader; they stay in the datasets and their source fil
 """
 import json
 import re
-from datetime import datetime
 
-from human_view import DATA, _block, _readable_url, _variant_rows, _width, line_name
+from display_text import DATA, display_width, indented, line_name, readable_url, variant_rows
+from iching import YANG, line_bits
+from lunisolar import BRANCHES, STEMS
+from timeutil import parse_iso
 
-STEMS = "甲乙丙丁戊己庚辛壬癸"
-BRANCHES = "子丑寅卯辰巳午未申酉戌亥"
 _ELEMENT = {"wood": "木", "fire": "火", "earth": "土", "metal": "金", "water": "水"}
 _RELATIVE = {"sibling": "兄弟", "offspring": "子孫", "wealth": "妻財", "officer": "官鬼", "parent": "父母"}
 _SPIRIT = {"qinglong": "青龍", "zhuque": "朱雀", "gouchen": "勾陳",
@@ -157,7 +157,7 @@ class _Refs:
 
     def detail(self, primary=None, order=()):
         """One row per work under each field, as reader citations; fields in ``order`` first."""
-        rows, width = [], max((_width(t) for t in self.cites), default=0)
+        rows, width = [], max((display_width(t) for t in self.cites), default=0)
         topics = sorted(self.cites, key=lambda t: order.index(t) if t in order else len(order))
         for topic in topics:
             cites = self.cites[topic]
@@ -185,25 +185,21 @@ class _Refs:
                     lines.append(text)
             for i, text in enumerate(lines):
                 label = topic if i == 0 else ""
-                rows.append("    " + label + " " * (width - _width(label)) + "  " + text)
+                rows.append("    " + label + " " * (width - display_width(label)) + "  " + text)
         return rows
 
 
 def _kv(label, value, indent=2, width=0):
     """One "label：value" row; continuation rows align under the value."""
-    head = " " * indent + label + " " * max(width - _width(label), 0)
-    return _block(head + "：", value)
+    head = " " * indent + label + " " * max(width - display_width(label), 0)
+    return indented(head + "：", value)
 
 
 def _table(header, body):
     """Fixed columns measured in terminal display width (East Asian wide = 2)."""
-    widths = [max(_width(row[i]) for row in [header, *body]) for i in range(len(header))]
-    return [("  " + "  ".join(c + " " * (widths[i] - _width(c)) for i, c in enumerate(row))).rstrip()
+    widths = [max(display_width(row[i]) for row in [header, *body]) for i in range(len(header))]
+    return [("  " + "  ".join(c + " " * (widths[i] - display_width(c)) for i, c in enumerate(row))).rstrip()
             for row in [header, *body]]
-
-
-def _bits(values, *, relating=False):
-    return [1 if v in ((7, 6) if relating else (7, 9)) else 0 for v in values]
 
 
 # ---------------------------------------------------------------------------
@@ -278,9 +274,9 @@ def _bianzhan_rows(h, text_shown, footer):
             seen = ("judgment", number, None) in shown
             targets.append(f"{entry['name']} 卦辭")
             if not seen:
-                texts.extend(_block(f"  {entry['name']} 卦辭：", entry["judgment"]))
-                texts.extend(_block("      彖：", entry["tuan"]))
-                texts.extend(_block("      象：", entry["image"]))
+                texts.extend(indented(f"  {entry['name']} 卦辭：", entry["judgment"]))
+                texts.extend(indented("      彖：", entry["tuan"]))
+                texts.extend(indented("      象：", entry["image"]))
         elif kind == "special_line":
             special = entry["special_line"]
             if special is None:
@@ -288,9 +284,9 @@ def _bianzhan_rows(h, text_shown, footer):
             seen = ("special", number, None) in shown
             targets.append(f"{entry['name']} {special['label']}")
             if not seen:
-                texts.extend(_block(f"  {entry['name']} {special['label']}：", special["text"]))
-                texts.extend("    " + r for r in _variant_rows(special))
-                texts.extend(_block("      象：", special["image"]))
+                texts.extend(indented(f"  {entry['name']} {special['label']}：", special["text"]))
+                texts.extend("    " + r for r in variant_rows(special))
+                texts.extend(indented("      象：", special["image"]))
         elif kind == "line":
             stable = selector["lines"]["kind"] != "moving"
             positions = [p for p in range(1, 7) if p not in moving] if stable else list(moving)
@@ -304,17 +300,17 @@ def _bianzhan_rows(h, text_shown, footer):
                     raise ValueError("Classical line position mismatch")
                 if ("line", number, p) in shown:
                     continue
-                texts.extend(_block(f"  {entry['name']} {line['label']}：", line["text"]))
-                texts.extend("    " + r for r in _variant_rows(line))
-                texts.extend(_block("      象：", entry["line_images"][p - 1]))
+                texts.extend(indented(f"  {entry['name']} {line['label']}：", line["text"]))
+                texts.extend("    " + r for r in variant_rows(line))
+                texts.extend(indented("      象：", entry["line_images"][p - 1]))
         else:
             raise ValueError("Unsupported Bianzhan selector")
         seen_all = seen_all and seen
     caveat = "（朱熹自言：經傳無文，以例推之）" if any("經傳無文" in n for n in rule.get("limitations", [])) else ""
     rows = ["", f"變占（{convention['name']}）"]
-    rows += _block(f"  {label}：", f"{method} → {'；'.join(targets)}" + ("（見經文）" if seen_all else "") + caveat)
+    rows += indented(f"  {label}：", f"{method} → {'；'.join(targets)}" + ("（見經文）" if seen_all else "") + caveat)
     for number in dict.fromkeys(n for n in figures if n in (1, 2)):
-        rows += _block("  〈文言〉未列出：", _readable_url(pages[number - 1]["url"]))
+        rows += indented("  〈文言〉未列出：", readable_url(pages[number - 1]["url"]))
     if texts:
         rows += [""] + texts
     footer.append(("周易", "維基文庫《周易》", None, None, ()))
@@ -336,7 +332,7 @@ def _meihua_rows(h, footer):
     generates = {(e["from"], e["to"]) for e in data["element_relations"]["generates"]}
     overcomes = {(e["from"], e["to"]) for e in data["element_relations"]["overcomes"]}
     values = h["lines_bottom_to_top"]
-    lines, changed = _bits(values), _bits(values, relating=True)
+    lines, changed = line_bits(values), line_bits(values, relating=True)
     moving = h["moving_lines"]
 
     def name(t):
@@ -381,7 +377,7 @@ def _meihua_rows(h, footer):
             body_rows.append(("另法", f"乾坤無互，互其變卦 → 上互 {name(relating_upper)} · 下互 {name(relating_lower)}"
                                       "（與體互、用互孰先，原書未明）"))
             refs.record(rules["mutual_qian_kun_relating"], "乾坤互變卦")
-    width = max(_width(k) for k, _ in body_rows)
+    width = max(display_width(k) for k, _ in body_rows)
     for key, value in body_rows:
         rows += _kv(key, value, width=width)
     footer.append(("梅花易數", None, refs, "《梅花易數》", ()))
@@ -456,7 +452,7 @@ def _najia_rows(record, h, footer):
     pillars = record.get("ganzhi") if isinstance(record.get("ganzhi"), dict) else {}
     day, month = _pillar(pillars.get("day")), _pillar(pillars.get("month"))
     stamp = record.get("timestamp")
-    late_zi = isinstance(stamp, str) and datetime.fromisoformat(stamp.replace("Z", "+00:00")).hour == 23
+    late_zi = isinstance(stamp, str) and parse_iso(stamp).hour == 23
 
     spirits = void = broken = None
     if day is not None:
@@ -498,7 +494,7 @@ def _najia_rows(record, h, footer):
             changed_text = (f"{_RELATIVE[relation_rows[relation]['relative']]} "
                             f"{changed['stem']}{changed['branch']}{_ELEMENT[changed['element']]}")
             marks += [f"變{m}" for m in flags(changed["branch"])]
-        table.append([line_name(p, values[p - 1] in (7, 9)), spirit, _RELATIVE[line["relative"]],
+        table.append([line_name(p, values[p - 1] in YANG), spirit, _RELATIVE[line["relative"]],
                       f"{line['stem']}{line['branch']}{_ELEMENT[line['element']]}", mark, move,
                       changed_text, turn, "・".join(marks)])
 
@@ -525,7 +521,7 @@ def _najia_rows(record, h, footer):
     rows += [""] + _table(["爻", "六神", "六親", "干支", "世應", "動", "變爻", "回頭", "空破"], table)
     notes = []
     for candidate in primary["hidden_candidates"]:
-        hidden_under = line_name(candidate["position"], values[candidate["position"] - 1] in (7, 9))
+        hidden_under = line_name(candidate["position"], values[candidate["position"] - 1] in YANG)
         notes.append(("伏神", f"{_RELATIVE[candidate['relative']]} "
                               f"{candidate['stem']}{candidate['branch']}{_ELEMENT[candidate['element']]}，"
                               f"伏於{hidden_under}下"))
@@ -574,7 +570,7 @@ def reference_rows(record, *, text_shown, include=None, details=False):
     if "najia" in include:
         rows.extend(_najia_rows(record, h, footer))
     sources = ["", "Sources / 文獻來源"]
-    width = max(_width(label) for label, *_ in footer)
+    width = max(display_width(label) for label, *_ in footer)
     for label, title, refs, primary, _ in footer:
         sources += _kv(label, title or "、".join(refs.works(primary)), width=width)
     if details:

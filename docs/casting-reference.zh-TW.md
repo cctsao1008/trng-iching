@@ -434,8 +434,11 @@ flowchart TD
 | `iching.py` | 量子及趨勢成爻演算法、共用成卦引擎 |
 | `astronomy.py` | 固定 JPL 星曆 Session、土行模型及天文參照 |
 | `lunisolar.py` | 查詢農曆及計算四柱干支 |
-| `records.py` | 紀錄一致性驗證及歷史相容性 |
+| `records.py` | 紀錄一致性驗證（含所有讀取端都須檢查的時間戳與曆法欄位）及歷史相容性 |
 | `human_view.py` | 呈現卦象及選用經文；驗證交由 records |
+| `reference_view.py` | 選用的 `--traditions` 解卦參考及其出處 |
+| `display_text.py` | 兩種顯示共用的終端文字工具（顯示寬度、縮排、爻名） |
+| `timeutil.py` | 共用的 ISO 8601 解析與 UTC 格式化 |
 | `data/` | 本機星曆、農曆資料與周易經文 |
 
 內部命名、序列化識別碼及 Schema 關係請參考 [Maintenance reference](../MAINTENANCE.md)。歷史識別碼維持不變。

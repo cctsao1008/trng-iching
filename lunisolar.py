@@ -208,15 +208,15 @@ def lookup_hko_date(*, day: date, path: Path = REFERENCE_FILE) -> dict:
 # next day's stem, identical to early Zi (00:00-00:59) of that next day.
 # The year and month boundaries are computed from the same JPL apparent solar
 # longitude already used for the astronomy snapshot.
-_STEMS = "甲乙丙丁戊己庚辛壬癸"
-_BRANCHES = "子丑寅卯辰巳午未申酉戌亥"
+STEMS = "甲乙丙丁戊己庚辛壬癸"
+BRANCHES = "子丑寅卯辰巳午未申酉戌亥"
 _DAY_ANCHOR = date(2000, 1, 1)  # 戊午 day, #55 in the 60-day cycle (zero-index 54)
 _DAY_ANCHOR_INDEX = 54
 _UTC_PLUS_8 = timezone(timedelta(hours=8))
 
 
 def _sexagenary(index: int) -> str:
-    return _STEMS[index % 10] + _BRANCHES[index % 12]
+    return STEMS[index % 10] + BRANCHES[index % 12]
 
 
 def calculate_four_pillars(
@@ -249,7 +249,7 @@ def calculate_four_pillars(
     hour_stem_index = (2 * (hour_stem_day_index % 10 % 5) + hour_branch_index) % 10
 
     day_pillar = _sexagenary(day_index)
-    hour_pillar = _STEMS[hour_stem_index] + _BRANCHES[hour_branch_index]
+    hour_pillar = STEMS[hour_stem_index] + BRANCHES[hour_branch_index]
     year_pillar = None
     month_pillar = None
     solar_year = None
@@ -275,9 +275,9 @@ def calculate_four_pillars(
         jie_offset = int(((sun_longitude_degrees - 315.0) % 360.0) // 30.0)
         month_branch_index = (2 + jie_offset) % 12
         month_stem_index = (2 * (year_index % 10 % 5) + 2 + jie_offset) % 10
-        solar_month_branch = _BRANCHES[month_branch_index]
+        solar_month_branch = BRANCHES[month_branch_index]
         month_pillar = (
-            _STEMS[month_stem_index] + _BRANCHES[month_branch_index]
+            STEMS[month_stem_index] + BRANCHES[month_branch_index]
         )
 
     return {
@@ -289,7 +289,7 @@ def calculate_four_pillars(
         "hour": hour_pillar,
         "solar_year": solar_year,
         "solar_month_branch": solar_month_branch,
-        "hour_branch": _BRANCHES[hour_branch_index],
+        "hour_branch": BRANCHES[hour_branch_index],
         "hour_stem_day": _sexagenary(hour_stem_day_index),
         "boundaries": {
             "civil_offset": "UTC+08:00",

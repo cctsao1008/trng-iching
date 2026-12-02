@@ -10,17 +10,18 @@ import json
 import logging
 import traceback
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from astronomy import PinnedEphemeris, UTC_PLUS_8, calculate_reference
 from iching import cast_from_hex, top_line_entropy, YARROW_METHOD, YARROW_TOP_METHOD
 from method_profiles import (
-    HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
+    HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE, SOURCE_POLICY_REVIEW,
 )
 from human_view import TRADITIONS, render_human, render_no_hexagram
 from lunisolar import calculate_four_pillars, lookup_hko_date, sync_hko_years
-from transport import QRNG_ENDPOINTS, TransportError, acquire_trng_bytes
+from transport import QRNG_ENDPOINTS, TransportError, acquire_trng_bytes, transport_label
+from timeutil import iso_utc, parse_iso
 
 ROOT = Path(__file__).resolve().parent
 
@@ -90,16 +91,13 @@ def _public_calendar(raw: dict) -> dict:
 # ---------------------------------------------------------------------------
 
 def _utc_timestamp(value: str) -> datetime:
-    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    parsed = parse_iso(value)
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise ValueError("--at requires an explicit timezone (Z or +HH:MM)")
     return parsed.astimezone(timezone.utc)
 
 
-def _iso_utc(value: datetime) -> str:
-    return value.astimezone(timezone.utc).isoformat(
-        timespec="microseconds"
-    ).replace("+00:00", "Z")
+_iso_utc = iso_utc
 
 
 # ---------------------------------------------------------------------------
@@ -368,9 +366,8 @@ def _heaven_earth_require(condition, message):
 
 
 def _heaven_earth_utc(value):
-    from datetime import datetime, timedelta
     if isinstance(value, str):
-        value = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        value = parse_iso(value)
     _heaven_earth_require(isinstance(value, datetime) and value.utcoffset() == timedelta(0),
                  'Heaven and Earth requires UTC timestamps')
     return value
@@ -381,7 +378,7 @@ def _heaven_earth_check_dependencies():
     from importlib.metadata import version
     from zoneinfo import ZoneInfo
     import exchange_calendars as xc
-    import pandas  # Verify actual imports before external acquisition.
+    import pandas  # noqa: F401  (verify the import before any external acquisition)
     import skyfield
     _heaven_earth_require(version('exchange-calendars') == xc.__version__ == '4.13.1', 'calendar version mismatch')
     _heaven_earth_require(version('skyfield') == skyfield.__version__ == '1.55', 'Skyfield version mismatch')
@@ -404,7 +401,6 @@ def _heaven_earth_observe_and_cast(*, source, session, audit=False):
     The returned redacted diagnostic is separate from the in-process cast.
     Assembly success is not a claim of complete reference or presentation.
     """
-    import sys
     import sources as s
     from astronomy import JPL_DE440S_SHA256, EARTH_SKYFIELD_VERSION
     from iching import cast_from_lines
@@ -413,7 +409,7 @@ def _heaven_earth_observe_and_cast(*, source, session, audit=False):
                    resolved_domains=0, five_domain_http_attempts=0, qrng_logical_attempts=0,
                    qrng_response_validated=False, top_line_validated=False, hexagram_assembled=False,
                    ready_for_production=False, actual_source_use_approved=False,
-                   source_policy_review='DEFERRED_TO_P3_NOT_APPROVED')
+                   source_policy_review=SOURCE_POLICY_REVIEW)
     phase = 'input'
     formed = None
     try:
@@ -493,7 +489,7 @@ def _heaven_earth_observe_and_cast(*, source, session, audit=False):
         after = _heaven_earth_utc(s.utcnow())
         phase = 'qrng_response_validation'
         summary['events'].append(phase)
-        transport = 'windows_powershell_system_proxy' if sys.platform == 'win32' else 'python_urllib'
+        transport = transport_label()
         _heaven_earth_require(type(sample) is dict and sample['source'] == source
                      and sample['source_endpoint'] == s.QRNG_ENDPOINTS[source]
                      and sample['source_transport'] == transport
@@ -575,7 +571,7 @@ def _heaven_earth_project(formed, summary, args, session):
                          component_http_attempts=component_http_attempts,
                          network_count_semantics='logical_interface_invocations_not_packet_count',
                          actual_source_use_approved=False,
-                         ready_for_production=False, source_policy_review='DEFERRED_TO_P3_NOT_APPROVED',
+                         ready_for_production=False, source_policy_review=SOURCE_POLICY_REVIEW,
                          selected_evidence_sha256=digest, domain_evidence=evidence,
                          validation_boundary=_HEAVEN_EARTH_BOUNDARY)
     if args.audit:
@@ -659,7 +655,7 @@ def _heaven_earth_run(args):
     summary = dict(mode=HEAVEN_EARTH_MODE, status='aborted', source=args.source or 'trng.info',
                    hexagram_assembled=False, five_domain_http_attempts=0, qrng_logical_attempts=0,
                    actual_source_use_approved=False, ready_for_production=False,
-                   source_policy_review='DEFERRED_TO_P3_NOT_APPROVED')
+                   source_policy_review=SOURCE_POLICY_REVIEW)
     formed = record = human = payload = None
     output_attempted = False
     phase = 'preflight'

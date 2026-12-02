@@ -43,3 +43,6 @@ HEAVEN_EARTH_PROFILES = {
  'Water': ('9414290:MLLW','mm',360,900,'preliminary p; F/R/L zero; O retained; exact mm'),
  'Earth': ('M01:SF:DE440s','microGal',360,360,'pinned kernel/site/model; exact six-minute grid'),
  'Wood': (WOOD_COMPOSITE_SOURCE,'index points',None,None,'TWSE cash and completed TX night; same contract; finality unverified')}
+
+# Live sources are not approved for production use; every formed live record says so.
+SOURCE_POLICY_REVIEW = 'DEFERRED_TO_P3_NOT_APPROVED'

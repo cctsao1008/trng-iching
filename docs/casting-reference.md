@@ -432,8 +432,11 @@ In Quantum, astronomical and calendrical context describes the moment without in
 | `iching.py` | Pure quantum/trend line conversion and common hexagram assembly |
 | `astronomy.py` | Pinned JPL session, Earth observation model and astronomical context |
 | `lunisolar.py` | Look up lunar dates and calculate the four pillars |
-| `records.py` | Saved-record integrity checks and historical compatibility |
+| `records.py` | Saved-record integrity checks, including the timestamp and calendar fields every reader checks, and historical compatibility |
 | `human_view.py` | Hexagram display and optional classical passages; delegates validation |
+| `reference_view.py` | Optional `--traditions` Interpretation References and their citations |
+| `display_text.py` | Terminal text helpers shared by the two views (display width, indentation, line names) |
+| `timeutil.py` | Shared ISO 8601 parsing and UTC formatting |
 | `data/` | Local ephemeris, lunar calendar and Zhouyi references |
 
 For internal names, serialized identifiers and schema relationships, see [Maintenance reference](../MAINTENANCE.md). Historical identifiers remain unchanged.

@@ -5,7 +5,6 @@ import hashlib
 import json
 import logging
 import re
-import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
@@ -13,10 +12,9 @@ from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 from iching import line_from_trend
-from method_profiles import WOOD_COMPOSITE_SOURCE, WOOD_COMPOSITE_PROFILE
+from method_profiles import WOOD_COMPOSITE_PROFILE
 from observations.common import base, epoch, number
-from transport import (MAX_BYTES, TransportError, _decode_response, iso, utcnow,
-                       windows_fetch, urllib_fetch)
+from transport import MAX_BYTES, TransportError, _decode_response, default_fetch, iso, utcnow
 
 _LOG = logging.getLogger("trng_iching.sources")
 
@@ -257,7 +255,7 @@ def replay_wood_composite(endpoints, anchor):
 
 def observe_wood_composite(anchor):
     schedule, specs = wood_requests(anchor)
-    fetch = windows_fetch if sys.platform == 'win32' else urllib_fetch
+    fetch = default_fetch()
     cash, futures, evidence = {}, {}, []
     for spec in specs:
         requested = utcnow()

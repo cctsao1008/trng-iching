@@ -10,12 +10,10 @@ import re
 import subprocess
 import sys
 import time
-from datetime import date, datetime, timedelta, timezone
-from decimal import Decimal, InvalidOperation
+from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, HTTPRedirectHandler
-from zoneinfo import ZoneInfo
 
 _LOG = logging.getLogger("trng_iching.sources")
 
@@ -73,6 +71,16 @@ class NoRedirect(HTTPRedirectHandler):
 
 def utcnow():
     return datetime.now(timezone.utc)
+
+
+def transport_label():
+    """Provenance label of this platform's transport, recorded with every acquisition."""
+    return 'windows_powershell_system_proxy' if sys.platform == 'win32' else 'python_urllib'
+
+
+def default_fetch():
+    """This platform's one-shot fetch: PowerShell (system proxy) on Windows, urllib elsewhere."""
+    return windows_fetch if sys.platform == 'win32' else urllib_fetch
 
 
 def iso(t):
@@ -276,8 +284,8 @@ def acquire_observation(source, *, anchor=None, fetch=None, clock=utcnow):
     """Acquire once and bind response bytes to client timing and a digest."""
     anchor=clock() if anchor is None else anchor
     url=endpoint(source,anchor)
-    transport='windows_powershell_system_proxy' if sys.platform=='win32' else 'python_urllib'
-    fetch=fetch or (windows_fetch if sys.platform=='win32' else urllib_fetch)
+    transport=transport_label()
+    fetch=fetch or default_fetch()
     requested=clock()
     start=time.monotonic()
     _LOG.debug("source=%s transport=%s request started", source, transport)
@@ -322,12 +330,8 @@ def acquire_trng_bytes(source: str = "trng.info") -> dict:
     endpoint = QRNG_ENDPOINTS[source]
     requested_at = utcnow()
     _LOG.debug("QRNG provider=%s request started", source)
-    if sys.platform == "win32":
-        meta, body = windows_fetch(endpoint, max_bytes=QRNG_MAX_BYTES)
-        transport = "windows_powershell_system_proxy"
-    else:
-        meta, body = urllib_fetch(endpoint, max_bytes=QRNG_MAX_BYTES)
-        transport = "python_urllib"
+    meta, body = default_fetch()(endpoint, max_bytes=QRNG_MAX_BYTES)
+    transport = transport_label()
     received_at = utcnow()
     _LOG.debug("QRNG provider=%s transport=%s HTTP status=%s elapsed_seconds=%.6f",
                source, transport, meta.get('status'),

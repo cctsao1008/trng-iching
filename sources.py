@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
 from iching import line_from_trend
+from timeutil import parse_iso
 from method_profiles import (HEAVEN_EARTH_CONTRACT_VERSION, EARTH_KERNEL_SHA256,
                              HEAVEN_EARTH_PROFILES, WOOD_COMPOSITE_SOURCE,
                              WOOD_COMPOSITE_PROFILE, MYRIAD_PROFILE, MYRIAD_ORDER,
@@ -179,7 +180,7 @@ def _require_observation(condition, message):
 def _observation_utc(value):
     """Require UTC evidence timestamps; never silently assume a timezone."""
     if isinstance(value, str):
-        value = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        value = parse_iso(value)
     _require_observation(isinstance(value, datetime) and value.utcoffset() == timedelta(0),
                          'Heaven and Earth requires UTC timestamps')
     return value

@@ -2,10 +2,11 @@
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from method_profiles import HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_PROFILES
+from timeutil import parse_iso
 
 
 def epoch(x):
-    return datetime.fromisoformat(x.replace('Z','+00:00'))
+    return parse_iso(x)
 
 def aware(t):
     return isinstance(t,datetime) and t.utcoffset() is not None
@@ -33,6 +34,6 @@ def base(domain, anchor, evidence, sha, receipt=None):
 
 
 def utc_label(s):
-    t=datetime.fromisoformat(s.replace('Z','+00:00'))
+    t=parse_iso(s)
     # Source-native naive labels are UTC per the endpoint convention.
     return t.replace(tzinfo=timezone.utc) if t.utcoffset() is None else t.astimezone(timezone.utc)

@@ -4,6 +4,10 @@
 
 Single entry point for [Issue #6](https://github.com/cctsao1008/trng-iching/issues/6). Read this before opening individual scripts or searching the entire issue history. Inventory: 37 retained tools/documents organized into nine semantic packages/directories, excluding this index, migration manifest and archive. Snapshot: 2026-11-28. Historical baseline commit `ff3cd1c1c9a8bc8cda0ad4ad353b24b8246b5f69`.
 
+## Dependencies
+
+Research scripts are not part of the CLI install. Beyond `requirements.txt` they import **numpy** and **scipy** (`scipy.io.netcdf_file`), and a few use **pyswisseph** (`import swisseph`) and **jplephem**. None of these are pinned; record the versions you use with any result.
+
 ## Directory structure and historical aliases
 
 | Directory | Purpose | Historical aliases |

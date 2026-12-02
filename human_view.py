@@ -1,21 +1,23 @@
 """Render saved cast and no-hexagram outcomes; delegate integrity checks to records."""
 import json
 import logging
-import unicodedata
-from datetime import datetime, timedelta, timezone
+from datetime import timezone
 from decimal import Decimal, ROUND_HALF_EVEN, localcontext
-from pathlib import Path
 from statistics import mean
 
-from iching import line_from_trend
+from iching import MOVING, YANG, line_from_trend
+from lunisolar import BRANCHES, STEMS
+from display_text import DATA, display_width, indented, line_name, readable_url, variant_rows
 from method_profiles import (
     HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_MODE, HEAVEN_EARTH_PROFILES,
     HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE,
     MYRIAD_MODE, MYRIAD_PREVIOUS_MODE,
 )
+from reference_view import reference_rows
 from records import (
-    heaven_earth_record_domains, validate_heaven_earth_record,
-    validate_myriad_record, validate_quantum_record, validate_no_hexagram,
+    heaven_earth_record_domains, validate_cast_schema, validate_heaven_earth_record,
+    validate_myriad_record, validate_no_hexagram, validate_quantum_record,
+    validate_record_lunar, validate_record_timestamp,
 )
 
 # Compatibility for callers of the original validation entry points.
@@ -24,41 +26,12 @@ validate_physical_record = validate_myriad_record
 
 _LOG = logging.getLogger("trng_iching."+__name__)
 
-DATA = Path(__file__).resolve().parent / "data"
 TRADITIONS = ("bianzhan", "meihua", "najia")  # Interpretation References sections, in display order
 
 
 # ---------------------------------------------------------------------------
 # Local classical text and calendar presentation
 # ---------------------------------------------------------------------------
-
-def _width(text):
-    """Terminal columns, counting East Asian wide characters as two."""
-    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in text)
-
-
-def _block(prefix, text):
-    """Keep corpus line breaks; indent continuation rows under the first row's text."""
-    parts = text.split("\n")
-    pad = " " * _width(prefix)
-    return [prefix + parts[0]] + [pad + part for part in parts[1:]]
-
-
-def _variant_rows(entry):
-    """Show the source page's variant-reading annotation without altering the base text."""
-    annotated = entry.get("text_with_variants")
-    if annotated is None or annotated == entry.get("text"):
-        return []
-    if not isinstance(annotated, str):
-        raise ValueError("Invalid classical variant annotation")
-    return _block("  Variants / 異文: ", annotated)
-
-
-def _readable_url(url):
-    """Decode percent-encoded characters so the page title is readable; still a valid link."""
-    from urllib.parse import unquote
-    return unquote(url)
-
 
 def _classical_rows(h):
     corpus = json.loads((DATA / "zhouyi.json").read_text(encoding="utf-8"))
@@ -80,8 +53,8 @@ def _classical_rows(h):
     # Each passage is followed by its own commentary: 彖 and 大象 after a judgment,
     # 小象 after a line (including 用九/用六).
     def judgment(prefix, entry):
-        return [*_block(prefix, entry['judgment']),
-                *_block("    彖：", entry['tuan']), *_block("    象：", entry['image'])]
+        return [*indented(prefix, entry['judgment']),
+                *indented("    彖：", entry['tuan']), *indented("    象：", entry['image'])]
 
     rows = ["", "Classical Text / 周易",
             *judgment(f"本卦 {primary['number']:02d} {primary['name']}：", primary)]
@@ -89,55 +62,39 @@ def _classical_rows(h):
         line = primary["lines"][position-1]
         if line["position"] != position:
             raise ValueError("Classical line position mismatch")
-        rows.extend(_block(f"{line['label']}：", line['text']))
-        rows.extend(_variant_rows(line))
-        rows.extend(_block("    象：", primary['line_images'][position-1]))
+        rows.extend(indented(f"{line['label']}：", line['text']))
+        rows.extend(variant_rows(line))
+        rows.extend(indented("    象：", primary['line_images'][position-1]))
     if len(h["moving_lines"]) == 6 and primary["special_line"] is not None:
         special = primary["special_line"]
-        rows.extend(_block(f"{special['label']}：", special['text']))
-        rows.extend(_variant_rows(special))
-        rows.extend(_block("    象：", special['image']))
+        rows.extend(indented(f"{special['label']}：", special['text']))
+        rows.extend(variant_rows(special))
+        rows.extend(indented("    象：", special['image']))
     if relating["number"] != primary["number"]:
         rows.extend(judgment(f"之卦 {relating['number']:02d} {relating['name']}：", relating))
     rows.append("出處：維基文庫《周易》")
     shown = [(primary, primary_source)]
     if relating["number"] != primary["number"]:
         shown.append((relating, relating_source))
-    width = max(_width(entry["name"]) for entry, _ in shown)
+    width = max(display_width(entry["name"]) for entry, _ in shown)
     for entry, source in shown:
-        pad = " " * (width - _width(entry["name"]))
-        rows.append(f"  {entry['name']}{pad} {_readable_url(source['url'])}")
+        pad = " " * (width - display_width(entry["name"]))
+        rows.append(f"  {entry['name']}{pad} {readable_url(source['url'])}")
     return rows
 
 
 def _calendar_rows(record: dict) -> list[str]:
     """Present the civil and lunar dates without changing the cast record."""
     rows = []
-    stamp = record.get("timestamp")
-    instant = None
-    if stamp is not None:
-        if not isinstance(stamp, str):
-            raise ValueError("Invalid cast timestamp: expected an ISO 8601 string")
-        instant = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-        if instant.utcoffset() != timedelta(hours=8):
-            raise ValueError("Cast timestamp must use the UTC+08:00 reference offset")
+    instant = validate_record_timestamp(record.get("timestamp"))
     if instant is not None:
         weekday = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")[instant.weekday()]
         rows.append(f"Gregorian    : {instant:%Y-%m-%d} ({weekday})")
-    calendar = record.get("calendar")
-    if calendar is not None:
-        if not isinstance(calendar, dict) or not isinstance(calendar.get("lunar"), dict):
-            raise ValueError("Invalid calendar: expected a lunar object")
-        lunar = calendar["lunar"]
-        for key, low, high in (("year", 1900, 2100), ("month", 1, 12), ("day", 1, 30)):
-            value = lunar.get(key)
-            if type(value) is not int or not low <= value <= high:
-                raise ValueError(f"Invalid lunar {key}: expected integer in {low}..{high}")
-        if type(lunar.get("is_leap_month")) is not bool:
-            raise ValueError("Invalid lunar leap-month flag: expected boolean")
+    lunar = validate_record_lunar(record.get("calendar"))
+    if lunar is not None:
         # Lunar year follows the lunar new year, not the solar Li Chun boundary.
         year_index = lunar["year"] - 1984
-        year = "甲乙丙丁戊己庚辛壬癸"[year_index % 10] + "子丑寅卯辰巳午未申酉戌亥"[year_index % 12]
+        year = STEMS[year_index % 10] + BRANCHES[year_index % 12]
         month = ("正", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二")[lunar["month"] - 1]
         day = (
             "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
@@ -338,17 +295,6 @@ def _observation_rows(record, lines, *, myriad, domains=None, observations=None)
     return rows
 
 
-_POSITION = ("初", "二", "三", "四", "五", "上")
-
-
-def line_name(position, yang):
-    """Traditional line name, e.g. 初九, 六二, 上六."""
-    number = "九" if yang else "六"
-    if position in (1, 6):
-        return _POSITION[position - 1] + number
-    return number + _POSITION[position - 1]
-
-
 def render_human(record: dict, *, classical: bool = False, observations=None,
                  traditions=None, source_details: bool = False) -> str:
     """Render a validated record; ``observations`` may carry live Heaven and Earth
@@ -360,8 +306,7 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
     _LOG.debug("Human View validation started classical=%s", classical)
     if isinstance(record, dict) and record.get('schema_version') == 'cast-outcome-v1':
         return render_no_hexagram(record)
-    if not isinstance(record, dict) or record.get("schema_version") not in ("0.4.0", "0.5.0"):
-        raise ValueError("Human View requires a v0.4.0 or v0.5.0 cast record")
+    validate_cast_schema(record)
     h = record["hexagram"]
     lines = h["lines_bottom_to_top"]
     heaven_earth = record.get('mode') in (HEAVEN_EARTH_MODE, HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE)
@@ -404,9 +349,9 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
     rows.extend(["", "   PRIMARY            RELATING" if moving else "   HEXAGRAM"])
     for i in range(5, -1, -1):
         n = lines[i]
-        primary_stroke = stroke(n in (7, 9))
+        primary_stroke = stroke(n in YANG)
         if moving:
-            mark = "*" if n in (6, 9) else " "
+            mark = "*" if n in MOVING else " "
             rows.append(f"{i+1}  {primary_stroke}  {mark}       {stroke(n in (6, 7))}")
         else:
             rows.append(f"{i+1}  {primary_stroke}")
@@ -433,7 +378,6 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
         rows.extend(_classical_rows(h))
     source_rows = []
     if traditions is not None and traditions is not False:
-        from reference_view import reference_rows
         include = set(TRADITIONS) if traditions is True or not traditions else set(traditions)
         reference_part, source_rows = reference_rows(record, text_shown=classical, include=include,
                                                      details=source_details)

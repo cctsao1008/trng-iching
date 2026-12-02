@@ -4,17 +4,16 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
-import sys
 from datetime import timedelta, timezone
 from decimal import Decimal
 from urllib.parse import urlencode
 
 from iching import line_from_trend
-from method_profiles import MYRIAD_ORDER, MYRIAD_PROFILE, MYRIAD_PRODUCTS
+from method_profiles import MYRIAD_PRODUCTS
 from observations.common import aware, grid_floor, number, utc_label
 from observations.native import parse_solar_product, parse_water
 from transport import (MAX_BYTES, TIMEOUT, TransportError, _decode_response,
-                       acquire_observation, iso, utcnow, windows_fetch, urllib_fetch)
+                       acquire_observation, default_fetch, iso, utcnow, windows_fetch, urllib_fetch)
 
 _LOG = logging.getLogger("trng_iching.sources")
 
@@ -189,7 +188,7 @@ def acquire_native_observation(source, *, start, end, research_acknowledged=Fals
     requested = clock()
     if not aware(requested) or end > requested:
         raise ValueError('physical interval must be completed before request')
-    fetch = fetch or (windows_fetch if sys.platform == 'win32' else urllib_fetch)
+    fetch = fetch or default_fetch()
     timeout = 60 if source == 'D06' else TIMEOUT
     _LOG.debug("physical source=%s research request started timeout_seconds=%s", source, timeout)
     # Preserve the existing one-argument injected fetch interface.
@@ -328,7 +327,7 @@ def acquire_intermagnet(start, end):
         Request='GetData', format='iaga2002', observatoryIagaCode='BOU',
         samplesPerDay=1440, dataStartDate=start.date().isoformat(),
         dataDuration=days, publicationState='best-avail', orientation='Native'))
-    fetch = windows_fetch if sys.platform == 'win32' else urllib_fetch
+    fetch = default_fetch()
     requested = utcnow()
     if end > requested:
         raise ValueError('physical interval must be completed before request')

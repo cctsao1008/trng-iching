@@ -13,7 +13,7 @@ from decimal import Decimal, InvalidOperation
 _LOG = logging.getLogger("trng_iching."+__name__)
 
 # Compatibility imports for historical research scripts; live policy lives in method_profiles.
-from method_profiles import (
+from method_profiles import (  # noqa: F401
     HEAVEN_EARTH_LINE_ORDERS as MPH_LINE_ORDERS,
     HEAVEN_EARTH_LINE_ORDER_VERSION as MPH_LINE_ORDER_VERSION,
 )
@@ -165,6 +165,18 @@ def line_from_trend(values) -> dict:
 # Shared six-line assembly and versioned Quantum interface
 # ---------------------------------------------------------------------------
 
+# Line values: 6 old yin, 7 young yang, 8 young yin, 9 old yang.
+YANG = (7, 9)            # yang in the primary hexagram
+RELATING_YANG = (6, 7)   # yang in the relating hexagram: old yin turns yang, young yang stays
+MOVING = (6, 9)          # old lines change
+
+
+def line_bits(values, *, relating: bool = False) -> list[int]:
+    """Yin/yang bits (1 = yang), bottom to top, of the primary or relating hexagram."""
+    yang = RELATING_YANG if relating else YANG
+    return [1 if v in yang else 0 for v in values]
+
+
 def cast_from_lines(lines: list[int] | tuple[int, ...], *, audit: bool = False) -> dict:
     """Assemble six validated line values; callers own observation provenance."""
     if (not isinstance(lines, (list, tuple)) or len(lines) != 6
@@ -172,10 +184,10 @@ def cast_from_lines(lines: list[int] | tuple[int, ...], *, audit: bool = False) 
         raise ValueError("Cast requires six integer line values in 6..9")
     _LOG.debug("six-line input validated; assembling primary and relating hexagrams")
     lines = list(lines)
-    moving = [i for i, value in enumerate(lines, 1) if value in (6, 9)]
+    moving = [i for i, value in enumerate(lines, 1) if value in MOVING]
     # Old yin/yang flip; young lines keep their original polarity.
-    original_bits = "".join("1" if line in (7, 9) else "0" for line in lines)
-    changed_bits = "".join("1" if line in (6, 7) else "0" for line in lines)
+    original_bits = "".join(map(str, line_bits(lines)))
+    changed_bits = "".join(map(str, line_bits(lines, relating=True)))
     primary = _hexagram(original_bits)
     relating = _hexagram(changed_bits)
     if not audit:
