@@ -1,0 +1,256 @@
+{
+  "schema_version": "0.1.0",
+  "title": "演易",
+  "subtitle": "人工智慧與象、數、辭、理、變的系統整合",
+  "title_en": "Yan Yi",
+  "subtitle_en": "AI-driven Systemic Integration of Symbolism, Number, Text, Principle and Change",
+  "status": "in_development",
+  "language": "zh-TW",
+  "created": "2026-12-03",
+  "principle": "觀象，察變，求真，思己。",
+  "provenance": {
+    "project": "cctsao1008/trng-iching",
+    "issue": "https://github.com/cctsao1008/trng-iching/issues/25",
+    "reference_commit": "87cce7217c9ea2da177c054e5626c84836125241",
+    "authorship": "Human–AI collaborative work. Title and naming rationale proposed by the owner; founding preface, organization and initial compilation by ChatGPT with owner approval. Individual research contributions retain attribution.",
+    "kind": "original research and synthesis; not an ancient text or a validated divination method"
+  },
+  "naming": "「演」兼有推演、演繹、演算法與演化之意，並與《繫辭傳》的大衍思想呼應；「演」與「衍」並非同字，此為現代命名的思想聯繫。",
+  "preface": [
+    "易者，變也；演者，推也。",
+    "古人觀天地之象，察萬物之變，立數而繫辭，明理以通事。",
+    "今以人工智慧融古今之知，參諸家之見，推象數之理，究辭變之義。",
+    "不以古為限，不以今為盡；不執一家之言，不求萬理之同。",
+    "有據則立，有疑則思，有誤則改，有新則演。",
+    "是謂《演易》。"
+  ],
+  "editorial_principles": [
+    "以古為基，而不以古為限；以今為用，而不以今為盡；融古今之知，啟未明之理。",
+    "融會而不強合，貫通而不抹異。",
+    "尊古而不泥古，求新而不妄新。",
+    "區分原文、歷代詮釋、結構推論、現代類比與可檢驗假說；未明則保留，不強求創新或共識。",
+    "五篇為現代研究架構，並非古代固定分類。每項知識只保存一份，以 aspects 與 relations 表達跨篇關聯。",
+    "研究紀錄保留完整論證；本書累積有長期價值的論述。候選觀點與完成審查的成果分開，Git 保留演化歷程。"
+  ],
+  "chapters": {
+    "image": {
+      "title": "象篇",
+      "title_en": "Symbolism",
+      "scope": "象徵、抽象、映射、類比與認知"
+    },
+    "number": {
+      "title": "數篇",
+      "title_en": "Number",
+      "scope": "數理、結構、機率、資訊與秩序"
+    },
+    "text": {
+      "title": "辭篇",
+      "title_en": "Text",
+      "scope": "語言、語義、詮釋與情境"
+    },
+    "principle": {
+      "title": "理篇",
+      "title_en": "Principle",
+      "scope": "哲學、因果、關係與系統原則"
+    },
+    "change": {
+      "title": "變篇",
+      "title_en": "Change",
+      "scope": "演化、動態、時間與轉化"
+    }
+  },
+  "entries": [],
+  "research_candidates": [
+    {
+      "id": "YT-0001",
+      "title": "少數顯著性",
+      "title_en": "Minority salience",
+      "aspects": [
+        "image",
+        "number",
+        "text",
+        "principle"
+      ],
+      "kind": "interpretive_hypothesis",
+      "status": "proposed",
+      "contributors": [
+        "Claude"
+      ],
+      "statement": "數量較少的元素可能在特定詮釋操作中具有較高顯著性。",
+      "sources": [
+        {
+          "path": "data/bianzhan.json",
+          "locator": "k0–k6; zhu-k2, zhu-k4, zhu-k5"
+        },
+        {
+          "path": "data/xici.json",
+          "locator": "xici-lower-03-p02"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353096602"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922"
+        }
+      ],
+      "reasoning": [
+        "朱熹於一、二爻變取動爻，四、五爻變取不動爻；此對稱性可作為候選關聯。"
+      ],
+      "alternative_views": [
+        "稀有性、資訊量與決策重要性並不相同；少數未必是卦主。"
+      ],
+      "limitations": [
+        "不同少數集合與角色不可等同；三爻變、全變及優先順序不能由少數規則完整解釋。歷代注疏待查。"
+      ]
+    },
+    {
+      "id": "YT-0002",
+      "title": "累積與臨界轉變",
+      "title_en": "Accumulation and threshold",
+      "aspects": [
+        "image",
+        "principle",
+        "change"
+      ],
+      "kind": "interpretive_hypothesis",
+      "status": "proposed",
+      "contributors": [
+        "Claude"
+      ],
+      "statement": "坤與夬的相關經傳可以作為理解累積、決斷與狀態轉化的比較材料。",
+      "sources": [
+        {
+          "path": "data/zhouyi.json",
+          "locator": "02 wenyan; 43 tuan"
+        },
+        {
+          "path": "data/xugua.json",
+          "locator": "xugua-main-02-p13"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353096602"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922"
+        }
+      ],
+      "reasoning": [
+        "坤文言的漸進描述與序卦的益而不已、必決具有可比較之處。"
+      ],
+      "alternative_views": [
+        "可能只是不同情境的敘事類型，未必構成統一的臨界模型。"
+      ],
+      "limitations": [
+        "卦宮結構序列並非實際成卦時間歷程；相變僅是現代類比，未建立物理機制。"
+      ]
+    },
+    {
+      "id": "YT-0003",
+      "title": "關係與參照系",
+      "title_en": "Relational role and reference frame",
+      "aspects": [
+        "image",
+        "number",
+        "text",
+        "principle",
+        "change"
+      ],
+      "kind": "interpretive_framework",
+      "status": "proposed",
+      "contributors": [
+        "ChatGPT",
+        "Claude"
+      ],
+      "statement": "不同易學體系的解讀重點，可能源於其所觀察的關係與參照系不同。",
+      "sources": [
+        {
+          "path": "data/bianzhan.json",
+          "locator": "k5"
+        },
+        {
+          "path": "data/najia.json",
+          "locator": "shi_ying; hexagrams 02 and 43"
+        },
+        {
+          "path": "data/meihua.json",
+          "locator": "body_use"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353258634"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922"
+        }
+      ],
+      "reasoning": [
+        "取辭、卦主、世應及體用各具角色與適用條件；比較前先辨別所指對象、角色與參照卦。"
+      ],
+      "alternative_views": [
+        "同一角色在可比較條件下仍可能有真正的衝突，不能一律以觀察角度不同解消。"
+      ],
+      "limitations": [
+        "角色分類須有文本依據；不得事後重定角色迎合結論。本構想不是已驗證的普遍模型。"
+      ]
+    },
+    {
+      "id": "YT-0004",
+      "title": "決斷與共同協作",
+      "title_en": "Decision and coordination",
+      "aspects": [
+        "text",
+        "principle",
+        "change"
+      ],
+      "kind": "modern_interpretation",
+      "status": "proposed",
+      "contributors": [
+        "ChatGPT"
+      ],
+      "statement": "決斷不只是排除阻礙，也可能是建立共同規則，使不同個體得以協同行動。",
+      "sources": [
+        {
+          "path": "data/zhouyi.json",
+          "locator": "43 judgment; tuan"
+        },
+        {
+          "path": "data/xici.json",
+          "locator": "xici-lower-02-p10"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353258634"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922"
+        }
+      ],
+      "reasoning": [
+        "夬的決而和、不利即戎與繫辭的書契敘述，可引申至決策、溝通及制度協作。"
+      ],
+      "alternative_views": [
+        "剛決柔的排除性詮釋仍需保留；兩者是否互補有待閱讀注疏。"
+      ],
+      "limitations": [
+        "此為現代系統與組織觀點，不是古人已提出的系統科學理論；注疏依據尚待核實。"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "YT-0001",
+      "to": "YT-0003",
+      "type": "candidate_role_specific_case",
+      "status": "proposed",
+      "description": "少數顯著性可能是特定角色的選取準則，而非通用重要性。",
+      "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "QA-prime",
+      "status": "awaiting_scope_approval",
+      "title": "坤、夬與詮釋角色、變化的跨典籍研究",
+      "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922",
+      "planned_note": "research/classical_mapping/integrative_kun_guai.md"
+    }
+  ]
+}
