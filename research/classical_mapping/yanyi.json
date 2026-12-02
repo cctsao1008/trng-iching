@@ -60,7 +60,14 @@
         "editorial_layer_rights": "unresolved; short necessary evidence and paraphrase only; no transcription import",
         "access": "targeted passages independently retrieved by ChatGPT; not full-edition audit"
       }
-    ]
+    ],
+    "qa_prime_review": {
+      "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824",
+      "reviewed_commit": "2d8b7773da536cca597bfb6b8474a9b30a04faf0",
+      "reviewer": "Claude",
+      "status": "review_received_reconciled_pending_owner_acceptance",
+      "limitations": "Claude explicitly did not independently check the listed H2 commentary citations; ChatGPT checked them during drafting. Same source/training and historical textual dependence remain limitations."
+    }
   },
   "naming": "「演」兼有推演、演繹、演算法與演化之意，並與《繫辭傳》的大衍思想呼應；「演」與「衍」並非同字，此為現代命名的思想聯繫。",
   "preface": [
@@ -144,6 +151,9 @@
         },
         {
           "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353258634"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
         }
       ],
       "reasoning": [
@@ -157,10 +167,12 @@
       ],
       "draft_assessment": {
         "status": "limited",
-        "statement": "一、二、四、五爻變的選辭具少數集合對稱性，但不同角色、參照卦及優先順序不能由數量單獨決定。夬的九五主決、上六被決；程頤以坤六二為主，也顯示少數陰陽並非必要條件。",
+        "statement": "一、二、四、五爻變的少數集合對稱性僅描述取辭；卦主、主決者與被決者須分辨。程頤以坤六二為主是純卦的適用邊界；少數、位置、二體是候選準則，尚無跨學派固定優先序。",
         "author": "ChatGPT",
-        "review_status": "pending_independent_review",
-        "research_note": "research/classical_mapping/integrative_kun_guai.md"
+        "review_status": "review_received_reconciled_pending_owner_acceptance",
+        "research_note": "research/classical_mapping/integrative_kun_guai.md",
+        "review_notes": "Claude S4 的陰陽價值權重假說尚未判定；剝、姤比較超出本次範圍。",
+        "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
       }
     },
     {
@@ -192,6 +204,9 @@
         },
         {
           "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
         }
       ],
       "reasoning": [
@@ -205,10 +220,12 @@
       ],
       "draft_assessment": {
         "status": "limited",
-        "statement": "坤初六與文言、夬彖、序卦支持漸進及決斷的比較。卦宮序列是結構構造，端點不能決定時間路徑；未建立可量化臨界或物理機制。",
+        "statement": "坤初六與文言、夬彖、序卦可比較漸進、決斷與後續相遇。卦宮序列不等於時間路徑；未建立量化臨界或物理機制。",
         "author": "ChatGPT",
-        "review_status": "pending_independent_review",
-        "research_note": "research/classical_mapping/integrative_kun_guai.md"
+        "review_status": "review_received_reconciled_pending_owner_acceptance",
+        "research_note": "research/classical_mapping/integrative_kun_guai.md",
+        "review_notes": "Claude 同意有限成立，未獨立核對所列 H2 注疏段落。",
+        "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
       }
     },
     {
@@ -247,6 +264,9 @@
         },
         {
           "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
         }
       ],
       "reasoning": [
@@ -260,10 +280,12 @@
       ],
       "draft_assessment": {
         "status": "supported_in_case",
-        "statement": "先辨參照卦、角色、主張及條件再比較；同角色且條件相容仍可真正衝突。坤之夬上六陰性未變，爻辭卻不同，顯示局部不變不等於關係義不變。此為具體比較方法，非通用理論。",
+        "statement": "先辨參照卦、角色、主張及條件；局部陰陽不變而關係義可變，呼應王弼明卦適變通爻，具體用例是考變占 k5。九家易另有坤宮、伏坤、書契的歷史象數鏈，不能將歷代宮義限於世應定位。",
         "author": "ChatGPT",
-        "review_status": "pending_independent_review",
-        "research_note": "research/classical_mapping/integrative_kun_guai.md"
+        "review_status": "review_received_reconciled_pending_owner_acceptance",
+        "research_note": "research/classical_mapping/integrative_kun_guai.md",
+        "review_notes": "Claude S2 的无號異讀提供語義角色比較；S5 的起點/終點取辭是已見規則描述，其解釋與艮之八仍有疑義。",
+        "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
       }
     },
     {
@@ -295,6 +317,9 @@
         },
         {
           "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
         }
       ],
       "reasoning": [
@@ -308,10 +333,12 @@
       ],
       "draft_assessment": {
         "status": "supported_as_interpretation",
-        "statement": "韓康伯、孔穎達以書契決斷萬事，李鼎祚所集九家易兼述契約相考及治職明事；可與決而和、不利即戎綜合為決斷、協作與約束的現代理解，但不排除剛決柔的傳統意義。",
+        "statement": "書契的決事、治職及相考與決而和、不利即戎可綜合為決斷、協作及約束；夬卦言語、警示、信任等母題補強此現代詮釋。",
         "author": "ChatGPT",
-        "review_status": "pending_independent_review",
-        "research_note": "research/classical_mapping/integrative_kun_guai.md"
+        "review_status": "review_received_reconciled_pending_owner_acceptance",
+        "research_note": "research/classical_mapping/integrative_kun_guai.md",
+        "review_notes": "Claude S3 的利益關係與正當性類比有啟發，但相鄰不必然有偏私，光亦非已建立的獨立性指標。",
+        "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
       }
     }
   ],
@@ -328,10 +355,11 @@
   "open_questions": [
     {
       "id": "QA-prime",
-      "status": "draft_pending_review",
+      "status": "reconciled_pending_owner_acceptance",
       "title": "坤、夬與詮釋角色、變化的跨典籍研究",
       "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922",
-      "planned_note": "research/classical_mapping/integrative_kun_guai.md"
+      "planned_note": "research/classical_mapping/integrative_kun_guai.md",
+      "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
     }
   ]
 }
