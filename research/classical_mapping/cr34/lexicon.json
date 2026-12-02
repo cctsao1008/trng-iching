@@ -1,0 +1,106 @@
+{
+  "schema": "cr34-lexicon-v1",
+  "protocol": "CR-34 v1.1 (issue #23, comments 7349238818 and 7350218120)",
+  "pins": {
+    "repo_commit": "46eb6cdc8071fafaf26615e54eb9171534964521",
+    "shuogua_json_blob": "ec54508454e7d88a977158eca1ed86e001402c7a",
+    "witness": "kanripo/KR1a0001 commit 8284adbf9e3435d713180e24f05bf75f8b7d1d96, KR1a0001_067.txt blob 13dbcdaebc17a6c7d81df0e7d44efdf7b0111ff1"
+  },
+  "scope_rule": "A 其於X也 qualifier governs items up to the first full stop in the witness; qualified items go to extension E-q. 其究為 constructions are not images.",
+  "orthography": {
+    "primary": [
+      {"chars": ["涂", "塗"], "condition": "only within lemma 塗[road]"}
+    ],
+    "X11": [
+      {"chars": ["冑", "胄"], "condition": "helmet sense only"},
+      {"chars": ["鱉", "鼈"], "condition": "turtle sense only"},
+      {"chars": ["蠃", "螺"], "condition": "snail/conch sense only"}
+    ]
+  },
+  "L1": [
+    {"trigram": "乾", "entry": "天", "repo": "shuogua-main-11-p01", "witness_line": 163, "m1": [["C", "天"]], "op": "identity"},
+    {"trigram": "乾", "entry": "玉", "repo": "shuogua-main-11-p01", "witness_line": 167, "m1": [["M", "玉"]], "op": "identity"},
+    {"trigram": "乾", "entry": "金", "repo": "shuogua-main-11-p01", "witness_line": 168, "m1": [["M", "金"]], "op": "identity"},
+    {"trigram": "乾", "entry": "冰", "repo": "shuogua-main-11-p01", "witness_line": 170, "m1": [["C", "冰"]], "op": "identity"},
+    {"trigram": "乾", "entry": "大赤", "repo": "shuogua-main-11-p01", "witness_line": 171, "m1": [["K", "赤"]], "op": "head (size modifier)"},
+    {"trigram": "乾", "entry": "良馬", "repo": "shuogua-main-11-p01", "witness_line": 172, "m1": [["A", "馬"]], "op": "head (quality modifier)"},
+    {"trigram": "乾", "entry": "老馬", "repo": "shuogua-main-11-p01", "witness_line": 173, "m1": [["A", "馬"]], "op": "head (age modifier)"},
+    {"trigram": "乾", "entry": "瘠馬", "repo": "shuogua-main-11-p01", "witness_line": 174, "m1": [["A", "馬"]], "op": "head (quality modifier)"},
+    {"trigram": "乾", "entry": "駁馬", "repo": "shuogua-main-11-p01", "witness_line": 175, "m1": [["A", "馬"]], "op": "head (colour/pattern modifier, not a K unit: 駁 is mottled, not a colour term)"},
+    {"trigram": "乾", "entry": "木果", "repo": "shuogua-main-11-p01", "witness_line": 176, "m1": [["P", "果"]], "op": "head"},
+    {"trigram": "坤", "entry": "地", "repo": "shuogua-main-11-p02", "witness_line": 179, "m1": [["G", "地"]], "op": "identity"},
+    {"trigram": "坤", "entry": "布", "repo": "shuogua-main-11-p02", "witness_line": 181, "m1": [["R", "布"]], "op": "identity"},
+    {"trigram": "坤", "entry": "釜", "repo": "shuogua-main-11-p02", "witness_line": 182, "m1": [["R", "釜"]], "op": "identity"},
+    {"trigram": "坤", "entry": "子母牛", "repo": "shuogua-main-11-p02", "witness_line": 185, "m1": [["A", "牛"]], "op": "head"},
+    {"trigram": "坤", "entry": "大輿", "repo": "shuogua-main-11-p02", "witness_line": 186, "m1": [["R", "輿"]], "op": "head (size modifier)"},
+    {"trigram": "坤", "entry": "柄", "repo": "shuogua-main-11-p02", "witness_line": 189, "m1": [["R", "柄"]], "op": "identity"},
+    {"trigram": "震", "entry": "雷", "repo": "shuogua-main-11-p04", "witness_line": 193, "m1": [["C", "雷"]], "op": "identity"},
+    {"trigram": "震", "entry": "龍", "repo": "shuogua-main-11-p04", "witness_line": 194, "m1": [["A", "龍"]], "op": "identity"},
+    {"trigram": "震", "entry": "玄黃", "repo": "shuogua-main-11-p04", "witness_line": 195, "m1": [["K", "玄黃"]], "op": "single-referent colour binome (not split)"},
+    {"trigram": "震", "entry": "大涂", "repo": "shuogua-main-11-p04", "witness_line": 197, "m1": [["G", "塗[road]"]], "op": "head (size modifier), sense-typed"},
+    {"trigram": "震", "entry": "蒼筤竹", "repo": "shuogua-main-11-p04", "witness_line": 200, "m1": [["P", "竹"], ["K", "蒼筤"]], "op": "head plus colour unit"},
+    {"trigram": "震", "entry": "萑葦", "repo": "shuogua-main-11-p04", "witness_line": 201, "m1": [["P", "萑"], ["P", "葦"]], "op": "coordinate split"},
+    {"trigram": "巽", "entry": "木", "repo": "shuogua-main-11-p08", "witness_line": 213, "m1": [["P", "木"]], "op": "identity"},
+    {"trigram": "巽", "entry": "風", "repo": "shuogua-main-11-p08", "witness_line": 214, "m1": [["C", "風"]], "op": "identity"},
+    {"trigram": "巽", "entry": "白", "repo": "shuogua-main-11-p08", "witness_line": 218, "m1": [["K", "白"]], "op": "identity"},
+    {"trigram": "坎", "entry": "水", "repo": "shuogua-main-11-p11", "witness_line": 232, "m1": [["G", "水"]], "op": "identity"},
+    {"trigram": "坎", "entry": "溝瀆", "repo": "shuogua-main-11-p11", "witness_line": 233, "m1": [["G", "溝"], ["G", "瀆"]], "op": "coordinate split"},
+    {"trigram": "坎", "entry": "弓輪", "repo": "shuogua-main-11-p11", "witness_line": 236, "m1": [["R", "弓"], ["R", "輪"]], "op": "coordinate split"},
+    {"trigram": "離", "entry": "火", "repo": "shuogua-main-11-p16", "witness_line": 258, "m1": [["C", "火"]], "op": "identity"},
+    {"trigram": "離", "entry": "日", "repo": "shuogua-main-11-p16", "witness_line": 259, "m1": [["C", "日"]], "op": "identity"},
+    {"trigram": "離", "entry": "電", "repo": "shuogua-main-11-p16", "witness_line": 260, "m1": [["C", "電"]], "op": "identity"},
+    {"trigram": "離", "entry": "甲冑", "repo": "shuogua-main-11-p16", "witness_line": 262, "m1": [["R", "甲"], ["R", "冑"]], "op": "coordinate split"},
+    {"trigram": "離", "entry": "戈兵", "repo": "shuogua-main-11-p16", "witness_line": 263, "m1": [["R", "戈"], ["R", "兵[weapon]"]], "op": "coordinate split, sense-typed"},
+    {"trigram": "離", "entry": "鱉", "repo": "shuogua-main-11-p17", "witness_line": 267, "m1": [["A", "鱉"]], "op": "identity; unqualified per witness full stop at line 265"},
+    {"trigram": "離", "entry": "蟹", "repo": "shuogua-main-11-p17", "witness_line": 268, "m1": [["A", "蟹"]], "op": "identity; unqualified per witness"},
+    {"trigram": "離", "entry": "蠃", "repo": "shuogua-main-11-p17", "witness_line": 269, "m1": [["A", "蠃"]], "op": "identity; unqualified per witness"},
+    {"trigram": "離", "entry": "蚌", "repo": "shuogua-main-11-p17", "witness_line": 270, "m1": [["A", "蚌"]], "op": "identity; unqualified per witness"},
+    {"trigram": "離", "entry": "龜", "repo": "shuogua-main-11-p17", "witness_line": 271, "m1": [["A", "龜"]], "op": "identity; unqualified per witness"},
+    {"trigram": "艮", "entry": "山", "repo": "shuogua-main-11-p19", "witness_line": 276, "m1": [["G", "山"]], "op": "identity"},
+    {"trigram": "艮", "entry": "徑路", "repo": "shuogua-main-11-p19", "witness_line": 277, "m1": [["G", "徑"], ["G", "路"]], "op": "coordinate split"},
+    {"trigram": "艮", "entry": "小石", "repo": "shuogua-main-11-p19", "witness_line": 278, "m1": [["M", "石"]], "op": "head (size modifier)"},
+    {"trigram": "艮", "entry": "門闕", "repo": "shuogua-main-11-p19", "witness_line": 279, "m1": [["R", "門"], ["R", "闕"]], "op": "coordinate split"},
+    {"trigram": "艮", "entry": "果蓏", "repo": "shuogua-main-11-p19", "witness_line": 280, "m1": [["P", "果"], ["P", "蓏"]], "op": "coordinate split"},
+    {"trigram": "艮", "entry": "指", "repo": "shuogua-main-11-p19", "witness_line": 282, "m1": [["B", "指"]], "op": "identity"},
+    {"trigram": "艮", "entry": "狗", "repo": "shuogua-main-11-p19", "witness_line": 283, "m1": [["A", "狗"]], "op": "identity"},
+    {"trigram": "艮", "entry": "鼠", "repo": "shuogua-main-11-p19", "witness_line": 284, "m1": [["A", "鼠"]], "op": "identity"},
+    {"trigram": "兌", "entry": "澤", "repo": "shuogua-main-11-p21", "witness_line": 290, "m1": [["G", "澤"]], "op": "identity"},
+    {"trigram": "兌", "entry": "口舌", "repo": "shuogua-main-11-p21", "witness_line": 293, "m1": [["B", "口"], ["B", "舌"]], "op": "coordinate split"},
+    {"trigram": "兌", "entry": "羊", "repo": "shuogua-main-11-p22", "witness_line": 299, "m1": [["A", "羊"]], "op": "identity; unqualified per witness full stop at line 297"}
+  ],
+  "excluded_from_primary": {
+    "abstract_or_quality": ["寒", "吝嗇", "均", "決躁", "長", "高", "進退", "不果", "隱伏", "矯輮", "毀折", "附決", "健", "蕃鮮"],
+    "shape_or_pattern": ["圜", "文"],
+    "odour": ["臭"],
+    "gua_label": ["乾卦"],
+    "ambiguous_meaning_or_variant": ["敷", "繩直"],
+    "class_description": ["黔喙之屬"],
+    "persons_H_deferred_X7": ["君", "父", "母", "眾", "長子", "長女", "工", "中女", "閽寺", "少女", "巫", "妾"]
+  },
+  "extensions": {
+    "X3_Eq_eligible": [
+      {"trigram": "坤", "repo": "shuogua-main-11-p03", "witness_line": 190, "m1": [["K", "黑"]]},
+      {"trigram": "坎", "repo": "shuogua-main-11-p12", "witness_line": 242, "m1": [["K", "赤"]]},
+      {"trigram": "坎", "repo": "shuogua-main-11-p14", "witness_line": 252, "m1": [["C", "月"]]},
+      {"trigram": "離", "repo": "shuogua-main-11-p17", "witness_line": 265, "m1": [["B", "腹"]], "note": "head of 大腹"},
+      {"trigram": "兌", "repo": "shuogua-main-11-p22", "witness_line": 297, "m1": [["G", "鹵"]], "note": "head of 剛鹵"}
+    ],
+    "X3_Eq_not_eligible": "horse/hair/eye/wood attributes; states 加憂 心病 耳痛 多眚 通; gua label 血卦; 盜 (H); 反生; 作足 (witness only, absent from capture)",
+    "X4_Sscope": [
+      {"trigram": "坎", "m1": [["C", "月"]], "reason": "witness places 月 inside 其於輿也; many traditional readings treat 坎為月 as unqualified"},
+      {"trigram": "坎", "m1": [["K", "赤"]], "reason": "inside 其於人也 list; scope contested"}
+    ],
+    "X5_E08": [
+      {"trigram": "乾", "m1": [["A", "馬"]]}, {"trigram": "坤", "m1": [["A", "牛"]]},
+      {"trigram": "震", "m1": [["A", "龍"]]}, {"trigram": "巽", "m1": [["A", "雞"]]},
+      {"trigram": "坎", "m1": [["A", "豕"]]}, {"trigram": "離", "m1": [["A", "雉"]]},
+      {"trigram": "艮", "m1": [["A", "狗"]]}, {"trigram": "兌", "m1": [["A", "羊"]]}
+    ],
+    "X6_E09": [
+      {"trigram": "乾", "m1": [["B", "首"]]}, {"trigram": "坤", "m1": [["B", "腹"]]},
+      {"trigram": "震", "m1": [["B", "足"]]}, {"trigram": "巽", "m1": [["B", "股"]]},
+      {"trigram": "坎", "m1": [["B", "耳"]]}, {"trigram": "離", "m1": [["B", "目"]]},
+      {"trigram": "艮", "m1": [["B", "手"]]}, {"trigram": "兌", "m1": [["B", "口"]]}
+    ]
+  }
+}
