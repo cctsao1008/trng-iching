@@ -18,7 +18,9 @@
     },
     "clarifications": [
       "互鑑為雙向參照，但證據地位不對等：現代實證可檢驗自然現象；古代文本提供概念框架與詮釋傳統，能揭示被忽略的問題，不能驗證或否證實證結論。思想呼應不等於科學驗證。",
-      "鏡中亦有研究者自身：AI 的訓練語料與相關偏誤是古、今之外的第三參照，須一併審視（呼應「思己」）。"
+      "鏡中亦有研究者自身：AI 的訓練語料與相關偏誤是古、今之外的第三參照，須一併審視（呼應「思己」）。",
+      "互鑑不限於尋求相似與印證，亦容許補充、質疑、反駁及啟發。反駁須針對可比較的主張，具備相容前提與足夠證據；不可用類比直接證成或否證實證結論。",
+      "互鑑亦須反觀研究者的角色、知識來源、假設與利益關係。共同來源所形成的一致不是獨立證據；裁決或共識不應抹去尚未解決的分歧。"
     ],
     "worked_examples": [
       {
@@ -32,7 +34,16 @@
         "source": "research/classical_mapping/integrative_kun_guai.md §8 S2"
       }
     ],
-    "source": "https://github.com/cctsao1008/trng-iching/issues/25"
+    "source": "https://github.com/cctsao1008/trng-iching/issues/25",
+    "method_formulation": {
+      "lines": [
+        "以證為橋，以理為衡，以疑為引，以真為求。",
+        "同者相參，異者相辨，缺者相補，誤者相正。",
+        "不因古而信古，不因今而信今。"
+      ],
+      "author": "ChatGPT (modern formulation; developed from the owner's maxim and Claude's reflection, under owner delegation, 2026-12-03)",
+      "composition": "承 guiding_principle.text，結以 editorial_principles[0] 的末句（融古今之知，啟未明之理）。原有文句不另重複。"
+    }
   },
   "provenance": {
     "project": "cctsao1008/trng-iching",
