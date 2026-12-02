@@ -86,6 +86,7 @@ File output is optional: add `--json-out <new-file>` if desired. Existing files 
   - the Heaven and Earth `summary` diagnostic;
   - a no-hexagram outcome.
 - stderr carries `--debug` logs, Heaven and Earth diagnostics (with `--audit` or on failure) and `ERROR` messages.
+- If a step fails after a cast has formed (projection, save, Human View or output), the record is still on stdout, exactly once, and nothing is acquired again. Every method then ends stderr with one line, `ERROR [<type>]: <method> cast formed; <step> failed: <message>`, and exits with 1.
 - `--json-out` writes formed records only, once, to a new file.
 
 | Exit code | Meaning |

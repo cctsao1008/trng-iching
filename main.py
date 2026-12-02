@@ -65,6 +65,12 @@ def _write_human(value: str) -> None:
         sys.stdout.buffer.flush()
 
 
+def _report_formed_failure(method, phase, exc):
+    """A step after formation failed: the record is already on stdout and nothing is
+    acquired again. Same stderr line for every method; exit status 1 follows."""
+    print(f"ERROR [{type(exc).__name__}]: {method} cast formed; {phase} failed: {exc}", file=sys.stderr)
+
+
 def _emit_no_hexagram(args, outcome):
     """Show the outcome without creating a cast record or reading classical text."""
     try:
@@ -96,7 +102,7 @@ def _heaven_earth_run(args):
                    hexagram_assembled=False, five_domain_http_attempts=0, qrng_logical_attempts=0,
                    actual_source_use_approved=False, ready_for_production=False,
                    source_policy_review=SOURCE_POLICY_REVIEW)
-    formed = record = human = payload = None
+    formed = record = human = payload = failure = None
     output_attempted = False
     phase = 'preflight'
     try:
@@ -160,6 +166,7 @@ def _heaven_earth_run(args):
         if args.text and summary.get('classical_text') == 'PENDING':
             summary['classical_text'] = 'FAILED' if phase == 'human_view' else 'NOT_RUN'
         if formed is not None:
+            failure = (phase, exc)
             summary['hexagram_assembled'] = True
             # Recover the formed record if projection fails, except in summary view.
             if args.view != 'summary' and not output_attempted:
@@ -181,6 +188,8 @@ def _heaven_earth_run(args):
     if args.view == 'summary' or args.audit or not ok:
         stream = sys.stdout if args.view == 'summary' else sys.stderr
         stream.write(json.dumps(summary, ensure_ascii=True, indent=2, allow_nan=False) + '\n')
+    if failure is not None:
+        _report_formed_failure('Heaven and Earth', *failure)
     return 0 if ok else 1
 
 
@@ -191,6 +200,7 @@ def _heaven_earth_run(args):
 def _myriad_run(args: argparse.Namespace) -> int:
     """Experimental live cast using six fixed natural sources, without QRNG."""
     attempt = myriad_cast.begin()
+    phase = 'projection'  # failures before formation leave attempt.cast unset
     try:
         myriad_cast.observe_and_cast(attempt, ephemeris=args.ephemeris, reference=args.reference,
                                      audit=args.audit)
@@ -199,15 +209,19 @@ def _myriad_run(args: argparse.Namespace) -> int:
         record = attempt.record
         payload = json.dumps(record, ensure_ascii=True, indent=2, allow_nan=False) + '\n'
         if args.json_out is not None:
+            phase = 'save'
             with args.json_out.open('x', encoding='utf-8', newline='\n') as output:
                 output.write(payload)
         if args.view == 'human':
+            phase = 'human_view'
             human = render_human(record, classical=args.text, traditions=args.traditions,
                                  source_details=args.source_details)
+            phase = 'output'
             if args.audit and args.json_out is None:
                 sys.stdout.write(payload + '\n')
             _write_human(human)
         else:
+            phase = 'output'
             sys.stdout.write(payload)
         return 0
     except Exception as exc:
@@ -215,7 +229,7 @@ def _myriad_run(args: argparse.Namespace) -> int:
         if attempt.cast is not None:
             recovery = attempt.record if attempt.record is not None else myriad_cast.assembly_only_record(attempt)
             sys.stdout.write(json.dumps(recovery, ensure_ascii=True, indent=2) + '\n')
-            print('ERROR: Myriad Phenomena cast formed; output or validation failed.', file=sys.stderr)
+            _report_formed_failure('Myriad Phenomena', phase, exc)
             return 1
         code = ('casting_time_already_formed' if isinstance(exc, _CastingTimeAlreadyFormed)
                 else 'execution_failed')
@@ -420,8 +434,10 @@ def main(argv: list[str] | None = None) -> int:
 
     # Keep the canonical JSON ASCII-safe for existing consumers.
     payload = json.dumps(result, ensure_ascii=True, indent=2) + "\n"
+    phase = "output"
     try:
         if args.command == "cast" and args.json_out is not None:
+            phase = "save"
             try:
                 with args.json_out.open("x", encoding="utf-8", newline="\n") as output:
                     output.write(payload)
@@ -431,9 +447,11 @@ def main(argv: list[str] | None = None) -> int:
                 raise
         if args.command == "cast" and args.view == "human":
             json_emitted = args.audit and args.json_out is None
+            phase = "output"
             if json_emitted:
                 sys.stdout.write(payload + "\n")
                 sys.stdout.flush()
+            phase = "human_view"
             try:
                 human = render_human(result, classical=args.text, traditions=args.traditions,
                                      source_details=args.source_details)
@@ -444,12 +462,18 @@ def main(argv: list[str] | None = None) -> int:
                     sys.stdout.write(payload)
                     sys.stdout.flush()
                 raise
+            phase = "output"
             _write_human(human)
         else:
+            phase = "output"
             sys.stdout.write(payload)
     except Exception as exc:
         debug_failure("output", exc)
-        print(f"ERROR [{type(exc).__name__}]: {exc}", file=sys.stderr)
+        if args.command == "cast":
+            _report_formed_failure("Manual reference" if args.reference_hex is not None else "Quantum",
+                                   phase, exc)
+        else:
+            print(f"ERROR [{type(exc).__name__}]: {exc}", file=sys.stderr)
         return 1
     return 0
 

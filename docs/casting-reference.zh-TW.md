@@ -86,6 +86,7 @@ py .\main.py cast --method mph --view human --text
   - 天地卦 `summary` 診斷；
   - 未成卦結果。
 - stderr 輸出 `--debug` 記錄、天地卦診斷（`--audit` 或失敗時）及 `ERROR` 訊息。
+- 卦已形成後若某一步驟（投影、存檔、Human View 或輸出）失敗，紀錄仍會輸出至 stdout，只輸出一次，且不會重新取數。各方法的 stderr 最後一行統一為 `ERROR [<類型>]: <方法> cast formed; <步驟> failed: <訊息>`，結束碼為 1。
 - `--json-out` 只寫入已成卦紀錄，寫入一次，且必須是新檔案。
 
 | 結束碼 | 意義 |
