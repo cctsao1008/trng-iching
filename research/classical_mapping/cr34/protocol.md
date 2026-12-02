@@ -73,3 +73,14 @@ The configuration is L1, R0, M1, presence of a distinct typed lemma per passage,
 - Circularity: 說卦 may systematize imagery taken from the 卦爻辭.
 - Both annotators are LLMs familiar with the text, so annotation is neither independent nor blind.
 - No novelty claim is made before a targeted literature inventory.
+
+## Freeze notes (model choices, recorded per ChatGPT review 7350414803; no rule change)
+
+The following are **analytical conventions of this model, not proven lexical facts**:
+
+- **Sense and colour readings:** 大涂 is read as road, `塗[road]`. 蒼筤 and 玄黃 are each one colour referent. 駁 is treated as a pattern modifier, not a colour. 戈兵 is read in its weapon sense.
+- **Witness-informed qualifier scope:** this is a convention adopted for the analysis. It does not reconstruct ancient punctuation.
+- **X3 is deliberately restricted** to five eligible qualified entries (黑, 赤, 月, 腹, 鹵). It is not an exhaustive inventory of concrete words inside qualified phrases.
+- **Orthography:** exact characters only, apart from 涂≡塗 within the road sense. Known consequence: the target's 轝 does not match 輿. This is reported, not changed.
+
+None of these may be tuned using target matches. Every executed extension is reported, including unfavourable results.

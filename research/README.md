@@ -438,3 +438,7 @@ Examples, not a recurring instruction to rerun completed tests. Read the selecte
 - Separate the PH-BT six-domain physical candidate, COSM planetary/functional candidates and existing MPH. Do not treat numerical replay or cultural affinity as physical qualification.
 
 觀象，察變，求真，思己。
+
+## CR-34 (Issue #23)
+
+`classical_mapping/cr34/`: the frozen protocol v1.1, codebook, typed Shuogua lexicon, annotations, reconciliation and the one-off analysis for the structure–imagery association study. Pinned references only; no copied corpora; separate from the CLI.
