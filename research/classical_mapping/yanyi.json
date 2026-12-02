@@ -8,6 +8,32 @@
   "language": "zh-TW",
   "created": "2026-12-03",
   "principle": "觀象，察變，求真，思己。",
+  "guiding_principle": {
+    "text": "觀今考古，考古觀今，互相為鑑。",
+    "author": "owner (Cheng), 2026-12-03",
+    "role": "研究總綱。其展開見 editorial_principles[0]（以古為基…啟未明之理），不另重複。",
+    "supplementary_formulation": {
+      "text": "古今互鑑，象數相參，辭理相通，因變而演。",
+      "author": "ChatGPT (modern formulation)"
+    },
+    "clarifications": [
+      "互鑑為雙向參照，但證據地位不對等：現代實證可檢驗自然現象；古代文本提供概念框架與詮釋傳統，能揭示被忽略的問題，不能驗證或否證實證結論。思想呼應不等於科學驗證。",
+      "鏡中亦有研究者自身：AI 的訓練語料與相關偏誤是古、今之外的第三參照，須一併審視（呼應「思己」）。"
+    ],
+    "worked_examples": [
+      {
+        "direction": "以古鑑今",
+        "text": "朱熹、朱震沿用程傳，夬九五為主的歷代一致多屬同一脈絡；同理，ChatGPT 與 Claude 的一致不等於獨立證據。",
+        "source": "research/classical_mapping/integrative_kun_guai.md §3; https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
+      },
+      {
+        "direction": "以今鑑古",
+        "text": "先辨角色再比較，使「无號」異讀顯出被決者之聲與決者之號令的分歧。",
+        "source": "research/classical_mapping/integrative_kun_guai.md §8 S2"
+      }
+    ],
+    "source": "https://github.com/cctsao1008/trng-iching/issues/25"
+  },
   "provenance": {
     "project": "cctsao1008/trng-iching",
     "issue": "https://github.com/cctsao1008/trng-iching/issues/25",
