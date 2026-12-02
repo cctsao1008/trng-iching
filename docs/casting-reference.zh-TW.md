@@ -440,7 +440,8 @@ flowchart TD
 | `lunisolar.py` | 查詢農曆及計算四柱干支 |
 | `records.py` | 紀錄一致性驗證（含所有讀取端都須檢查的時間戳與曆法欄位）及歷史相容性 |
 | `human_view.py` | 呈現卦象及選用經文；驗證交由 records |
-| `reference_view.py` | 選用的 `--traditions` 解卦參考及其出處 |
+| `traditions.py` | 解卦參考的推導：各傳統取用的內容，以純資料及其依據回傳 |
+| `reference_view.py` | 將 `--traditions` 解卦參考及出處排成文字 |
 | `display_text.py` | 兩種顯示共用的終端文字工具（顯示寬度、縮排、爻名） |
 | `timeutil.py` | 共用的 ISO 8601 解析與 UTC 格式化 |
 | `data/` | 本機星曆、農曆資料與周易經文 |

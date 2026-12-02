@@ -14,6 +14,7 @@ from method_profiles import (
     MYRIAD_MODE, MYRIAD_PREVIOUS_MODE,
 )
 from reference_view import reference_rows
+from traditions import TRADITIONS
 from records import (
     heaven_earth_record_domains, validate_cast_schema, validate_heaven_earth_record,
     validate_myriad_record, validate_no_hexagram, validate_quantum_record,
@@ -26,7 +27,6 @@ validate_physical_record = validate_myriad_record
 
 _LOG = logging.getLogger("trng_iching."+__name__)
 
-TRADITIONS = ("bianzhan", "meihua", "najia")  # Interpretation References sections, in display order
 
 
 # ---------------------------------------------------------------------------

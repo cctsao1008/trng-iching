@@ -15,8 +15,10 @@ and same-run observation checks, and re-exports historical source APIs.
 synthetic research helper). `records.py` checks record consistency without requesting
 fresh observations, including the timestamp and calendar fields every reader of a saved
 record must check; `human_view.py` delegates validation and renders the record.
-`reference_view.py` renders the optional `--traditions` section from the published reference
-datasets only; it never alters records or selects a 用神. `display_text.py` holds the terminal
+`traditions.py` derives what each tradition selects from the published reference datasets
+only, as plain data keyed by dataset identifiers plus the evidence behind each field; it never
+alters records or selects a 用神. `reference_view.py` renders that data as the optional
+`--traditions` section and its reader citations. `display_text.py` holds the terminal
 text helpers both views share, and `timeutil.py` the shared ISO 8601 parsing and UTC
 formatting; `transport.utcnow` remains the single clock and `transport.transport_label()` /
 `default_fetch()` the single platform transport choice.

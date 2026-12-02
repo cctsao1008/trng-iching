@@ -438,7 +438,8 @@ In Quantum, astronomical and calendrical context describes the moment without in
 | `lunisolar.py` | Look up lunar dates and calculate the four pillars |
 | `records.py` | Saved-record integrity checks, including the timestamp and calendar fields every reader checks, and historical compatibility |
 | `human_view.py` | Hexagram display and optional classical passages; delegates validation |
-| `reference_view.py` | Optional `--traditions` Interpretation References and their citations |
+| `traditions.py` | Interpretation References derivation: what each tradition selects, as plain data with its evidence |
+| `reference_view.py` | Renders `--traditions` Interpretation References and their reader citations |
 | `display_text.py` | Terminal text helpers shared by the two views (display width, indentation, line names) |
 | `timeutil.py` | Shared ISO 8601 parsing and UTC formatting |
 | `data/` | Local ephemeris, lunar calendar and Zhouyi references |

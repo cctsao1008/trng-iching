@@ -1,18 +1,15 @@
-"""Interpretation References: source lookups and deterministic derivations for a formed cast.
+"""Interpretation References, terminal rendering (``--traditions``).
 
-Optional Human View projection (``--traditions``). It reads the published reference
-datasets and their paired source files; it never changes the cast record, selects a
-用神, weighs strength or issues a verdict. Display names below are presentation labels
-for dataset identifiers, not reference data. Internal identifiers (source, passage and
-rule IDs) never reach the reader; they stay in the datasets and their source files.
+``traditions`` derives what each tradition selects; this module turns that data into
+Human View rows and reader citations. Display names below are presentation labels for
+dataset identifiers, not reference data. Internal identifiers (source, passage and rule
+IDs) never reach the reader; they stay in the datasets and their source files.
 """
 import json
 import re
 
+import traditions
 from display_text import DATA, display_width, indented, line_name, readable_url, variant_rows
-from iching import YANG, line_bits
-from lunisolar import BRANCHES, STEMS
-from timeutil import parse_iso
 
 _ELEMENT = {"wood": "木", "fire": "火", "earth": "土", "metal": "金", "water": "水"}
 _RELATIVE = {"sibling": "兄弟", "offspring": "子孫", "wealth": "妻財", "officer": "官鬼", "parent": "父母"}
@@ -49,15 +46,11 @@ _WORKS = {
 _EDITION = {"print": "民國十四年上海文明書局本", "siku": "文淵閣四庫全書本", "sbck": "四部叢刊本"}
 
 
-def _load(name, schema):
-    data = json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
-    sources = json.loads((DATA / f"{name}_sources.json").read_text(encoding="utf-8"))
-    if data.get("schema_version") != schema or sources.get("dataset") != name:
-        raise ValueError(f"Unsupported {name} reference data")
-    for sid, source in sources["sources"].items():
+def _check_catalog(sources):
+    """Every source in a dataset's source file must have a reader citation."""
+    for sid, source in sources.items():
         if sid not in _WORKS or source["title"] not in _WORKS[sid][0]:
             raise ValueError(f"No reader citation for source {sid}")
-    return data, sources["sources"]
 
 
 def _place(ref):
@@ -111,44 +104,28 @@ def _same_section(a, b):
     return bool(a) and bool(b) and (a in b or b in a)
 
 
-class _Refs:
-    """Collect the source references and passages behind each displayed field.
+class _Citations:
+    """Reader citations for one tradition, rendered from its ``traditions.Evidence``.
 
-    Each reference must resolve in the dataset's paired source file and each passage ID
-    in the dataset's passages; otherwise rendering fails rather than citing nothing.
-    ``topic`` names the displayed field the evidence supports.
+    Within each record, a digital transcription is dropped when a printed witness of the
+    same work supports that record. ``labels`` maps evidence topics to display labels.
     """
 
-    def __init__(self, sources, passages=()):
-        self.sources, self.items = sources, {}
-        self.passages = {p["id"]: p for p in passages}
-        self.cites = {}  # topic -> [(source_id, place)]
-
-    def add(self, refs, topic):
-        cites = self.cites.setdefault(topic, [])
-        printed = {_WORKS[r["source_id"]][0] for r in refs
-                   if r["source_id"] in _WORKS and _WORKS[r["source_id"]][1] == "print"}
-        for ref in refs:
-            sid = ref["source_id"]
-            if sid not in self.sources:
-                raise ValueError(f"Unresolved source reference {sid}")
-            locators = self.items.setdefault(sid, [])
-            if ref["locator"] not in locators:
-                locators.append(ref["locator"])
-            work, kind = _WORKS[sid]
-            if kind == "text" and work in printed:
-                continue  # the printed witness of this record is cited instead
-            entry = (sid, _place(ref))
-            if entry not in cites:
-                cites.append(entry)
-
-    def record(self, item, topic):
-        """Add the evidence of one dataset record: its source_refs and passage_ids."""
-        self.add(item.get("source_refs", []), topic)
-        for pid in item.get("passage_ids", []):
-            if pid not in self.passages:
-                raise ValueError(f"Unresolved passage {pid}")
-            self.add(self.passages[pid]["source_refs"], topic)
+    def __init__(self, evidence, labels):
+        _check_catalog(evidence.sources)
+        self.items = evidence.items
+        self.cites = {}  # display label -> [(source_id, place)]
+        for topic, groups in evidence.topics.items():
+            cites = self.cites.setdefault(labels[topic], [])
+            for refs in groups:
+                printed = {_WORKS[r["source_id"]][0] for r in refs if _WORKS[r["source_id"]][1] == "print"}
+                for ref in refs:
+                    work, kind = _WORKS[ref["source_id"]]
+                    if kind == "text" and work in printed:
+                        continue  # the printed witness of this record is cited instead
+                    entry = (ref["source_id"], _place(ref))
+                    if entry not in cites:
+                        cites.append(entry)
 
     def works(self, primary=None):
         """Titles of the works cited, the tradition's main work first."""
@@ -203,7 +180,7 @@ def _table(header, body):
 
 
 # ---------------------------------------------------------------------------
-# Zhouyi passages selected under Zhu Xi's 考變占
+# 變占: Zhu Xi's 考變占
 # ---------------------------------------------------------------------------
 
 # Reader wording of each rule, following 朱熹's own sentence for that case.
@@ -219,38 +196,30 @@ _RULES = {
 }
 
 
+
+
+def _trigram(t):
+    return f"{t['name']}{_ELEMENT[t['element']]}"
+
+
 def _bianzhan_rows(h, text_shown, footer):
     corpus = json.loads((DATA / "zhouyi.json").read_text(encoding="utf-8"))
     pages = json.loads((DATA / "zhouyi_sources.json").read_text(encoding="utf-8"))["pages"]
     if corpus["schema_version"] != "0.1.0" or len(corpus["hexagrams"]) != 64 or len(pages) != 64:
         raise ValueError("Unsupported classical text corpus")
-    data, sources = _load("bianzhan", "0.3.0")
-    refs = _Refs(sources, data.get("passages", []))
-    convention = data["conventions"][0]
-    moving = h["moving_lines"]
     numbers = {"primary": h["primary"]["number"], "relating": h["relating"]["number"]}
-    for figure, number in numbers.items():
+    for number in numbers.values():
         entry, page = corpus["hexagrams"][number - 1], pages[number - 1]
         if entry["number"] != number or page["number"] != number or entry["name"] != page["name"]:
             raise ValueError("Classical text identity mismatch")
-
-    def matches(when):
-        return (when["moving_count"] == len(moving)
-                and numbers["primary"] in when.get("primary_in", [numbers["primary"]])
-                and numbers["primary"] not in when.get("primary_not_in", []))
-
-    found = [rule for rule in convention["rules"] if matches(rule["when"])]
-    if len(found) != 1:
-        raise ValueError("Bianzhan rule selection is not unique")
-    rule = found[0]
-    if rule["id"] not in _RULES:
-        raise ValueError(f"No reader wording for Bianzhan rule {rule['id']}")
-    label, method = _RULES[rule["id"]]
-    priority = rule["priority"]
+    derived = traditions.bianzhan(h)
+    if derived["rule"] not in _RULES:
+        raise ValueError(f"No reader wording for Bianzhan rule {derived['rule']}")
+    label, method = _RULES[derived["rule"]]
+    priority = derived["priority"]
     if priority["mode"] == "line_position" and f"以{'上' if priority['direction'] == 'upper' else '下'}爻為主" not in method:
         raise ValueError("Bianzhan priority wording does not match the dataset")
-    refs.record(convention, label)
-    refs.record(rule, label)
+    moving = h["moving_lines"]
 
     # Passages already printed by Classical Text / 周易 (--text).
     shown = set()
@@ -263,11 +232,11 @@ def _bianzhan_rows(h, text_shown, footer):
             shown.add(("special", numbers["primary"], None))
 
     targets, seen_all, texts, figures = [], True, [], []
-    for selector in rule["selectors"]:
-        number = numbers[selector["figure"]]
+    for selection in derived["selections"]:
+        number = selection["number"]
         entry = corpus["hexagrams"][number - 1]
         figures.append(number)
-        kind = selector["text_kind"]
+        kind = selection["kind"]
         # A passage Classical Text already prints, with its commentary, is named only;
         # everything else is printed in full with its commentary.
         if kind == "judgment":
@@ -287,11 +256,8 @@ def _bianzhan_rows(h, text_shown, footer):
                 texts.extend(indented(f"  {entry['name']} {special['label']}：", special["text"]))
                 texts.extend("    " + r for r in variant_rows(special))
                 texts.extend(indented("      象：", special["image"]))
-        elif kind == "line":
-            stable = selector["lines"]["kind"] != "moving"
-            positions = [p for p in range(1, 7) if p not in moving] if stable else list(moving)
-            if priority["mode"] == "line_position" and priority["selector_id"] == selector["id"]:
-                positions.sort(reverse=priority["direction"] == "upper")  # leading line first
+        else:
+            positions = selection["positions"]
             seen = all(("line", number, p) in shown for p in positions)
             targets.append(f"{entry['name']} " + "、".join(entry["lines"][p - 1]["label"] for p in positions))
             for p in sorted(positions):
@@ -303,248 +269,115 @@ def _bianzhan_rows(h, text_shown, footer):
                 texts.extend(indented(f"  {entry['name']} {line['label']}：", line["text"]))
                 texts.extend("    " + r for r in variant_rows(line))
                 texts.extend(indented("      象：", entry["line_images"][p - 1]))
-        else:
-            raise ValueError("Unsupported Bianzhan selector")
         seen_all = seen_all and seen
-    caveat = "（朱熹自言：經傳無文，以例推之）" if any("經傳無文" in n for n in rule.get("limitations", [])) else ""
-    rows = ["", f"變占（{convention['name']}）"]
+    caveat = "（朱熹自言：經傳無文，以例推之）" if any("經傳無文" in n for n in derived["limitations"]) else ""
+    rows = ["", f"變占（{derived['convention']}）"]
     rows += indented(f"  {label}：", f"{method} → {'；'.join(targets)}" + ("（見經文）" if seen_all else "") + caveat)
     for number in dict.fromkeys(n for n in figures if n in (1, 2)):
         rows += indented("  〈文言〉未列出：", readable_url(pages[number - 1]["url"]))
     if texts:
         rows += [""] + texts
     footer.append(("周易", "維基文庫《周易》", None, None, ()))
-    footer.append(("變占", convention["name"], refs, None, ()))
+    footer.append(("變占", derived["convention"], _Citations(derived["evidence"], {"rule": label}), None, ()))
     return rows
 
 
 # ---------------------------------------------------------------------------
-# 梅花易數: mutual trigrams for every K; 體用 only for exactly one moving line
+# 梅花易數
 # ---------------------------------------------------------------------------
 
 def _meihua_rows(h, footer):
-    data, sources = _load("meihua", "0.3.0")
-    refs = _Refs(sources, data["passages"])
-    convention = data["conventions"][0]
-    rules = {r["id"]: r for r in convention["rules"]}
-    trigrams = {tuple(t["lines_bottom_to_top"]): t for t in data["trigrams"]}
-    relations = {r["id"]: r for r in data["tables"]["body_use_relations"]["rows"]}
-    generates = {(e["from"], e["to"]) for e in data["element_relations"]["generates"]}
-    overcomes = {(e["from"], e["to"]) for e in data["element_relations"]["overcomes"]}
-    values = h["lines_bottom_to_top"]
-    lines, changed = line_bits(values), line_bits(values, relating=True)
-    moving = h["moving_lines"]
-
-    def name(t):
-        refs.record(t, "八卦五行")  # trigram line structure and element
-        return f"{t['name']}{_ELEMENT[t['element']]}"
-
-    def mutual(bits):
-        return trigrams[tuple(bits[2:5])], trigrams[tuple(bits[1:4])]
-
-    upper_mutual, lower_mutual = mutual(lines)
+    derived = traditions.meihua(h)
     rows = ["", "梅花易數"]
-    body_rows = [("互卦", f"上互 {name(upper_mutual)} · 下互 {name(lower_mutual)}")]
-    refs.record(rules["mutual_trigrams"], "互卦")
-    if len(moving) != 1:
-        body_rows.append(("體用", "一爻動時方論體用（" + (f"本卦{'一二三四五六'[len(moving) - 1]}爻動" if moving else "本卦無動爻") + "）"))
+    mutual = derived["mutual"]
+    body_rows = [("互卦", f"上互 {_trigram(mutual['upper'])} · 下互 {_trigram(mutual['lower'])}")]
+    body_use = derived["body_use"]
+    labels = {"trigrams": "八卦五行", "mutual_trigrams": "互卦", "body_use": "體用", "body_use_mutual": "體互用互",
+              "element_relations": "五行生剋", "mutual_qian_kun_relating": "乾坤互變卦"}
+    if body_use is None:
+        count = derived["moving_count"]
+        body_rows.append(("體用", "一爻動時方論體用（" + (f"本卦{'一二三四五六'[count - 1]}爻動" if count else "本卦無動爻") + "）"))
     else:
-        position = moving[0]
-        lower, upper = trigrams[tuple(lines[:3])], trigrams[tuple(lines[3:])]
-        body_is_upper = position <= 3  # 動者為用: the half without the moving line is 體
-        body, use = (upper, lower) if body_is_upper else (lower, upper)
-        body_mutual, use_mutual = (upper_mutual, lower_mutual) if body_is_upper else (lower_mutual, upper_mutual)
-        result = trigrams[tuple(changed[:3])] if position <= 3 else trigrams[tuple(changed[3:])]
-        a, b = body["element"], use["element"]
-        relation = ("same" if a == b else "body_overcomes_use" if (a, b) in overcomes else
-                    "use_overcomes_body" if (b, a) in overcomes else
-                    "body_generates_use" if (a, b) in generates else "use_generates_body")
-        row = relations[relation]
-        moving_name = line_name(position, values[position - 1] == 9)
-        body_rows += [("體", f"{name(body)}（{'上' if body_is_upper else '下'}卦）"),
-                      ("用", f"{name(use)}（{'下' if body_is_upper else '上'}卦，{moving_name}動）"),
-                      ("體互／用互", f"{name(body_mutual)}／{name(use_mutual)}"),
-                      ("變卦", name(result)),
-                      ("體用", f"{row['label']} ——「{row['source_text']}」")]
-        refs.record(rules["body_use"], "體用")
-        refs.record(rules["body_use_roles"], "體用")
-        refs.record(rules["body_use_mutual"], "體互用互")
-        refs.record(rules["body_use_relations"], row["label"])
-        refs.record(data["element_relations"], "五行生剋")
-        refs.record(row, row["label"])
-        if h["primary"]["number"] in (1, 2):
-            relating_upper, relating_lower = mutual(changed)
-            body_rows.append(("另法", f"乾坤無互，互其變卦 → 上互 {name(relating_upper)} · 下互 {name(relating_lower)}"
-                                      "（與體互、用互孰先，原書未明）"))
-            refs.record(rules["mutual_qian_kun_relating"], "乾坤互變卦")
+        upper = body_use["body_half"] == "upper"
+        relation = body_use["relation"]
+        labels["body_use_relation"] = relation["label"]
+        moving_name = line_name(body_use["position"], body_use["old_yang"])
+        body_rows += [("體", f"{_trigram(body_use['body'])}（{'上' if upper else '下'}卦）"),
+                      ("用", f"{_trigram(body_use['use'])}（{'下' if upper else '上'}卦，{moving_name}動）"),
+                      ("體互／用互", f"{_trigram(body_use['body_mutual'])}／{_trigram(body_use['use_mutual'])}"),
+                      ("變卦", _trigram(body_use["changed"])),
+                      ("體用", f"{relation['label']} ——「{relation['source_text']}」")]
+        alternative = derived["qian_kun_relating_mutual"]
+        if alternative is not None:
+            body_rows.append(("另法", f"乾坤無互，互其變卦 → 上互 {_trigram(alternative['upper'])} · "
+                                      f"下互 {_trigram(alternative['lower'])}（與體互、用互孰先，原書未明）"))
     width = max(display_width(k) for k, _ in body_rows)
     for key, value in body_rows:
         rows += _kv(key, value, width=width)
-    footer.append(("梅花易數", None, refs, "《梅花易數》", ()))
+    footer.append(("梅花易數", None, _Citations(derived["evidence"], labels), "《梅花易數》", ()))
     return rows
 
 
 # ---------------------------------------------------------------------------
-# 納甲: static chart, changed lines in the primary-palace frame, day/month membership
+# 納甲
 # ---------------------------------------------------------------------------
 
-def _pillar(value):
-    """Return the sexagenary index of a stored pillar, or None if absent or invalid."""
-    if not isinstance(value, str) or len(value) != 2 or value[0] not in STEMS or value[1] not in BRANCHES:
-        return None
-    stem, branch = STEMS.index(value[0]), BRANCHES.index(value[1])
-    if stem % 2 != branch % 2:
-        return None
-    return next(i for i in range(60) if i % 10 == stem and i % 12 == branch)
+_NAJIA_LABELS = {"palace_shi_ying": "卦宮世應", "najia": "納甲干支", "relatives": "六親", "spirits": "六神",
+                 "xunkong": "旬空", "yuepo": "月破", "changed_lines": "變爻", "huitou": "回頭生剋",
+                 "trigram_huitou": "卦之回頭克", "hidden": "伏神"}
+_MARK = {"void": "旬空", "month_break": "月破"}
 
 
 def _najia_rows(record, h, footer):
-    data, sources = _load("najia", "0.3.0")
-    refs = _Refs(sources, data["passages"])
-    profile = data["profiles"][0]
-    rules = {r["id"]: r for r in profile["rules"]}
-    tables = profile["tables"]
-    charts = {c["number"]: c for c in profile["hexagrams"]}
-    palaces = {p["id"]: p for p in profile["palaces"]}
-    primary, relating = charts[h["primary"]["number"]], charts[h["relating"]["number"]]
-    palace = palaces[primary["palace_id"]]
-    values, moving = h["lines_bottom_to_top"], h["moving_lines"]
-    generates = {(e["from"], e["to"]) for e in tables["element_relations"]["generates"]}
-    overcomes = {(e["from"], e["to"]) for e in tables["element_relations"]["overcomes"]}
-
-    def inherited(chart, line=None):
-        """Nearest source_refs: line, then hexagram, then profile; an explicit [] blocks."""
-        for item in (line, chart, profile):
-            if item is not None and "source_refs" in item:
-                return item["source_refs"]
-        return []
-
-    branch_rows = {r["branch"]: r for r in tables["branch_elements"]}
-    relation_rows = {r["relation_to_palace"]: r for r in tables["six_relatives"]}
-    najia_rows = tables["trigram_najia"]
-
-    def line_evidence(chart, line, relation, topic):
-        """Record the refs and table rows behind one displayed line."""
-        refs.add(inherited(chart, line), topic)
-        refs.record(branch_rows[line["branch"]], "納甲干支")
-        refs.record(relation_rows[relation], "六親")
-
-    def half_evidence(chart):
-        """Record the 納甲 rows that give the stems and branches of both trigram halves."""
-        for half, part in (("inner", chart["lines"][:3]), ("outer", chart["lines"][3:])):
-            branches = [line["branch"] for line in part]
-            refs.record(next(r for r in najia_rows if r["half"] == half and r["stem"] == part[0]["stem"]
-                             and r["branches"] == branches), "納甲干支")
-
-    def relation_to_palace(element):
-        p = palace["element"]
-        return ("same" if element == p else "generates_palace" if (element, p) in generates else
-                "overcomes_palace" if (element, p) in overcomes else
-                "generated_by_palace" if (p, element) in generates else "overcome_by_palace")
-
-    refs.add(inherited(primary), "卦宮世應")  # palace, stage and 世/應 of the primary chart
-    refs.record(palace, "卦宮世應")
-    refs.record(rules["shi_ying"], "卦宮世應")
-    half_evidence(primary)
-
-    # Time context: stored pillars only, never recomputed. Human View has already
-    # required any timestamp to carry the UTC+08:00 reference offset.
-    pillars = record.get("ganzhi") if isinstance(record.get("ganzhi"), dict) else {}
-    day, month = _pillar(pillars.get("day")), _pillar(pillars.get("month"))
-    stamp = record.get("timestamp")
-    late_zi = isinstance(stamp, str) and parse_iso(stamp).hour == 23
-
-    spirits = void = broken = None
-    if day is not None:
-        order = tables["six_spirits"]["order"]
-        start = next(s["spirit"] for s in tables["six_spirits"]["starts"] if s["day_stem"] == STEMS[day % 10])
-        spirits = [order[(order.index(start) + i) % 6] for i in range(6)]
-        head = STEMS[(day - day % 10) % 10] + BRANCHES[(day - day % 10) % 12]
-        void = next(r["void_branches"] for r in tables["xunkong"] if r["xun_head"] == head)
-        refs.record(rules["six_spirits_day"], "六神")
-        refs.record(tables["six_spirits"], "六神")
-        refs.record(next(s for s in tables["six_spirits"]["starts"] if s["day_stem"] == STEMS[day % 10]), "六神")
-        refs.record(rules["xunkong_day"], "旬空")
-        refs.record(next(r for r in tables["xunkong"] if r["xun_head"] == head), "旬空")
-    if month is not None:
-        clash = next(r for r in tables["branch_relations"]
-                     if r["kind"] == "six_clash" and BRANCHES[month % 12] in r["branches"])
-        broken = next(b for b in clash["branches"] if b != BRANCHES[month % 12]) if len(set(clash["branches"])) == 2 else None
-        refs.record(rules["yuepo"], "月破")
-        refs.record(clash, "月破")
-
-    def flags(branch):
-        return [m for m, hit in (("旬空", void and branch in void), ("月破", broken == branch)) if hit]
-
+    d = traditions.najia(record, h)
     table = []
-    for line in reversed(primary["lines"]):
-        p = line["position"]
-        line_evidence(primary, line, relation_to_palace(line["element"]), "納甲干支")
-        mark = "世" if p == primary["shi_position"] else "應" if p == primary["ying_position"] else ""
-        spirit = _SPIRIT[spirits[p - 1]] if spirits else "—"
-        marks = flags(line["branch"])
+    for line in d["lines"]:
+        role = {"shi": "世", "ying": "應"}.get(line["role"], "")
+        spirit = _SPIRIT[line["spirit"]] if line["spirit"] else "—"
+        marks = [_MARK[m] for m in line["marks"]]
         move = changed_text = turn = ""
-        if p in moving:
-            changed = relating["lines"][p - 1]
-            move = "○" if values[p - 1] == 9 else "×"
-            a, b = changed["element"], line["element"]
-            turn = "回頭生" if (a, b) in generates else "回頭剋" if (a, b) in overcomes else ""
-            relation = relation_to_palace(changed["element"])
-            line_evidence(relating, changed, relation, "變爻")
-            changed_text = (f"{_RELATIVE[relation_rows[relation]['relative']]} "
-                            f"{changed['stem']}{changed['branch']}{_ELEMENT[changed['element']]}")
-            marks += [f"變{m}" for m in flags(changed["branch"])]
-        table.append([line_name(p, values[p - 1] in YANG), spirit, _RELATIVE[line["relative"]],
-                      f"{line['stem']}{line['branch']}{_ELEMENT[line['element']]}", mark, move,
+        if line["moving"]:
+            changed = line["changed"]
+            move = "○" if line["moving"] == "old_yang" else "×"
+            turn = {"sheng": "回頭生", "ke": "回頭剋"}.get(line["turn"], "")
+            changed_text = f"{_RELATIVE[changed['relative']]} {changed['stem']}{changed['branch']}{_ELEMENT[changed['element']]}"
+            marks += [f"變{_MARK[m]}" for m in line["changed_marks"]]
+        table.append([line_name(line["position"], line["yang"]), spirit, _RELATIVE[line["relative"]],
+                      f"{line['stem']}{line['branch']}{_ELEMENT[line['element']]}", role, move,
                       changed_text, turn, "・".join(marks)])
 
-    def pillar_text(key, index, unit):
-        value = pillars.get(key)
-        if index is not None:
-            return f"{value}{unit}"
-        return f"{unit}柱不明" if value is None else f"{unit}柱無效（{value}）"
+    def pillar_text(pillar, unit):
+        if pillar["valid"]:
+            return f"{pillar['value']}{unit}"
+        return f"{unit}柱不明" if pillar["value"] is None else f"{unit}柱無效（{pillar['value']}）"
 
-    context = [pillar_text("day", day, "日") + ("" if day is not None else "（六神、旬空從略）"),
-               pillar_text("month", month, "月") + ("" if month is not None else "（月破從略）")]
-    if void:
-        context.append("旬空 " + "".join(void))
-    if broken:
-        context.append(f"月破 {broken}")
+    day, month = d["pillars"]["day"], d["pillars"]["month"]
+    context = [pillar_text(day, "日") + ("" if day["valid"] else "（六神、旬空從略）"),
+               pillar_text(month, "月") + ("" if month["valid"] else "（月破從略）")]
+    if d["void"]:
+        context.append("旬空 " + "".join(d["void"]))
+    if d["month_break"]:
+        context.append(f"月破 {d['month_break']}")
     rows = ["", "納甲（京房八宮）",
-            f"  {h['primary']['name']} · {_PALACE[palace['id']]}宮{_STAGE[primary['palace_stage']]}"
-            f" · 宮屬{_ELEMENT[palace['element']]}",
+            f"  {h['primary']['name']} · {_PALACE[d['palace']['id']]}宮{_STAGE[d['stage']]}"
+            f" · 宮屬{_ELEMENT[d['palace']['element']]}",
             "  " + " · ".join(context)]
-    if day is not None and not isinstance(stamp, str):
+    if day["valid"] and not d["time_known"]:
         rows.append("  起卦時刻不明，未能排除晚子時（日柱可能屬次日）")
-    elif day is not None and late_zi:
+    elif day["valid"] and d["late_zi"]:
         rows.append("  晚子時（23:00–23:59）起卦：日柱有當日、次日兩說，六神、旬空隨之不同")
     rows += [""] + _table(["爻", "六神", "六親", "干支", "世應", "動", "變爻", "回頭", "空破"], table)
-    notes = []
-    for candidate in primary["hidden_candidates"]:
-        hidden_under = line_name(candidate["position"], values[candidate["position"] - 1] in YANG)
-        notes.append(("伏神", f"{_RELATIVE[candidate['relative']]} "
-                              f"{candidate['stem']}{candidate['branch']}{_ELEMENT[candidate['element']]}，"
-                              f"伏於{hidden_under}下"))
-        refs.record(candidate, "伏神")
-    if primary["hidden_candidates"]:
-        refs.record(rules["hidden_candidate"], "伏神")
-    if moving:
-        refs.record(rules["transformed_line_relative"], "變爻")
-        refs.record(rules["huitou_sheng_ke"], "回頭生剋")
-        refs.record(tables["element_relations"], "回頭生剋")
-        half_evidence(relating)
-        if primary["palace_stage"] == "pure" and relating["palace_stage"] == "pure":
-            changed_palace = palaces[relating["palace_id"]]
-            if (changed_palace["element"], palace["element"]) in overcomes:
-                notes.append(("卦之回頭克", f"{h['primary']['name']}→{h['relating']['name']}"))
-                refs.record(rules["huitou_trigram"], "卦之回頭克")
+    notes = [("伏神", f"{_RELATIVE[c['relative']]} {c['stem']}{c['branch']}{_ELEMENT[c['element']]}，"
+                     f"伏於{line_name(c['position'], c['under_yang'])}下") for c in d["hidden"]]
+    if d["trigram_huitou"]:
+        notes.append(("卦之回頭克", f"{h['primary']['name']}→{h['relating']['name']}"))
     if notes:
         rows.append("")
         for key, value in notes:
             rows += _kv(key, value)
-    if moving:
+    if d["moving"]:
         rows.append("  ○ 老陽　× 老陰")
-    footer.append(("納甲", None, refs, "《增刪卜易》",
+    footer.append(("納甲", None, _Citations(d["evidence"], _NAJIA_LABELS), "《增刪卜易》",
                    ("卦宮世應", "納甲干支", "六親", "六神", "旬空", "月破", "變爻", "回頭生剋", "卦之回頭克", "伏神")))
     return rows
 
@@ -557,8 +390,8 @@ def reference_rows(record, *, text_shown, include=None, details=False):
     Classical Text and the source rows after Casting Record. ``details`` adds
     reader citations (work, 卷, 篇, printed page) for each displayed field.
     """
-    include = {"bianzhan", "meihua", "najia"} if include is None else set(include)
-    if not include or include - {"bianzhan", "meihua", "najia"}:
+    include = set(traditions.TRADITIONS) if include is None else set(include)
+    if not include or include - set(traditions.TRADITIONS):
         raise ValueError("Unsupported tradition selection")
     h = record["hexagram"]
     footer = []
