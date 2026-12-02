@@ -1,0 +1,2170 @@
+{
+ "protocol": "CR-34 v1.1",
+ "inputs": {
+  "annotation": {
+   "path": "annotations/reconciled.json",
+   "sha256": "12e052299777eac7861739e72cf973fd2c4bd8501dedfac7aeaf1dae2d0faec7"
+  },
+  "lexicon_sha256": "316dabd6cefc31bb30c72d699038171c067d2a914c45afe85fb2bca2dd62859a",
+  "codebook_sha256": "9977c01f758851013b3fb6565296f58896474fecd2a488b7b42da49c67eb6140",
+  "zhouyi_sha256": "b8f86b3b18950a9f2fb29f4a44f62a563f6134af649a9d51287c0d79ed85aea9",
+  "iching_sha256": "ac9e170ed8b24249b8ab7ce94a1504bc221f1ffcf8073de293a0f818e6bdab12",
+  "analyze_sha256": "cb7b435124492c4d26ba342d3d40c6a9f7a02cc3c4d1eb7dddf70497d5441de4"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "seed": 20261202,
+  "B": 9999,
+  "generator": "numpy.random.default_rng (PCG64)",
+  "pair_null_seed": [
+   20261202,
+   9
+  ]
+ },
+ "synthetic": false,
+ "primary": {
+  "observed_matched": 15,
+  "total_units": 401,
+  "T_obs": 0.03740648379052369,
+  "null_mean": 0.04147821265917115,
+  "null_q025": 0.0199501246882793,
+  "null_q975": 0.06483790523690773,
+  "diff_pp": -0.4071728868647456,
+  "p_one_sided": 0.6692,
+  "B": 9999,
+  "ceiling_matched": 70,
+  "T_max": 0.1745635910224439,
+  "normalized_excess": -0.030594862626705514,
+  "zero_unit_blocks": 6,
+  "equal_weight_block_mean_obs": 0.0316788575409265,
+  "equal_weight_block_mean_null": 0.0466317255168418,
+  "config": {
+   "rule": "R0",
+   "mode": "M1",
+   "extra": [],
+   "x11": false,
+   "x10": false,
+   "occurrences": false,
+   "null": "full"
+  },
+  "predicted_set_sizes": {
+   "乾": 7,
+   "兌": 4,
+   "離": 12,
+   "震": 8,
+   "巽": 3,
+   "坎": 5,
+   "艮": 11,
+   "坤": 6
+  },
+  "lobo": {
+   "full_excess": -0.004071728868647456,
+   "blocks": [
+    {
+     "block": 44,
+     "excess_without": -0.008094142747608099,
+     "influence": 0.004022413878960643
+    },
+    {
+     "block": 47,
+     "excess_without": -0.001768311546180526,
+     "influence": -0.00230341732246693
+    },
+    {
+     "block": 2,
+     "excess_without": -0.0017971106573572912,
+     "influence": -0.002274618211290165
+    },
+    {
+     "block": 26,
+     "excess_without": -0.006255868553607276,
+     "influence": 0.0021841396849598196
+    },
+    {
+     "block": 53,
+     "excess_without": -0.006199069519355033,
+     "influence": 0.0021273406507075765
+    },
+    {
+     "block": 28,
+     "excess_without": -0.0061379539488475715,
+     "influence": 0.0020662250802001153
+    },
+    {
+     "block": 43,
+     "excess_without": -0.006121020265291835,
+     "influence": 0.0020492913966443788
+    },
+    {
+     "block": 31,
+     "excess_without": -0.006087156939044151,
+     "influence": 0.002015428070396695
+    },
+    {
+     "block": 64,
+     "excess_without": -0.006084872446635518,
+     "influence": 0.002013143577988062
+    },
+    {
+     "block": 54,
+     "excess_without": -0.006051867813043933,
+     "influence": 0.001980138944396477
+    },
+    {
+     "block": 34,
+     "excess_without": -0.0023173672866007786,
+     "influence": -0.0017543615820466776
+    },
+    {
+     "block": 38,
+     "excess_without": -0.00236391925637576,
+     "influence": -0.0017078096122716963
+    },
+    {
+     "block": 22,
+     "excess_without": -0.00239665910325048,
+     "influence": -0.0016750697653969762
+    },
+    {
+     "block": 3,
+     "excess_without": -0.0024147084759237325,
+     "influence": -0.0016570203927237237
+    },
+    {
+     "block": 23,
+     "excess_without": -0.005623836040893095,
+     "influence": 0.0015521071722456384
+    },
+    {
+     "block": 30,
+     "excess_without": -0.0054706736496434455,
+     "influence": 0.0013989447809959893
+    },
+    {
+     "block": 63,
+     "excess_without": -0.005444088712668729,
+     "influence": 0.001372359844021273
+    },
+    {
+     "block": 35,
+     "excess_without": -0.0029181759485772257,
+     "influence": -0.0011535529200702305
+    },
+    {
+     "block": 17,
+     "excess_without": -0.002921595417687134,
+     "influence": -0.0011501334509603223
+    },
+    {
+     "block": 61,
+     "excess_without": -0.0029546101818303666,
+     "influence": -0.0011171186868170896
+    },
+    {
+     "block": 27,
+     "excess_without": -0.0029730708439800746,
+     "influence": -0.0010986580246673816
+    },
+    {
+     "block": 21,
+     "excess_without": -0.0030209206487659054,
+     "influence": -0.0010508082198815508
+    },
+    {
+     "block": 50,
+     "excess_without": -0.003072034952186317,
+     "influence": -0.000999693916461139
+    },
+    {
+     "block": 16,
+     "excess_without": -0.0034755975597559816,
+     "influence": -0.0005961313088914746
+    },
+    {
+     "block": 25,
+     "excess_without": -0.003502355248056137,
+     "influence": -0.0005693736205913194
+    },
+    {
+     "block": 46,
+     "excess_without": -0.0035033654119180774,
+     "influence": -0.0005683634567293788
+    },
+    {
+     "block": 41,
+     "excess_without": -0.003508120235582453,
+     "influence": -0.0005636086330650034
+    },
+    {
+     "block": 33,
+     "excess_without": -0.003515968725336008,
+     "influence": -0.0005557601433114484
+    },
+    {
+     "block": 42,
+     "excess_without": -0.003523970487501013,
+     "influence": -0.0005477583811464432
+    },
+    {
+     "block": 60,
+     "excess_without": -0.0035260452997440683,
+     "influence": -0.0005456835689033879
+    },
+    {
+     "block": 49,
+     "excess_without": -0.0035266817821022617,
+     "influence": -0.0005450470865451945
+    },
+    {
+     "block": 13,
+     "excess_without": -0.0035447707207268905,
+     "influence": -0.0005269581479205657
+    },
+    {
+     "block": 56,
+     "excess_without": -0.0035522636233088975,
+     "influence": -0.0005194652453385587
+    },
+    {
+     "block": 59,
+     "excess_without": -0.0035554316853005086,
+     "influence": -0.0005162971833469476
+    },
+    {
+     "block": 1,
+     "excess_without": -0.0037293069408463678,
+     "influence": -0.00034242192780108843
+    },
+    {
+     "block": 36,
+     "excess_without": -0.004338188920932913,
+     "influence": 0.00026646005228545683
+    },
+    {
+     "block": 48,
+     "excess_without": -0.004240943574876976,
+     "influence": 0.00016921470622952017
+    },
+    {
+     "block": 29,
+     "excess_without": -0.004219026553818166,
+     "influence": 0.00014729768517070946
+    },
+    {
+     "block": 51,
+     "excess_without": -0.004197334900585173,
+     "influence": 0.0001256060319377167
+    },
+    {
+     "block": 5,
+     "excess_without": -0.004165212439611307,
+     "influence": 9.348357096385096e-05
+    },
+    {
+     "block": 9,
+     "excess_without": -0.004165212439611307,
+     "influence": 9.348357096385096e-05
+    },
+    {
+     "block": 52,
+     "excess_without": -0.004165212439611307,
+     "influence": 9.348357096385096e-05
+    },
+    {
+     "block": 55,
+     "excess_without": -0.0041546139346759145,
+     "influence": 8.28850660284583e-05
+    },
+    {
+     "block": 10,
+     "excess_without": -0.004144069229257946,
+     "influence": 7.234036061048998e-05
+    },
+    {
+     "block": 62,
+     "excess_without": -0.004144069229257946,
+     "influence": 7.234036061048998e-05
+    },
+    {
+     "block": 11,
+     "excess_without": -0.0041335779147534946,
+     "influence": 6.184904610603836e-05
+    },
+    {
+     "block": 40,
+     "excess_without": -0.0041335779147534946,
+     "influence": 6.184904610603836e-05
+    },
+    {
+     "block": 8,
+     "excess_without": -0.004112753844653982,
+     "influence": 4.1024976006526215e-05
+    },
+    {
+     "block": 45,
+     "excess_without": -0.004112753844653982,
+     "influence": 4.1024976006526215e-05
+    },
+    {
+     "block": 6,
+     "excess_without": -0.004102420292280487,
+     "influence": 3.069142363303079e-05
+    },
+    {
+     "block": 12,
+     "excess_without": -0.004102420292280487,
+     "influence": 3.069142363303079e-05
+    },
+    {
+     "block": 57,
+     "excess_without": -0.004102420292280487,
+     "influence": 3.069142363303079e-05
+    },
+    {
+     "block": 4,
+     "excess_without": -0.004092138537161991,
+     "influence": 2.0409668514534407e-05
+    },
+    {
+     "block": 15,
+     "excess_without": -0.004092138537161991,
+     "influence": 2.0409668514534407e-05
+    },
+    {
+     "block": 7,
+     "excess_without": -0.004081908190819078,
+     "influence": 1.0179322171621763e-05
+    },
+    {
+     "block": 14,
+     "excess_without": -0.004081908190819078,
+     "influence": 1.0179322171621763e-05
+    },
+    {
+     "block": 18,
+     "excess_without": -0.004081908190819078,
+     "influence": 1.0179322171621763e-05
+    },
+    {
+     "block": 32,
+     "excess_without": -0.004081908190819078,
+     "influence": 1.0179322171621763e-05
+    },
+    {
+     "block": 19,
+     "excess_without": -0.004071728868647456,
+     "influence": 0.0
+    },
+    {
+     "block": 20,
+     "excess_without": -0.004071728868647456,
+     "influence": 0.0
+    },
+    {
+     "block": 24,
+     "excess_without": -0.004071728868647456,
+     "influence": 0.0
+    },
+    {
+     "block": 37,
+     "excess_without": -0.004071728868647456,
+     "influence": 0.0
+    },
+    {
+     "block": 39,
+     "excess_without": -0.004071728868647456,
+     "influence": 0.0
+    },
+    {
+     "block": 58,
+     "excess_without": -0.004071728868647456,
+     "influence": 0.0
+    }
+   ]
+  },
+  "subset_J": {
+   "observed_matched": 0,
+   "total_units": 40,
+   "T_obs": 0.0,
+   "null_mean": 0.02368736873687369,
+   "null_q025": 0.0,
+   "null_q975": 0.075,
+   "diff_pp": -2.3687368736873693,
+   "p_one_sided": 1.0,
+   "B": 9999,
+   "zero_unit_blocks": 41,
+   "equal_weight_block_mean_obs": 0.0,
+   "equal_weight_block_mean_null": 0.036094913839210006
+  },
+  "subset_L": {
+   "observed_matched": 15,
+   "total_units": 361,
+   "T_obs": 0.04155124653739612,
+   "null_mean": 0.04344949730430107,
+   "null_q025": 0.0221606648199446,
+   "null_q975": 0.06925207756232687,
+   "diff_pp": -0.18982507669049464,
+   "p_one_sided": 0.5894,
+   "B": 9999,
+   "zero_unit_blocks": 7,
+   "equal_weight_block_mean_obs": 0.034963671805777065,
+   "equal_weight_block_mean_null": 0.05027654347334931
+  },
+  "per_lemma": {
+   "G:川": {
+    "units": 12,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:馬": {
+    "units": 11,
+    "matched_obs": 1,
+    "base_rate": 0.234375
+   },
+   "R:邑": {
+    "units": 9,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:牛": {
+    "units": 8,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "K:黃": {
+    "units": 7,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:尾": {
+    "units": 7,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:井": {
+    "units": 7,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "C:震[thunder]": {
+    "units": 7,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "C:雨": {
+    "units": 6,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:鼎": {
+    "units": 6,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:鴻": {
+    "units": 6,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:龍": {
+    "units": 5,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "C:天": {
+    "units": 5,
+    "matched_obs": 3,
+    "base_rate": 0.234375
+   },
+   "B:首": {
+    "units": 5,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:虎": {
+    "units": 5,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:趾": {
+    "units": 5,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "M:金": {
+    "units": 5,
+    "matched_obs": 1,
+    "base_rate": 0.234375
+   },
+   "R:牀": {
+    "units": 5,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:羊": {
+    "units": 5,
+    "matched_obs": 2,
+    "base_rate": 0.234375
+   },
+   "R:庭": {
+    "units": 5,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:血": {
+    "units": 4,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:郊": {
+    "units": 4,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:酒": {
+    "units": 4,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:禽": {
+    "units": 4,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:車": {
+    "units": 4,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:門": {
+    "units": 4,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "A:魚": {
+    "units": 4,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:坎[pit]": {
+    "units": 4,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:鳥": {
+    "units": 4,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:泥": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:穴": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:缶": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "C:月": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:茅": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:陵": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:轝": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:矢": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "K:白": {
+    "units": 3,
+    "matched_obs": 1,
+    "base_rate": 0.234375
+   },
+   "G:丘": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:膚": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:輿": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "A:豕": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:龜": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "R:棟": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:藩": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:角": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:臀": {
+    "units": 3,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:野": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:血": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:膏": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:食": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "C:雲": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:輹": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:茹": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "M:石": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "G:山": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "R:校": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:膚": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:肉": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:足": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:頤": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:楊": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:窞": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:簋": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:涕": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:拇": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:腓": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:股": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:輔": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:革": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:狐": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:廟": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:木": {
+    "units": 2,
+    "matched_obs": 1,
+    "base_rate": 0.234375
+   },
+   "G:谷": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:紱": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:耳": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:雉": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:鉉": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:身": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:陸": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:蔀": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "C:斗": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:戶": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:次": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:斧": {
+    "units": 2,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:輪": {
+    "units": 2,
+    "matched_obs": 2,
+    "base_rate": 0.234375
+   },
+   "G:田": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:淵": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "C:霜": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "C:冰": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "R:囊": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:裳": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "K:玄黃": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "A:鹿": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:林": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:桎": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:梏": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:沙": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:帶": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:目": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:道": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:河": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:城": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:隍": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:桑": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:莽": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:庸": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:鼻": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:胏": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:耳": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:須": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "K:皤": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:園": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:帛": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:辨": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:果": {
+    "units": 1,
+    "matched_obs": 1,
+    "base_rate": 0.4375
+   },
+   "R:廬": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:牙": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:衢": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:口": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "P:稊": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:華": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:頂": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:尊": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:牖": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:徽": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:纆": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:棘": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "C:日": {
+    "units": 1,
+    "matched_obs": 1,
+    "base_rate": 0.234375
+   },
+   "B:脢": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:頰": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:舌": {
+    "units": 1,
+    "matched_obs": 1,
+    "base_rate": 0.234375
+   },
+   "R:腹": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:鼠": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "A:翼": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:腹": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:地": {
+    "units": 1,
+    "matched_obs": 1,
+    "base_rate": 0.234375
+   },
+   "G:巷": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:涂[mud]": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:弧": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:隼": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:墉": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:圭": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:頄": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:莧陸": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:柅": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:杞": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:瓜": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:牲": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:洟": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:階": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "K:朱": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "P:蒺蔾": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:宮": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "K:赤": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "P:葛藟": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:瓶": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:鮒": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:瓮": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:甃": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:泉": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:豹": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:面": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:趾": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:餗": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "M:玉": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.234375
+   },
+   "R:匕": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:鬯": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:貝": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:背": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:限": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:夤": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "G:干": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "M:磐": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:桷": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:羽": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:袂": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:筐": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:肱": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:屋": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:家": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:巢": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:机": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "B:汗": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:豚": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "A:鶴": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:茀": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   },
+   "R:袽": {
+    "units": 1,
+    "matched_obs": 0,
+    "base_rate": 0.0
+   }
+  },
+  "unmatched_lemmas_obs": [
+   "A:尾",
+   "A:巢",
+   "A:牙",
+   "A:牛",
+   "A:牲",
+   "A:狐",
+   "A:禽",
+   "A:羊",
+   "A:羽",
+   "A:翼",
+   "A:肉",
+   "A:胏",
+   "A:膏",
+   "A:膚",
+   "A:虎",
+   "A:血",
+   "A:角",
+   "A:豕",
+   "A:豚",
+   "A:豹",
+   "A:貝",
+   "A:隼",
+   "A:雉",
+   "A:革",
+   "A:馬",
+   "A:魚",
+   "A:鮒",
+   "A:鳥",
+   "A:鴻",
+   "A:鶴",
+   "A:鹿",
+   "A:鼠",
+   "A:龍",
+   "A:龜",
+   "B:口",
+   "B:夤",
+   "B:拇",
+   "B:汗",
+   "B:洟",
+   "B:涕",
+   "B:目",
+   "B:耳",
+   "B:股",
+   "B:肱",
+   "B:背",
+   "B:脢",
+   "B:腓",
+   "B:腹",
+   "B:膚",
+   "B:臀",
+   "B:血",
+   "B:趾",
+   "B:身",
+   "B:輔",
+   "B:限",
+   "B:面",
+   "B:頂",
+   "B:頄",
+   "B:須",
+   "B:頤",
+   "B:頰",
+   "B:首",
+   "B:鼻",
+   "C:冰",
+   "C:天",
+   "C:斗",
+   "C:月",
+   "C:雨",
+   "C:雲",
+   "C:震[thunder]",
+   "C:霜",
+   "G:丘",
+   "G:園",
+   "G:坎[pit]",
+   "G:山",
+   "G:川",
+   "G:巷",
+   "G:干",
+   "G:沙",
+   "G:河",
+   "G:泉",
+   "G:泥",
+   "G:涂[mud]",
+   "G:淵",
+   "G:田",
+   "G:穴",
+   "G:窞",
+   "G:衢",
+   "G:谷",
+   "G:道",
+   "G:郊",
+   "G:野",
+   "G:陵",
+   "G:陸",
+   "K:朱",
+   "K:玄黃",
+   "K:白",
+   "K:皤",
+   "K:赤",
+   "K:黃",
+   "M:玉",
+   "M:石",
+   "M:磐",
+   "M:金",
+   "P:木",
+   "P:杞",
+   "P:林",
+   "P:桑",
+   "P:棘",
+   "P:楊",
+   "P:瓜",
+   "P:稊",
+   "P:茅",
+   "P:茹",
+   "P:莧陸",
+   "P:莽",
+   "P:華",
+   "P:葛藟",
+   "P:蒺蔾",
+   "R:井",
+   "R:匕",
+   "R:囊",
+   "R:圭",
+   "R:城",
+   "R:墉",
+   "R:宮",
+   "R:家",
+   "R:尊",
+   "R:屋",
+   "R:帛",
+   "R:帶",
+   "R:庭",
+   "R:庸",
+   "R:廟",
+   "R:廬",
+   "R:弧",
+   "R:徽",
+   "R:戶",
+   "R:斧",
+   "R:机",
+   "R:柅",
+   "R:校",
+   "R:桎",
+   "R:桷",
+   "R:梏",
+   "R:棟",
+   "R:次",
+   "R:牀",
+   "R:牖",
+   "R:瓮",
+   "R:瓶",
+   "R:甃",
+   "R:矢",
+   "R:筐",
+   "R:簋",
+   "R:紱",
+   "R:纆",
+   "R:缶",
+   "R:耳",
+   "R:腹",
+   "R:茀",
+   "R:蔀",
+   "R:藩",
+   "R:袂",
+   "R:袽",
+   "R:裳",
+   "R:足",
+   "R:趾",
+   "R:車",
+   "R:輹",
+   "R:輿",
+   "R:轝",
+   "R:辨",
+   "R:邑",
+   "R:酒",
+   "R:鉉",
+   "R:門",
+   "R:隍",
+   "R:階",
+   "R:食",
+   "R:餗",
+   "R:鬯",
+   "R:鼎"
+  ],
+  "per_hexagram_obs": {
+   "1": [
+    1,
+    7
+   ],
+   "2": [
+    0,
+    10
+   ],
+   "3": [
+    0,
+    7
+   ],
+   "4": [
+    0,
+    2
+   ],
+   "5": [
+    0,
+    9
+   ],
+   "6": [
+    0,
+    3
+   ],
+   "7": [
+    0,
+    1
+   ],
+   "8": [
+    0,
+    4
+   ],
+   "9": [
+    0,
+    9
+   ],
+   "10": [
+    0,
+    7
+   ],
+   "11": [
+    0,
+    6
+   ],
+   "12": [
+    0,
+    3
+   ],
+   "13": [
+    0,
+    7
+   ],
+   "14": [
+    0,
+    1
+   ],
+   "15": [
+    0,
+    2
+   ],
+   "16": [
+    0,
+    1
+   ],
+   "17": [
+    0,
+    2
+   ],
+   "18": [
+    0,
+    1
+   ],
+   "19": [
+    0,
+    0
+   ],
+   "20": [
+    0,
+    0
+   ],
+   "21": [
+    0,
+    13
+   ],
+   "22": [
+    0,
+    10
+   ],
+   "23": [
+    1,
+    10
+   ],
+   "24": [
+    0,
+    0
+   ],
+   "25": [
+    0,
+    2
+   ],
+   "26": [
+    2,
+    10
+   ],
+   "27": [
+    0,
+    8
+   ],
+   "28": [
+    1,
+    10
+   ],
+   "29": [
+    0,
+    14
+   ],
+   "30": [
+    1,
+    6
+   ],
+   "31": [
+    1,
+    7
+   ],
+   "32": [
+    0,
+    1
+   ],
+   "33": [
+    0,
+    4
+   ],
+   "34": [
+    0,
+    10
+   ],
+   "35": [
+    0,
+    4
+   ],
+   "36": [
+    1,
+    9
+   ],
+   "37": [
+    0,
+    0
+   ],
+   "38": [
+    0,
+    10
+   ],
+   "39": [
+    0,
+    0
+   ],
+   "40": [
+    0,
+    6
+   ],
+   "41": [
+    0,
+    2
+   ],
+   "42": [
+    0,
+    3
+   ],
+   "43": [
+    1,
+    9
+   ],
+   "44": [
+    2,
+    11
+   ],
+   "45": [
+    0,
+    4
+   ],
+   "46": [
+    0,
+    3
+   ],
+   "47": [
+    0,
+    15
+   ],
+   "48": [
+    0,
+    16
+   ],
+   "49": [
+    0,
+    6
+   ],
+   "50": [
+    0,
+    19
+   ],
+   "51": [
+    0,
+    12
+   ],
+   "52": [
+    0,
+    9
+   ],
+   "53": [
+    1,
+    14
+   ],
+   "54": [
+    1,
+    5
+   ],
+   "55": [
+    0,
+    8
+   ],
+   "56": [
+    0,
+    8
+   ],
+   "57": [
+    0,
+    3
+   ],
+   "58": [
+    0,
+    0
+   ],
+   "59": [
+    0,
+    7
+   ],
+   "60": [
+    0,
+    4
+   ],
+   "61": [
+    0,
+    7
+   ],
+   "62": [
+    0,
+    7
+   ],
+   "63": [
+    1,
+    6
+   ],
+   "64": [
+    1,
+    7
+   ]
+  }
+ },
+ "exploratory": {
+  "X1_R1": {
+   "observed_matched": 26,
+   "total_units": 401,
+   "T_obs": 0.06483790523690773,
+   "null_mean": 0.06876822345576204,
+   "null_q025": 0.04488778054862843,
+   "null_q975": 0.09226932668329177,
+   "diff_pp": -0.3930318218854312,
+   "p_one_sided": 0.6593,
+   "B": 9999,
+   "ceiling_matched": 70,
+   "T_max": 0.1745635910224439,
+   "normalized_excess": -0.037150192009844554,
+   "zero_unit_blocks": 6,
+   "equal_weight_block_mean_obs": 0.08291902692991623,
+   "equal_weight_block_mean_null": 0.08046798849886191,
+   "config": {
+    "rule": "R1",
+    "mode": "M1",
+    "extra": [],
+    "x11": false,
+    "x10": false,
+    "occurrences": false,
+    "null": "full"
+   },
+   "predicted_set_sizes": {
+    "乾": 7,
+    "兌": 4,
+    "離": 12,
+    "震": 8,
+    "巽": 3,
+    "坎": 5,
+    "艮": 11,
+    "坤": 6
+   }
+  },
+  "X2_M0": {
+   "observed_matched": 9,
+   "total_units": 374,
+   "T_obs": 0.02406417112299465,
+   "null_mean": 0.013123504863855369,
+   "null_q025": 0.00267379679144385,
+   "null_q975": 0.026737967914438502,
+   "diff_pp": 1.0940666259139282,
+   "p_one_sided": 0.0935,
+   "B": 9999,
+   "ceiling_matched": 21,
+   "T_max": 0.05614973262032086,
+   "normalized_excess": 0.2542790021255174,
+   "zero_unit_blocks": 6,
+   "equal_weight_block_mean_obs": 0.019259715380405037,
+   "equal_weight_block_mean_null": 0.013119381177307658,
+   "config": {
+    "rule": "R0",
+    "mode": "M0",
+    "extra": [],
+    "x11": false,
+    "x10": false,
+    "occurrences": false,
+    "null": "full"
+   },
+   "predicted_set_sizes": {
+    "乾": 10,
+    "兌": 3,
+    "離": 10,
+    "震": 6,
+    "巽": 3,
+    "坎": 3,
+    "艮": 8,
+    "坤": 6
+   }
+  },
+  "X3_Eq": {
+   "observed_matched": 17,
+   "total_units": 401,
+   "T_obs": 0.04239401496259352,
+   "null_mean": 0.04431764872247824,
+   "null_q025": 0.02493765586034913,
+   "null_q975": 0.06733167082294264,
+   "diff_pp": -0.19236337598847186,
+   "p_one_sided": 0.5973,
+   "B": 9999,
+   "ceiling_matched": 74,
+   "T_max": 0.18453865336658354,
+   "normalized_excess": -0.01371858492076198,
+   "zero_unit_blocks": 6,
+   "equal_weight_block_mean_obs": 0.03474399164054337,
+   "equal_weight_block_mean_null": 0.04915502656068455,
+   "config": {
+    "rule": "R0",
+    "mode": "M1",
+    "extra": [
+     "X3_Eq_eligible"
+    ],
+    "x11": false,
+    "x10": false,
+    "occurrences": false,
+    "null": "full"
+   },
+   "predicted_set_sizes": {
+    "乾": 7,
+    "兌": 5,
+    "離": 13,
+    "震": 8,
+    "巽": 3,
+    "坎": 7,
+    "艮": 11,
+    "坤": 7
+   }
+  },
+  "X4_Sscope": {
+   "observed_matched": 16,
+   "total_units": 401,
+   "T_obs": 0.0399002493765586,
+   "null_mean": 0.04374651929033302,
+   "null_q025": 0.022443890274314215,
+   "null_q975": 0.06733167082294264,
+   "diff_pp": -0.38462699137744166,
+   "p_one_sided": 0.6599,
+   "B": 9999,
+   "ceiling_matched": 73,
+   "T_max": 0.18204488778054864,
+   "normalized_excess": -0.027811390371149127,
+   "zero_unit_blocks": 6,
+   "equal_weight_block_mean_obs": 0.03282828282828283,
+   "equal_weight_block_mean_null": 0.048716285368557675,
+   "config": {
+    "rule": "R0",
+    "mode": "M1",
+    "extra": [
+     "X4_Sscope"
+    ],
+    "x11": false,
+    "x10": false,
+    "occurrences": false,
+    "null": "full"
+   },
+   "predicted_set_sizes": {
+    "乾": 7,
+    "兌": 4,
+    "離": 12,
+    "震": 8,
+    "巽": 3,
+    "坎": 7,
+    "艮": 11,
+    "坤": 6
+   }
+  },
+  "X5_E08": {
+   "observed_matched": 17,
+   "total_units": 401,
+   "T_obs": 0.04239401496259352,
+   "null_mean": 0.04442713598043096,
+   "null_q025": 0.02493765586034913,
+   "null_q975": 0.06733167082294264,
+   "diff_pp": -0.20331210178374387,
+   "p_one_sided": 0.5967,
+   "B": 9999,
+   "ceiling_matched": 75,
+   "T_max": 0.18703241895261846,
+   "normalized_excess": -0.014256982458594898,
+   "zero_unit_blocks": 6,
+   "equal_weight_block_mean_obs": 0.034741470971053554,
+   "equal_weight_block_mean_null": 0.04854621864904563,
+   "config": {
+    "rule": "R0",
+    "mode": "M1",
+    "extra": [
+     "X5_E08"
+    ],
+    "x11": false,
+    "x10": false,
+    "occurrences": false,
+    "null": "full"
+   },
+   "predicted_set_sizes": {
+    "乾": 7,
+    "兌": 4,
+    "離": 13,
+    "震": 8,
+    "巽": 4,
+    "坎": 6,
+    "艮": 11,
+    "坤": 6
+   }
+  },
+  "X6_E09": {
+   "observed_matched": 16,
+   "total_units": 401,
+   "T_obs": 0.0399002493765586,
+   "null_mean": 0.04734263950085781,
+   "null_q025": 0.02743142144638404,
+   "null_q975": 0.06982543640897755,
+   "diff_pp": -0.744239012429921,
+   "p_one_sided": 0.7698,
+   "B": 9999,
+   "ceiling_matched": 80,
+   "T_max": 0.19950124688279303,
+   "normalized_excess": -0.04891205468000883,
+   "zero_unit_blocks": 6,
+   "equal_weight_block_mean_obs": 0.03359456635318704,
+   "equal_weight_block_mean_null": 0.052272746336535655,
+   "config": {
+    "rule": "R0",
+    "mode": "M1",
+    "extra": [
+     "X6_E09"
+    ],
+    "x11": false,
+    "x10": false,
+    "occurrences": false,
+    "null": "full"
+   },
+   "predicted_set_sizes": {
+    "乾": 8,
+    "兌": 4,
+    "離": 13,
+    "震": 9,
+    "巽": 4,
+    "坎": 6,
+    "艮": 12,
+    "坤": 7
+   }
+  },
+  "X8_occurrences": {
+   "observed_matched": 15,
+   "total_units": 410,
+   "T_obs": 0.036585365853658534,
+   "null_mean": 0.040567715308116176,
+   "null_q025": 0.01951219512195122,
+   "null_q975": 0.06341463414634146,
+   "diff_pp": -0.3982349454457641,
+   "p_one_sided": 0.6692,
+   "B": 9999,
+   "ceiling_matched": 70,
+   "T_max": 0.17073170731707318,
+   "normalized_excess": -0.03059486262670557,
+   "zero_unit_blocks": 6,
+   "equal_weight_block_mean_obs": 0.031104144897248345,
+   "equal_weight_block_mean_null": 0.04638491922701741,
+   "config": {
+    "rule": "R0",
+    "mode": "M1",
+    "extra": [],
+    "x11": false,
+    "x10": false,
+    "occurrences": true,
+    "null": "full"
+   },
+   "predicted_set_sizes": {
+    "乾": 7,
+    "兌": 4,
+    "離": 12,
+    "震": 8,
+    "巽": 3,
+    "坎": 5,
+    "艮": 11,
+    "坤": 6
+   }
+  },
+  "X9_pair_null": {
+   "observed_matched": 15,
+   "total_units": 401,
+   "T_obs": 0.03740648379052369,
+   "null_mean": 0.04161264006699922,
+   "null_q025": 0.0199501246882793,
+   "null_q975": 0.06483790523690773,
+   "diff_pp": -0.42061562764755256,
+   "p_one_sided": 0.6748,
+   "B": 9999,
+   "ceiling_matched": 70,
+   "T_max": 0.1745635910224439,
+   "normalized_excess": -0.03163690252870111,
+   "zero_unit_blocks": 6,
+   "equal_weight_block_mean_obs": 0.0316788575409265,
+   "equal_weight_block_mean_null": 0.046602302638521054,
+   "config": {
+    "rule": "R0",
+    "mode": "M1",
+    "extra": [],
+    "x11": false,
+    "x10": false,
+    "occurrences": false,
+    "null": "pairs"
+   },
+   "predicted_set_sizes": {
+    "乾": 7,
+    "兌": 4,
+    "離": 12,
+    "震": 8,
+    "巽": 3,
+    "坎": 5,
+    "艮": 11,
+    "坤": 6
+   }
+  },
+  "X10_name_removed": {
+   "observed_matched": 15,
+   "total_units": 374,
+   "T_obs": 0.040106951871657755,
+   "null_mean": 0.044472629081089926,
+   "null_q025": 0.0213903743315508,
+   "null_q975": 0.06951871657754011,
+   "diff_pp": -0.43656772094321716,
+   "p_one_sided": 0.6692,
+   "B": 9999,
+   "ceiling_matched": 70,
+   "T_max": 0.18716577540106952,
+   "normalized_excess": -0.03059486262670556,
+   "zero_unit_blocks": 6,
+   "equal_weight_block_mean_obs": 0.0316788575409265,
+   "equal_weight_block_mean_null": 0.04729542101059426,
+   "config": {
+    "rule": "R0",
+    "mode": "M1",
+    "extra": [],
+    "x11": false,
+    "x10": true,
+    "occurrences": false,
+    "null": "full"
+   },
+   "predicted_set_sizes": {
+    "乾": 7,
+    "兌": 4,
+    "離": 12,
+    "震": 8,
+    "巽": 3,
+    "坎": 5,
+    "艮": 11,
+    "坤": 6
+   }
+  },
+  "X11_orthography": {
+   "observed_matched": 15,
+   "total_units": 401,
+   "T_obs": 0.03740648379052369,
+   "null_mean": 0.04147821265917115,
+   "null_q025": 0.0199501246882793,
+   "null_q975": 0.06483790523690773,
+   "diff_pp": -0.4071728868647456,
+   "p_one_sided": 0.6692,
+   "B": 9999,
+   "ceiling_matched": 70,
+   "T_max": 0.1745635910224439,
+   "normalized_excess": -0.030594862626705514,
+   "zero_unit_blocks": 6,
+   "equal_weight_block_mean_obs": 0.0316788575409265,
+   "equal_weight_block_mean_null": 0.0466317255168418,
+   "config": {
+    "rule": "R0",
+    "mode": "M1",
+    "extra": [],
+    "x11": true,
+    "x10": false,
+    "occurrences": false,
+    "null": "full"
+   },
+   "predicted_set_sizes": {
+    "乾": 7,
+    "兌": 4,
+    "離": 12,
+    "震": 8,
+    "巽": 3,
+    "坎": 5,
+    "艮": 11,
+    "坤": 6
+   }
+  }
+ }
+}
