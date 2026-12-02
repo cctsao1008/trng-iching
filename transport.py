@@ -34,13 +34,11 @@ TIMEOUT = 15
 
 UA = 'trng-iching/0.4'
 
-SOURCES = ('metal', 'fire', 'water', 'wood-demo')
+SOURCES = ('metal', 'fire', 'water')
 
 SOLAR = 'https://services.swpc.noaa.gov/json/rtsw/'
 
 WATER = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?'
-
-WOOD = 'https://eodhd.com/api/eod/VTI.US?'
 
 # ---------------------------------------------------------------------------
 # Transport adapters and strict HTTP/JSON validation
@@ -109,16 +107,6 @@ def endpoint(source, anchor):
             units='metric',
             application='TRNG_IChing_Research',
             format='json',
-        ))
-    if source == 'wood-demo':
-        return WOOD + urlencode(dict(
-            api_token='demo',
-            **{
-                'from': (anchor - timedelta(days=20)).date().isoformat(),
-                'to': anchor.date().isoformat(),
-            },
-            period='d',
-            fmt='json',
         ))
     raise ValueError('unsupported source')
 

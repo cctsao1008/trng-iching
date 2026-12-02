@@ -87,20 +87,14 @@ def _hexagram(bits_bottom_to_top: str) -> dict:
     }
 
 
-def _coin_bits(raw_hex: str) -> str:
+def _sample_bits(raw_hex: str) -> str:
     """Validate one three-byte sample; all bits remain available for audit."""
     if not isinstance(raw_hex, str) or _HEX.fullmatch(raw_hex) is None:
         raise ValueError("Cast requires exactly 6 hexadecimal digits (3 bytes)")
     return f"{int(raw_hex, 16):024b}"
 
 
-def _coin_groups(bits: str) -> list[str]:
-    return [bits[i:i + 3] for i in range(0, 18, 3)]
-
-
-LEGACY_COIN_METHOD = "three_coins_18bit_msb_first"
 YARROW_METHOD = "yarrow_probabilities_24bit_msb_first_v1"
-LEGACY_TOP_METHOD = "heaven_earth_rtrend_quantum_top_group"
 YARROW_TOP_METHOD = "heaven_earth_rtrend_yarrow_top_xor_v1"
 
 # Sixteen equiprobable nibble values reproduce ideal yarrow-stalk probabilities.
@@ -112,22 +106,16 @@ def _nibbles(bits: str) -> list[str]:
 
 
 def lines_from_hex(raw_hex: str, *, method: str) -> list[int]:
-    """Decode one three-byte sample bottom-to-top; legacy method is explicit."""
-    bits = _coin_bits(raw_hex)
-    if method == YARROW_METHOD:
-        return [_YARROW_LINES[int(group, 2)] for group in _nibbles(bits)]
-    if method == LEGACY_COIN_METHOD:
-        return [6 + group.count("1") for group in _coin_groups(bits)]
-    raise ValueError("Unknown Quantum line method")
+    """Decode one three-byte sample bottom-to-top with the recorded line method."""
+    bits = _sample_bits(raw_hex)
+    if method != YARROW_METHOD:
+        raise ValueError("Unknown Quantum line method")
+    return [_YARROW_LINES[int(group, 2)] for group in _nibbles(bits)]
 
 
 def top_line_entropy(raw_hex: str, *, method: str) -> dict:
-    """Use all 24 bits for the one quantum line; preserve old record replay."""
-    bits = _coin_bits(raw_hex)
-    if method == LEGACY_TOP_METHOD:
-        group = bits[15:18]
-        return dict(top_line_bit_positions_zero_based=[15, 16, 17],
-                    top_line_bits=group, top_line_value=6 + group.count("1"))
+    """Use all 24 bits for the one quantum line."""
+    bits = _sample_bits(raw_hex)
     if method != YARROW_TOP_METHOD:
         raise ValueError("Unknown Heaven and Earth line method")
     groups = _nibbles(bits)
@@ -200,79 +188,10 @@ def cast_from_lines(lines: list[int] | tuple[int, ...], *, audit: bool = False) 
 def cast_from_hex(raw_hex: str, *, audit: bool = False,
                   method: str) -> dict:
     """Assemble a Quantum cast with an explicit, replayable line method."""
-    bits = _coin_bits(raw_hex)
+    bits = _sample_bits(raw_hex)
     lines = lines_from_hex(raw_hex, method=method)
     cast = {"method": method, **cast_from_lines(lines, audit=audit)}
     if audit:
-        if method == YARROW_METHOD:
-            cast.update(bits_used=bits, bits_discarded="",
-                        nibbles_bottom_to_top=_nibbles(bits))
-        else:
-            cast.update(bits_used=bits[:18], bits_discarded=bits[18:],
-                        triples_bottom_to_top=_coin_groups(bits))
+        cast.update(bits_used=bits, bits_discarded="",
+                    nibbles_bottom_to_top=_nibbles(bits))
     return cast
-
-
-# ---------------------------------------------------------------------------
-# Physical candidate conversion (synthetic fixtures only; PH-P2)
-# ---------------------------------------------------------------------------
-
-_PHYSICAL_CANDIDATE_DOMAINS = frozenset(('D02', 'D03', 'D12', 'M01', 'D06', 'D26-NEST'))
-
-
-def _physical_utc(value):
-    from datetime import datetime, timezone
-
-    if not isinstance(value, datetime) or value.utcoffset() is None:
-        raise ValueError('physical candidate time requires an explicit timezone')
-    return value.astimezone(timezone.utc)
-
-
-def physical_candidate_from_trends(observations, *, domain_order, casting_time,
-                                   evidence_kind, audit=False):
-    """Exercise one candidate encoder on preselected synthetic supports only.
-
-    This is not the frozen Physical model. There is no default domain order,
-    cadence, horizon, freshness rule, source QC or live selection here.
-    Each input is a sequence of three (support_start, support_end, value)
-    tuples. Equal start/end denotes a point. Intervals must be completed.
-    """
-    if evidence_kind != 'synthetic':
-        raise ValueError('physical candidate requires synthetic fixtures')
-    anchor = _physical_utc(casting_time)
-    if (not isinstance(domain_order, (list, tuple)) or len(domain_order) != 6
-            or any(type(d) is not str for d in domain_order)
-            or set(domain_order) != _PHYSICAL_CANDIDATE_DOMAINS):
-        raise ValueError('explicit permutation of six physical domains required')
-    if not isinstance(observations, dict) or not set(observations) <= _PHYSICAL_CANDIDATE_DOMAINS:
-        raise ValueError('invalid physical candidate domain evidence')
-    order = list(domain_order)
-    result = dict(profile='physical-synthetic-rtrend-v0.1', evidence_kind='synthetic',
-                  casting_time_utc=anchor.isoformat(), domains_bottom_to_top=order,
-                  ready_for_cast=False, status='unresolved', reasons=[])
-    lines = []
-    for domain in order:
-        samples = observations.get(domain)
-        if not isinstance(samples, (list, tuple)) or len(samples) != 3:
-            result['reasons'].append(dict(domain=domain, code='missing_support'))
-            continue
-        supports, values = [], []
-        for sample in samples:
-            if not isinstance(sample, (list, tuple)) or len(sample) != 3:
-                raise ValueError('invalid synthetic support shape')
-            start, end, value = sample
-            supports.append((_physical_utc(start), _physical_utc(end)))
-            values.append(value)
-        if (any(start > end or end > anchor for start, end in supports)
-                or any(a[0] >= b[0] or a[1] >= b[1] or a[1] > b[0]
-                       for a, b in zip(supports, supports[1:]))):
-            result['reasons'].append(dict(domain=domain, code='invalid_temporal_support'))
-            continue
-        trend = line_from_trend(values)
-        if trend['line'] is None:
-            result['reasons'].append(dict(domain=domain, code=trend['reason']))
-        else:
-            lines.append(trend['line'])
-    if not result['reasons']:
-        result.update(status='candidate_resolved', cast=cast_from_lines(lines, audit=audit))
-    return result

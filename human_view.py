@@ -8,11 +8,7 @@ from statistics import mean
 from iching import MOVING, YANG, line_from_trend
 from lunisolar import BRANCHES, STEMS
 from display_text import DATA, display_width, indented, line_name, readable_url, variant_rows
-from method_profiles import (
-    HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_MODE, HEAVEN_EARTH_PROFILES,
-    HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE,
-    MYRIAD_MODE, MYRIAD_PREVIOUS_MODE,
-)
+from method_profiles import HEAVEN_EARTH_MODE, HEAVEN_EARTH_PROFILES, MYRIAD_MODE
 from traditions_view import reference_rows
 from traditions import TRADITIONS
 from records import (
@@ -117,11 +113,7 @@ def _calendar_rows(record: dict) -> list[str]:
     return rows
 
 
-# ---------------------------------------------------------------------------
-# Read-only Heaven and Earth record integrity and legacy compatibility
-# ---------------------------------------------------------------------------
-
-_HEAVEN_EARTH_LABELS = dict(zip(HEAVEN_EARTH_LINE_ORDERS['mph-line-order-v1'], ('金', '木', '水', '火', '土', '量子')))
+_HEAVEN_EARTH_LABELS = {'Metal': '金', 'Wood': '木', 'Water': '水', 'Fire': '火', 'Earth': '土', 'Quantum': '量子'}
 
 
 # ---------------------------------------------------------------------------
@@ -165,10 +157,8 @@ _TITLES = {
 def render_no_hexagram(outcome: dict) -> str:
     """Present an explicit outcome, without a fabricated hexagram or omen."""
     validate_no_hexagram(outcome)
-    methods = {'heaven-earth': _TITLES['heaven-earth'], 'mph': _TITLES['mph'],
-               'physical': _TITLES['mph'], 'quantum': _TITLES['quantum']}
     unresolved = outcome['status'] == 'unresolved'
-    rows = [methods[outcome['method']], '',
+    rows = [_TITLES[outcome['method']], '',
             'Status: Unresolved (無卦)' if unresolved else 'Status: Error (異常)',
             '', 'Reason:']
     for reason in outcome['reasons']:
@@ -200,7 +190,6 @@ _MYRIAD_LABELS = ('Ocean water level (海洋水位)', 'Tidal gravity (日月差�
 # Domain observation summaries (display only; records are unchanged)
 # ---------------------------------------------------------------------------
 
-_LEGACY_WOOD_UNIT = 'USD (VTI adjusted close)'
 _TREND_LEGEND = "Trend: signs of the two successive changes, from the exact inputs"
 
 
@@ -255,7 +244,7 @@ def _checked_inputs(item, line):
 
 def _observation_rows(record, lines, *, myriad, domains=None, observations=None):
     if myriad:
-        p = record['myriad_phenomena' if record['mode'] == MYRIAD_MODE else 'physical']
+        p = record['myriad_phenomena']
         rows = ["", "Domain Observations / 萬象觀測",
                 "Statistics of three 30-minute means", _TREND_LEGEND]
         for i in range(5, -1, -1):
@@ -263,18 +252,15 @@ def _observation_rows(record, lines, *, myriad, domains=None, observations=None)
             values, signs = _checked_inputs(item, lines[i])
             rows += [""] + _observation_block(i + 1, _MYRIAD_LABELS[i], values, signs, item['unit'])
         return rows
-    key = 'heaven_earth' if record['mode'] == HEAVEN_EARTH_MODE else 'mph'
     evidence = None
     if 'audit' in record:
-        evidence = record['audit'][key]['domain_evidence']
+        evidence = record['audit']['heaven_earth']['domain_evidence']
     elif observations is not None:
         evidence = [item for item in observations if item.get('domain') != 'Quantum']
     if evidence is not None and [e['domain'] for e in evidence] != list(domains[:5]):
         raise ValueError("Observation inputs do not match the Heaven and Earth line order")
-    legacy_wood = record[key]['upstream_contract_version'] != HEAVEN_EARTH_CONTRACT_VERSION
     rows = ["", "Domain Observations / 天地觀測",
-            ("Statistics of three selected observation points (Wood: VTI adjusted close)"
-             if legacy_wood else "Statistics of three selected observation points (Wood: market composite)"),
+            "Statistics of three selected observation points (Wood: market composite)",
             _TREND_LEGEND]
     for i in range(5, -1, -1):
         domain = domains[i]
@@ -286,8 +272,7 @@ def _observation_rows(record, lines, *, myriad, domains=None, observations=None)
             rows += [f"{i + 1}  {label}", "   Numeric inputs not retained in this record"]
         else:
             values, signs = _checked_inputs(evidence[i], lines[i])
-            unit = _LEGACY_WOOD_UNIT if domain == 'Wood' and legacy_wood else HEAVEN_EARTH_PROFILES[domain][1]
-            rows += _observation_block(i + 1, label, values, signs, unit)
+            rows += _observation_block(i + 1, label, values, signs, HEAVEN_EARTH_PROFILES[domain][1])
     return rows
 
 
@@ -305,19 +290,21 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
     validate_cast_schema(record)
     h = record["hexagram"]
     lines = h["lines_bottom_to_top"]
-    heaven_earth = record.get('mode') in (HEAVEN_EARTH_MODE, HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE)
-    myriad = record.get('mode') in (MYRIAD_MODE, MYRIAD_PREVIOUS_MODE)
+    mode = record.get('mode')
+    if mode not in (HEAVEN_EARTH_MODE, MYRIAD_MODE, 'live_trng_cast', 'manual_reference_cast'):
+        raise ValueError("Unsupported cast record mode")
+    heaven_earth = mode == HEAVEN_EARTH_MODE
+    myriad = mode == MYRIAD_MODE
     if myriad:
         validate_myriad_record(record)
     elif heaven_earth:
         validate_heaven_earth_record(record)
-        heaven_earth_domains = heaven_earth_record_domains(record['heaven_earth' if record['mode'] == HEAVEN_EARTH_MODE else 'mph'])
+        heaven_earth_domains = heaven_earth_record_domains(record['heaven_earth'])
     else:
         validate_quantum_record(record)
     def stroke(yang):
         return "---------" if yang else "---- ----"
 
-    yarrow = record["schema_version"] == "0.5.0"
     manual = record.get('mode') == 'manual_reference_cast'
     if myriad:
         title = _TITLES['mph']
@@ -327,14 +314,14 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
         title = _TITLES['heaven-earth']
         method = (f"天地卦（一至五爻：五行觀測，見觀測資料；"
                   f"上爻：量子亂數 {record['randomness']['source']}，樣本 {record['randomness']['raw_hex']}）")
-        formation = "一至五爻 R-Trend（實驗性）；上爻 " + ("蓍草法機率" if yarrow else "量子（舊版分組）")
+        formation = "一至五爻 R-Trend（實驗性）；上爻 蓍草法機率"
     else:
         title = _TITLES['manual' if manual else 'quantum']
         if manual:
             method = f"手動參照（固定輸入 {record['randomness']['raw_hex']}，非即時起卦）"
         else:
             method = f"量子卦（亂數來源 {record['randomness']['source']}，樣本 {record['randomness']['raw_hex']}）"
-        formation = "蓍草法機率" if yarrow else "三枚銅錢（舊版紀錄）"
+        formation = "蓍草法機率"
 
     rows = [title, ""]
     moving = h["moving_lines"]
@@ -367,7 +354,7 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
     rows.extend(["", "Calendar / 天地曆象"])
     rows.extend(_calendar_rows(record))
     if myriad:
-        p = record['myriad_phenomena' if record['mode'] == MYRIAD_MODE else 'physical']
+        p = record['myriad_phenomena']
         rows.append(f"{'Observation':<13}: {p['window_start_utc']} to {p['window_end_utc']} (UTC labels)")
 
     if classical:
@@ -380,7 +367,7 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
         rows.extend(reference_part)
 
     rows.extend(["", "Casting Record / 起卦紀錄", f"方式：{method}", f"成爻：{formation}"])
-    if record["status"] in ("partial", "private_context_partial"):
+    if record["status"] == "partial":
         rows.append("曆象：部分資料無法取得")
     rows.extend(source_rows)
     return "\n".join(rows) + "\n"

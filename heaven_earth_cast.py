@@ -17,7 +17,8 @@ from casting import (
 )
 from iching import top_line_entropy, YARROW_TOP_METHOD
 from method_profiles import (
-    HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
+    HEAVEN_EARTH_ACQUISITION_ORDER, HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_LINE_ORDER,
+    HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
     SOURCE_POLICY_REVIEW,
 )
 from timeutil import iso_utc, parse_iso
@@ -26,9 +27,9 @@ from transport import QRNG_ENDPOINTS, acquire_trng_bytes, transport_label, utcno
 _LOG = logging.getLogger("trng_iching."+__name__)
 
 
-# Preserve source acquisition order; only the symbolic assembly order changes.
-_HEAVEN_EARTH_ACQUISITION_DOMAINS = HEAVEN_EARTH_LINE_ORDERS['mph-line-order-v1'][:-1]
-_HEAVEN_EARTH_DOMAINS = HEAVEN_EARTH_LINE_ORDERS[HEAVEN_EARTH_LINE_ORDER_VERSION][:-1]
+# Sources are acquired in a fixed order; lines are assembled in the symbolic order.
+_HEAVEN_EARTH_ACQUISITION_DOMAINS = HEAVEN_EARTH_ACQUISITION_ORDER
+_HEAVEN_EARTH_DOMAINS = HEAVEN_EARTH_LINE_ORDER[:-1]
 _HEAVEN_EARTH_TIMESTAMP_SEMANTICS = 'client request and reception, not TRNG hardware generation'
 
 

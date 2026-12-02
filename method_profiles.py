@@ -1,20 +1,17 @@
 """Method identities and frozen line-order/source-product profiles.
 
-Serialized values are historical contracts; Python names follow current method names.
+Serialized identifier strings are the contracts current records write; some keep
+earlier names (mph-, physical-). Python names follow current method names.
 """
 
 HEAVEN_EARTH_MODE = 'live_heaven_earth_cast'
-HEAVEN_EARTH_PREVIOUS_MODE = 'live_mph_cast'
-HEAVEN_EARTH_LEGACY_MODE = 'mph_private_live_evaluation'
 MYRIAD_MODE = 'live_myriad_phenomena_cast'
-MYRIAD_PREVIOUS_MODE = 'live_physical_cast'
 
-# Heaven and Earth symbolic line mappings, independent of observation acquisition order.
+# Heaven and Earth symbolic line mapping, independent of observation acquisition order.
 HEAVEN_EARTH_LINE_ORDER_VERSION = 'mph-line-order-v2'
-HEAVEN_EARTH_LINE_ORDERS = {
-    'mph-line-order-v1': ('Metal', 'Wood', 'Water', 'Fire', 'Earth', 'Quantum'),
-    HEAVEN_EARTH_LINE_ORDER_VERSION: ('Water', 'Earth', 'Wood', 'Fire', 'Metal', 'Quantum'),
-}
+HEAVEN_EARTH_LINE_ORDER = ('Water', 'Earth', 'Wood', 'Fire', 'Metal', 'Quantum')
+# Fixed acquisition (and debug-log) order of the five observed domains.
+HEAVEN_EARTH_ACQUISITION_ORDER = ('Metal', 'Wood', 'Water', 'Fire', 'Earth')
 
 
 # Experimental Myriad Phenomena profile: fixed native-label means, not calibrated support.
@@ -29,7 +26,7 @@ MYRIAD_PRODUCTS = {
     'D03': ('D03:SOLAR1', 'nT', 60),
 }
 
-# Heaven and Earth source-evidence contract; historical values remain unchanged.
+# Heaven and Earth source-evidence contract written by current records.
 HEAVEN_EARTH_CONTRACT_VERSION = 'mph-data-contract-candidate-v0.3'
 
 EARTH_KERNEL_SHA256 = 'c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2'

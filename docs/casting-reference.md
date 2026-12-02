@@ -338,7 +338,7 @@ Casting Record / 起卦紀錄
 成爻：蓍草法機率
 ```
 
-**Replay compatibility.** `cast --hex` always uses the current Quantum encoder. It reproduces the six lines of a Quantum 0.5.0 record from its raw hex, but does not restore the original live acquisition provenance. For saved historical 0.4.0 Quantum or Heaven and Earth records, use `py .\main.py view --input cast.json --text` to validate and display the original encoding. A raw hex alone does not reproduce the five observed lines of Heaven and Earth.
+**Replay compatibility.** `cast --hex` always uses the current Quantum encoder. It reproduces the six lines of a Quantum 0.5.0 record from its raw hex, but does not restore the original live acquisition provenance. `view --input` reads only current formats; Quantum and Heaven and Earth records from the earlier three-coin 0.4.0 format are rejected (see [Maintenance reference](../MAINTENANCE.md)). A raw hex alone does not reproduce the five observed lines of Heaven and Earth.
 
 When no lines change, the human view displays only the primary hexagram. When lines change, it displays the primary and relating hexagrams side by side, marking the changing lines. For Myriad Phenomena and Heaven and Earth, a `Domain Observations` section follows: for each line from 6 to 1, the domain, then three rows for the three R-Trend inputs: chronological values, minimum/average/maximum, and the two trend signs (MPH: three 30-minute means; Heaven and Earth: three selected observation points, Wood as its market composite). These are not statistics of every raw sample. Values are shown at six significant digits or more when needed to avoid a false tie; records keep the exact values. The Heaven and Earth quantum line has no statistics; saved compact Heaven and Earth records without retained audit inputs list the domains without numbers. The human view shows the Gregorian date, traditional Chinese lunar date (including leap months), UTC and local date/time, solar term and four pillars when available. The JSON retains the original numeric calendar fields and full timestamp precision. With `--text`, the terminal displays each judgment followed by its 彖 and 大象 commentary, each moving line (and 用九/用六 when all six lines of 乾/坤 move) followed by its 小象, readable links to the Wikisource pages, and a `Variants / 異文` row when an applicable passage has an annotated variant. This fixed example illustrates the output format; live casts are never selected or redrawn for a favorable result.
 
@@ -436,7 +436,7 @@ In Quantum, astronomical and calendrical context describes the moment without in
 | `iching.py` | Pure quantum/trend line conversion and common hexagram assembly |
 | `astronomy.py` | Pinned JPL session, Earth observation model and astronomical context |
 | `lunisolar.py` | Look up lunar dates and calculate the four pillars |
-| `records.py` | Saved-record integrity checks, including the timestamp and calendar fields every reader checks, and historical compatibility |
+| `records.py` | Saved-record integrity checks for current formats, including the timestamp and calendar fields every reader checks |
 | `human_view.py` | Hexagram display and optional classical passages; delegates validation |
 | `traditions.py` | Interpretation References derivation: what each tradition selects, as plain data with its evidence |
 | `traditions_view.py` | Renders `--traditions` Interpretation References and their reader citations |
@@ -444,7 +444,7 @@ In Quantum, astronomical and calendrical context describes the moment without in
 | `timeutil.py` | Shared ISO 8601 parsing and UTC formatting |
 | `data/` | Local ephemeris, lunar calendar and Zhouyi references |
 
-For internal names, serialized identifiers and schema relationships, see [Maintenance reference](../MAINTENANCE.md). Historical identifiers remain unchanged.
+For internal names, serialized identifiers and schema relationships, see [Maintenance reference](../MAINTENANCE.md).
 
 ## 9. Classical text
 

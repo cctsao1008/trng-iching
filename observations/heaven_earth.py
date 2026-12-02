@@ -19,15 +19,12 @@ from method_profiles import (EARTH_KERNEL_SHA256, HEAVEN_EARTH_CONTRACT_VERSION,
                              WOOD_COMPOSITE_PROFILE)
 from transport import _decode_response, acquire_observation, endpoint
 from observations.common import aware, base, epoch, grid_floor, number
-from observations.market import (
-    LEGACY_WOOD_PROFILE, LEGACY_WOOD_SOURCE, evaluate_wood, observe_wood_composite,
-    replay_wood_composite, wood_requests,
-)
+from observations.market import observe_wood_composite, replay_wood_composite, wood_requests
 from observations.noaa import FLAGS, parse_solar, parse_water
 
 _LOG = logging.getLogger("trng_iching."+__name__)
 
-HEAVEN_EARTH_HTTP={'Metal':'metal','Wood':'wood-demo','Water':'water','Fire':'fire'}
+HEAVEN_EARTH_HTTP={'Metal':'metal','Water':'water','Fire':'fire'}
 
 
 def normalize(domain, rows, anchor, sha, evidence='retrospective_observation', receipt=None):
@@ -122,26 +119,8 @@ def from_http(domain,meta,body,anchor):
         parse_float=Decimal,
     )
     receipt=meta['received_at']
-    if domain=='Wood':
-        r=evaluate_wood(doc,anchor,source=LEGACY_WOOD_SOURCE,received_at=epoch(receipt))
-        out=base(domain,anchor,'request_anchored_demo',sha,receipt)
-        out.update(
-            status=r['status'],
-            line=r['line'],
-            reason=r['reason'],
-            profile=LEGACY_WOOD_PROFILE,
-            native_adapter=r,
-            source_identity_is_endpoint_asserted=True,
-        )
-        for k in ('values','deltas','signs','endpoints'):
-            if k in r:
-                out[k]=r[k]
-        if 'endpoint_close_utc' in r:
-            out['endpoint_times']=r['endpoint_close_utc']
-            out['age_seconds']=(anchor-epoch(r['endpoint_close_utc'][-1])).total_seconds()
-    else:
-        rows=parse_water(doc) if domain=='Water' else parse_solar(domain,doc)
-        out=normalize(domain,rows,anchor,sha,'request_anchored_observation',receipt)
+    rows=parse_water(doc) if domain=='Water' else parse_solar(domain,doc)
+    out=normalize(domain,rows,anchor,sha,'request_anchored_observation',receipt)
     out.update(transport=meta,source_qc_validated=False,publication_finality_verified=False)
     return out
 

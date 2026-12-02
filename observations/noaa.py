@@ -48,7 +48,7 @@ def parse_solar_product(product, doc, *, log_domain=None):
 
 
 def parse_solar(domain, doc):
-    """Compatibility adapter for Heaven and Earth and historical research."""
+    """Parse the SOLAR1 product that a Heaven and Earth domain uses."""
     return parse_solar_product({'Metal': 'D03', 'Fire': 'D02'}[domain], doc, log_domain=domain)
 
 

@@ -6,24 +6,19 @@ import json
 from datetime import datetime, timedelta
 from timeutil import parse_iso
 
-from iching import (cast_from_lines, line_from_trend, cast_from_hex, top_line_entropy,
-                    LEGACY_COIN_METHOD, YARROW_METHOD, LEGACY_TOP_METHOD, YARROW_TOP_METHOD)
+from iching import cast_from_lines, line_from_trend, cast_from_hex, top_line_entropy, YARROW_METHOD, YARROW_TOP_METHOD
 from method_profiles import (
-    HEAVEN_EARTH_LINE_ORDERS, HEAVEN_EARTH_MODE,
-    HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE,
-    MYRIAD_MODE, MYRIAD_PREVIOUS_MODE, SOURCE_POLICY_REVIEW,
+    HEAVEN_EARTH_LINE_ORDER, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
+    MYRIAD_MODE, SOURCE_POLICY_REVIEW,
 )
 
 
 def heaven_earth_record_domains(m):
-    # Historical records predate the explicit mapping version and use v1.
-    version = m.get('line_order_version', 'mph-line-order-v1')
-    if not isinstance(version, str) or version not in HEAVEN_EARTH_LINE_ORDERS:
-        raise ValueError('Unknown Heaven and Earth line order version')
-    domains = HEAVEN_EARTH_LINE_ORDERS[version]
-    if m.get('domains_bottom_to_top') != list(domains):
+    """Return the symbolic line order after checking the record states the current one."""
+    if (m.get('line_order_version') != HEAVEN_EARTH_LINE_ORDER_VERSION
+            or m.get('domains_bottom_to_top') != list(HEAVEN_EARTH_LINE_ORDER)):
         raise ValueError('Invalid Heaven and Earth line order')
-    return domains
+    return HEAVEN_EARTH_LINE_ORDER
 
 
 def validate_heaven_earth_record(record: dict) -> None:
@@ -32,7 +27,7 @@ def validate_heaven_earth_record(record: dict) -> None:
     from iching import cast_from_lines, line_from_trend
     from method_profiles import HEAVEN_EARTH_PROFILES, HEAVEN_EARTH_CONTRACT_VERSION
     from transport import QRNG_ENDPOINTS
-    from observations.market import LEGACY_WOOD_SOURCE, wood_requests, replay_wood_composite
+    from observations.market import wood_requests, replay_wood_composite
 
     def require(condition, message):
         if not condition:
@@ -43,15 +38,10 @@ def validate_heaven_earth_record(record: dict) -> None:
         require(instant.utcoffset() == timedelta(0), 'Heaven and Earth evidence must use UTC')
         return instant
 
-    # Old evaluation records keep their original schema and status vocabulary.
-    legacy = record.get('mode') == HEAVEN_EARTH_LEGACY_MODE
-    statuses = ('private_complete', 'private_context_partial') if legacy else ('complete', 'partial')
-    require(record.get('schema_version') in ('0.4.0', '0.5.0') and record.get('mode') in (HEAVEN_EARTH_MODE, HEAVEN_EARTH_PREVIOUS_MODE, HEAVEN_EARTH_LEGACY_MODE)
-            and record.get('status') in statuses, 'Invalid Heaven and Earth record mode/status')
-    key = 'heaven_earth' if record['mode'] == HEAVEN_EARTH_MODE else 'mph'
-    h, m, sample = record['hexagram'], record[key], record['randomness']
+    require(record.get('schema_version') == '0.5.0' and record.get('mode') == HEAVEN_EARTH_MODE
+            and record.get('status') in ('complete', 'partial'), 'Invalid Heaven and Earth record mode/status')
+    h, m, sample = record['hexagram'], record['heaven_earth'], record['randomness']
     domains = heaven_earth_record_domains(m)
-    require(not legacy or domains == HEAVEN_EARTH_LINE_ORDERS['mph-line-order-v1'], 'Invalid legacy Heaven and Earth order')
     wood_index = domains.index('Wood')
     lines = h['lines_bottom_to_top']
     expected = cast_from_lines(lines)
@@ -60,27 +50,22 @@ def validate_heaven_earth_record(record: dict) -> None:
         for k in ('primary', 'relating')), 'Inconsistent Heaven and Earth hexagram')
     require(sample['source'] in QRNG_ENDPOINTS, 'Invalid Heaven and Earth QRNG source')
     raw = sample['raw_hex']
-    modern = record['schema_version'] == '0.5.0'
-    method = YARROW_TOP_METHOD if modern else LEGACY_TOP_METHOD
-    require((sample.get('line_method') == method and record['mode'] == HEAVEN_EARTH_MODE
-             and m.get('line_order_version') == 'mph-line-order-v2'
-             and m.get('upstream_contract_version') == HEAVEN_EARTH_CONTRACT_VERSION)
-            if modern else 'line_method' not in sample, 'Invalid Heaven and Earth line method')
+    method = YARROW_TOP_METHOD
+    require(sample.get('line_method') == method, 'Invalid Heaven and Earth line method')
     entropy = top_line_entropy(raw, method=method)
     require(entropy['top_line_value'] == lines[5] and m['top_line_bits'] == entropy['top_line_bits'],
             'Inconsistent Heaven and Earth top line')
-    require(m['source_kind'] == ('fresh_private_observation' if legacy else 'fresh_observation') and m['upstream_contract_version'] in (HEAVEN_EARTH_CONTRACT_VERSION, 'mph-data-contract-candidate-v0.2'), 'Invalid Heaven and Earth contract')
+    require(m['source_kind'] == 'fresh_observation'
+            and m.get('upstream_contract_version') == HEAVEN_EARTH_CONTRACT_VERSION, 'Invalid Heaven and Earth contract')
     require(all(m[k] is False for k in ('actual_source_use_approved', 'ready_for_production'))
             and m['source_policy_review'] == SOURCE_POLICY_REVIEW
-            and (m['ready_for_cast'] is False if legacy else 'ready_for_cast' not in m), 'Invalid Heaven and Earth release flags')
+            and 'ready_for_cast' not in m, 'Invalid Heaven and Earth release flags')
     require(type(m['five_domain_http_attempts']) is int and m['five_domain_http_attempts'] == 4
             and type(m['qrng_logical_attempts']) is int and m['qrng_logical_attempts'] == 1,
             'Invalid Heaven and Earth logical acquisition count')
-    new_wood = m['upstream_contract_version'] == HEAVEN_EARTH_CONTRACT_VERSION
-    if new_wood:
-        require(type(m.get('component_http_attempts')) is int
-                and m['component_http_attempts'] == 3 + len(wood_requests(utc(m['request_anchor_utc']))[1]),
-                'Invalid component acquisition count')
+    require(type(m.get('component_http_attempts')) is int
+            and m['component_http_attempts'] == 3 + len(wood_requests(utc(m['request_anchor_utc']))[1]),
+            'Invalid component acquisition count')
     require(m['network_count_semantics'] == 'logical_interface_invocations_not_packet_count'
             and m['validation_boundary'] == 'selected_endpoints_not_full_history_or_independent_provider_authentication',
             'Invalid Heaven and Earth evidence boundary')
@@ -99,8 +84,7 @@ def validate_heaven_earth_record(record: dict) -> None:
     digest = hashlib.sha256(json.dumps(evidence, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
     require(digest == m['selected_evidence_sha256'], 'Heaven and Earth selected evidence digest mismatch')
     for i, (domain, e) in enumerate(zip(domains[:5], evidence)):
-        source = LEGACY_WOOD_SOURCE if domain == 'Wood' and not new_wood else HEAVEN_EARTH_PROFILES[domain][0]
-        require(e['domain'] == domain and e['source'] == source
+        require(e['domain'] == domain and e['source'] == HEAVEN_EARTH_PROFILES[domain][0]
                 and e['status'] == 'candidate_resolved' and utc(e['anchor']) == anchor
                 and type(e['line']) is int and e['line'] == lines[i], 'Heaven and Earth selected evidence mismatch')
         times = [utc(t) for t in e['endpoint_times']]
@@ -118,7 +102,7 @@ def validate_heaven_earth_record(record: dict) -> None:
         if domain == 'Earth':
             from astronomy import JPL_DE440S_SHA256
             require(sha == JPL_DE440S_SHA256, 'Heaven and Earth Earth kernel mismatch')
-    if record['status'] == statuses[0]:
+    if record['status'] == 'complete':
         require(record.get('calendar') is not None and record.get('solar_term') is not None
                 and isinstance(record.get('ganzhi'), dict) and all(record['ganzhi'].get(k) for k in ('year','month','day','hour')),
                 'Complete Heaven and Earth record lacks reference context')
@@ -138,32 +122,30 @@ def validate_heaven_earth_record(record: dict) -> None:
         for k in ('primary','relating'):
             require(audit['cast'][k]['number'] == expected[k]['number']
                     and audit['cast'][k]['display_name'] == expected[k]['display_name'], 'Heaven and Earth audit hexagram mismatch')
-        ae = audit[key]['domain_evidence']
+        ae = audit['heaven_earth']['domain_evidence']
         require(len(ae) == 5, 'Heaven and Earth audit domain count')
         for e, a in zip(evidence, ae):
             require(all(a[k] == e[k] for k in e), 'Heaven and Earth audit selected evidence mismatch')
             trend = line_from_trend(a['values'])
             require(trend['line'] == a['line'] and trend['deltas'] == a['deltas']
                     and list(trend['signs']) == list(a['signs']), 'Heaven and Earth audit trend mismatch')
-        if new_wood:
-            components = audit[key]['wood_components']
-            endpoints = audit[key]['wood_endpoints']
-            schedule, specs = wood_requests(anchor)
-            require(len(components) == len(specs)
-                    and all(all(item.get(k) == v for k, v in spec.items())
-                            and anchor <= utc(item['requested_at']) <= utc(item['received_at'])
-                            <= utc(m['preflight_completed_at_utc'])
-                            for spec, item in zip(specs, components)), 'Wood component audit')
-            digest = hashlib.sha256(json.dumps(components, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-            require(digest == evidence[wood_index]['input_sha256']
-                    and [e['time'] for e in endpoints] == evidence[wood_index]['endpoint_times'],
-                    'Wood endpoint audit')
-            trend = replay_wood_composite(endpoints, anchor)
-            require(all(json.dumps(trend[k]) == json.dumps(ae[wood_index][k])
-                        for k in ('line', 'values', 'deltas', 'signs')), 'Wood composite replay')
-        require(audit[key]['entropy'] == entropy, 'Heaven and Earth audit entropy mismatch')
-        if modern:
-            require(audit['cast']['method'] == method, 'Heaven and Earth audit method mismatch')
+        components = audit['heaven_earth']['wood_components']
+        endpoints = audit['heaven_earth']['wood_endpoints']
+        schedule, specs = wood_requests(anchor)
+        require(len(components) == len(specs)
+                and all(all(item.get(k) == v for k, v in spec.items())
+                        and anchor <= utc(item['requested_at']) <= utc(item['received_at'])
+                        <= utc(m['preflight_completed_at_utc'])
+                        for spec, item in zip(specs, components)), 'Wood component audit')
+        digest = hashlib.sha256(json.dumps(components, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        require(digest == evidence[wood_index]['input_sha256']
+                and [e['time'] for e in endpoints] == evidence[wood_index]['endpoint_times'],
+                'Wood endpoint audit')
+        trend = replay_wood_composite(endpoints, anchor)
+        require(all(json.dumps(trend[k]) == json.dumps(ae[wood_index][k])
+                    for k in ('line', 'values', 'deltas', 'signs')), 'Wood composite replay')
+        require(audit['heaven_earth']['entropy'] == entropy
+                and audit['cast']['method'] == method, 'Heaven and Earth audit entropy or method mismatch')
 
 
 def validate_myriad_record(record):
@@ -171,11 +153,10 @@ def validate_myriad_record(record):
     from method_profiles import MYRIAD_ORDER, MYRIAD_PROFILE, MYRIAD_PRODUCTS
     from observations.myriad import myriad_window
 
-    mode = record.get('mode')
-    p = record['myriad_phenomena' if mode == MYRIAD_MODE else 'physical']
-    if (record.get('schema_version') != '0.4.0'
-            or mode not in (MYRIAD_MODE, MYRIAD_PREVIOUS_MODE) or 'randomness' in record
-            or p.get('profile') not in (MYRIAD_PROFILE, 'physical-rtrend-label-mean-v0.1')
+    if record.get('schema_version') != '0.4.0' or record.get('mode') != MYRIAD_MODE or 'randomness' in record:
+        raise ValueError('Invalid Myriad Phenomena profile')
+    p = record['myriad_phenomena']
+    if (p.get('profile') != MYRIAD_PROFILE
             or p.get('experimental') is not True
             or p.get('domains_bottom_to_top') != list(MYRIAD_ORDER)):
         raise ValueError('Invalid Myriad Phenomena profile')
@@ -192,8 +173,6 @@ def validate_myriad_record(record):
     lines = []
     for item in evidence:
         source, unit, step = MYRIAD_PRODUCTS[item['domain']]
-        if item['domain'] == 'D06' and p['profile'] == 'physical-rtrend-label-mean-v0.1':
-            source, unit, step = 'USGS:BOU:F:R0', 'nT', 1
         trend = line_from_trend(item['values'])
         if (item.get('source') != source or item.get('unit') != unit
                 or item.get('cadence_seconds') != step
@@ -217,18 +196,12 @@ def validate_quantum_record(record):
     h = record['hexagram']
     lines = h['lines_bottom_to_top']
     sample = record["randomness"]
-    modern = record.get("schema_version") == "0.5.0"
-    if modern:
-        if (sample.get("line_method") != YARROW_METHOD
-                or record.get("mode") not in ("live_trng_cast", "manual_reference_cast")):
-            raise ValueError("Invalid Quantum line method")
-        method = YARROW_METHOD
-    elif record.get("schema_version") == "0.4.0" and "line_method" not in sample:
-        method = LEGACY_COIN_METHOD
-    else:
+    if (record.get("schema_version") != "0.5.0" or sample.get("line_method") != YARROW_METHOD
+            or record.get("mode") not in ("live_trng_cast", "manual_reference_cast")):
         raise ValueError("Invalid Quantum record schema or line method")
+    method = YARROW_METHOD
     expected = cast_from_hex(sample["raw_hex"], method=method)
-    if modern and "audit" in record:
+    if "audit" in record:
         audit = record["audit"]
         if (audit["cast"] != cast_from_hex(sample["raw_hex"], method=method, audit=True)
                 or audit["randomness"]["raw_hex"] != sample["raw_hex"]
@@ -250,7 +223,7 @@ def validate_no_hexagram(outcome):
             or not isinstance(outcome.get('reasons'), list)
             or not outcome['reasons']):
         raise ValueError('Invalid no-hexagram outcome')
-    if outcome.get('method') not in {'heaven-earth', 'mph', 'physical', 'quantum'}:
+    if outcome.get('method') not in {'heaven-earth', 'mph', 'quantum'}:
         raise ValueError('Unknown outcome method')
 
 

@@ -1,4 +1,4 @@
-"""Market observation adapter and historical VTI research compatibility."""
+"""Wood market observation adapter: TWSE cash index and TAIFEX TX night session."""
 from __future__ import annotations
 
 import hashlib
@@ -7,7 +7,7 @@ import logging
 import re
 import time
 from datetime import date, datetime, timedelta, timezone
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
@@ -17,96 +17,6 @@ from observations.common import base, epoch, number
 from transport import MAX_BYTES, TransportError, _decode_response, default_fetch, iso, utcnow
 
 _LOG = logging.getLogger("trng_iching."+__name__)
-
-# ---------------------------------------------------------------------------
-# Historical VTI Wood adapter (retained for research and record compatibility)
-# ---------------------------------------------------------------------------
-
-LEGACY_WOOD_PROFILE = 'mph-wood-vti-adjusted-candidate-v0.1'
-
-LEGACY_WOOD_SOURCE = 'EODHD:VTI.US'
-
-LEGACY_WOOD_PRICE_FIELD = 'adjusted_close'
-
-
-def reject(reason, **meta):
-    return dict(status='incomplete', line=None, reason=reason, **meta)
-
-
-def evaluate_wood(rows, anchor, *, source, received_at=None):
-    """Select exactly the last three completed sessions, then apply R-Trend."""
-    import exchange_calendars as xc
-    import pandas as pd
-
-    meta = dict(profile=LEGACY_WOOD_PROFILE, source=source, field=LEGACY_WOOD_PRICE_FIELD,
-                calendar='XNYS proxy for NYSE Arca regular session', calendar_version=xc.__version__,
-                anchor=anchor.isoformat(), received_at=received_at.isoformat() if received_at else None,
-                historical_as_of_verified=False)
-    if anchor.tzinfo is None or anchor.utcoffset() is None:
-        return reject('naive_anchor', **meta)
-    if received_at is not None and (received_at.tzinfo is None or received_at.utcoffset() is None or received_at < anchor):
-        return reject('invalid_receipt', **meta)
-    if source != LEGACY_WOOD_SOURCE:
-        return reject('source_mismatch', **meta)
-    # Calendar derived independently of returned observations; no older-triple search.
-    local = anchor.astimezone(ZoneInfo('America/New_York')).date()
-    try:
-        cal = xc.get_calendar(
-            'XNYS',
-            start=str(local-timedelta(days=60)),
-            end=str(local+timedelta(days=7)),
-        )
-        completed = [s for s in cal.sessions if cal.session_close(s) <= pd.Timestamp(anchor)]
-        if len(completed)<3:
-            return reject('calendar_insufficient', **meta)
-        sessions = completed[-3:]
-        dates = [s.date().isoformat() for s in sessions]
-        meta.update(endpoint_dates=dates, endpoint_close_utc=[cal.session_close(s).isoformat() for s in sessions])
-    except Exception as e:
-        return reject('calendar_error', detail=type(e).__name__, **meta)
-    if not isinstance(rows,list):
-        return reject('invalid_payload', **meta)
-    indexed={}
-    for row in rows:
-        if not isinstance(row,dict):
-            return reject('invalid_row', **meta)
-        d=row.get('date')
-        try:
-            if date.fromisoformat(d).isoformat()!=d:
-                raise ValueError()
-        except (TypeError,ValueError):
-            return reject('invalid_date', **meta)
-        # Exclude not-yet-completed/future rows, even when returned by provider.
-        if d>dates[-1]:
-            continue
-        if d in indexed:
-            return reject('duplicate_date', **meta)
-        indexed[d]=row
-    if any(d not in indexed for d in dates):
-        return reject('missing_expected_session', missing=[d for d in dates if d not in indexed], **meta)
-    vals=[]
-    raw=[]
-    for d in dates:
-        r=indexed[d]
-        try:
-            prices={k:Decimal(str(r[k])) for k in ('open','high','low','close',LEGACY_WOOD_PRICE_FIELD)}
-            vol=Decimal(str(r['volume']))
-            if not all(x.is_finite() and x>0 for x in prices.values()) or not vol.is_finite() or vol<=0 or vol!=vol.to_integral_value():
-                raise ValueError()
-            if not prices['low']<=min(prices['open'],prices['close'])<=max(prices['open'],prices['close'])<=prices['high']:
-                raise ValueError()
-        except (InvalidOperation,TypeError,KeyError,ValueError):
-            return reject('invalid_expected_row', bad_date=d, **meta)
-        vals.append(prices[LEGACY_WOOD_PRICE_FIELD])
-        raw.append(dict(date=d,**{k:str(v) for k,v in prices.items()},volume=str(vol)))
-    result=line_from_trend(vals)
-    return dict(
-        status='candidate_resolved' if result['line'] is not None else 'incomplete',
-        **result,
-        **meta,
-        endpoints=raw,
-    )
-
 
 TWSE_INDEX = 'https://www.twse.com.tw/indicesReport/MFI94U?'
 TAIFEX_TX = 'https://www.taifex.com.tw/cht/3/futDataDown'
