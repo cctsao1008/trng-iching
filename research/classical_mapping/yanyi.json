@@ -191,7 +191,7 @@
       ],
       "kind": "interpretive_hypothesis",
       "epistemic_status": "limited",
-      "entry_status": "reviewed_pending_acceptance",
+      "entry_status": "accepted",
       "statement": "少數集合可描述部分取辭與取象、論主的選取模式，但顯著性取決於詮釋角色及參照系，不是普遍的重要性法則。",
       "understanding": [
         "考變占一、二爻變取本卦動爻，四、五爻變取之卦不動爻：所取恰為數量較少的一組；三爻變兩組數量相等，規則取兩卦卦辭。這是已見選取模式，未證明少數性是制定規則的原因。",
@@ -318,6 +318,12 @@
           "reviewed_commit": "865bada1a572e597f5cd29225633528cd111bb0b",
           "decision": "recommend_inclusion",
           "notes": "限定少數性為觀察到的模式，區分經卦、卦主與取辭角色；補 k2/k4 經傳無文限制。"
+        },
+        "entry_acceptance": {
+          "date": "2026-12-03",
+          "by": "owner (direct chat instruction: 繼續, following recommendation to formally accept all four reviewed entries and proceed)",
+          "reviewed_commit": "07329c7450e8b73f73e2c011335ecb7b28e7e3ff",
+          "scope": "editorial inclusion at unchanged epistemic status; revisable, not universal truth"
         }
       }
     },
@@ -332,7 +338,7 @@
       ],
       "kind": "interpretive_hypothesis",
       "epistemic_status": "limited",
-      "entry_status": "reviewed_pending_acceptance",
+      "entry_status": "accepted",
       "statement": "坤初六—文言的「漸」、夬彖「剛長乃終」與序卦「益而不已，必決」可比較為「漸積—轉折—承續」的敘事類型；這是詮釋上的比較，不是可量化的臨界模型。",
       "understanding": [
         "坤初六「履霜，堅冰至」與文言「其所由來者漸矣，由辨之不早辨也」：重點在轉變顯現之前的早辨。",
@@ -425,6 +431,12 @@
           "reviewed_commit": "865bada1a572e597f5cd29225633528cd111bb0b",
           "decision": "recommend_inclusion",
           "notes": "限定九家易的傳世注釋所能支持的宮卦關係；保留 H2 獨立引文核查缺口與物理類比界線。"
+        },
+        "entry_acceptance": {
+          "date": "2026-12-03",
+          "by": "owner (direct chat instruction: 繼續, following recommendation to formally accept all four reviewed entries and proceed)",
+          "reviewed_commit": "07329c7450e8b73f73e2c011335ecb7b28e7e3ff",
+          "scope": "editorial inclusion at unchanged epistemic status; revisable, not universal truth"
         }
       }
     },
@@ -441,7 +453,7 @@
       ],
       "kind": "interpretive_framework",
       "epistemic_status": "supported_in_case",
-      "entry_status": "reviewed_pending_acceptance",
+      "entry_status": "accepted",
       "statement": "比較不同易學方法前，先標明每個說法的對象、角色、參照卦與適用條件；不同角色指向不同爻本身不構成矛盾，同一角色在相容條件下可能真正分歧；不同角色提出的實踐要求亦可能衝突。",
       "understanding": [
         "坤之夬：考變占取之卦上六（取辭焦點）；注疏以九五為主決者；上六為被決對象；納甲本卦世六應三、之卦世五應二（結構參照位，不是取辭指令）；梅花體用僅適用一爻動，於此不適用。",
@@ -595,6 +607,12 @@
           "reviewed_commit": "865bada1a572e597f5cd29225633528cd111bb0b",
           "decision": "recommend_inclusion",
           "notes": "避免將角色分類變成排除一切跨角色衝突的規則；明確王弼與朱熹無已證傳承因果，虞翻與先儒異讀不等同。"
+        },
+        "entry_acceptance": {
+          "date": "2026-12-03",
+          "by": "owner (direct chat instruction: 繼續, following recommendation to formally accept all four reviewed entries and proceed)",
+          "reviewed_commit": "07329c7450e8b73f73e2c011335ecb7b28e7e3ff",
+          "scope": "editorial inclusion at unchanged epistemic status; revisable, not universal truth"
         }
       }
     },
@@ -609,7 +627,7 @@
       ],
       "kind": "modern_interpretation",
       "epistemic_status": "supported_as_interpretation",
-      "entry_status": "reviewed_pending_acceptance",
+      "entry_status": "accepted",
       "statement": "夬之「決」除了去除（剛決柔），也包含使決定可公開、可理解、可相考的一面：以言語宣告，以書契為憑，以不尚武力為約束。這是有文本與注疏依據的現代詮釋，不取代去除義。",
       "understanding": [
         "夬卦辭與六爻共七段，有四段涉及言語：卦辭「揚于王庭，孚號……告自邑」、九二「惕號」、九四「聞言不信」、上六「无號」。說卦「兌為口」「為口舌……為附決」，口與決同在一象。",
@@ -747,6 +765,12 @@
           "reviewed_commit": "865bada1a572e597f5cd29225633528cd111bb0b",
           "decision": "recommend_inclusion",
           "notes": "接受現代詮釋的主張強度，區分古典引文及現代規範推論；補直接來源，保留 Claude 的 S1/S3 貢獻。"
+        },
+        "entry_acceptance": {
+          "date": "2026-12-03",
+          "by": "owner (direct chat instruction: 繼續, following recommendation to formally accept all four reviewed entries and proceed)",
+          "reviewed_commit": "07329c7450e8b73f73e2c011335ecb7b28e7e3ff",
+          "scope": "editorial inclusion at unchanged epistemic status; revisable, not universal truth"
         }
       }
     }
