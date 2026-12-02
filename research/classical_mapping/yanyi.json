@@ -13,7 +13,54 @@
     "issue": "https://github.com/cctsao1008/trng-iching/issues/25",
     "reference_commit": "87cce7217c9ea2da177c054e5626c84836125241",
     "authorship": "Human–AI collaborative work. Title and naming rationale proposed by the owner; founding preface, organization and initial compilation by ChatGPT with owner approval. Individual research contributions retain attribution.",
-    "kind": "original research and synthesis; not an ancient text or a validated divination method"
+    "kind": "original research and synthesis; not an ancient text or a validated divination method",
+    "commentary_witnesses": [
+      {
+        "id": "W1",
+        "repository": "kanripo/KR1a0007",
+        "title": "周易註疏（含周易略例）",
+        "commit": "0fa05af11e9229b6cc6febe312d541fc6d4ec3bf",
+        "edition_note": "WYG",
+        "editorial_layer_rights": "unresolved; short necessary evidence and paraphrase only; no transcription import",
+        "access": "targeted passages independently retrieved by ChatGPT; not full-edition audit"
+      },
+      {
+        "id": "W2",
+        "repository": "kanripo/KR1a0008",
+        "title": "周易集解",
+        "commit": "b5e1cccf155430543358edf02c1db366328b9ece",
+        "edition_note": "WYG",
+        "editorial_layer_rights": "unresolved; short necessary evidence and paraphrase only; no transcription import",
+        "access": "targeted passages independently retrieved by ChatGPT; not full-edition audit"
+      },
+      {
+        "id": "W3",
+        "repository": "kanripo/KR1a0016",
+        "title": "伊川易傳",
+        "commit": "6caf488397a8175e80757ec186e410a0160e7f67",
+        "edition_note": "WYG",
+        "editorial_layer_rights": "unresolved; short necessary evidence and paraphrase only; no transcription import",
+        "access": "targeted passages independently retrieved by ChatGPT; not full-edition audit"
+      },
+      {
+        "id": "W4",
+        "repository": "kanripo/KR1a0032",
+        "title": "周易本義",
+        "commit": "16fb9efd269cd8a2ca682ced0d576d9c72e08125",
+        "edition_note": "WYG",
+        "editorial_layer_rights": "unresolved; short necessary evidence and paraphrase only; no transcription import",
+        "access": "targeted passages independently retrieved by ChatGPT; not full-edition audit"
+      },
+      {
+        "id": "W5",
+        "repository": "kanripo/KR1a0024",
+        "title": "漢上易傳",
+        "commit": "122876adb0e19b6b951f1c595d9ee22bf0ddde33",
+        "edition_note": "SBCK header; WYG page markers and 四庫全書 title conflict; edition unresolved",
+        "editorial_layer_rights": "unresolved; short necessary evidence and paraphrase only; no transcription import",
+        "access": "targeted passages independently retrieved by ChatGPT; not full-edition audit"
+      }
+    ]
   },
   "naming": "「演」兼有推演、演繹、演算法與演化之意，並與《繫辭傳》的大衍思想呼應；「演」與「衍」並非同字，此為現代命名的思想聯繫。",
   "preface": [
@@ -107,7 +154,14 @@
       ],
       "limitations": [
         "不同少數集合與角色不可等同；三爻變、全變及優先順序不能由少數規則完整解釋。歷代注疏待查。"
-      ]
+      ],
+      "draft_assessment": {
+        "status": "limited",
+        "statement": "一、二、四、五爻變的選辭具少數集合對稱性，但不同角色、參照卦及優先順序不能由數量單獨決定。夬的九五主決、上六被決；程頤以坤六二為主，也顯示少數陰陽並非必要條件。",
+        "author": "ChatGPT",
+        "review_status": "pending_independent_review",
+        "research_note": "research/classical_mapping/integrative_kun_guai.md"
+      }
     },
     {
       "id": "YT-0002",
@@ -148,7 +202,14 @@
       ],
       "limitations": [
         "卦宮結構序列並非實際成卦時間歷程；相變僅是現代類比，未建立物理機制。"
-      ]
+      ],
+      "draft_assessment": {
+        "status": "limited",
+        "statement": "坤初六與文言、夬彖、序卦支持漸進及決斷的比較。卦宮序列是結構構造，端點不能決定時間路徑；未建立可量化臨界或物理機制。",
+        "author": "ChatGPT",
+        "review_status": "pending_independent_review",
+        "research_note": "research/classical_mapping/integrative_kun_guai.md"
+      }
     },
     {
       "id": "YT-0003",
@@ -196,7 +257,14 @@
       ],
       "limitations": [
         "角色分類須有文本依據；不得事後重定角色迎合結論。本構想不是已驗證的普遍模型。"
-      ]
+      ],
+      "draft_assessment": {
+        "status": "supported_in_case",
+        "statement": "先辨參照卦、角色、主張及條件再比較；同角色且條件相容仍可真正衝突。坤之夬上六陰性未變，爻辭卻不同，顯示局部不變不等於關係義不變。此為具體比較方法，非通用理論。",
+        "author": "ChatGPT",
+        "review_status": "pending_independent_review",
+        "research_note": "research/classical_mapping/integrative_kun_guai.md"
+      }
     },
     {
       "id": "YT-0004",
@@ -237,7 +305,14 @@
       ],
       "limitations": [
         "此為現代系統與組織觀點，不是古人已提出的系統科學理論；注疏依據尚待核實。"
-      ]
+      ],
+      "draft_assessment": {
+        "status": "supported_as_interpretation",
+        "statement": "韓康伯、孔穎達以書契決斷萬事，李鼎祚所集九家易兼述契約相考及治職明事；可與決而和、不利即戎綜合為決斷、協作與約束的現代理解，但不排除剛決柔的傳統意義。",
+        "author": "ChatGPT",
+        "review_status": "pending_independent_review",
+        "research_note": "research/classical_mapping/integrative_kun_guai.md"
+      }
     }
   ],
   "relations": [
@@ -253,7 +328,7 @@
   "open_questions": [
     {
       "id": "QA-prime",
-      "status": "awaiting_scope_approval",
+      "status": "draft_pending_review",
       "title": "坤、夬與詮釋角色、變化的跨典籍研究",
       "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922",
       "planned_note": "research/classical_mapping/integrative_kun_guai.md"
