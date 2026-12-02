@@ -87,6 +87,7 @@ File output is optional: add `--json-out <new-file>` if desired. Existing files 
   - a no-hexagram outcome.
 - stderr carries `--debug` logs, Heaven and Earth diagnostics (with `--audit` or on failure) and `ERROR` messages.
 - If a step fails after a cast has formed (projection, save, Human View or output), the record is still on stdout, exactly once, and nothing is acquired again. Every method then ends stderr with one line, `ERROR [<type>]: <method> cast formed; <step> failed: <message>`, and exits with 1.
+- `ERROR` lines may carry the class and message of local errors: a file path the user supplied, a fixed validation message, or a dataset identifier. They never carry provider response text, raw entropy or observation values; provider failures are reported as fixed codes in the no-hexagram outcome.
 - `--json-out` writes formed records only, once, to a new file.
 
 | Exit code | Meaning |
