@@ -126,7 +126,7 @@
         "principle"
       ],
       "kind": "interpretive_hypothesis",
-      "status": "proposed",
+      "status": "assessed",
       "contributors": [
         "Claude"
       ],
@@ -169,7 +169,7 @@
         "status": "limited",
         "statement": "一、二、四、五爻變的少數集合對稱性僅描述取辭；卦主、主決者與被決者須分辨。程頤以坤六二為主是純卦的適用邊界；少數、位置、二體是候選準則，尚無跨學派固定優先序。",
         "author": "ChatGPT",
-        "review_status": "review_received_reconciled_pending_owner_acceptance",
+        "review_status": "accepted_qa_prime_concluded",
         "research_note": "research/classical_mapping/integrative_kun_guai.md",
         "review_notes": "Claude S4 的陰陽價值權重假說尚未判定；剝、姤比較超出本次範圍。",
         "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
@@ -185,7 +185,7 @@
         "change"
       ],
       "kind": "interpretive_hypothesis",
-      "status": "proposed",
+      "status": "assessed",
       "contributors": [
         "Claude"
       ],
@@ -222,7 +222,7 @@
         "status": "limited",
         "statement": "坤初六與文言、夬彖、序卦可比較漸進、決斷與後續相遇。卦宮序列不等於時間路徑；未建立量化臨界或物理機制。",
         "author": "ChatGPT",
-        "review_status": "review_received_reconciled_pending_owner_acceptance",
+        "review_status": "accepted_qa_prime_concluded",
         "research_note": "research/classical_mapping/integrative_kun_guai.md",
         "review_notes": "Claude 同意有限成立，未獨立核對所列 H2 注疏段落。",
         "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
@@ -240,7 +240,7 @@
         "change"
       ],
       "kind": "interpretive_framework",
-      "status": "proposed",
+      "status": "assessed",
       "contributors": [
         "ChatGPT",
         "Claude"
@@ -282,9 +282,9 @@
         "status": "supported_in_case",
         "statement": "先辨參照卦、角色、主張及條件；局部陰陽不變而關係義可變，呼應王弼明卦適變通爻，具體用例是考變占 k5。九家易另有坤宮、伏坤、書契的歷史象數鏈，不能將歷代宮義限於世應定位。",
         "author": "ChatGPT",
-        "review_status": "review_received_reconciled_pending_owner_acceptance",
+        "review_status": "accepted_qa_prime_concluded",
         "research_note": "research/classical_mapping/integrative_kun_guai.md",
-        "review_notes": "Claude S2 的无號異讀提供語義角色比較；S5 的起點/終點取辭是已見規則描述，其解釋與艮之八仍有疑義。",
+        "review_notes": "Claude S2 的无號異讀提供語義角色比較；S5 的起點/終點取辭是已見規則描述，其解釋與艮之八仍有疑義。 Claude 保留差異：朱熹《本義》以「老變而少不變，故謂陽爻為九」「六老而八少，故謂隂爻為六」說明九、六之名，四、五爻變取不變爻辭與此命名理由有張力（非矛盾），關聯有爭議的之八讀法（#12）。https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353936314",
         "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
       }
     },
@@ -298,7 +298,7 @@
         "change"
       ],
       "kind": "modern_interpretation",
-      "status": "proposed",
+      "status": "assessed",
       "contributors": [
         "ChatGPT"
       ],
@@ -335,7 +335,7 @@
         "status": "supported_as_interpretation",
         "statement": "書契的決事、治職及相考與決而和、不利即戎可綜合為決斷、協作及約束；夬卦言語、警示、信任等母題補強此現代詮釋。",
         "author": "ChatGPT",
-        "review_status": "review_received_reconciled_pending_owner_acceptance",
+        "review_status": "accepted_qa_prime_concluded",
         "research_note": "research/classical_mapping/integrative_kun_guai.md",
         "review_notes": "Claude S3 的利益關係與正當性類比有啟發，但相鄰不必然有偏私，光亦非已建立的獨立性指標。",
         "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
@@ -355,11 +355,16 @@
   "open_questions": [
     {
       "id": "QA-prime",
-      "status": "reconciled_pending_owner_acceptance",
+      "status": "accepted_concluded",
       "title": "坤、夬與詮釋角色、變化的跨典籍研究",
       "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922",
       "planned_note": "research/classical_mapping/integrative_kun_guai.md",
-      "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824"
+      "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353847824",
+      "acceptance": {
+        "date": "2026-12-03",
+        "decided_by": "Claude, under owner delegation (reported: owner in chat, 2026-12-03, 「Q-A′ 你自行裁決」)",
+        "scope": "accept Q-A′ as concluded with the four reconciled bounded assessments; no promotion to entries; recorded differences preserved"
+      }
     }
   ]
 }
