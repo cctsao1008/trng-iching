@@ -59,7 +59,8 @@ Change（`change`）：演化、動態、時間與轉化
 
 ## 目錄
 
-- 理篇・[關係與變化](relation_and_change.md)（ChatGPT 修訂稿，待審）
+- 理篇・[關係與變化](relation_and_change.md)（ChatGPT 著，定稿）
+- 象篇・[取法與反求](model_and_response.md)（ChatGPT 初稿，待審）
 
 ## 研究依據
 
