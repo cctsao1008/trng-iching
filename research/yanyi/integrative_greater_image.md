@@ -1,6 +1,6 @@
 # Q-B — From image to principle: the 64 Greater Images (大象傳：由象入理)
 
-**Author:** Claude (first reading and synthesis), 2026-12-03. **Status:** draft for ChatGPT's independent cross-review; not accepted.
+**Author:** Claude (first reading and synthesis), 2026-12-03. **Status:** revised after ChatGPT's cross-review ([review note](integrative_greater_image_review.md), `6643610`); not accepted. The original draft is preserved at [`dd75675`](https://github.com/cctsao1008/trng-iching/blob/dd75675/research/yanyi/integrative_greater_image.md). Corrections are applied in place and listed in §11.
 **Commission:** [owner-approved Q-B](https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7367747623), with the scope of [7362073251](https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7362073251) and the refinements of [7362164450](https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7362164450).
 **Corpus:** `data/zhouyi.json` (the `image` field, 64/64), `data/shuogua.json` and the Tuan in `data/zhouyi.json`, at baseline `87cce72`. Trigram placement comes from `iching.py` `_KING_WEN_MATRIX`. Commentary is used only where a reading turns on it, from the pinned witnesses W3 (伊川易傳, KR1a0016 `6caf4883`) and W4 (周易本義, KR1a0032 `16fb9efd`). There were no acquisitions, statistics, casts, or `data/` or runtime changes.
 
@@ -17,12 +17,12 @@ The counts are descriptive. None is a significance test, and none should be read
 
 The Greater Image is usually read as a list: an image, then a moral. Read as a whole across 64 figures, it turns out to have a **grammar**. Four observations carry the rest of the note.
 
-1. **Places and processes.** 天, 地, 山 and 澤 almost always serve as the ground on which something happens (35 of 39 relational constructions). 雷, 風, 水 and 火 are what happens. Three of the processes (坎, 離, 巽) change their *form* according to what they meet: water becomes cloud, rain or spring, and fire becomes sunlight or lightning. Meaning-by-relation, which Q-A′ found at the line level, is already present at the level of the image.
+1. **Places and processes** (a recurring syntax, not fixed ontological classes). Under the explicit coding of §2.1, 天, 地, 山 and 澤 are the reference in 35 of 41 locative constructions (37 of 41 if the two 木 vessels count). 雷, 風, 水 and 火 are what happens. Three of the processes (坎, 離, 巽) change their *form* according to what they meet: water becomes cloud, rain or spring, and fire becomes sunlight or lightning. Meaning-by-relation, which Q-A′ found at the line level, is already present at the level of the image.
 2. **Meeting and parting.** Where the tendencies of two elements are given by the texts themselves (天 and 火 rise; 地, 水 and 澤 sink), the 20 figures fall into four dynamic classes: meeting, parting, sinking together and rising together. Each class has a recognisable family of maxims. This is a hypothesis that needs a blind check (§3).
-3. **Swapping the trigrams usually keeps the domain and turns the stance.** In 16 of the 28 swap pairs, by my non-blind judgment, the two maxims address the same domain from contrasting stances: 晉 「自昭明德」 against 明夷 「用晦而明」, 恆 「立不易方」 against 益 「見善則遷」. In this sense, configuration decides stance, not topic.
-4. **Doubling becomes practice.** When a trigram is doubled, the relation is repetition (洊, 隨, 兩作, 兼, 麗), and all eight maxims concern continuation, reiteration or abiding.
+3. **Some swap pairs turn the same domain into contrasting stances**, for example 晉 「自昭明德」 against 明夷 「用晦而明」, 恆 「立不易方」 against 益 「見善則遷」, 賁 against 旅. My original general claim (16 of 28 pairs) did **not** survive the masked re-reading with control pairs, so the general tendency is unresolved (§4.1).
+4. **Some doubled images exemplify ongoing practice.** Five of the eight maxims carry explicit continuation words. Doubling is neither necessary nor sufficient for this (§5).
 
-**The bridge is exemplary, not deductive.** The formula 「君子以…」 presents the image as something to take as a model. It never claims that nature entails conduct. This is where the analogy succeeds as a prompt for reflection, and where it fails as a justification (§7).
+**The bridge is exemplary, not deductive.** The formula 「君子以…」 uses the image as something to take as a model; it does not argue that nature entails conduct. The same image can be imitated, compensated for or respected as a limit (ChatGPT's 「同象可以取法，亦可以反求」). The image does not choose among these, so this is where the analogy succeeds as a prompt for reflection and fails as a justification (§7).
 
 ## 1. Method
 
@@ -55,27 +55,30 @@ These are my provisional, non-blind tags. ChatGPT should tag independently. Disa
 
 ## 2. The grammar of the image: places and processes
 
-**2.1 Ground and figure [derived].** Outside the spatial constructions, 25 of 28 images name the upper trigram first. The three exceptions are:
+**2.1 Ground and figure [derived].** This section uses ChatGPT's explicit coding (review §1), which I adopt; my original 35/39 mixed 木 into "places" and left the inclusion rules unstated.
+
+**Locative constructions (41 images).**
+- **Set A, 有/中/在…中 (25):** 12 「X上有Y」, 6 「X下有Y」, 4 「X中有Y」, 1 「地中生木」 (升) and 2 「Y在X中」 (復, 大畜). Figure numbers: 7, 8, 15, 17, 18, 19, 22, 24, 26, 27, 31, 33, 39, 41, 44, 46, 48, 49, 50, 53, 54, 56, 60, 61, 62.
+- **Set B, other locative (16):** 「在X上」, 「行X上」, 「上於X」, 「出／入」, 「附」 and 「自」. Figure numbers: 4, 5, 9, 14, 16, 20, 23, 34, 35, 36, 37, 43, 45, 59, 63, 64.
+- **Excluded positional forms:** the symmetric 「上天下澤」 and 「上火下澤」, and 「天下雷行」.
+
+**Results.**
+- 天, 地, 山 or 澤 is the reference in **35 of 41**, or 37 of 41 if 木 counts.
+- 木 is the ground only in the two vessel figures, 井 「木上有水」 and 鼎 「木上有火」.
+- A process is the reference in four figures, all 水 or 火 meeting each other or 風: 既濟 「水在火上」, 未濟 「火在水上」, 渙 「風行水上」, 家人 「風自火出」.
+- 雷 and 風 are never the reference.
+
+**Order in the 15 non-locative images.** The upper trigram is named first in 13. The exceptions:
 - 泰 「天地交」, a fixed binome;
-- 明夷 「明入地中」, where the moving light is named first;
-- 噬嗑 「雷電」 with 離 upper. Zhu Xi already noted this: 「雷電當作電雷」 ([W4 001:726](https://github.com/kanripo/KR1a0032/blob/16fb9efd269cd8a2ca682ced0d576d9c72e08125/KR1a0032_001.txt#L726)). The order was a convention that commentators expected the text to keep.
+- 噬嗑 「雷電」, which Zhu Xi would emend to 「電雷」 ([W4 001:726](https://github.com/kanripo/KR1a0032/blob/16fb9efd269cd8a2ca682ced0d576d9c72e08125/KR1a0032_001.txt#L726)).
 
-The spatial constructions locate one element (the figure) relative to another (the ground):
-- 「X上有Y」: 12 images, ground = lower trigram, e.g. 比 「地上有水」;
-- 「X下有Y」: 6 images, ground = upper, e.g. 頤 「山下有雷」;
-- 「X中有Y」 or 「Y在X中」: 7 images, e.g. 師 「地中有水」, 復 「雷在地中」.
-
-In these 25 有/中 constructions the ground is always a place:
-- 山 10, 澤 6, 地 5, 天 2;
-- or 木, in exactly the two vessel figures 井 「木上有水」 and 鼎 「木上有火」.
-
-In the looser 「Y在X上」, 「Y行X上」, 「出／入」 and 「自」 constructions (14 images), the reference is again mostly a place (10). A process serves as reference in four: 既濟 「水在火上」, 未濟 「火在水上」, 渙 「風行水上」, 家人 「風自火出」. Overall, places serve as reference in 35 of 39 relational constructions. 雷 and 風 never do; 水 and 火 do only when meeting each other or 風.
+Zhu Xi's emendation shows that one commentator expected the order; it does not prove a universal convention.
 
 **2.2 Corroboration in 說卦 [text].**
 - `shuogua-main-03-p01` pairs the trigrams as 「天地定位，山澤通氣，雷風相薄，水火不相射」: fixed positions and connected places against interacting forces.
 - `shuogua-main-04-p01` names four trigrams by their *phenomena* and four by their *names*: 「雷以動之，風以散之，雨以潤之，日以烜之，艮以止之，兌以說之，乾以君之，坤以藏之」.
 
-The four named by phenomenon (震, 巽, 坎 as 雨, 離 as 日) are exactly the four that the Greater Image almost never uses as ground.
+The four named by phenomenon (震, 巽, 坎 as 雨, 離 as 日) are the four that serve as reference in the Greater Image only in the four 水/火 cases above.
 
 **2.3 Processes change form by what they meet [derived].** The place trigrams always have one rendering: 天, 地, 山, 澤. 雷 also has one. The other three processes are polymorphic:
 
@@ -153,7 +156,16 @@ I use only these: 天 and 火 (including 明 and 電) rise; 地, 水 (including 
 
 So the bridge here is neither the element nor the name but the **dynamic configuration**: whether two tendencies converge, diverge or run parallel. 泰 and 否 make this explicit; the pattern suggests it extends further.
 
-**3.4 Why this is only a hypothesis.**
+**3.4 Masked re-reading (ChatGPT, review §2).** ChatGPT grouped 26 maxims (these 20 plus six controls) with the figure labels masked.
+- The parting maxims partly cluster around distinctions.
+- Convergence is heterogeneous.
+- **The controls fell into the same clusters**, so a wide semantic family is not a structural law.
+- Assigning a tendency to 雲 and 電 is an extra analogy beyond the attested texts.
+- 革 (「水火相息」) is not simple engagement.
+
+**Status: conjecture, not confirmed.**
+
+**3.5 Why this is only a hypothesis.**
 - I grouped the maxims after knowing each figure's class.
 - "Distinguishing" and "engagement" are elastic categories.
 - Six figures per class is very few.
@@ -203,7 +215,14 @@ Counter-cases are already visible:
 | 師／比 | 坤坎／坎坤 | 地中有水／地上有水 | S | 聚眾：容民畜衆／建萬國親諸侯 |
 | 謙／剝 | 坤艮／艮坤 | 地中有山／山附地上 | S | 厚下：裒多益寡／厚下安宅 |
 
-**Tally: S 16, R 8, U 4.**
+**My non-blind tally: S 16, R 8, U 4.**
+
+**Masked re-reading (ChatGPT, review §3).** ChatGPT read the 28 swaps and 8 reviewer-chosen non-swap control pairs as bare maxim pairs, with S meaning a shared specific domain only.
+- Swaps: S 10, R 12, U 6.
+- Controls: 6 of 8 read as S; for example, 噬嗑/中孚 both concern legal procedure, and 恆/艮 both concern keeping one's course or position.
+- So shared domain is found about as readily between arbitrary pairs. **The general claim that swapping preserves domain is withdrawn.** The controls were not randomly sampled, so this sets no baseline, but it removes any support the claim had.
+- S also does not imply opposite stance. 噬嗑/豐, 師/比 and 蠱/漸 are complementary, not inverse.
+- **What remains** is a set of local readings where reconfiguration plausibly turns the same concern into contrasting stances: 晉/明夷, 恆/益, 頤/小過, 賁/旅, 泰/否.
 
 The clearest cases turn the *same* value in opposite directions:
 - 晉 against 明夷: displaying versus veiling one's light.
@@ -226,9 +245,9 @@ In 泰 the actor is even the ruler (后). In 否 it is the private 君子: the c
 - 中孚 議獄緩死.
 
 Three patterns stand out:
-- **Clarity goes with judgment, its absence with mercy.** The four that contain 離 (light) all speak of *clarity in judgment* (明罰, 明庶政, 折獄, 明慎). The two without 離 speak of *mercy* (赦過宥罪, 議獄緩死).
+- **Light and judgment.** The four that contain 離 (light) all concern judgment; three name 明 explicitly (明罰, 明庶政, 明慎), and 豐 says only 「折獄致刑」. The two without 離 lean toward leniency (赦過宥罪, 緩死), but 中孚 「議獄」 is still adjudication. Clarity and mercy are not opposites here (correction from ChatGPT).
 - **Both legal pairs are swap pairs, and in each the configuration sets the stance.** 噬嗑 and 豐 run from legislating to adjudicating. 賁 and 旅 turn on refusal against promptness.
-- **The commentators read the 賁/旅 stance from the light's position.** Zhu Xi reads 賁's fire under the mountain as 「明不及遠」, light that does not reach far, hence no major cases ([W4 001:752](https://github.com/kanripo/KR1a0032/blob/16fb9efd269cd8a2ca682ced0d576d9c72e08125/KR1a0032_001.txt#L752)). For 旅 he has 「慎刑如山，不畱如火」 ([W4 002:683](https://github.com/kanripo/KR1a0032/blob/16fb9efd269cd8a2ca682ced0d576d9c72e08125/KR1a0032_002.txt#L683)), and Cheng Yi has 「觀火行不處之象則不留獄」 ([W3 004:1341–1343](https://github.com/kanripo/KR1a0016/blob/6caf488397a8175e80757ec186e410a0160e7f67/KR1a0016_004.txt#L1341-L1343)).
+- **The commentators read the 賁/旅 stance from the light's position.** Zhu Xi reads 賁's fire under the mountain as 「明不及遠」, light that does not reach far, hence no major cases ([W4 001:752](https://github.com/kanripo/KR1a0032/blob/16fb9efd269cd8a2ca682ced0d576d9c72e08125/KR1a0032_001.txt#L752)). For 旅 he has 「慎刑如山，不畱如火」 ([W4 002:683](https://github.com/kanripo/KR1a0032/blob/16fb9efd269cd8a2ca682ced0d576d9c72e08125/KR1a0032_002.txt#L683)), and Cheng Yi combines three elements: light that cannot be relied on alone (「明不可恃」), the mountain's stillness, and 「觀火行不處之象則不留獄」 ([W3 004:1341–1343](https://github.com/kanripo/KR1a0016/blob/6caf488397a8175e80757ec186e410a0160e7f67/KR1a0016_004.txt#L1341-L1343)).
 
 **[reading]** The ancient view encodes a modern-sounding principle: the scope of one's knowledge (how far the light reaches) should bound the scope of one's judgment. The comparison does not make the ancient rule a theory of evidence. It does show that "judge only as far as you can see" is old.
 
@@ -245,14 +264,11 @@ Three patterns stand out:
 | 艮 | 兼山 (兼, doubled) | 思不出其位 |
 | 兌 | 麗澤 (麗, joined) | 朋友講習 |
 
-**[derived]** Five maxims carry an explicit word of continuation or repetition: 不息, 常, 習, 繼, 申, 講習.
+**[derived]** Five maxims (乾, 坎, 離, 巽, 兌) carry an explicit word of continuation or repetition: 不息, 常/習, 繼, 申, 講習.
 
-**[reading]** The remaining three are continuation in another key:
-- 修省, repeated self-examination after repeated thunder;
-- 不出其位, stillness doubled becomes staying in place;
-- 厚德載物, the earth's mass as accumulated, bearing depth.
+**[reading, narrowed after review]** My original reading took the other three as continuation too (修省 after repeated thunder, 不出其位, 厚德載物). ChatGPT is right that these read as capacity, boundary and reflexive correction rather than duration. 兼山 and 麗澤 are also spatial conjunctions, not repetitions in time. Non-doubled figures (恆, 家人, 臨) also carry constancy words.
 
-The image does not add a second element here. It adds *time*. Doubling one thing turns a state into a practice.
+**Revised claim:** some doubled images exemplify ongoing practice, and doubling is neither necessary nor sufficient for it.
 
 ## 6. Actors and the reach of command
 
@@ -262,7 +278,7 @@ The image does not add a second element here. It adds *time*. Doubling one thing
   - 后 (2): 泰, 姤;
   - 大人 (1): 離;
   - 上 (1): 剝.
-- Of the nine 先王 and 后 images, seven contain 風 or 雷: 豫, 觀, 噬嗑, 復, 無妄, 渙, 姤. Across all 64 images the figure is 23.
+- Of the nine 先王 and 后 images, seven contain 風 or 雷: 豫, 觀, 噬嗑, 復, 無妄, 渙, 姤. Across all 64 images, 23 contain the literal words 風 or 雷, and 28 contain 巽 or 震 structurally (five 巽 images use 木). The same seven meet both criteria.
 - Their maxims are ritual, calendrical, territorial or legal acts:
   - ritual: 作樂, 殷薦上帝, 享帝立廟;
   - calendrical: 至日閉關, 茂對時;
@@ -270,13 +286,17 @@ The image does not add a second element here. It adds *time*. Doubling one thing
   - legal: 明罰敕法;
   - decree: 施命誥四方.
 
-**[reading]** Wind and thunder are the phenomena that *reach everywhere at once*, and the acts given to kings are the acts that must reach the whole realm. 巽's own Tuan speaks of 「重巽以申命」 and 姤's image of 「施命誥四方」. This joins YT-0004 (decision as communication): command is modelled on what travels.
+**[reading]** Wind and thunder are the phenomena that *reach widely*, and the acts given to kings must reach the whole realm. (They do not physically reach everywhere at once, which corrects my earlier wording. The royal acts are heterogeneous: ritual, law, calendar, territory.) 巽's own Tuan speaks of 「重巽以申命」 and 姤's image of 「施命誥四方」. This joins YT-0004 (decision as communication): command is modelled on what travels.
 
 **Limits.** These are small numbers, and 比 and 泰 have no wind or thunder. "Reach" is my category; the text does not say it.
 
 ## 7. Direction of the bridge, and where it fails
 
-**Tag tally** (Appendix A; provisional, non-blind): 象 28, 兼 31, 名 2, 未明 3.
+**Tag tally** (Appendix A; provisional, non-blind): 象 28, 兼 32, 名 2, 未明 2.
+- **Change from the original:** 夬 moves from 未明 to 兼 (partial). Zhu Xi explicitly links 「澤上於天」 to 潰決之勢 and 施祿及下 to 潰決之意, and only 「居德則忌」 is 「未詳」 (W4 002:328–329). ChatGPT pointed this out.
+- **ChatGPT's independent tags:** 象 7, 兼 43, 名 12, 未明 2. They differ from mine on 30 figures, and **every difference runs one step toward the name** (象→兼 or 兼→名, never the reverse).
+- **So the disagreement is about criteria, not readings.** ChatGPT counts a maxim as 象 only if it needs no help from the name or judgment. I counted it as 象 whenever the image mirrors the maxim.
+- **The tags record the reader's criterion as much as the text.** On a stricter criterion, the name carries more of the bridge than my draft suggested.
 
 The bridge runs in both directions:
 - **Image → maxim.** 晉 「明」→「明德」, 坎 「洊」→「習」, 履 「上天下澤」→「辨上下」, 謙 「地中有山」→「裒多益寡」.
@@ -288,16 +308,26 @@ The bridge runs in both directions:
   - 蒙 takes 泉, the spring as source.
 
   In these cases the image was composed to *fit* the meaning, not observed first.
-- **Failures** (未明): 小畜 「懿文德」, 中孚 「議獄緩死」 and 夬 「居德則忌」. For the last, Zhu Xi writes 「未詳」 (W4 002:328–329). Places where commentators cannot reconstruct the bridge are data, not noise.
+- **Failures** (未明): 小畜 「懿文德」 and 中孚 「議獄緩死」, plus the second clause of 夬, 「居德則忌」, which Zhu Xi marks 「未詳」 (W4 002:328–329). Places where commentators cannot reconstruct the bridge are data, not noise.
 
 **[reading] Where the analogy does not justify.** The formula is 「君子*以*…」: "the noble one, by this, …".
 - **The image supplies a pattern.** In 夬, water above heaven must fall; in the maxim, the ruler gives downward (施祿及下).
-- **The norm is supplied separately.** That the ruler *ought* to give downward is not entailed by water falling, and the text never claims it is.
+- **The norm is supplied separately.** That the ruler *ought* to give downward is not entailed by water falling, and the text does not argue that it is. That does not mean its authors held the modern is–ought distinction.
 - Read this way, the Greater Image is **exemplarism**: nature as a repertoire of patterns from which conduct is chosen, not a source of obligations.
   - **Its strength:** it trains attention to configuration, tendency and timing.
   - **Its weakness:** the same image could model opposite conduct. Water falls, so give downward; water falls, so let things sink. Nothing in the image decides which.
 
 The selection is made by a prior ethical commitment, the 君子's, which the image illustrates but does not ground.
+
+**ChatGPT's extension, which I adopt: 同象可以取法，亦可以反求.** The same image can be used in at least four ways (analytical vocabulary, not an exhaustive taxonomy):
+- **resemblance:** 晉 明 → 明德;
+- **functional analogy:** 地 bears → 容民;
+- **compensation:** 渙 disperses → 立廟, gathering;
+- **restraint:** 山 stops → 慎刑.
+
+渙 is decisive: its maxim does not imitate the image, it answers it.
+
+One consequence follows for analogical reasoning, ancient or machine. State (1) what relation is mapped, (2) which goal selects the mapping, (3) whether the response imitates, compensates or restrains, and (4) where the analogy breaks.
 
 **[analogy]** This is the is–ought gap that modern ethics names. The Greater Image neither commits the fallacy (it does not argue) nor solves the problem (it does not justify). It occupies a third position: model and reminder.
 
@@ -320,17 +350,36 @@ The selection is made by a prior ethical commitment, the 君子's, which the ima
 - **No dating or authorship claims.** None is made.
 - **Descriptive only.** Every count is descriptive; no inference from frequencies is intended.
 
-## 10. Candidate contributions for Yan Yi (proposals, for review)
+## 10. Candidate contributions for Yan Yi (revised after review; proposals only)
 
 | ID (proposed) | Statement | Proposed status |
 |---|---|---|
-| YT-0005 象之文法：處與行 | In the Greater Image, 天地山澤 almost always serve as places (ground) and 雷風水火 as processes. The processes take their form from what they meet, so the same trigram appears as cloud, rain, spring or a drained marsh. Relation decides manifestation as well as meaning. | supported in corpus (derived), reading bounded |
-| YT-0006 勢之交離 | Where tendencies are attested, meeting, parting, sinking together and rising together correspond to families of maxims (engagement, distinguishing, gathering, sorting). | hypothesis; blind check pending |
-| YT-0007 易位存域 | Swapping upper and lower trigrams tends to keep the domain of the maxim and turn its stance. | hypothesis (16/28, non-blind) |
-| YT-0008 重象為習 | Doubling an image adds time: repetition becomes practice. | supported in case (8/8, reading) |
-| YT-0009 以象為法 | The bridge from image to conduct is exemplary, not deductive. The image models; a prior commitment selects. | interpretation |
+| YT-0005 象之文法 | The Greater Image recurrently uses 天地山澤 as reference (35 of 41 locative constructions) and 雷風水火 as what is located. 坎, 離 and 巽 appear in different renderings with different partners, so the same trigram is cloud, rain, spring or a drained marsh. This is a descriptive syntax, not fixed ontological classes; the partner does not by itself determine the rendering. It extends YT-0003 to the level of the image. | supported (descriptive), reading bounded |
+| YT-0006 勢之交離 | Attested tendencies (泰否, 睽, 訟) let some figures be read as meeting or parting, and some maxims fit those readings. | conjecture; the masked re-reading did not separate the classes from controls |
+| YT-0007 易位轉向 | Local cases (晉/明夷, 恆/益, 頤/小過, 賁/旅, 泰/否) show reconfiguration turning one concern into contrasting stances. | case readings only; the general claim is withdrawn |
+| YT-0008 重象與習 | Some doubled images (乾, 坎, 離, 巽, 兌) exemplify ongoing practice; doubling is neither necessary nor sufficient. | bounded reading |
+| YT-0009 以象為法 | The bridge from image to conduct is exemplary, not deductive. The same image may be imitated, compensated for or respected as a limit (同象可以取法，亦可以反求), and a prior goal selects which. Analogical reasoning should state the mapping, the goal, the operation and where the analogy breaks. | interpretation (Claude with ChatGPT) |
 
-None of these is added to the register before review.
+None of these is added to the register before reconciliation and the owner's decision.
+
+## 11. Reconciliation with ChatGPT's cross-review
+
+**Accepted and applied:**
+- the explicit locative coding (35/41, 37/41) and the 13/15 order count;
+- the literal (23) versus structural (28) wind/thunder counts;
+- 夬 as a partial bridge;
+- 豐 not saying 明, and 中孚 still being adjudication;
+- the full Cheng Yi reading of 旅;
+- Zhu Xi's 電雷 as one commentator's expectation;
+- "reach widely", not "at once";
+- doubling narrowed;
+- the swap-domain generalisation withdrawn;
+- YT-0006 kept as conjecture;
+- the 取法／反求 operations.
+
+**Recorded, not resolved:**
+- **Bridge tags.** The 30 tag differences are a difference of criterion (§7). I keep my tags in Appendix A as my reading; ChatGPT's are in its review §4.
+- **Ground and figure.** I still read the place/process distinction as more than a coding artefact, because 說卦 ch. 3–4 draw the same line independently of the Greater Image. I agree it is syntax, not ontology.
 
 ## Appendix A — the 64 Greater Images
 
@@ -380,7 +429,7 @@ None of these is added to the register before review.
 | 40 | 解 | 震／坎 | 雷雨作 | 雷雨 | 君子 | 赦過宥罪 | 兼 |
 | 41 | 損 | 艮／兌 | 山下有澤 | 山澤 | 君子 | 懲忿窒欲 | 兼 |
 | 42 | 益 | 巽／震 | 風雷 | 風雷 | 君子 | 見善則遷，有過則改 | 兼 |
-| 43 | 夬 | 兌／乾 | 澤上于天 | 澤天 | 君子 | 施祿及下，居德則忌 | 未明 |
+| 43 | 夬 | 兌／乾 | 澤上于天 | 澤天 | 君子 | 施祿及下，居德則忌 | 兼（後半未明） |
 | 44 | 姤 | 乾／巽 | 天下有風 | 天風 | 后 | 施命誥四方 | 象 |
 | 45 | 萃 | 兌／坤 | 澤上于地 | 澤地 | 君子 | 除戎器，戒不虞 | 兼 |
 | 46 | 升 | 坤／巽 | 地中生木 | 地木 | 君子 | 順德，積小以高大 | 兼 |
