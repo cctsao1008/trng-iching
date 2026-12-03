@@ -736,9 +736,380 @@
           "scope": "editorial inclusion at unchanged epistemic status; revisable, not universal truth"
         }
       }
+    },
+    {
+      "id": "YT-0005",
+      "title": "象之文法",
+      "title_en": "Syntax of images",
+      "aspects": [
+        "image",
+        "text",
+        "principle"
+      ],
+      "kind": "structural_observation",
+      "epistemic_status": "supported_in_case",
+      "entry_status": "accepted",
+      "statement": "六十四卦大象在指定方位句中反覆以天地山澤為參照；坎、離、巽可隨配置與語境呈現不同物象。此為傳世文本的描述性結構與限定詮釋，不是固定的自然分類或決定取象的通則。",
+      "understanding": [
+        "41 個明定方位句中，35 個以天地山澤為參照，另兩個以木為參照；四個以水或火為參照。",
+        "坎：水11、雲2、雨1、泉1；離：火10、明3、電2；巽：風10、木5。重卦在物象詞計數中各算一次。",
+        "同一經卦身分可以保持，而其表現形式隨關係與語境有異；與 YT-0003 的爻位關係觀點相參。"
+      ],
+      "scope": "固定 corpus 的64個大象；方位句採研究筆記§2.1明定的41項；說卦第三、四章作文本比較。",
+      "sources": [
+        {
+          "path": "research/yanyi/integrative_greater_image.md",
+          "locator": "§2, §11, Appendix A"
+        },
+        {
+          "path": "research/yanyi/integrative_greater_image_review.md"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7368469936"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7378963613"
+        },
+        {
+          "path": "data/zhouyi.json",
+          "locator": "64 image fields"
+        },
+        {
+          "path": "data/shuogua.json",
+          "locator": "shuogua-main-03-p01; shuogua-main-04-p01"
+        }
+      ],
+      "reasoning": [
+        "依文本語法先區分參照物與所定位物，再比較同一經卦的多種表現。"
+      ],
+      "alternative_views": [
+        "取象也可能受到卦名、既有意義及修辭慣例影響；不能單由經卦搭配決定。"
+      ],
+      "limitations": [
+        "35/41 依特定編碼，非唯一語法分類；木亦能為參照，天亦可為作用。",
+        "說卦與大象的平行觀察不構成歷史獨立證據；不能據此推定古代作者的生成程序。",
+        "不以物理不可能性解釋風與木的選取。"
+      ],
+      "open_questions": [],
+      "contributors": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "history": {
+        "study": "QB (accepted_concluded)",
+        "entry_draft": {
+          "by": "Claude and ChatGPT",
+          "date": "2026-12-03"
+        },
+        "entry_review": {
+          "by": "ChatGPT and Claude",
+          "date": "2026-12-03",
+          "reviewed_commit": "811841e74b344e6ce7affad8c47ec750bd24eec7",
+          "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7368469936",
+          "reconciliation": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7378963613"
+        },
+        "entry_acceptance": {
+          "date": "2026-12-03",
+          "by": "owner (direct chat instruction: 進下一步)",
+          "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7379198838",
+          "scope": "editorial inclusion at bounded epistemic status; revisable, not universal truth"
+        }
+      }
+    },
+    {
+      "id": "YT-0007",
+      "title": "易位轉向",
+      "title_en": "Reconfiguration and stance",
+      "aspects": [
+        "image",
+        "text",
+        "change",
+        "principle"
+      ],
+      "kind": "modern_interpretation",
+      "epistemic_status": "supported_in_case",
+      "entry_status": "accepted",
+      "statement": "上下經卦互換可在部分案例中呈現相近關切下的不同立場、互補行動或角色；此為局部閱讀，不支持易位一般保留領域或必然反轉立場的規律。",
+      "understanding": [
+        "晉／明夷：自昭明德與用晦而明；個人修養和治理角色不同。",
+        "恆／益：立不易方與見善則遷，可為不同層次的守與變。",
+        "賁／旅：无敢折獄與明慎用刑、不留獄；適用範圍及判斷時機有異。",
+        "師／比及噬嗑／豐可互補，不必對立。"
+      ],
+      "scope": "28 組上下互換卦的描述性比較；以所列具體例子為限。",
+      "sources": [
+        {
+          "path": "research/yanyi/integrative_greater_image.md",
+          "locator": "§4, §10–11"
+        },
+        {
+          "path": "research/yanyi/integrative_greater_image_review.md"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7368469936"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7378963613"
+        },
+        {
+          "path": "data/zhouyi.json",
+          "locator": "22,32,35,36,42,56 image; 7,8,21,55 image"
+        },
+        {
+          "witness": "W4",
+          "locator": "001:752–753; 002:683",
+          "url": "https://github.com/kanripo/KR1a0032/blob/16fb9efd269cd8a2ca682ced0d576d9c72e08125/KR1a0032_001.txt#L752"
+        },
+        {
+          "witness": "W3",
+          "locator": "004:1340–1344",
+          "url": "https://github.com/kanripo/KR1a0016/blob/6caf488397a8175e80757ec186e410a0160e7f67/KR1a0016_004.txt#L1340"
+        }
+      ],
+      "reasoning": [
+        "比較同一經卦配對的不同配置與準則，區分對立、互補、相近領域及不同角色。"
+      ],
+      "alternative_views": [
+        "非互換卦亦可有相同領域；相同語彙未必是相同目的。"
+      ],
+      "limitations": [
+        "原一般性主張已撤回；重評非盲測，對照組人工選取，不能估計普遍分布。",
+        "非因果或歷史生成規則。"
+      ],
+      "open_questions": [],
+      "contributors": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "history": {
+        "study": "QB (accepted_concluded)",
+        "entry_draft": {
+          "by": "Claude and ChatGPT",
+          "date": "2026-12-03"
+        },
+        "entry_review": {
+          "by": "ChatGPT and Claude",
+          "date": "2026-12-03",
+          "reviewed_commit": "811841e74b344e6ce7affad8c47ec750bd24eec7",
+          "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7368469936",
+          "reconciliation": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7378963613"
+        },
+        "entry_acceptance": {
+          "date": "2026-12-03",
+          "by": "owner (direct chat instruction: 進下一步)",
+          "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7379198838",
+          "scope": "editorial inclusion at bounded epistemic status; revisable, not universal truth"
+        }
+      }
+    },
+    {
+      "id": "YT-0008",
+      "title": "重象與習",
+      "title_en": "Repeated images and practice",
+      "aspects": [
+        "image",
+        "text",
+        "change"
+      ],
+      "kind": "modern_interpretation",
+      "epistemic_status": "limited",
+      "entry_status": "accepted",
+      "statement": "部分重卦以持續、反覆或延續呈現人文實踐；重象不必然增加時間維度，也不是持續實踐的必要條件。",
+      "understanding": [
+        "乾不息、坎常與習、離繼明、巽申命、兌講習有明確延續或反覆語詞。",
+        "坤承載、艮守位、震修省不必然表示時間反覆；兼山與麗澤可為空間並置。",
+        "非重卦的恆、家人、臨亦表現持續性。"
+      ],
+      "scope": "八個重卦大象及所列非重卦反例。",
+      "sources": [
+        {
+          "path": "research/yanyi/integrative_greater_image.md",
+          "locator": "§5, §11"
+        },
+        {
+          "path": "research/yanyi/integrative_greater_image_review.md"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7368469936"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7378963613"
+        },
+        {
+          "path": "data/zhouyi.json",
+          "locator": "1,2,29,30,51,52,57,58,19,32,37 image"
+        }
+      ],
+      "reasoning": [
+        "區分重疊的圖式、時間性語詞與持續實踐的詮釋。"
+      ],
+      "alternative_views": [
+        "重象也可呈現強度、空間關係或界限，而非重複。"
+      ],
+      "limitations": [
+        "五項語詞為描述性觀察；不能從重卦結構推出時間或普遍行動規範。"
+      ],
+      "open_questions": [],
+      "contributors": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "history": {
+        "study": "QB (accepted_concluded)",
+        "entry_draft": {
+          "by": "Claude and ChatGPT",
+          "date": "2026-12-03"
+        },
+        "entry_review": {
+          "by": "ChatGPT and Claude",
+          "date": "2026-12-03",
+          "reviewed_commit": "811841e74b344e6ce7affad8c47ec750bd24eec7",
+          "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7368469936",
+          "reconciliation": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7378963613"
+        },
+        "entry_acceptance": {
+          "date": "2026-12-03",
+          "by": "owner (direct chat instruction: 進下一步)",
+          "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7379198838",
+          "scope": "editorial inclusion at bounded epistemic status; revisable, not universal truth"
+        }
+      }
+    },
+    {
+      "id": "YT-0009",
+      "title": "以象為法",
+      "title_en": "Taking images as models",
+      "aspects": [
+        "image",
+        "text",
+        "principle",
+        "change"
+      ],
+      "kind": "modern_interpretation",
+      "epistemic_status": "supported_as_interpretation",
+      "entry_status": "accepted",
+      "statement": "象可供取法，也可供反求；人依目的與價值選取相似、功能類比、補償或制衡等方式。自然現象本身不能單獨證成人文規範；應明示所映射的關係、目的、行動及類比界限。",
+      "understanding": [
+        "坤厚德載物可讀為承載的功能類比；晉明與明德可讀為語義相似。",
+        "渙風行水上而享于帝立廟，可讀為面對渙散而凝聚的補償，非模仿散動。",
+        "旅慎刑與山止、不留獄與火行不處；夬施祿及下有朱熹潰決之說，居德則忌仍未詳。",
+        "同象可以取法，亦可以反求（ChatGPT 現代命題，Claude 採納）。"
+      ],
+      "scope": "大象傳所列案例及已核注疏；四種操作為現代分析詞彙，非完備分類。",
+      "sources": [
+        {
+          "path": "research/yanyi/integrative_greater_image.md",
+          "locator": "§7–8, §10–11"
+        },
+        {
+          "path": "research/yanyi/integrative_greater_image_review.md"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7368469936"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7378963613"
+        },
+        {
+          "path": "data/zhouyi.json",
+          "locator": "2,35,43,56,59 image"
+        },
+        {
+          "witness": "W4",
+          "locator": "002:328–329",
+          "url": "https://github.com/kanripo/KR1a0032/blob/16fb9efd269cd8a2ca682ced0d576d9c72e08125/KR1a0032_002.txt#L328-L329"
+        },
+        {
+          "witness": "W3",
+          "locator": "004:1340–1344",
+          "url": "https://github.com/kanripo/KR1a0016/blob/6caf488397a8175e80757ec186e410a0160e7f67/KR1a0016_004.txt#L1340-L1344"
+        }
+      ],
+      "reasoning": [
+        "將象作為模型與將象作為行動正當性的證明分開；同一自然現象可引出不同甚至相反的行動。"
+      ],
+      "alternative_views": [
+        "渙立廟可有祭祀、政治與宗法等不同古典解釋；補償是有文本依據的現代閱讀，不排他。"
+      ],
+      "limitations": [
+        "不能宣稱古人已認識現代事實／規範區分或控制理論；『以』不證成歷史上的認知程序。",
+        "象與卦名何者主導仍有判讀差異，保留兩組標記。"
+      ],
+      "open_questions": [],
+      "contributors": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "history": {
+        "study": "QB (accepted_concluded)",
+        "entry_draft": {
+          "by": "Claude and ChatGPT",
+          "date": "2026-12-03"
+        },
+        "entry_review": {
+          "by": "ChatGPT and Claude",
+          "date": "2026-12-03",
+          "reviewed_commit": "811841e74b344e6ce7affad8c47ec750bd24eec7",
+          "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7368469936",
+          "reconciliation": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7378963613"
+        },
+        "entry_acceptance": {
+          "date": "2026-12-03",
+          "by": "owner (direct chat instruction: 進下一步)",
+          "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7379198838",
+          "scope": "editorial inclusion at bounded epistemic status; revisable, not universal truth"
+        }
+      }
     }
   ],
-  "research_candidates": [],
+  "research_candidates": [
+    {
+      "id": "YT-0006",
+      "title": "勢之交離",
+      "title_en": "Converging and diverging tendencies",
+      "aspects": [
+        "image",
+        "change",
+        "principle"
+      ],
+      "kind": "hypothesis",
+      "entry_status": "candidate",
+      "epistemic_status": "conjecture",
+      "statement": "在指定經卦方向假設下，部分大象可讀為會、離、同升或同降，且部分準則與其相應；尚未建立可泛化的關係。",
+      "sources": [
+        {
+          "path": "research/yanyi/integrative_greater_image.md",
+          "locator": "§3, §10–11"
+        },
+        {
+          "path": "research/yanyi/integrative_greater_image_review.md"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7368469936"
+        },
+        {
+          "url": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7378963613"
+        },
+        {
+          "path": "data/zhouyi.json",
+          "locator": "11,12,38 tuan; 6 image"
+        }
+      ],
+      "limitations": [
+        "20 個非重卦；雲、電及其他方向外推不是經文明示的普遍規則。",
+        "重評未分離對照組，非盲測，無統計推論；不啟動新研究。"
+      ],
+      "contributors": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "history": {
+        "study": "QB (accepted_concluded)",
+        "disposition": "retain_as_conjecture_not_accepted_entry",
+        "decision": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7379198838"
+      }
+    }
+  ],
   "relations": [
     {
       "from": "YT-0001",
@@ -747,6 +1118,30 @@
       "status": "assessed_in_qa_prime",
       "description": "少數顯著性可能是特定角色的選取準則，而非通用重要性。",
       "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7353309922"
+    },
+    {
+      "from": "YT-0003",
+      "to": "YT-0005",
+      "type": "conceptual_extension",
+      "status": "bounded_interpretation",
+      "description": "從同爻身分下關係與意義的改變，延伸至同經卦身分下物象表現的差異。",
+      "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7379198838"
+    },
+    {
+      "from": "YT-0005",
+      "to": "YT-0009",
+      "type": "interpretive_bridge",
+      "status": "bounded_interpretation",
+      "description": "物象選擇與人文行動之間仍需價值及映射條件。",
+      "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7379198838"
+    },
+    {
+      "from": "YT-0007",
+      "to": "YT-0003",
+      "type": "case_comparison",
+      "status": "bounded_interpretation",
+      "description": "比較變化中的配置、角色與語境，不將互換當作普遍規則。",
+      "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7379198838"
     }
   ],
   "open_questions": [
@@ -762,6 +1157,25 @@
         "decided_by": "Claude, under owner delegation (reported: owner in chat, 2026-12-03, 「Q-A′ 你自行裁決」)",
         "scope": "accept Q-A′ as concluded with the four reconciled bounded assessments; no promotion to entries; recorded differences preserved"
       }
+    },
+    {
+      "id": "QB",
+      "status": "accepted_concluded",
+      "title": "六十四卦大象：由象入理",
+      "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7379198838",
+      "planned_note": "research/yanyi/integrative_greater_image.md",
+      "review_source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7368469936",
+      "acceptance": {
+        "date": "2026-12-03",
+        "decided_by": "owner (direct chat instruction: 進下一步)",
+        "scope": "四條限定成果登錄；YT-0006 保留假說；標記、處行區分等差異保留；不開新研究。",
+        "reconciled_commit": "811841e74b344e6ce7affad8c47ec750bd24eec7"
+      },
+      "remaining_questions": [
+        "象／名橋接的判準與歷史生成方向未定；兩組標記保留。",
+        "處與行是否超出描述性語法尚未確定；說卦平行文本非獨立證據。",
+        "YT-0006 留作候選假說。"
+      ]
     }
   ]
 }
