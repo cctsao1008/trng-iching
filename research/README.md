@@ -21,7 +21,7 @@ Research scripts are not part of the CLI install. Beyond `requirements.txt` they
 | `solar_wind/` | Magnetic field and plasma | D03 / D02 |
 | `planetary_motion/` | Planetary and lunar geometry | COSM astronomical candidates |
 | `classical_mapping/` | Classical sources and symbolic semantics | COSM |
-| `yanyi/` | Yan Yi (演易) research apparatus: entry register and study notes; the book itself is [`yanyi/`](../yanyi/README.md) at the repository root | — |
+| `yanyi/` | Yan Yi (演易): book entry point, entry register and study notes | — |
 
 See [migration.json](migration.json) for every old path, new path, and both Git blob IDs. Historical source/domain IDs, result names, SHA256 pins and issue links remain unchanged. Use meaningful names for new code; do not rename pinned provider data or results. Use Git commits for versioning.
 
@@ -446,4 +446,4 @@ Examples, not a recurring instruction to rerun completed tests. Read the selecte
 
 ## Yan Yi (Issue #25)
 
-`yanyi/`: the research apparatus of 《演易》 — [`register.json`](yanyi/register.json) (entry criteria, editorial rules, accepted entries with sources, epistemic status and review history) and study notes such as [`integrative_kun_guai.md`](yanyi/integrative_kun_guai.md) (Q-A′). The reader-facing book is kept separately at [`/yanyi/README.md`](../yanyi/README.md); decisions and reviews stay in Issue #25.
+`yanyi/`: 《演易》. The reader-facing book entry is [`README.md`](yanyi/README.md); the research apparatus is [`register.json`](yanyi/register.json) (entry criteria, editorial rules, accepted entries with sources, epistemic status and review history) and study notes such as [`integrative_kun_guai.md`](yanyi/integrative_kun_guai.md) (Q-A′). Book and apparatus are separate files; decisions and reviews stay in Issue #25.

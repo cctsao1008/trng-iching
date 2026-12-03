@@ -1,15 +1,15 @@
 {
   "schema_version": "0.2.0",
-  "book": "yanyi/README.md",
+  "book": "research/yanyi/README.md",
   "status": "in_development",
   "language": "zh-TW",
   "created": "2026-12-03",
   "guiding_principle": {
     "author": "owner (Cheng), 2026-12-03",
-    "role": "研究總綱。正文及其展開（原 editorial_principles 首條）見 yanyi/README.md#總綱，不另重複。",
+    "role": "研究總綱。正文及其展開（原 editorial_principles 首條）見 research/yanyi/README.md#總綱，不另重複。",
     "supplementary_formulation": {
       "author": "ChatGPT (modern formulation)",
-      "text_location": "yanyi/README.md#總綱"
+      "text_location": "research/yanyi/README.md#總綱"
     },
     "clarifications": [
       "互鑑為雙向參照，但證據地位不對等：現代實證可檢驗自然現象；古代文本提供概念框架與詮釋傳統，能揭示被忽略的問題，不能驗證或否證實證結論。思想呼應不等於科學驗證。",
@@ -33,9 +33,9 @@
     "method_formulation": {
       "author": "ChatGPT (modern formulation; developed from the owner's maxim and Claude's reflection, under owner delegation, 2026-12-03)",
       "composition": "承總綱首句，結以總綱中原 editorial_principles 首條的末句（融古今之知，啟未明之理）。原有文句不另重複。",
-      "text_location": "yanyi/README.md#總綱"
+      "text_location": "research/yanyi/README.md#總綱"
     },
-    "text_location": "yanyi/README.md#總綱"
+    "text_location": "research/yanyi/README.md#總綱"
   },
   "provenance": {
     "project": "cctsao1008/trng-iching",
@@ -105,7 +105,7 @@
     "五篇為現代研究架構，並非古代固定分類。每項知識只保存一份，以 aspects 與 relations 表達跨篇關聯。",
     "研究紀錄保留完整論證；本書累積有長期價值的論述。候選觀點與完成審查的成果分開，Git 保留演化歷程。"
   ],
-  "editorial_principles_note": "原首條已移至 yanyi/README.md#總綱（2026-12-03 書與研究層分離）。",
+  "editorial_principles_note": "原首條已移至 research/yanyi/README.md#總綱（2026-12-03 書與研究層分離）。",
   "entry_criteria": {
     "status": "owner-approved 2026-12-03",
     "source": "https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7354510750",
@@ -135,11 +135,11 @@
     "note": "收錄是對當前思想價值的編輯判斷，不是普遍真理的證明。有限成立與限定詮釋亦可收錄；假說須標明認識地位，不得陳述為既定事實。"
   },
   "chapters": {
-    "image": "yanyi/README.md#象篇",
-    "number": "yanyi/README.md#數篇",
-    "text": "yanyi/README.md#辭篇",
-    "principle": "yanyi/README.md#理篇",
-    "change": "yanyi/README.md#變篇"
+    "image": "research/yanyi/README.md#象篇",
+    "number": "research/yanyi/README.md#數篇",
+    "text": "research/yanyi/README.md#辭篇",
+    "principle": "research/yanyi/README.md#理篇",
+    "change": "research/yanyi/README.md#變篇"
   },
   "entries": [
     {

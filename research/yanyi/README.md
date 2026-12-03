@@ -63,4 +63,4 @@ Change（`change`）：演化、動態、時間與轉化
 
 ## 研究依據
 
-本書只收經綜合而成的論述。出處、證據、條目、認識地位與審查歷程見研究層 [`research/yanyi/register.json`](../research/yanyi/register.json)，研究筆記見 [`research/yanyi/`](../research/yanyi/)，決策與審查紀錄見 [Issue #25](https://github.com/cctsao1008/trng-iching/issues/25)。
+本書只收經綜合而成的論述。出處、證據、條目、認識地位與審查歷程見研究層 [`register.json`](register.json)，研究筆記見本目錄（如 [`integrative_kun_guai.md`](integrative_kun_guai.md)），決策與審查紀錄見 [Issue #25](https://github.com/cctsao1008/trng-iching/issues/25)。
