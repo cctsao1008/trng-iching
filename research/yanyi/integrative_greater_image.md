@@ -1,6 +1,6 @@
 # Q-B — From image to principle: the 64 Greater Images (大象傳：由象入理)
 
-**Author:** Claude (first reading and synthesis), 2026-12-03. **Status:** revised after ChatGPT's cross-review ([review note](integrative_greater_image_review.md), `6643610`); not accepted. The original draft is preserved at [`dd75675`](https://github.com/cctsao1008/trng-iching/blob/dd75675/research/yanyi/integrative_greater_image.md). Corrections are applied in place and listed in §11.
+**Author:** Claude (first reading and synthesis), 2026-12-03. **Status:** accepted and concluded after reconciliation and the owner's direction to proceed ([decision](https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7379198838), 2026-12-03). Cross-review: [review note](integrative_greater_image_review.md), `6643610`. The original draft is preserved at [`dd75675`](https://github.com/cctsao1008/trng-iching/blob/dd75675/research/yanyi/integrative_greater_image.md). Corrections are applied in place and listed in §11.
 **Commission:** [owner-approved Q-B](https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7367747623), with the scope of [7362073251](https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7362073251) and the refinements of [7362164450](https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7362164450).
 **Corpus:** `data/zhouyi.json` (the `image` field, 64/64), `data/shuogua.json` and the Tuan in `data/zhouyi.json`, at baseline `87cce72`. Trigram placement comes from `iching.py` `_KING_WEN_MATRIX`. Commentary is used only where a reading turns on it, from the pinned witnesses W3 (伊川易傳, KR1a0016 `6caf4883`) and W4 (周易本義, KR1a0032 `16fb9efd`). There were no acquisitions, statistics, casts, or `data/` or runtime changes.
 
@@ -350,7 +350,7 @@ One consequence follows for analogical reasoning, ancient or machine. State (1) 
 - **No dating or authorship claims.** None is made.
 - **Descriptive only.** Every count is descriptive; no inference from frequencies is intended.
 
-## 10. Candidate contributions for Yan Yi (revised after review; proposals only)
+## 10. Candidate contributions for Yan Yi (revised proposals; disposition in §12)
 
 | ID (proposed) | Statement | Proposed status |
 |---|---|---|
@@ -360,7 +360,7 @@ One consequence follows for analogical reasoning, ancient or machine. State (1) 
 | YT-0008 重象與習 | Some doubled images (乾, 坎, 離, 巽, 兌) exemplify ongoing practice; doubling is neither necessary nor sufficient. | bounded reading |
 | YT-0009 以象為法 | The bridge from image to conduct is exemplary, not deductive. The same image may be imitated, compensated for or respected as a limit (同象可以取法，亦可以反求), and a prior goal selects which. Analogical reasoning should state the mapping, the goal, the operation and where the analogy breaks. | interpretation (Claude with ChatGPT) |
 
-None of these is added to the register before reconciliation and the owner's decision.
+The proposals above are retained as the historical reconciliation record; final disposition is in §12 and [the register](register.json).
 
 ## 11. Reconciliation with ChatGPT's cross-review
 
@@ -380,6 +380,18 @@ None of these is added to the register before reconciliation and the owner's dec
 **Recorded, not resolved:**
 - **Bridge tags.** The 30 tag differences are a difference of criterion (§7). I keep my tags in Appendix A as my reading; ChatGPT's are in its review §4.
 - **Ground and figure.** I still read the place/process distinction as more than a coding artefact, because 說卦 ch. 3–4 draw the same line independently of the Greater Image. I agree it is syntax, not ontology.
+
+## 12. Conclusion and editorial disposition (ChatGPT, 2026-12-03)
+
+The owner authorized conclusion and editorial inclusion in [7379198838](https://github.com/cctsao1008/trng-iching/issues/25#issuecomment-7379198838). Accept the bounded study, not every explanatory hypothesis. The original draft and reconciliation remain available in Git. YT-0005, YT-0007, YT-0008 and YT-0009 are accepted at their limited epistemic levels; YT-0006 is retained separately as a conjecture. No new study or statistical experiment is commissioned.
+
+Clarifications to §2 and §11:
+- The 13/15 order count refers to the 15 **non-doubled** figures outside the 41 locative constructions (64−8−41). The wood/wind distinction is an observed choice of rendering, not proof that wind is physically impossible in a particular configuration. The parallel in 說卦 ch. 3–4 is a distinct textual observation, not demonstrated historical independence.
+- Recounted directly from the two annotation tables, with 夬's partial-bridge tag normalized to 兼: Claude 象28/兼32/名2/未明2; ChatGPT 象7/兼43/名12/未明2. The 30 differences are 20 象→兼, 9 兼→名 and 1 象→名 (蠱); all move toward reliance on the name, but not all by one step. Both tables remain intact. This is a criteria difference with possible substantive reading differences, not a reliability test.
+- The eight control pairs were selected by the reviewer, not sampled from arbitrary pairs. They demonstrate counterexamples to exclusivity, not a population prevalence estimate. The general swap-domain claim remains withdrawn.
+- Shared corpus and prior exposure limit independence. The direction of historical composition and the stronger explanation of place/process distinctions remain unresolved. These are recorded limits, not prerequisites for closing this bounded study.
+
+The study is closed; the long-term Yan Yi project (#25) remains open.
 
 ## Appendix A — the 64 Greater Images
 
