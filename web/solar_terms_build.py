@@ -220,7 +220,8 @@ def main() -> int:
         if not args.verify:
             table = build(session)
             text = json.dumps(table, ensure_ascii=False, separators=(",", ":")) + "\n"
-            OUT.write_text(text, encoding="utf-8")
+            # Write canonical UTF-8 bytes, independent of platform newline translation.
+            OUT.write_bytes(text.encode("utf-8"))
         table = json.loads(OUT.read_text(encoding="utf-8"))
         report = verify(session, table, args.samples)
     digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
