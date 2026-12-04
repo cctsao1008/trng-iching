@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from timeutil import parse_iso
 
-from lunisolar import BRANCHES, STEMS, calculate_four_pillars
+from lunisolar import BRANCHES, STEMS, calculate_four_pillars, lookup_hko_date
 from iching import cast_from_lines, line_from_trend, cast_from_hex, top_line_entropy, YARROW_METHOD, YARROW_TOP_METHOD
 from method_profiles import (
     HEAVEN_EARTH_LINE_ORDER, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
@@ -355,12 +355,22 @@ def _solar_buckets(ms):
 
 
 def validate_record_context(record):
-    """Check the stored solar term and pillars against the cast timestamp; offline.
+    """Check the stored lunar date, solar term and pillars against the timestamp; offline.
 
-    A null pillar or term is not a claim and is accepted. Day and hour are
+    A null calendar, pillar or term is not a claim and is accepted. The lunar
+    date must equal the local HKO reference for the UTC+08:00 civil date; a
+    reference that cannot resolve that date fails closed. Day and hour are
     recomputed directly. Year, month and solar term use the pinned 1900-2101
     table; outside it they cannot be checked offline and are left unverified.
     """
+    lunar = validate_record_lunar(record.get("calendar"))
+    if lunar is not None:
+        instant = validate_record_timestamp(record.get("timestamp"))
+        if instant is None:
+            raise ValueError("Calendar context without a cast timestamp")
+        expected = lookup_hko_date(day=instant.date())["lunar"]
+        if any(lunar[k] != expected[k] for k in ("year", "month", "day", "is_leap_month")):
+            raise ValueError("Lunar date does not match the cast timestamp")
     pillars, term = record.get("ganzhi"), record.get("solar_term")
     if pillars is not None and (not isinstance(pillars, dict)
                                 or set(pillars) != {"year", "month", "day", "hour"}):
