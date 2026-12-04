@@ -1,0 +1,100 @@
+// LfD-only QRNG relay candidate. Disabled unless explicitly configured.
+const ORIGIN = "https://cctsao1008.github.io";
+const UPSTREAM = "https://lfdr.de/qrng_api/qrng?length=3&format=HEX";
+const VERSION = "lfd-relay-v0.1";
+const MAX_BYTES = 4096;
+
+function reply(body, status, origin) {
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store, max-age=0",
+    "Vary": "Origin",
+    "X-Content-Type-Options": "nosniff"
+  };
+  if (origin === ORIGIN) headers["Access-Control-Allow-Origin"] = ORIGIN;
+  return new Response(body, { status, headers });
+}
+function error(code, status, origin) {
+  return reply(JSON.stringify({ error: code }), status, origin);
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = request.headers.get("Origin");
+    if (request.method !== "GET") return error("method_not_allowed", 405, origin);
+    if (url.search) return error("unexpected_query", 400, origin);
+    if (url.pathname === "/health") {
+      return reply(JSON.stringify({
+        service: "trng-iching-relay",
+        version: VERSION,
+        lfd_enabled: env.LFD_RELAY_ENABLED === "true",
+        rate_limit_configured: typeof env.LFD_RATE_LIMIT?.limit === "function"
+      }), 200, origin);
+    }
+    if (url.pathname !== "/qrng/lfd") return error("not_found", 404, origin);
+    if (origin !== ORIGIN) return error("origin_not_allowed", 403, origin);
+    // Enable only after source-use review. CORS is not authentication.
+    if (env.LFD_RELAY_ENABLED !== "true") return error("relay_disabled", 503, origin);
+    if (typeof env.LFD_RATE_LIMIT?.limit !== "function") {
+      return error("rate_limit_unconfigured", 503, origin);
+    }
+    try {
+      // One shared key per location; no client IP collected by application code.
+      const limit = await env.LFD_RATE_LIMIT.limit({ key: "lfd" });
+      if (limit.success !== true) return error("rate_limited", 429, origin);
+    } catch {
+      return error("rate_limit_unavailable", 503, origin);
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const res = await fetch(UPSTREAM, {
+        method: "GET",
+        redirect: "error",
+        cache: "no-store",
+        headers: { Accept: "application/json", "Cache-Control": "no-cache, no-store" },
+        signal: controller.signal
+      });
+      if (res.status !== 200 || res.url !== UPSTREAM ||
+          !/^application\/json(?:\s*;|$)/i.test(res.headers.get("content-type") || "") ||
+          !res.body) {
+        await res.body?.cancel();
+        return error("invalid_upstream_response", 502, origin);
+      }
+      const reader = res.body.getReader();
+      const chunks = [];
+      let size = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > MAX_BYTES) {
+          await reader.cancel();
+          return error("upstream_body_too_large", 502, origin);
+        }
+        chunks.push(value);
+      }
+      const bytes = new Uint8Array(size);
+      let offset = 0;
+      for (const chunk of chunks) {
+        bytes.set(chunk, offset);
+        offset += chunk.byteLength;
+      }
+      const data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+      if (!data || typeof data !== "object" || Array.isArray(data) ||
+          Object.keys(data).length !== 2 || data.length !== 3 ||
+          typeof data.qrn !== "string" || !/^[0-9a-fA-F]{6}$/.test(data.qrn)) {
+        return error("invalid_upstream_payload", 502, origin);
+      }
+      // Preserve the validated original response bytes; no synthesis or retry.
+      return reply(bytes, 200, origin);
+    } catch {
+      return error(controller.signal.aborted ? "upstream_timeout" : "upstream_failed",
+                   controller.signal.aborted ? 504 : 502, origin);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+};
