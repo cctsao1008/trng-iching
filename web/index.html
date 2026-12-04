@@ -40,6 +40,10 @@ const referenceFixtures=JSON.parse($("reference-fixtures").textContent);
 function assemble(raw,matrix,triples,names){
  if(typeof raw!=="string"||raw.length!==6||!/^[0-9a-fA-F]{6}$/.test(raw))throw Error("invalid_response");
  const lines=[...raw].map(x=>{const v=parseInt(x,16);return v===0?6:v<=5?7:v<=12?8:9});
+ return assembleLines(lines,matrix,triples,names);
+}
+function assembleLines(lines,matrix,triples,names){
+ if(!Array.isArray(lines)||lines.length!==6||!lines.every(v=>[6,7,8,9].includes(v)))throw Error("invalid_lines");
  const moving=lines.flatMap((v,i)=>v===6||v===9?[i+1]:[]);
  function figure(rel){const bits=lines.map(v=>rel?([6,7].includes(v)?1:0):([7,9].includes(v)?1:0)).join("");const id=matrix[triples.indexOf(bits.slice(0,3))][triples.indexOf(bits.slice(3))];return {number:id,name:names[id][0]}}
  return {lines_bottom_to_top:lines,moving_lines:moving,primary:figure(false),relating:figure(true)};
@@ -105,10 +109,11 @@ function lunarLabel(lunar){if(!lunar)return t("lunarUnavailable");return lunar.y
 function metadata(r){
  const z=lang==="zh",e=r.exportRecord,p=e.ganzhi,ts=e.timestamp,lunar=e.calendar?.lunar,a=r.astronomy;
   const en=["Spring equinox","Clear and bright","Grain rain","Start of summer","Grain full","Grain in ear","Summer solstice","Minor heat","Major heat","Start of autumn","End of heat","White dew","Autumn equinox","Cold dew","Frost descent","Start of winter","Minor snow","Major snow","Winter solstice","Minor cold","Major cold","Start of spring","Rain water","Awakening of insects"];
- const rows=[[t("method"),t("names")[1]],[t("source"),r.provider],[t("date"),ts.slice(0,19).replace("T"," ").replaceAll("-","/")],[t("lunar"),lunarLabel(lunar)],[t("solarTerm"),e.solar_term?(z?e.solar_term:(en[r.solarIndex??a?.current_solar_term?.index]||e.solar_term)+" ("+e.solar_term+")"):t("missing")],[t("fourPillars"),[p.year,p.month,p.day,p.hour].map(v=>v||"—").join(" / ")]];
+ const rows=[[t("method"),t("names")[r.method==="mph"?0:1]],[r.method==="mph"?(z?"觀測來源":"Observation sources"):t("source"),r.provider],[t("date"),ts.slice(0,19).replace("T"," ").replaceAll("-","/")],[t("lunar"),lunarLabel(lunar)],[t("solarTerm"),e.solar_term?(z?e.solar_term:(en[r.solarIndex??a?.current_solar_term?.index]||e.solar_term)+" ("+e.solar_term+")"):t("missing")],[t("fourPillars"),[p.year,p.month,p.day,p.hour].map(v=>v||"—").join(" / ")]];
  if(e.status!=="complete")rows.push([t("calendar"),t("contextPartial")]);
  if(depth==="detail"){
- rows.push([z?"UTC 時間":"UTC time",r.received],[z?"原始亂數":"Raw randomness",e.randomness.raw_hex]);
+ rows.push([z?"UTC 時間":"UTC time",r.received]);
+ if(e.randomness)rows.push([z?"原始亂數":"Raw randomness",e.randomness.raw_hex]);
  if(a)rows.push([z?"太陽視黃經":"Apparent solar longitude",a.sun_apparent_ecliptic_longitude_degrees.toFixed(9)+"°"],[z?"月球視黃經":"Apparent lunar longitude",a.moon_apparent_ecliptic_longitude_degrees.toFixed(9)+"°"],[z?"日月黃經差":"Lunar–solar longitude difference",a.moon_sun_ecliptic_difference_degrees.toFixed(9)+"°"]);
  }
  return rows;
@@ -182,15 +187,22 @@ function renderReferences(root,r){
  
 }
 
-function readable(r){return [t("fixture"),t("primary")+": "+r.primary+" "+names[r.primary][lang==="zh"?0:1],t("moving")+": "+(movingLabels(r)),...(r.relating?[t("relating")+": "+r.relating+" "+names[r.relating][lang==="zh"?0:1]]:[]),...metadata(r).map(x=>x.join(": ")),...textParts(r).map(x=>x.join("\n")),t("sources")+": Chinese Wikisource (CC BY-SA 4.0)",...citations(r),...(r.exportRecord.calendar?[hkoAttribution(),hkoDataset,hkoTerms]:[]),...(r.solarTable?[t("solarNote")]:[]),...(r.astronomy||r.solarTable?astroSources.map(x=>x.label+" "+x.url):[]),...(depth==="detail"?referenceText(r):[])].join("\n")}
+function researchNotice(r){return r.method==="mph"?(lang==="zh"?"萬象卦 · Oulu 非商業研究版（尚未核准公開即時起卦）":"Myriad Phenomena · Oulu noncommercial research (not approved for public live casting)"):t("fixture")}
+function observationText(r){
+ const a=r.exportRecord.myriad_web_research;if(!a)return [];
+ const z=lang==="zh",labels=z?["海洋水位","日月差分引力（模型）","地磁場","宇宙射線","太陽風熱壓力","太陽風磁場"]:["Ocean water level","Lunar–solar differential gravity (modeled)","Geomagnetic field","Cosmic rays","Solar wind thermal pressure","Solar wind magnetic field"];
+ return [a.profile,(z?"共同觀測區間（UTC）：":"Common observation window (UTC): ")+a.window_start_utc+" – "+a.window_end_utc,...(depth==="detail"?a.channel_evidence.map((entry,i)=>{const x=entry.result.result;return (i+1)+". "+labels[i]+" · "+x.source+" · "+x.values.join(" / ")+" "+x.unit+" · "+x.signs.map(n=>n>0?"+":n<0?"−":"0").join(", ")+" · "+x.observed_labels+"/"+x.expected_labels+" · "+x.line}).reverse():[]),...a.attribution,...a.terms];
+}
+function readable(r){return [researchNotice(r),t("primary")+": "+r.primary+" "+names[r.primary][lang==="zh"?0:1],t("moving")+": "+(movingLabels(r)),...(r.relating?[t("relating")+": "+r.relating+" "+names[r.relating][lang==="zh"?0:1]]:[]),...metadata(r).map(x=>x.join(": ")),...observationText(r),...textParts(r).map(x=>x.join("\n")),t("sources")+": Chinese Wikisource (CC BY-SA 4.0)",...citations(r),...(r.exportRecord.calendar?[hkoAttribution(),hkoDataset,hkoTerms]:[]),...(r.solarTable?[t("solarNote")]:[]),...(r.astronomy||r.solarTable?astroSources.map(x=>x.label+" "+x.url):[]),...(depth==="detail"?referenceText(r):[])].join("\n")}
 function renderResult(){
  const root=$("result");root.replaceChildren();root.hidden=!record;if(!record)return;
- const head=el("div",undefined,"row"),heading=el("h2",t("result"));heading.id="resultTitle";head.append(heading);root.append(head,el("p",record.status==="no_hexagram"?record.provider:t("fixture"),"muted"));
- if(record.status==="no_hexagram"){append(root,el("h3",t("failure")),el("p",t("failureText")),el("p",reasonText(record.reason),"muted"));return}
+ const head=el("div",undefined,"row"),heading=el("h2",t("result"));heading.id="resultTitle";head.append(heading);root.append(head,el("p",record.status==="no_hexagram"?record.provider:researchNotice(record),"muted"));
+ if(record.status==="no_hexagram"){append(root,el("h3",t("failure")),el("p",record.method==="mph"?(lang==="zh"?"觀測資料不足或未通過驗證，未成卦。":"Observations are incomplete or did not pass validation; no hexagram formed."):t("failureText")),el("p",record.method==="mph"?record.reason:reasonText(record.reason),"muted"));return}
  const controls=el("div");controls.setAttribute("role","group");controls.setAttribute("aria-label",t("result"));for(const mode of ["brief","detail"]){const btn=el("button",t(mode));btn.type="button";btn.dataset.depth=mode;btn.setAttribute("aria-pressed",String(depth===mode));btn.addEventListener("click",()=>{depth=mode;renderResult();const next=root.querySelector('[data-depth="'+mode+'"]');if(next)next.focus()});controls.append(btn)}head.append(controls);
  const figs=el("div",undefined,"figures");figs.append(figure(record,false));if(record.relating)figs.append(figure(record,true));root.append(figs,el("p",movingLines(record).length?t("moving")+": "+movingLabels(record):t("none")));
  const texts=section(root,t("text"));for(const [label,value] of textParts(record))passage(texts,label,value);if(lang==="en")texts.append(el("p",t("original"),"muted"));renderZhouyiSources(texts,record);
  const meta=section(root,t("record")),dl=el("dl",undefined,"meta");dl.id="calendar-metadata";const sourceBox=el("div");sourceBox.id="calendar-sources";const astroButton=el("button"),hint=el("p",undefined,"muted"),progress=el("p",undefined,"muted");astroButton.id="load-astronomy";hint.id="astronomy-hint";progress.id="context-progress";progress.setAttribute("role","status");progress.setAttribute("aria-live","polite");astroButton.onclick=()=>{const c=currentContext;if(!c||c.astro==="done")return;if(c.astro==="loading"){c.astroController?.abort();return}void startAstronomy(c)};append(meta,dl,astroButton,hint,progress,sourceBox);
+ if(record.method==="mph"){const observation=section(root,lang==="zh"?"萬象觀測":"Myriad observations");for(const line of observationText(record))observation.append(el("p",line,"muted"))}
  if(depth==="detail")renderReferences(root,record);
  
  const actions=el("div",undefined,"actions"),copy=el("button",t("copy")),exp=el("button",t("export")),message=el("p",undefined,"muted");message.setAttribute("role","status");
@@ -373,6 +385,32 @@ async function startAstronomy(c){
  }finally{if(currentContext===c){c.astroController=null;updateContextUI()}}
 }
 
+// Research projection is deliberately not connected to a public cast control.
+function projectMyriadResearch(assembly){
+ if(!assembly||assembly.schema_version!=="myriad-web-research-assembly-v0.1"||assembly.mode!=="web_myriad_phenomena_research"||assembly.profile!=="physical-rtrend-label-mean-oulu-v0.1"||assembly.research_only!==true||assembly.actual_source_use_approved!==false||assembly.ready_for_production!==false||assembly.qrng_requests!==0)throw Error("invalid_research_assembly");
+ const ms=Date.parse(assembly.request_anchor_utc);
+ if(!Number.isFinite(ms)||Date.parse(assembly.timestamp)!==ms)throw Error("invalid_research_anchor");
+ const expected=["D12","M01","D06","D26-OULU","D02","D03"];
+ if(JSON.stringify(assembly.domains_bottom_to_top)!==JSON.stringify(expected)||assembly.channel_evidence?.length!==6)throw Error("invalid_research_channels");
+ if(assembly.hexagram_formed===false&&assembly.status==="unresolved"&&!assembly.hexagram)return {status:"no_hexagram",method:"mph",provider:"Oulu Web research",reason:assembly.reasons.map(x=>x.domain+": "+x.code).join(" · ")};
+ if(assembly.hexagram_formed!==true||assembly.status!=="candidate_formed"||assembly.reasons?.length!==0)throw Error("invalid_research_assembly");
+ const h=assembleLines(assembly.hexagram?.lines_bottom_to_top,matrix,triples,names);
+ if(JSON.stringify(h.moving_lines)!==JSON.stringify(assembly.hexagram.moving_lines)||["primary","relating"].some(k=>h[k].number!==assembly.hexagram[k]?.number||h[k].name!==assembly.hexagram[k]?.name)||assembly.channel_evidence.some((e,i)=>e.ok!==true||e.result?.result?.domain!==expected[i]||e.result.result.line!==h.lines_bottom_to_top[i]))throw Error("invalid_research_hexagram");
+ const utc=new Date(ms).toISOString(),stamp=new Date(ms+8*3600000).toISOString().replace("Z","+08:00");
+ const exp={schema_version:"myriad-web-research-record-v0.1",mode:assembly.mode,status:"partial",timestamp:stamp,hexagram:h,calendar:null,solar_term:null,ganzhi:pillars(ms),errors:[{component:"calendar",error:"reference_unavailable"},{component:"astronomy",error:"reference_unavailable"}],myriad_web_research:structuredClone(assembly)};
+ return {status:"formed",method:"mph",provider:"NOAA · JPL · INTERMAGNET / USGS · Oulu",primary:h.primary.number,relating:h.moving_lines.length?h.relating.number:null,lines_bottom_to_top:Object.freeze([...h.lines_bottom_to_top]),received:utc,exportRecord:exp};
+}
+function presentFormed(formed,enrich=true){
+ const c={lunarController:new AbortController(),lunarPending:enrich,solarPending:!solarTable,astroController:null,astro:"idle"};currentContext=c;
+ record=Object.freeze(solarTable?mergeSolar(formed,solarTable):formed);statusKey="formed";busy=false;renderControls();renderResult();$("result").focus();
+ if(enrich)void startLunar(c,formed);if(c.solarPending)void startSolar(c);if(enrich&&astronomyWarm)void startAstronomy(c);
+}
+// Internal offline projection/replay hook, not a live method activation.
+function presentMyriadResearch(assembly){
+ if(busy)throw Error("busy");const projected=projectMyriadResearch(assembly);cancelContext();depth="brief";expandedReferences.clear();
+ if(projected.status==="no_hexagram"){record=Object.freeze(projected);statusKey="failure";renderControls();renderResult();return}
+ presentFormed(projected,false);
+}
 function reasonText(code){const zh=lang==="zh";if(/^HTTP \d{3}$/.test(code))return code;return ({invalid_response:zh?"亂數回應格式不正確":"Invalid randomness response",response_too_large:zh?"回應過大":"Response too large",timeout:zh?"連線逾時":"Request timed out",clock_error:zh?"裝置時鐘異常":"Client clock error",duplicate_time:zh?"同一時刻已成卦":"Duplicate formation instant"})[code]||(zh?"連線失敗（可能為網路或 CORS 限制）":"Connection failed (network or CORS restriction possible)")}
 $("cast").onclick=async()=>{
  if(busy||method!=="quantum")return;
@@ -382,9 +420,7 @@ $("cast").onclick=async()=>{
  try{formed=await acquireQuantum(source)}catch(e){
   record=Object.freeze({status:"no_hexagram",provider:source,reason:e.message});statusKey="failure";busy=false;renderControls();renderResult();$("result").focus();return;
  }
- const c={lunarController:new AbortController(),lunarPending:true,solarPending:!solarTable,astroController:null,astro:"idle"};currentContext=c;
- record=Object.freeze(solarTable?mergeSolar(formed,solarTable):formed);statusKey="formed";busy=false;renderControls();renderResult();$("result").focus();
- void startLunar(c,formed);if(c.solarPending)void startSolar(c);if(astronomyWarm)void startAstronomy(c);
+ presentFormed(formed);
 };
 
 renderControls();
