@@ -99,6 +99,24 @@ def web_heaven_earth_fixture(stamp, payload):
     from heaven_earth_fixture import assemble_fixture
     return json.dumps(assemble_fixture(stamp, payload), ensure_ascii=False, allow_nan=False)
 
+def web_he_transaction_input(payload):
+    # The mock transaction reads supplied fixture data, never a provider.
+    doc = json.loads(payload)
+    if (not isinstance(doc, dict) or set(doc) != {"fixture_only", "completed_at_utc", "records", "raw_hex"}
+            or doc["fixture_only"] is not True or not isinstance(doc["records"], list)):
+        raise ValueError("explicit Heaven and Earth fixture required")
+    return json.dumps(dict(records_json=[json.dumps(r, ensure_ascii=False, allow_nan=False) for r in doc["records"]],
+        raw_hex=doc["raw_hex"], completed_at_utc=doc["completed_at_utc"]), ensure_ascii=False, allow_nan=False)
+
+def web_he_transaction_preflight(stamp, completed, records_json):
+    from heaven_earth_fixture import preflight_observations
+    records = [json.loads(r) for r in json.loads(records_json)]
+    return json.dumps(preflight_observations(stamp, completed, records), allow_nan=False)
+
+def web_he_transaction_assemble(lines_json, raw):
+    from heaven_earth_fixture import assemble_validated_lines
+    return json.dumps(assemble_validated_lines(json.loads(lines_json), raw), ensure_ascii=False, allow_nan=False)
+
 def web_mph_plan():
     return json.dumps([operation for _, operation in OULU_ASSEMBLY_OPERATIONS])
 
@@ -362,6 +380,34 @@ async function acquireMphCandidate(py,stamp){
  }
  return runWithGlobals(py,{web_timestamp:stamp,web_entries:JSON.stringify(entries)},"web_mph_assemble(web_timestamp, web_entries)");
 }
+// Internal synthetic transaction acceptance. Never connects live adapters.
+async function runHeavenEarthFixtureTransaction(py,stamp,payload){
+ const input=runWithGlobals(py,{web_payload:payload},"web_he_transaction_input(web_payload)");
+ const anchor=Date.parse(stamp),completed=Date.parse(input.completed_at_utc);
+ if(!Number.isFinite(completed)||completed<anchor||input.records_json.length>5)throw Error("fixture_chronology_or_count");
+ const {createHeavenEarthTransaction}=await import("./heaven-earth-transaction.js");
+ let reads=0,clockCalls=0;
+ const run=createHeavenEarthTransaction({
+  now:()=>clockCalls++===0?anchor:completed,
+  prepare:async()=>{},
+  observe:async()=>input.records_json[reads++],
+  preflight:async(records,a,c)=>runWithGlobals(py,{web_timestamp:a,web_completed:c,web_records:JSON.stringify(records)},"web_he_transaction_preflight(web_timestamp, web_completed, web_records)"),
+  acquireSample:async(source)=>({
+   source,source_endpoint:"https://api.trng.info/random/bytes?length=3",source_transport:"browser_fetch",
+   raw_hex:typeof input.raw_hex==="string"?input.raw_hex.toLowerCase():input.raw_hex,
+   request_time_utc:new Date(completed).toISOString(),receive_time_utc:new Date(completed).toISOString(),
+   timestamp_semantics:"client request and reception, not TRNG hardware generation"
+  }),
+  assemble:async(five,raw)=>runWithGlobals(py,{web_lines:JSON.stringify(five),web_raw:raw},"web_he_transaction_assemble(web_lines, web_raw)")
+ });
+ const result=await run("trng.info");
+ // Never expose the synthetic transport identity as a live sample/record.
+ const {five_domain_http_attempts,qrng_logical_attempts,source,...summary}=result.summary;
+ return {fixture_only:true,observation_requests:0,qrng_requests:0,
+  simulated_domain_adapter_invocations:five_domain_http_attempts,
+  simulated_qrng_adapter_invocations:qrng_logical_attempts,
+  summary,cast:result.formed?.cast||null};
+}
 self.onmessage=async ({data})=>{
  const id=data?.id;
  let stage="validate_request",ownsAssembly=false;
@@ -369,7 +415,7 @@ self.onmessage=async ({data})=>{
   if(typeof data?.timestamp!=="string"||!Number.isFinite(Date.parse(data.timestamp)))throw Error("invalid_timestamp");
   const operation=data.operation||"snapshot";
   const assembly=operation==="live-research:mph:assemble-oulu";
-  const hePlan=operation==="heaven-earth:wood-plan",heFixture=operation==="heaven-earth:fixture-assemble";
+  const hePlan=operation==="heaven-earth:wood-plan",heTransaction=operation==="heaven-earth:fixture-transaction",heFixture=operation==="heaven-earth:fixture-assemble"||heTransaction;
   if(assembling)throw Error("assembly_busy");
   const live=/^live-noaa:(mph|heaven-earth):(water|fire|metal)$/.test(operation);
   const research=/^live-research:mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
@@ -401,7 +447,7 @@ self.onmessage=async ({data})=>{
     if(new TextEncoder().encode(data.payload).length>16*1024*1024)throw Error("asset_size");
     args.web_payload=data.payload;
    }
-   const result=runWithGlobals(py,args,hePlan?"web_heaven_earth_wood_plan(web_timestamp)":"web_heaven_earth_fixture(web_timestamp, web_payload)");
+   const result=heTransaction?await runHeavenEarthFixtureTransaction(py,data.timestamp,data.payload):runWithGlobals(py,args,hePlan?"web_heaven_earth_wood_plan(web_timestamp)":"web_heaven_earth_fixture(web_timestamp, web_payload)");
    self.postMessage({id,ok:true,result});return;
   }
   if(assembly){
