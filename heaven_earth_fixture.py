@@ -1,0 +1,77 @@
+"""Explicit offline Heaven and Earth evidence replay, not a live cast writer."""
+import json
+from datetime import timedelta
+
+from iching import top_line_entropy, cast_from_lines, YARROW_TOP_METHOD
+from method_profiles import HEAVEN_EARTH_ACQUISITION_ORDER, HEAVEN_EARTH_LINE_ORDER, HEAVEN_EARTH_LINE_ORDER_VERSION
+from observations.heaven_earth import validate_selected_observation
+from timeutil import parse_iso, iso_utc
+
+SCHEMA = "heaven-earth-web-fixture-record-v0.1"
+MODE = "web_heaven_earth_fixture"
+
+def assemble_fixture(stamp, payload):
+    # Offline evidence replay only. This is neither an acquisition transaction
+    # nor a canonical live casting record. No fabricated provider provenance.
+    anchor = parse_iso(stamp)
+    doc = json.loads(payload)
+    if (not isinstance(doc, dict) or set(doc) != {"fixture_only", "completed_at_utc", "records", "raw_hex"}
+            or doc["fixture_only"] is not True):
+        raise ValueError("explicit Heaven and Earth fixture required")
+    completed = parse_iso(doc["completed_at_utc"])
+    if anchor.utcoffset() != timedelta(0) or completed.utcoffset() != timedelta(0) or completed < anchor:
+        raise ValueError("fixture chronology")
+    records = doc["records"]
+    order = HEAVEN_EARTH_ACQUISITION_ORDER
+    if (not isinstance(records, list) or len(records) != len(order)
+            or any(not isinstance(r, dict) or r.get("domain") != domain
+                   for r, domain in zip(records, order))):
+        raise ValueError("fixture acquisition order")
+    # The native validator checks identity, receipt, selected endpoints, QC,
+    # Wood schedule/component digests and replays the trend before entropy.
+    lines = {domain: validate_selected_observation(r, domain, anchor, completed)
+             for domain, r in zip(order, records)}
+    by_domain = dict(zip(order, records))
+    raw = doc["raw_hex"]
+    entropy = top_line_entropy(raw, method=YARROW_TOP_METHOD)
+    values = [lines[d] for d in HEAVEN_EARTH_LINE_ORDER[:-1]] + [entropy["top_line_value"]]
+    cast = cast_from_lines(values)
+    h = dict(lines_bottom_to_top=cast["lines_bottom_to_top"], moving_lines=cast["moving_lines"])
+    for key in ("primary", "relating"):
+        h[key] = dict(number=cast[key]["number"], name=cast[key]["display_name"])
+    return dict(schema_version="heaven-earth-web-fixture-result-v0.1",
+        status="fixture_assembled", fixture_only=True, anchor_utc=iso_utc(anchor),
+        completed_at_utc=iso_utc(completed), line_order_version=HEAVEN_EARTH_LINE_ORDER_VERSION,
+        domains_bottom_to_top=list(HEAVEN_EARTH_LINE_ORDER),
+        fixture_raw_hex=raw.lower(), line_method=YARROW_TOP_METHOD,
+        top_line_bits=entropy["top_line_bits"], hexagram=h,
+        observation_requests=0, qrng_requests=0, ready_for_production=False,
+        actual_source_use_approved=False,
+        domain_evidence=[{k: by_domain[d][k] for k in ("domain", "source", "unit", "values", "signs", "endpoint_times", "line")}
+                         for d in HEAVEN_EARTH_LINE_ORDER[:-1]], fixture_input_json=payload)
+
+
+def validate_fixture_record(record):
+    """Recompute the exported fixture from the original JSON text, offline."""
+    from records import validate_record_context, validate_record_timestamp
+
+    if (record.get("schema_version") != SCHEMA or record.get("mode") != MODE
+            or record.get("fixture_only") is not True or "randomness" in record
+            or record.get("status") not in ("partial", "complete")):
+        raise ValueError("Invalid Heaven and Earth fixture record")
+    result = record["heaven_earth_fixture"]
+    replay = json.loads(json.dumps(assemble_fixture(result["anchor_utc"], result["fixture_input_json"]),
+                                   ensure_ascii=False, allow_nan=False))
+    if (replay != result or record["hexagram"] != replay["hexagram"]
+            or validate_record_timestamp(record["timestamp"]) != parse_iso(replay["anchor_utc"])):
+        raise ValueError("Inconsistent Heaven and Earth fixture record")
+    validate_record_context(record)
+    pillars = record.get("ganzhi")
+    errors = record.get("errors", [])
+    if (not isinstance(pillars, dict) or not pillars.get("day") or not pillars.get("hour")
+            or not isinstance(errors, list) or any(not isinstance(e, dict) for e in errors)):
+        raise ValueError("Invalid Heaven and Earth fixture context")
+    complete = bool(record.get("calendar") and record.get("solar_term") and all(pillars.values()) and not errors)
+    if (record["status"] == "complete") != complete:
+        raise ValueError("Inconsistent Heaven and Earth fixture context status")
+    return replay
