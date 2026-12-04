@@ -75,7 +75,7 @@ from datetime import timedelta
 from decimal import Decimal
 from astronomy import validate_earth_endpoint
 from observations.myriad import (myriad_window, myriad_block_trend, native_source_url,
-    parse_intermagnet_iaga, parse_nmdb_nest)
+    parse_intermagnet_iaga, parse_nmdb_nest, oulu_station_url, parse_oulu_station, oulu_candidate_trend)
 from method_profiles import MYRIAD_PRODUCTS
 from urllib.parse import urlencode
 from observations.heaven_earth import normalize, from_http
@@ -132,7 +132,7 @@ def web_noaa_result(operation, stamp, metadata_json, body_b64):
                        ensure_ascii=False, allow_nan=False, default=str)
 
 def research_source(operation):
-    return {"geomagnetic":"D06", "cosmic":"D26-NEST"}[operation.split(":")[-1]]
+    return {"geomagnetic":"D06", "cosmic":"D26-NEST", "cosmic-oulu":"D26-OULU"}[operation.split(":")[-1]]
 
 def web_research_plan(operation, stamp):
     anchor = parse_iso(stamp)
@@ -145,6 +145,8 @@ def web_research_plan(operation, stamp):
             Request="GetData", format="iaga2002", observatoryIagaCode="BOU",
             samplesPerDay=1440, dataStartDate=start.date().isoformat(),
             dataDuration=days, publicationState="best-avail", orientation="Native"))
+    elif source == "D26-OULU":
+        url = oulu_station_url(start, end)
     else:
         url = native_source_url(source, start, end)
     return json.dumps({"url":url,"source":source})
@@ -170,7 +172,16 @@ def web_research_result(operation, stamp, metadata_json, body_b64):
         if source == "D26-NEST" and not any(m in meta["content_type"].lower() for m in ("text/plain","text/html")):
             raise ValueError("expected NEST ASCII response")
     text = body.decode("utf-8-sig")
-    if source == "D06":
+    if source == "D26-OULU":
+        # Reuse strict JSON decoding; fixture metadata is validation-only,
+        # not acquisition evidence.
+        decoder_meta = meta if live else dict(status=200,url="fixture",content_type="application/json")
+        doc = _decode_response(decoder_meta["url"],decoder_meta,body,parse_float=Decimal)
+        rows, headers = parse_oulu_station(doc,start,end)
+        native = rows
+        credits = ["Oulu neutron monitor data website and Sodankyla Geophysical Observatory, University of Oulu; noncommercial research."]
+        terms = ["https://cosmicrays.oulu.fi/readme.html"]
+    elif source == "D06":
         native, headers = parse_intermagnet_iaga(text)
         credits = ["INTERMAGNET and USGS Boulder magnetic observatory; data via BGS GIN. Noncommercial research; derived results, not official products."]
         terms = ["https://intermagnet.org/data_conditions.html"]
@@ -180,13 +191,14 @@ def web_research_result(operation, stamp, metadata_json, body_b64):
             raise ValueError("NEST response query bounds mismatch")
         credits = ["NMDB database, established under EU FP7 contract 213007; Oulu neutron monitor data website and Sodankyla Geophysical Observatory, University of Oulu."]
         terms = ["https://www.nmdb.eu/nest/statements.html","https://cosmicrays.oulu.fi/readme.html"]
-    rows = [dict(time=t,source=MYRIAD_PRODUCTS[source][0],value=v,
-                 eligible=v is not None and (source=="D06" or v>0)) for t,v in native]
+    if source != "D26-OULU":
+        rows = [dict(time=t,source=MYRIAD_PRODUCTS[source][0],value=v,
+                     eligible=v is not None and (source=="D06" or v>0)) for t,v in native]
     sha = hashlib.sha256(body).hexdigest()
-    result = myriad_block_trend(source,rows,start,end)
-    result.update(input_sha256=sha,evidence_kind="native_observation_labels" if live else "caller_supplied_native_text",
+    result = oulu_candidate_trend(rows,start,end) if source=="D26-OULU" else myriad_block_trend(source,rows,start,end)
+    result.update(input_sha256=sha,evidence_kind="native_observation_labels" if live else ("caller_supplied_native_json" if source=="D26-OULU" else "caller_supplied_native_text"),
                   received_at=received)
-    if source=="D06":
+    if source in ("D06","D26-OULU"):
         result["native_metadata"]=headers
     return json.dumps(dict(profile="mph",operation=operation,anchor_utc=iso_utc(anchor),
         window_start_utc=iso_utc(start),window_end_utc=iso_utc(end),
@@ -252,7 +264,7 @@ def web_physical(operation, stamp, payload):
 async function acquireObservation(url, anchor, research=false){
  const u=new URL(url);
  if(u.protocol!=="https:"||u.username||u.password||u.port||u.hash||
-    !(research?((u.hostname==="imag-data.bgs.ac.uk"&&u.pathname==="/GIN_V1/GINServices")||(u.hostname==="www.nmdb.eu"&&u.pathname==="/nest/draw_graph.php")):((u.hostname==="api.tidesandcurrents.noaa.gov"&&u.pathname==="/api/prod/datagetter")||
+    !(research?((u.hostname==="imag-data.bgs.ac.uk"&&u.pathname==="/GIN_V1/GINServices")||(u.hostname==="www.nmdb.eu"&&u.pathname==="/nest/draw_graph.php")||(u.hostname==="cosmicrays.oulu.fi"&&u.pathname==="/webform/onlinequery.cgi")):((u.hostname==="api.tidesandcurrents.noaa.gov"&&u.pathname==="/api/prod/datagetter")||
       (u.hostname==="services.swpc.noaa.gov"&&["/json/rtsw/rtsw_mag_1m.json","/json/rtsw/rtsw_wind_1m.json"].includes(u.pathname)&&!u.search))))throw Error("observation_endpoint");
  const max=16*1024*1024, controller=new AbortController(),timer=setTimeout(()=>controller.abort(),research&&u.hostname==="imag-data.bgs.ac.uk"?60000:15000);
  const requested=Date.now(),started=performance.now();
@@ -288,8 +300,8 @@ self.onmessage=async ({data})=>{
   if(typeof data?.timestamp!=="string"||!Number.isFinite(Date.parse(data.timestamp)))throw Error("invalid_timestamp");
   const operation=data.operation||"snapshot";
   const live=/^live-noaa:(mph|heaven-earth):(water|fire|metal)$/.test(operation);
-  const research=/^live-research:mph:(geomagnetic|cosmic)$/.test(operation);
-  const fixture=/^mph:(geomagnetic|cosmic)$/.test(operation);
+  const research=/^live-research:mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
+  const fixture=/^mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
   if(research&&data.research_acknowledged!==true)throw Error("research_acknowledgement_required");
   if(operation!=="snapshot"&&!live&&!research&&!fixture&&!/^(mph|heaven-earth):(earth|water|fire|metal)$/.test(operation))throw Error("unsupported_operation");
   if((live||research)&&data.payload!==undefined)throw Error("unexpected_live_payload");
