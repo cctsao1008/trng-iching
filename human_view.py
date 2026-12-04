@@ -295,21 +295,27 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
     h = record["hexagram"]
     lines = h["lines_bottom_to_top"]
     mode = record.get('mode')
-    if mode not in (HEAVEN_EARTH_MODE, MYRIAD_MODE, 'live_trng_cast', 'manual_reference_cast', 'web_myriad_phenomena_research'):
+    if mode not in (HEAVEN_EARTH_MODE, MYRIAD_MODE, 'live_trng_cast', 'manual_reference_cast', 'web_myriad_phenomena_research', 'web_heaven_earth_fixture'):
         raise ValueError("Unsupported cast record mode")
-    heaven_earth = mode == HEAVEN_EARTH_MODE
+    web_heaven_earth_fixture = mode == "web_heaven_earth_fixture"
+    heaven_earth = mode == HEAVEN_EARTH_MODE or web_heaven_earth_fixture
     web_myriad = mode == 'web_myriad_phenomena_research'
     myriad = mode == MYRIAD_MODE or web_myriad
     if web_myriad:
         validate_web_myriad_record(record)
     elif myriad:
         validate_myriad_record(record)
+    elif web_heaven_earth_fixture:
+        from heaven_earth_fixture import validate_fixture_record
+        fixture = validate_fixture_record(record)
+        heaven_earth_domains = heaven_earth_record_domains(fixture)
+        observations = fixture["domain_evidence"]
     elif heaven_earth:
         validate_heaven_earth_record(record)
         heaven_earth_domains = heaven_earth_record_domains(record['heaven_earth'])
     else:
         validate_quantum_record(record)
-    if not web_myriad:  # the Web research validator already checks it
+    if not (web_myriad or web_heaven_earth_fixture):  # the separate replay validators already check it
         validate_record_context(record)
     def stroke(yang):
         return "---------" if yang else "---- ----"
@@ -319,6 +325,10 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
         title = _TITLES['mph']
         method = "萬象卦（Oulu Web 非商業研究版）" if web_myriad else "萬象卦（六個自然觀測領域，見觀測資料）"
         formation = "R-Trend（實驗性）"
+    elif web_heaven_earth_fixture:
+        title = 'Heaven and Earth Fixture / 天地卦測試重播（非即時起卦）'
+        method = f"天地卦測試重播（固定輸入 {fixture['fixture_raw_hex']}，非即時觀測或取樣）"
+        formation = '一至五爻 R-Trend（實驗性）；上爻 固定樣本 XOR 摺疊與蓍草法機率'
     elif heaven_earth:
         title = _TITLES['heaven-earth']
         method = (f"天地卦（一至五爻：五行觀測，見觀測資料；"
@@ -382,6 +392,8 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
     rows.extend(["", "Casting Record / 起卦紀錄", f"方式：{method}", f"成爻：{formation}"])
     if web_myriad:
         rows.extend(["Profile: " + p["profile"], "Experimental / noncommercial research; source use and finality not approved or verified.", *p["attribution"], *p["terms"]])
+    if web_heaven_earth_fixture:
+        rows.append("Fixture only; observation requests: 0; QRNG requests: 0; not approved for production.")
     if record["status"] == "partial":
         rows.append("曆象：部分資料無法取得")
     rows.extend(source_rows)
