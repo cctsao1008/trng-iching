@@ -281,11 +281,14 @@ def validate_no_hexagram(outcome):
 
 def validate_cast_schema(record):
     """Recognize existing cast records and the separate Web research record."""
-    if not isinstance(record, dict) or record.get("schema_version") not in ("0.4.0", "0.5.0", "myriad-web-research-record-v0.1"):
+    if not isinstance(record, dict) or record.get("schema_version") not in ("0.4.0", "0.5.0", "myriad-web-research-record-v0.1", "heaven-earth-web-fixture-record-v0.1"):
         raise ValueError("Unsupported Human View cast record schema")
     if ((record.get("schema_version") == "myriad-web-research-record-v0.1")
             != (record.get("mode") == "web_myriad_phenomena_research")):
         raise ValueError("Web Myriad research schema/mode mismatch")
+    if ((record.get("schema_version") == "heaven-earth-web-fixture-record-v0.1")
+            != (record.get("mode") == "web_heaven_earth_fixture")):
+        raise ValueError("Web Heaven and Earth fixture schema/mode mismatch")
 
 
 def validate_record_timestamp(stamp):
