@@ -13,7 +13,7 @@ from traditions_view import reference_rows
 from traditions import TRADITIONS
 from records import (
     heaven_earth_record_domains, validate_cast_schema, validate_heaven_earth_record,
-    validate_myriad_record, validate_no_hexagram, validate_quantum_record,
+    validate_myriad_record, validate_web_myriad_record, validate_no_hexagram, validate_quantum_record,
     validate_record_lunar, validate_record_timestamp,
 )
 
@@ -244,13 +244,17 @@ def _checked_inputs(item, line):
 
 def _observation_rows(record, lines, *, myriad, domains=None, observations=None):
     if myriad:
-        p = record['myriad_phenomena']
+        web = record['mode'] == 'web_myriad_phenomena_research'
+        p = record['myriad_web_research'] if web else record['myriad_phenomena']
+        evidence = [e['result']['result'] for e in p['channel_evidence']] if web else p['domain_evidence']
         rows = ["", "Domain Observations / 萬象觀測",
                 "Statistics of three 30-minute means", _TREND_LEGEND]
         for i in range(5, -1, -1):
-            item = p['domain_evidence'][i]
+            item = evidence[i]
             values, signs = _checked_inputs(item, lines[i])
             rows += [""] + _observation_block(i + 1, _MYRIAD_LABELS[i], values, signs, item['unit'])
+            if web:
+                rows.append('   Source: ' + item['source'])
         return rows
     evidence = None
     if 'audit' in record:
@@ -291,11 +295,14 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
     h = record["hexagram"]
     lines = h["lines_bottom_to_top"]
     mode = record.get('mode')
-    if mode not in (HEAVEN_EARTH_MODE, MYRIAD_MODE, 'live_trng_cast', 'manual_reference_cast'):
+    if mode not in (HEAVEN_EARTH_MODE, MYRIAD_MODE, 'live_trng_cast', 'manual_reference_cast', 'web_myriad_phenomena_research'):
         raise ValueError("Unsupported cast record mode")
     heaven_earth = mode == HEAVEN_EARTH_MODE
-    myriad = mode == MYRIAD_MODE
-    if myriad:
+    web_myriad = mode == 'web_myriad_phenomena_research'
+    myriad = mode == MYRIAD_MODE or web_myriad
+    if web_myriad:
+        validate_web_myriad_record(record)
+    elif myriad:
         validate_myriad_record(record)
     elif heaven_earth:
         validate_heaven_earth_record(record)
@@ -308,7 +315,7 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
     manual = record.get('mode') == 'manual_reference_cast'
     if myriad:
         title = _TITLES['mph']
-        method = "萬象卦（六個自然觀測領域，見觀測資料）"
+        method = "萬象卦（Oulu Web 非商業研究版）" if web_myriad else "萬象卦（六個自然觀測領域，見觀測資料）"
         formation = "R-Trend（實驗性）"
     elif heaven_earth:
         title = _TITLES['heaven-earth']
@@ -354,7 +361,7 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
     rows.extend(["", "Calendar / 天地曆象"])
     rows.extend(_calendar_rows(record))
     if myriad:
-        p = record['myriad_phenomena']
+        p = record['myriad_web_research'] if web_myriad else record['myriad_phenomena']
         rows.append(f"{'Observation':<13}: {p['window_start_utc']} to {p['window_end_utc']} (UTC labels)")
 
     if classical:
@@ -367,6 +374,8 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
         rows.extend(reference_part)
 
     rows.extend(["", "Casting Record / 起卦紀錄", f"方式：{method}", f"成爻：{formation}"])
+    if web_myriad:
+        rows.extend(["Profile: " + p["profile"], "Experimental / noncommercial research; source use and finality not approved or verified.", *p["attribution"], *p["terms"]])
     if record["status"] == "partial":
         rows.append("曆象：部分資料無法取得")
     rows.extend(source_rows)
