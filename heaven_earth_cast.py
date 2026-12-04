@@ -6,8 +6,6 @@ Nothing here writes to stdout; ``main.py`` owns output, saving and recovery disp
 
 from __future__ import annotations
 
-import hashlib
-import json
 import logging
 from datetime import datetime, timedelta
 
@@ -17,7 +15,7 @@ from casting import (
 )
 from iching import top_line_entropy, YARROW_TOP_METHOD
 from method_profiles import (
-    HEAVEN_EARTH_ACQUISITION_ORDER, HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_LINE_ORDER,
+    HEAVEN_EARTH_ACQUISITION_ORDER, HEAVEN_EARTH_LINE_ORDER,
     HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
     SOURCE_POLICY_REVIEW,
 )
@@ -203,9 +201,6 @@ def observe_and_cast(*, source, session, audit=False):
 # Record projection and recovery record
 # ---------------------------------------------------------------------------
 
-_HEAVEN_EARTH_BOUNDARY = 'selected_endpoints_not_full_history_or_independent_provider_authentication'
-
-
 def project(formed, summary, *, ephemeris, reference, audit, session):
     """Project the already formed cast; never acquire again."""
 
@@ -217,34 +212,11 @@ def project(formed, summary, *, ephemeris, reference, audit, session):
     context['mode'] = HEAVEN_EARTH_MODE
     context['capture']['cast_time_source'] = 'live_common_five_domain_anchor_not_qrng_receive_time'
     record = present_cast_result(context, audit=audit)
-    # Compact selected-endpoint provenance, not a source-byte replay artifact.
-    keys = ('domain', 'source', 'status', 'anchor', 'endpoint_times', 'input_sha256', 'line')
-    evidence = [{k: r[k] for k in keys} for r in formed['records']]
-    wood = next(r for r in formed['records'] if r['domain'] == 'Wood')
-    component_http_attempts = 3 + len(wood['component_requests'])
-    digest = hashlib.sha256(json.dumps(evidence, sort_keys=True, separators=(',', ':'),
-                                       allow_nan=False).encode()).hexdigest()
-    summary['selected_evidence_sha256'] = digest
-    raw = formed['sample']['raw_hex']
-    entropy = top_line_entropy(raw, method=formed['cast']['method'])
-    group = entropy['top_line_bits']
-    record['heaven_earth'] = dict(source_kind='fresh_observation',
-                         upstream_contract_version=HEAVEN_EARTH_CONTRACT_VERSION,
-                         line_order_version=HEAVEN_EARTH_LINE_ORDER_VERSION,
-                         domains_bottom_to_top=[*_HEAVEN_EARTH_DOMAINS, 'Quantum'],
-                         request_anchor_utc=summary['anchor_utc'],
-                         timestamp_semantics=context['capture']['cast_time_source'],
-                         preflight_completed_at_utc=summary['preflight_completed_at_utc'],
-                         qrng_request_time_utc=summary['qrng_request_time_utc'],
-                         qrng_receive_time_utc=summary['qrng_receive_time_utc'],
-                         top_line_bits=group, events=list(summary['events']),
-                         five_domain_http_attempts=4, qrng_logical_attempts=1,
-                         component_http_attempts=component_http_attempts,
-                         network_count_semantics='logical_interface_invocations_not_packet_count',
-                         actual_source_use_approved=False,
-                         ready_for_production=False, source_policy_review=SOURCE_POLICY_REVIEW,
-                         selected_evidence_sha256=digest, domain_evidence=evidence,
-                         validation_boundary=_HEAVEN_EARTH_BOUNDARY)
+    from heaven_earth_record import compact_provenance
+    provenance, evidence, wood, entropy = compact_provenance(
+        formed['records'], summary, formed['sample']['raw_hex'], formed['cast']['method'])
+    summary['selected_evidence_sha256'] = provenance['selected_evidence_sha256']
+    record['heaven_earth'] = provenance
     if audit:
         record['audit']['heaven_earth'] = dict(wood_components=wood['component_requests'], wood_endpoints=wood['endpoints'],
                                      domain_evidence=[{**e, **{k: r[k] for k in ('values', 'deltas', 'signs')}}
