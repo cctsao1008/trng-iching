@@ -292,7 +292,7 @@ function updateContextUI(){
  button.textContent=t(c.astro==="loading"?"cancelAstro":c.astro==="done"?"astroLoaded":"loadAstro");
  button.setAttribute("aria-disabled",String(c.astro==="done"));
  hint.textContent=c.astro==="done"?"":t(astronomyWarm?"astroWarmHint":"astroHint");
- progress.textContent=[c.lunarPending?t("lunarLoading"):"",c.astro==="loading"?t("astroLoading"):c.astro==="error"?t("astroFailed"):""].filter(Boolean).join(" · ");
+ progress.textContent=[c.lunarPending?t("lunarLoading"):"",c.astro==="loading"?t("astroLoading"):c.astro==="error"?t("astroFailed"):c.astro==="done"?(record.exportRecord.status==="complete"?t("contextComplete"):t("astroLoaded")):""].filter(Boolean).join(" · ");
  const najia=$("najia-context");
  if(najia&&record.astronomy){
   const b=referenceBlocks(record)[2],meta=najia.querySelector("dl");meta.replaceChildren();for(const [key,value] of b.rows)append(meta,el("dt",key),el("dd",value));
