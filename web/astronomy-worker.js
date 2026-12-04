@@ -5,7 +5,8 @@
 const PYODIDE="https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
 const KERNEL_SHA256="c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2";
 const KERNEL_BYTES=32726016;
-let runtime=null;
+let runtime=null,physicalRuntime=null;
+const DIRECTORY="/tmp/trng_iching_web";
 async function sameOriginFile(path,maxBytes){
  const response=await fetch(new URL(path,self.location.href),{credentials:"omit",redirect:"error"});
  if(!response.ok)throw Error("asset_unavailable");
@@ -15,6 +16,14 @@ async function sameOriginFile(path,maxBytes){
  if(bytes.byteLength>maxBytes)throw Error("asset_size");
  return bytes;
 }
+async function loadModules(py,files){
+ py.FS.mkdirTree(DIRECTORY);
+ for(const file of files){
+  const bytes=await sameOriginFile("../"+file,262144);
+  if(file.includes("/"))py.FS.mkdirTree(DIRECTORY+"/"+file.slice(0,file.lastIndexOf("/")));
+  py.FS.writeFile(DIRECTORY+"/"+file,bytes);
+ }
+}
 async function initialize(){
  // Pin the runtime and scientific dependencies; the kernel is checked again by
  // PinnedEphemeris itself. All original project modules are read from Pages.
@@ -22,34 +31,20 @@ async function initialize(){
  const py=await loadPyodide({indexURL:PYODIDE});
  await py.loadPackage(["numpy","micropip","certifi"]);
  await py.runPythonAsync("import micropip\nawait micropip.install(['skyfield==1.55','jplephem==2.24','sgp4==2.27'])");
- const directory="/tmp/trng_iching_web";
- py.FS.mkdirTree(directory);
- for(const file of ["timeutil.py","astronomy.py","lunisolar.py","iching.py","method_profiles.py","transport.py","observations/__init__.py","observations/common.py","observations/noaa.py","observations/myriad.py","observations/heaven_earth.py","observations/market.py"]){
-  const bytes=await sameOriginFile("../"+file,262144);
-  if(file.includes("/"))py.FS.mkdirTree(directory+"/"+file.slice(0,file.lastIndexOf("/")));
-  py.FS.writeFile(directory+"/"+file,bytes);
- }
+ await loadModules(py,["timeutil.py","astronomy.py","lunisolar.py"]);
  const kernel=await sameOriginFile("../data/de440s.bsp",KERNEL_BYTES);
  if(kernel.length!==KERNEL_BYTES)throw Error("kernel_size");
  const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",kernel)),b=>b.toString(16).padStart(2,"0")).join("");
  if(digest!==KERNEL_SHA256)throw Error("kernel_hash");
- py.FS.writeFile(directory+"/de440s.bsp",kernel);
+ py.FS.writeFile(DIRECTORY+"/de440s.bsp",kernel);
  await py.runPythonAsync(`
-import sys, json, skyfield, hashlib
-from datetime import timedelta
-from decimal import Decimal
+import sys, json, skyfield
 from pathlib import Path
 from importlib.metadata import version
 sys.path.insert(0, "/tmp/trng_iching_web")
 from timeutil import parse_iso
 from astronomy import PinnedEphemeris
 from lunisolar import calculate_four_pillars
-from astronomy import validate_earth_endpoint
-from observations.myriad import myriad_window, myriad_block_trend
-from observations.heaven_earth import normalize
-from observations.noaa import parse_water, parse_solar_product
-from method_profiles import MYRIAD_PRODUCTS, HEAVEN_EARTH_PROFILES
-from timeutil import iso_utc
 assert skyfield.__version__ == "1.55"
 assert version("jplephem") == "2.24"
 assert version("sgp4") == "2.27"
@@ -63,6 +58,21 @@ def web_snapshot(stamp):
     return json.dumps({"astronomy": snapshot, "ganzhi": {
         key: pillars[key] for key in ("year", "month", "day", "hour")
     }}, ensure_ascii=False, allow_nan=False)
+
+`);
+ return py;
+}
+async function initializePhysical(py){
+ await loadModules(py,["iching.py","method_profiles.py","transport.py","observations/__init__.py","observations/common.py","observations/noaa.py","observations/myriad.py","observations/heaven_earth.py","observations/market.py"]);
+ await py.runPythonAsync(`
+import hashlib
+from datetime import timedelta
+from decimal import Decimal
+from astronomy import validate_earth_endpoint
+from observations.myriad import myriad_window, myriad_block_trend
+from observations.heaven_earth import normalize
+from observations.noaa import parse_water, parse_solar_product
+from timeutil import iso_utc
 
 def web_physical(operation, stamp, payload):
     # Fixed request time; caller may not override window, cadence or source.
@@ -126,6 +136,10 @@ self.onmessage=async ({data})=>{
   if(typeof data.payload==="string"&&data.payload.length>16*1024*1024)throw Error("asset_size");
   if(!runtime)runtime=initialize();
   const py=await runtime;
+  if(operation!=="snapshot"){
+   if(!physicalRuntime)physicalRuntime=initializePhysical(py).catch(e=>{physicalRuntime=null;throw e});
+   await physicalRuntime;
+  }
   // Passing the instant via globals avoids constructing executable Python from input.
   py.globals.set("web_timestamp",data.timestamp);
   py.globals.set("web_operation",operation);
