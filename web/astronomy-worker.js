@@ -68,7 +68,7 @@ async function initializePhysical(py){
  // omit underscore-prefixed files, so create the package marker in WASM FS.
  py.FS.mkdirTree(DIRECTORY+"/observations");
  py.FS.writeFile(DIRECTORY+"/observations/__init__.py",new Uint8Array(0));
- await loadModules(py,["iching.py","method_profiles.py","transport.py","observations/common.py","observations/noaa.py","observations/myriad.py","observations/heaven_earth.py","observations/market.py"]);
+ await loadModules(py,["iching.py","method_profiles.py","transport.py","observations/common.py","observations/noaa.py","observations/myriad.py","observations/heaven_earth.py","observations/market.py","heaven_earth_fixture.py"]);
  await py.runPythonAsync(`
 import hashlib, base64
 from datetime import timedelta
@@ -78,10 +78,7 @@ from observations.myriad import (myriad_window, myriad_block_trend, native_sourc
     parse_intermagnet_iaga, parse_nmdb_nest, oulu_station_url, parse_oulu_station, oulu_candidate_trend,
     OULU_ASSEMBLY_OPERATIONS, assemble_oulu_candidate)
 from method_profiles import MYRIAD_PRODUCTS
-from method_profiles import HEAVEN_EARTH_ACQUISITION_ORDER, HEAVEN_EARTH_LINE_ORDER, HEAVEN_EARTH_LINE_ORDER_VERSION
 from observations.market import wood_requests
-from observations.heaven_earth import validate_selected_observation
-from iching import top_line_entropy, cast_from_lines, YARROW_TOP_METHOD
 from urllib.parse import urlencode
 from observations.heaven_earth import normalize, from_http
 from transport import endpoint, validate_payload, _decode_response, iso
@@ -99,41 +96,8 @@ def web_heaven_earth_wood_plan(stamp):
         actual_source_use_approved=False), ensure_ascii=False, allow_nan=False)
 
 def web_heaven_earth_fixture(stamp, payload):
-    # Offline evidence replay only. This is neither an acquisition transaction
-    # nor a canonical live casting record. No fabricated provider provenance.
-    anchor = parse_iso(stamp)
-    doc = json.loads(payload)
-    if (not isinstance(doc, dict) or set(doc) != {"fixture_only", "completed_at_utc", "records", "raw_hex"}
-            or doc["fixture_only"] is not True):
-        raise ValueError("explicit Heaven and Earth fixture required")
-    completed = parse_iso(doc["completed_at_utc"])
-    if anchor.utcoffset() != timedelta(0) or completed.utcoffset() != timedelta(0) or completed < anchor:
-        raise ValueError("fixture chronology")
-    records = doc["records"]
-    order = HEAVEN_EARTH_ACQUISITION_ORDER
-    if (not isinstance(records, list) or len(records) != len(order)
-            or any(not isinstance(r, dict) or r.get("domain") != domain
-                   for r, domain in zip(records, order))):
-        raise ValueError("fixture acquisition order")
-    # The native validator checks identity, receipt, selected endpoints, QC,
-    # Wood schedule/component digests and replays the trend before entropy.
-    lines = {domain: validate_selected_observation(r, domain, anchor, completed)
-             for domain, r in zip(order, records)}
-    raw = doc["raw_hex"]
-    entropy = top_line_entropy(raw, method=YARROW_TOP_METHOD)
-    values = [lines[d] for d in HEAVEN_EARTH_LINE_ORDER[:-1]] + [entropy["top_line_value"]]
-    cast = cast_from_lines(values)
-    h = dict(lines_bottom_to_top=cast["lines_bottom_to_top"], moving_lines=cast["moving_lines"])
-    for key in ("primary", "relating"):
-        h[key] = dict(number=cast[key]["number"], name=cast[key]["display_name"])
-    return json.dumps(dict(schema_version="heaven-earth-web-fixture-result-v0.1",
-        status="fixture_assembled", fixture_only=True, anchor_utc=iso_utc(anchor),
-        completed_at_utc=iso_utc(completed), line_order_version=HEAVEN_EARTH_LINE_ORDER_VERSION,
-        domains_bottom_to_top=list(HEAVEN_EARTH_LINE_ORDER),
-        fixture_raw_hex=raw.lower(), line_method=YARROW_TOP_METHOD,
-        top_line_bits=entropy["top_line_bits"], hexagram=h,
-        observation_requests=0, qrng_requests=0, ready_for_production=False,
-        actual_source_use_approved=False), ensure_ascii=False, allow_nan=False)
+    from heaven_earth_fixture import assemble_fixture
+    return json.dumps(assemble_fixture(stamp, payload), ensure_ascii=False, allow_nan=False)
 
 def web_mph_plan():
     return json.dumps([operation for _, operation in OULU_ASSEMBLY_OPERATIONS])
