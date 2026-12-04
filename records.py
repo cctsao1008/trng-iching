@@ -53,6 +53,11 @@ def validate_heaven_earth_record(record: dict) -> None:
         h[k] == {'number': expected[k]['number'], 'name': expected[k]['display_name']}
         for k in ('primary', 'relating')), 'Inconsistent Heaven and Earth hexagram')
     require(sample['source'] in QRNG_ENDPOINTS, 'Invalid Heaven and Earth QRNG source')
+    if 'transport' in sample:
+        require(sample['source'] == 'lfdr.de' and sample['transport'] == {
+            'method': 'cloudflare_worker_relay_v1',
+            'url': 'https://trng-iching-relay.chiacheng-tsao.workers.dev/qrng/lfd',
+        } and 'audit' not in record, 'Invalid Heaven and Earth relay transport')
     raw = sample['raw_hex']
     method = YARROW_TOP_METHOD
     require(sample.get('line_method') == method, 'Invalid Heaven and Earth line method')
