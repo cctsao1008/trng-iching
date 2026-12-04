@@ -238,6 +238,15 @@ def validate_quantum_record(record):
     if (record.get("schema_version") != "0.5.0" or sample.get("line_method") != YARROW_METHOD
             or record.get("mode") not in ("live_trng_cast", "manual_reference_cast")):
         raise ValueError("Invalid Quantum record schema or line method")
+    # Optional transport metadata for a Web LfD sample. Legacy direct
+    # records remain valid; this is provenance, not entropy authentication.
+    if "transport" in sample:
+        if (record["mode"] != "live_trng_cast" or sample.get("source") != "lfdr.de"
+                or sample["transport"] != {
+                    "method": "cloudflare_worker_relay_v1",
+                    "url": "https://trng-iching-relay.chiacheng-tsao.workers.dev/qrng/lfd",
+                }):
+            raise ValueError("Invalid Quantum relay transport")
     method = YARROW_METHOD
     expected = cast_from_hex(sample["raw_hex"], method=method)
     if "audit" in record:
