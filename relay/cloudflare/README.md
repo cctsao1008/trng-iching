@@ -6,7 +6,7 @@ The Web app is hosted on GitHub Pages. LfD's direct API responded with HTTP 200 
 
 - Owner-created Worker and deployed health endpoint: verified by owner.
 - Production binding LFD_RATE_LIMIT: namespace 1001, 10 requests per 60 seconds, shared key per Cloudflare location. Runtime binding presence verified by owner; actual enforcement has not yet been measured.
-- LFD_RELAY_ENABLED remains false (or absent). No live relay, no frontend activation.
+- LFD_RELAY_ENABLED remains false (or absent). Web transport adapter is wired but cannot acquire LfD samples until the operator enables live relay. Public-use permission remains unresolved.
 - LfD describes a public HTTP API and open-access QRNG research, but the reviewed documentation does not explicitly address third-party public relaying or quotas. Seek provider confirmation before live activation. Prefer direct CORS support if offered.
 - No claim of independently authenticated quantum entropy: the relay adds a trusted transport intermediary.
 
@@ -27,12 +27,20 @@ curl.exe -sS --max-time 15 -i -H "Origin: https://example.com" "$base/qrng/lfd"
 
 Expected: HTTP 200 with lfd_enabled=false and rate_limit_configured=true; HTTP 503 relay_disabled with Access-Control-Allow-Origin matching the Pages origin; HTTP 403 origin_not_allowed without an allowed-origin header. All responses must be no-store.
 
+## Runtime rate-limit acceptance (v0.2)
+
+With live relay disabled, GET /diagnostics/rate-limit with the Pages Origin uses the real LFD_RATE_LIMIT binding with a separate fixed key lfd-diagnostic. It never calls LfD or returns random bytes. Make at most 15 sequential requests in one short window and inspect 200/429 and Cloudflare location; the limit is approximate and per location. Diagnostic is disabled when live relay is enabled. No need to load-test the upstream.
+
+## Web and Native compatibility
+
+The Web LfD selection now uses the fixed /qrng/lfd URL, and reports 503/429 without automatic fallback or retry. Existing trng.info and Native CLI direct sources remain unchanged. New LfD Web exports keep schema 0.5.0 and randomness.source=lfdr.de, adding optional randomness.transport with method cloudflare_worker_relay_v1 and the fixed relay URL. Native reader validates this optional metadata and displays the relay. Old records without transport continue to work. Transport metadata is a reported path, not upstream entropy authentication.
+
 ## Live release gates
 
 1. Resolve provider permission, acceptable traffic and attribution. Do not infer permission from HTTP accessibility or CORS alone.
 2. Review the relay abuse boundary. CORS is not authentication. The per-location rate limiter is not a strict global request quota.
 3. After explicit approval, conduct bounded live tests for one fixed upstream request, byte-preserving JSON, no caching, timeouts and failure behavior. Do not deliberately flood the university endpoint to exercise rate limiting.
-4. Integrate only the LfD transport into Web after acceptance. Preserve the source identity lfdr.de, explicitly distinguish relay transport in UI/export, preserve existing line mapping and Native compatibility. No provider fallback, no retries, no caller-controlled upstream URL.
+4. The LfD Web transport is integrated; keep live enablement separate from implementation. Preserve the source identity lfdr.de, explicitly distinguish relay transport in UI/export, preserve existing line mapping and Native compatibility. No provider fallback, no retries, no caller-controlled upstream URL.
 5. Verify actual Web selection, failure states, export and Native validation. Retain direct trng.info and Native LfD paths unchanged.
 
 ## References
