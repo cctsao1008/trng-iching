@@ -249,7 +249,7 @@ def web_physical(operation, stamp, payload):
  return py;
 }
 // No polling, retries, redirects, credentials, fallback or caller-supplied URL.
-async function acquireNoaa(url, anchor, research=false){
+async function acquireObservation(url, anchor, research=false){
  const u=new URL(url);
  if(u.protocol!=="https:"||u.username||u.password||u.port||u.hash||
     !(research?((u.hostname==="imag-data.bgs.ac.uk"&&u.pathname==="/GIN_V1/GINServices")||(u.hostname==="www.nmdb.eu"&&u.pathname==="/nest/draw_graph.php")):((u.hostname==="api.tidesandcurrents.noaa.gov"&&u.pathname==="/api/prod/datagetter")||
@@ -260,22 +260,22 @@ async function acquireNoaa(url, anchor, research=false){
   if(requested<Date.parse(anchor))throw Error("clock_error");
   const res=await fetch(url,{method:"GET",mode:"cors",credentials:"omit",cache:"no-store",redirect:"error",signal:controller.signal});
   if(res.status!==200)throw Error("HTTP "+res.status);
-  if(res.url!==url)throw Error("noaa_response_url");
+  if(res.url!==url)throw Error("observation_response_url");
   const content_type=res.headers.get("content-type")||"";
   if(!res.body||(!research&&!/json/i.test(content_type)))throw Error("observation_content_type");
   // Content-Length may reflect compressed bytes; cap the actual decoded entity.
   const reader=res.body.getReader();let size=0;const chunks=[];
-  while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw Error("noaa_body_size")}chunks.push(value)}
+  while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw Error("observation_body_size")}chunks.push(value)}
   const received=Date.now();
   if(received<requested)throw Error("clock_error");
-  if(!size)throw Error("noaa_body_size");
+  if(!size)throw Error("observation_body_size");
   const bytes=new Uint8Array(size);let offset=0;
   for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength}
   let binary="";for(let i=0;i<size;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
   return {body:btoa(binary),meta:{status:res.status,url:res.url,content_type,http_date:res.headers.get("date"),
       last_modified:res.headers.get("last-modified"),requested_at:new Date(requested).toISOString(),
       received_at:new Date(received).toISOString(),elapsed_seconds:(performance.now()-started)/1000}};
- }catch(e){if(controller.signal.aborted)throw Error("noaa_timeout");throw e}finally{clearTimeout(timer)}
+ }catch(e){if(controller.signal.aborted)throw Error("observation_timeout");throw e}finally{clearTimeout(timer)}
 }
 function runWithGlobals(py,values,expression){
  try{for(const [key,value] of Object.entries(values))py.globals.set(key,value);return JSON.parse(py.runPython(expression))}
@@ -310,7 +310,7 @@ self.onmessage=async ({data})=>{
     stage="research_plan";
     const plan=runWithGlobals(py,args,"web_research_plan(web_operation, web_timestamp)");
     stage="research_acquire";
-    acquired=await acquireNoaa(plan.url,data.timestamp,true);
+    acquired=await acquireObservation(plan.url,data.timestamp,true);
    }else{
     stage="fixture_encode";
     if(typeof data.payload!=="string"||!data.payload)throw Error("missing_native_text");
@@ -328,7 +328,7 @@ self.onmessage=async ({data})=>{
    const args={web_timestamp:data.timestamp,web_operation:operation};
    const plan=runWithGlobals(py,args,"web_noaa_plan(web_operation, web_timestamp)");
    stage="noaa_acquire";
-   const acquired=await acquireNoaa(plan.url,data.timestamp);
+   const acquired=await acquireObservation(plan.url,data.timestamp);
    stage="noaa_normalize";
    const result=runWithGlobals(py,{...args,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},"web_noaa_result(web_operation, web_timestamp, web_metadata, web_body)");
    self.postMessage({id,ok:true,result});return;
