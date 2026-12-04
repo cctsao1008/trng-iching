@@ -329,7 +329,11 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
         if manual:
             method = f"手動參照（固定輸入 {record['randomness']['raw_hex']}，非即時起卦）"
         else:
-            method = f"量子卦（亂數來源 {record['randomness']['source']}，樣本 {record['randomness']['raw_hex']}）"
+            sample = record["randomness"]
+            source = sample["source"]
+            if "transport" in sample:
+                source += " via Cloudflare Worker Relay"
+            method = f"量子卦（亂數來源 {source}，樣本 {sample['raw_hex']}）"
         formation = "蓍草法機率"
 
     rows = [title, ""]
