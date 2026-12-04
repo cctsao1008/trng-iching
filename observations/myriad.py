@@ -236,12 +236,81 @@ def myriad_window(anchor):
     return end - timedelta(minutes=90), end
 
 
+# Station-direct Oulu is a research candidate, not part of MYRIAD_ORDER or
+# MYRIAD_PRODUCTS. Keep its actual units and product identity in evidence.
+OULU_CANDIDATE_ID = 'D26-OULU'
+OULU_CANDIDATE_PRODUCT = ('OULU:station:corrected', 'counts/min', 60)
+
+
+def oulu_station_url(start, end):
+    """One explicit station-direct 1-minute JSON query, no fallback."""
+    start, end = _native_bounds(start, end)
+    params = {'station': 'OULU'}
+    for prefix, t in (('start', start), ('end', end)):
+        params.update({prefix+'day': t.strftime('%d'),
+                       prefix+'month': t.strftime('%m'),
+                       prefix+'year': t.strftime('%Y'),
+                       prefix+'time': t.strftime('%H:%M')})
+    params.update(resolution=1, outputmode='json')
+    return 'https://cosmicrays.oulu.fi/webform/onlinequery.cgi?' + urlencode(params)
+
+
+def parse_oulu_station(doc, start, end):
+    """Parse station-native corrected counts/min; do not correct or rescale."""
+    start, end = _native_bounds(start, end)
+    if not isinstance(doc, dict) or doc.get('station') != 'OULU NEUTRON MONITOR':
+        raise ValueError('Oulu station identity mismatch')
+    def label(value):
+        if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z', value.strip()):
+            raise ValueError('invalid Oulu UTC time label')
+        return utc_label(value.strip())
+    if label(doc.get('start')) != start or label(doc.get('end')) != end:
+        raise ValueError('Oulu response query bounds mismatch')
+    info = doc.get('info')
+    if not isinstance(info, list) or not all(isinstance(x, str) for x in info):
+        raise ValueError('missing Oulu product description')
+    description = ' '.join(info).lower()
+    if 'pressure and efficiency' not in description or '[counts/min]' not in description:
+        raise ValueError('Oulu corrected product or units unverified')
+    for key in ('effectivenessCorrections', 'pressureCorrections'):
+        if not isinstance(doc.get(key), list) or not doc[key]:
+            raise ValueError('missing Oulu correction metadata')
+    data = doc.get('data')
+    if not isinstance(data, list):
+        raise ValueError('expected Oulu data array')
+    rows = []
+    for row in data:
+        if not isinstance(row, dict) or not {'time:', 'corr:'} <= row.keys():
+            raise ValueError('unexpected Oulu row shape')
+        stamp = label(row['time:'])
+        value = number(row['corr:'])
+        rows.append(dict(time=stamp, source=OULU_CANDIDATE_PRODUCT[0],
+                         value=value, eligible=value is not None and value > 0))
+    metadata = dict(station=doc['station'], corrected_field='corr:',
+                    unit='counts/min', query_start_utc=iso(start), query_end_utc=iso(end),
+                    info=info, effectivenessCorrections=doc['effectivenessCorrections'],
+                    pressureCorrections=doc['pressureCorrections'],
+                    returned_rows=len(rows), interval_label_semantics_verified=False,
+                    nmdb_equivalence_verified=False)
+    return rows, metadata
+
+
+def oulu_candidate_trend(rows, start, end):
+    """Use the same frozen block rule on a separately identified candidate."""
+    return _myriad_product_trend(OULU_CANDIDATE_ID, OULU_CANDIDATE_PRODUCT, rows, start, end)
+
+
 def myriad_block_trend(domain, rows, start, end):
     """Average complete unique eligible native labels; never fill gaps."""
+    return _myriad_product_trend(domain, MYRIAD_PRODUCTS[domain], rows, start, end)
+
+
+def _myriad_product_trend(domain, product, rows, start, end):
+    """Shared block reduction; the calling profile fixes the product identity."""
     start, end = _native_bounds(start, end)
     if end - start != timedelta(minutes=90) or grid_floor(start, 1800) != start:
         raise ValueError('invalid Myriad Phenomena block window')
-    source, unit, step = MYRIAD_PRODUCTS[domain]
+    source, unit, step = product
     result = dict(domain=domain, source=source, unit=unit,
                   cadence_seconds=step, line=None, status='unresolved')
     expected = 5400 // step
