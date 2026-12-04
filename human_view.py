@@ -14,7 +14,7 @@ from traditions import TRADITIONS
 from records import (
     heaven_earth_record_domains, validate_cast_schema, validate_heaven_earth_record,
     validate_myriad_record, validate_web_myriad_record, validate_no_hexagram, validate_quantum_record,
-    validate_record_lunar, validate_record_timestamp,
+    validate_record_context, validate_record_lunar, validate_record_timestamp,
 )
 
 _LOG = logging.getLogger("trng_iching."+__name__)
@@ -309,6 +309,8 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
         heaven_earth_domains = heaven_earth_record_domains(record['heaven_earth'])
     else:
         validate_quantum_record(record)
+    if not web_myriad:  # the Web research validator already checks it
+        validate_record_context(record)
     def stroke(yang):
         return "---------" if yang else "---- ----"
 

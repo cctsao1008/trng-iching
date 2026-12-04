@@ -2,10 +2,14 @@
 
 These checks verify internal consistency, not independent provider authenticity.
 """
+import hashlib
 import json
-from datetime import datetime, timedelta
+from bisect import bisect_right
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from timeutil import parse_iso
 
+from lunisolar import BRANCHES, STEMS, calculate_four_pillars
 from iching import cast_from_lines, line_from_trend, cast_from_hex, top_line_entropy, YARROW_METHOD, YARROW_TOP_METHOD
 from method_profiles import (
     HEAVEN_EARTH_LINE_ORDER, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
@@ -214,18 +218,14 @@ def validate_web_myriad_record(record):
         raise ValueError('Inconsistent Web Myriad research assembly')
     validate_record_lunar(record.get('calendar'))
     pillars = record.get('ganzhi')
-    if not isinstance(pillars, dict) or set(pillars) != {'year','month','day','hour'}:
+    # Day and hour need no ephemeris, so a Web research record always states them.
+    if not isinstance(pillars, dict) or pillars.get('day') is None or pillars.get('hour') is None:
         raise ValueError('Invalid Web Myriad calendar context')
-    stems, branches = '甲乙丙丁戊己庚辛壬癸', '子丑寅卯辰巳午未申酉戌亥'
-    valid = {stems[i%10]+branches[i%12] for i in range(60)}
-    if any(v is not None and (not isinstance(v,str) or v not in valid) for v in pillars.values()):
-        raise ValueError('Invalid Web Myriad pillars')
+    validate_record_context(record)
     errors = record.get('errors', [])
     if not isinstance(errors, list) or any(not isinstance(e,dict) for e in errors):
         raise ValueError('Invalid Web Myriad context errors')
     term = record.get('solar_term')
-    if term is not None and not isinstance(term,str):
-        raise ValueError('Invalid Web Myriad solar term')
     complete = bool(record.get('calendar') and term and all(pillars.values()) and not errors)
     if (record['status'] == 'complete') != complete:
         raise ValueError('Inconsistent Web Myriad context status')
@@ -305,3 +305,99 @@ def validate_record_lunar(calendar):
     if type(lunar.get("is_leap_month")) is not bool:
         raise ValueError("Invalid lunar leap-month flag: expected boolean")
     return lunar
+
+
+# ---------------------------------------------------------------------------
+# Calendar context (solar term and four pillars) checked against the instant
+# ---------------------------------------------------------------------------
+
+SOLAR_TERM_NAMES = (
+    "春分", "清明", "穀雨", "立夏", "小滿", "芒種", "夏至", "小暑", "大暑", "立秋", "處暑", "白露",
+    "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至", "小寒", "大寒", "立春", "雨水", "驚蟄",
+)  # Skyfield almanac_east_asia.SOLAR_TERMS_ZHT order; index = floor(sun longitude / 15)
+_SEXAGENARY = frozenset(STEMS[i % 10] + BRANCHES[i % 12] for i in range(60))
+_SOLAR_TABLE_PATH = Path(__file__).resolve().parent / "web" / "solar_terms.json"
+_SOLAR_TABLE_SHA256 = "d0a9042959d843ffbe4216843b6d97afb0e4437527b8116a8cf2fb128f92487e"
+_EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
+_solar_table = None
+
+
+def _solar_table_index():
+    """Load the pinned Web solar-term table once; any mismatch fails closed."""
+    global _solar_table
+    if _solar_table is None:
+        raw = _SOLAR_TABLE_PATH.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != _SOLAR_TABLE_SHA256:
+            raise ValueError("Solar-term table digest mismatch")
+        table = json.loads(raw)
+        if table.get("schema") != "trng-iching-web-solar-terms-v1":
+            raise ValueError("Unsupported solar-term table schema")
+        lo, hi = (int((parse_iso(s) - _EPOCH) // timedelta(milliseconds=1)) for s in table["range_utc"])
+        bounds = table["boundaries"]
+        _solar_table = (lo, hi, [b[0] for b in bounds], bounds, table["initial"])
+    return _solar_table
+
+
+def _solar_buckets(ms):
+    """(term index, rounded-longitude bucket) at epoch ms, or None outside the table.
+
+    Mirrors lookup() in web/solar_terms_build.py and the Web page.
+    """
+    lo, hi, starts, bounds, initial = _solar_table_index()
+    if not lo <= ms < hi:
+        return None
+    i = bisect_right(starts, ms) - 1
+    term = bounds[i][1] if i >= 0 else initial["term_index"]
+    pillar = bounds[i][1] if i >= 0 else initial["pillar_bucket"]
+    if i + 1 < len(bounds) and bounds[i + 1][0] - bounds[i + 1][2] <= ms:
+        pillar = bounds[i + 1][1]
+    return term, pillar
+
+
+def validate_record_context(record):
+    """Check the stored solar term and pillars against the cast timestamp; offline.
+
+    A null pillar or term is not a claim and is accepted. Day and hour are
+    recomputed directly. Year, month and solar term use the pinned 1900-2101
+    table; outside it they cannot be checked offline and are left unverified.
+    """
+    pillars, term = record.get("ganzhi"), record.get("solar_term")
+    if pillars is not None and (not isinstance(pillars, dict)
+                                or set(pillars) != {"year", "month", "day", "hour"}):
+        raise ValueError("Invalid four pillars: expected year, month, day and hour")
+    claimed = {k: v for k, v in (pillars or {}).items() if v is not None}
+    if any(not isinstance(v, str) or v not in _SEXAGENARY for v in claimed.values()):
+        raise ValueError("Invalid four pillars: expected sexagenary pairs")
+    if term is not None and term not in SOLAR_TERM_NAMES:
+        raise ValueError("Invalid solar term")
+    if not claimed and term is None:
+        return
+    instant = validate_record_timestamp(record.get("timestamp"))
+    if instant is None:
+        raise ValueError("Calendar context without a cast timestamp")
+    base = calculate_four_pillars(cast_time_utc=instant, sun_longitude_degrees=None)
+    hours = {base["hour"]}
+    if record.get("schema_version") in ("0.4.0", "0.5.0") and instant.hour == 23:
+        # Records saved under the documented ..._v1 convention took the late-Zi
+        # hour stem from the current day rather than the next.
+        hours.add(STEMS[2 * (STEMS.index(base["day"][0]) % 5) % 10] + BRANCHES[0])
+    if claimed.get("day", base["day"]) != base["day"] or claimed.get("hour", base["hour"]) not in hours:
+        raise ValueError("Four pillars do not match the cast timestamp")
+    if term is None and "year" not in claimed and "month" not in claimed:
+        return
+    us = (instant - _EPOCH) // timedelta(microseconds=1)
+    found = [_solar_buckets(us // 1000), _solar_buckets(-(-us // 1000))]
+    if None in found:
+        return
+    # The table resolves milliseconds. Within the millisecond holding a crossing, a
+    # microsecond instant may be on either side, and the rounded-longitude (pillar)
+    # crossing can fall up to ~0.1 ms before the term crossing, so the term and
+    # pillar buckets are taken independently from the two neighbouring milliseconds.
+    for term_index, bucket in {(t, b) for t, _ in found for _, b in found}:
+        # Only the 15-degree bucket of the rounded longitude enters the pillars.
+        solar = calculate_four_pillars(cast_time_utc=instant, sun_longitude_degrees=bucket * 15 + 7.5)
+        if (term in (None, SOLAR_TERM_NAMES[term_index])
+                and claimed.get("year", solar["year"]) == solar["year"]
+                and claimed.get("month", solar["month"]) == solar["month"]):
+            return
+    raise ValueError("Solar term or year/month pillars do not match the cast timestamp")
