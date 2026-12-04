@@ -1,7 +1,7 @@
 // LfD-only QRNG relay candidate. Disabled unless explicitly configured.
 const ORIGIN = "https://cctsao1008.github.io";
 const UPSTREAM = "https://lfdr.de/qrng_api/qrng?length=3&format=HEX";
-const VERSION = "lfd-relay-v0.4";
+const VERSION = "lfd-relay-v0.5";
 const MAX_BYTES = 4096;
 
 function reply(body, status, origin) {
@@ -91,12 +91,22 @@ export default {
     try {
       const res = await fetch(UPSTREAM, {
         method: "GET",
-        redirect: "error",
+        // Workers redirect:error needs a newer compatibility date or flag.
+        // Manual returns 3xx without following; reject non-200 below.
+        redirect: "manual",
         cache: "no-store",
         headers: { Accept: "application/json", "Cache-Control": "no-cache, no-store" },
         signal: controller.signal
       });
       stage = "response_headers";
+      if (res.status >= 300 && res.status < 400) {
+        const location = res.headers.get("location");
+        // Report status and presence only; never follow or expose redirect URLs.
+        await res.body?.cancel();
+        return fail("upstream_redirect_rejected", 502, {
+          upstream_status: res.status, location_present: !!location
+        });
+      }
       if (res.status !== 200 || res.url !== UPSTREAM ||
           !/^application\/json(?:\s*;|$)/i.test(res.headers.get("content-type") || "") ||
           !res.body) {
