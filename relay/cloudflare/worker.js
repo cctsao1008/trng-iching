@@ -1,7 +1,7 @@
 // LfD-only QRNG relay candidate. Disabled unless explicitly configured.
 const ORIGIN = "https://cctsao1008.github.io";
 const UPSTREAM = "https://lfdr.de/qrng_api/qrng?length=3&format=HEX";
-const VERSION = "lfd-relay-v0.1";
+const VERSION = "lfd-relay-v0.2";
 const MAX_BYTES = 4096;
 
 function reply(body, status, origin) {
@@ -31,6 +31,22 @@ export default {
         lfd_enabled: env.LFD_RELAY_ENABLED === "true",
         rate_limit_configured: typeof env.LFD_RATE_LIMIT?.limit === "function"
       }), 200, origin);
+    }
+    // Exercise the real binding with a separate key while live relay is off.
+    // No path from this diagnostic to the upstream fetch.
+    if (url.pathname === "/diagnostics/rate-limit") {
+      if (origin !== ORIGIN) return error("origin_not_allowed", 403, origin);
+      if (env.LFD_RELAY_ENABLED === "true") return error("diagnostic_disabled", 503, origin);
+      if (typeof env.LFD_RATE_LIMIT?.limit !== "function") {
+        return error("rate_limit_unconfigured", 503, origin);
+      }
+      try {
+        const limit = await env.LFD_RATE_LIMIT.limit({ key: "lfd-diagnostic" });
+        if (limit.success !== true) return error("rate_limited", 429, origin);
+        return reply(JSON.stringify({ diagnostic: "rate-limit", allowed: true, upstream_requests: 0 }), 200, origin);
+      } catch {
+        return error("rate_limit_unavailable", 503, origin);
+      }
     }
     if (url.pathname !== "/qrng/lfd") return error("not_found", 404, origin);
     if (origin !== ORIGIN) return error("origin_not_allowed", 403, origin);
