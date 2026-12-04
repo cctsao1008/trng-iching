@@ -331,8 +331,11 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
         formation = '一至五爻 R-Trend（實驗性）；上爻 固定樣本 XOR 摺疊與蓍草法機率'
     elif heaven_earth:
         title = _TITLES['heaven-earth']
+        source = record['randomness']['source']
+        if 'transport' in record['randomness']:
+            source += " via Cloudflare Worker Relay"
         method = (f"天地卦（一至五爻：五行觀測，見觀測資料；"
-                  f"上爻：量子亂數 {record['randomness']['source']}，樣本 {record['randomness']['raw_hex']}）")
+                  f"上爻：量子亂數 {source}，樣本 {record['randomness']['raw_hex']}）")
         formation = "一至五爻 R-Trend（實驗性）；上爻 蓍草法機率"
     else:
         title = _TITLES['manual' if manual else 'quantum']
