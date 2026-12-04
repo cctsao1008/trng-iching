@@ -1,0 +1,13 @@
+name = "trng-iching-relay"
+main = "worker.js"
+compatibility_date = "2026-12-04"
+
+# Keep the candidate disabled until upstream use conditions are resolved.
+[vars]
+LFD_RELAY_ENABLED = "false"
+
+# Matches the owner's Production Dashboard configuration.
+[[ratelimits]]
+name = "LFD_RATE_LIMIT"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
