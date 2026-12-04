@@ -9,11 +9,11 @@ let runtime=null,physicalRuntime=null;
 const DIRECTORY="/tmp/trng_iching_web";
 async function sameOriginFile(path,maxBytes){
  const response=await fetch(new URL(path,self.location.href),{credentials:"omit",redirect:"error"});
- if(!response.ok)throw Error("asset_unavailable");
+ if(!response.ok)throw Error("asset_unavailable: "+path+" HTTP "+response.status);
  const declared=Number(response.headers.get("content-length"));
- if(declared>maxBytes)throw Error("asset_size");
+ if(declared>maxBytes)throw Error("asset_size: "+path);
  const bytes=new Uint8Array(await response.arrayBuffer());
- if(bytes.byteLength>maxBytes)throw Error("asset_size");
+ if(bytes.byteLength>maxBytes)throw Error("asset_size: "+path);
  return bytes;
 }
 async function loadModules(py,files){
@@ -63,7 +63,11 @@ def web_snapshot(stamp):
  return py;
 }
 async function initializePhysical(py){
- await loadModules(py,["iching.py","method_profiles.py","transport.py","observations/__init__.py","observations/common.py","observations/noaa.py","observations/myriad.py","observations/heaven_earth.py","observations/market.py"]);
+ // The native observations/__init__.py contains only a docstring. Jekyll may
+ // omit underscore-prefixed files, so create the package marker in WASM FS.
+ py.FS.mkdirTree(DIRECTORY+"/observations");
+ py.FS.writeFile(DIRECTORY+"/observations/__init__.py",new Uint8Array(0));
+ await loadModules(py,["iching.py","method_profiles.py","transport.py","observations/common.py","observations/noaa.py","observations/myriad.py","observations/heaven_earth.py","observations/market.py"]);
  await py.runPythonAsync(`
 import hashlib
 from datetime import timedelta
@@ -128,19 +132,23 @@ def web_physical(operation, stamp, payload):
 }
 self.onmessage=async ({data})=>{
  const id=data?.id;
+ let stage="validate_request";
  try{
   if(typeof data?.timestamp!=="string"||!Number.isFinite(Date.parse(data.timestamp)))throw Error("invalid_timestamp");
   const operation=data.operation||"snapshot";
   if(operation!=="snapshot"&&!/^(mph|heaven-earth):(earth|water|fire|metal)$/.test(operation))throw Error("unsupported_operation");
   if(operation!=="snapshot"&&!data.timestamp.endsWith("Z"))throw Error("invalid_timestamp");
   if(typeof data.payload==="string"&&data.payload.length>16*1024*1024)throw Error("asset_size");
+  stage="astronomy_initialize";
   if(!runtime)runtime=initialize();
   const py=await runtime;
   if(operation!=="snapshot"){
+   stage="physical_initialize";
    if(!physicalRuntime)physicalRuntime=initializePhysical(py).catch(e=>{physicalRuntime=null;throw e});
    await physicalRuntime;
   }
   // Passing the instant via globals avoids constructing executable Python from input.
+  stage="compute";
   py.globals.set("web_timestamp",data.timestamp);
   py.globals.set("web_operation",operation);
   py.globals.set("web_payload",typeof data.payload==="string"?data.payload:"");
@@ -148,5 +156,11 @@ self.onmessage=async ({data})=>{
    const result=JSON.parse(py.runPython(operation==="snapshot"?"web_snapshot(web_timestamp)":"web_physical(web_operation, web_timestamp, web_payload)"));
    self.postMessage({id,ok:true,result});
   }finally{for(const key of ["web_timestamp","web_operation","web_payload"])py.globals.delete(key)}
- }catch(e){self.postMessage({id,ok:false,error:"astronomy_unavailable"});}
+ }catch(e){
+  // Do not echo caller-supplied payloads or full Python tracebacks in responses.
+  // The browser developer console can inspect the error type and stack locally.
+  const detail=String(e?.message||e).split("\n").filter(Boolean).at(-1)||"unknown";
+  console.error("[astronomy-worker]",stage,e);
+  self.postMessage({id,ok:false,error:"astronomy_unavailable",stage,detail:detail.slice(0,400)});
+ }
 };
