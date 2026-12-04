@@ -1,12 +1,16 @@
 // ChatGPT (#27): transport-independent Heaven and Earth transaction.
-// No provider URLs, fetch, fallback, retry or public activation here.
+// No fetch, fallback, retry or public activation here. Provider identities are pinned.
 // Adapters must enforce source identity and use native Python evidence replay.
 const ACQUISITION_ORDER=Object.freeze(["Metal","Wood","Water","Fire","Earth"]);
 const LINE_ORDER=Object.freeze(["Water","Earth","Wood","Fire","Metal"]);
 const UNRESOLVED=new Set(["no_observation","stale","missing_endpoint","duplicate_epoch",
  "source_mismatch","off_grid","ineligible_endpoint","invalid_value","zero_change","nonfinite",
  "missing_expected_session","duplicate_date","invalid_expected_row"]);
-const SOURCES=new Set(["trng.info","lfdr.de"]);
+const QRNG_IDENTITIES=Object.freeze({
+ "trng.info":Object.freeze(["https://api.trng.info/random/bytes?length=3","browser_fetch"]),
+ "lfdr.de":Object.freeze(["https://trng-iching-relay.chiacheng-tsao.workers.dev/qrng/lfd","cloudflare_worker_relay_v1"])
+});
+const SOURCES=new Set(Object.keys(QRNG_IDENTITIES));
 const TIME_SEMANTICS="client request and reception, not TRNG hardware generation";
 const require=(ok,code)=>{if(!ok)throw Error(code)};
 const validLine=v=>[6,7,8,9].includes(v);
@@ -30,7 +34,7 @@ function freeze(value){
 // adapters; this module is not an authorization mechanism or record writer.
 export function createHeavenEarthTransaction({prepare,observe,preflight,acquireSample,assemble,now=Date.now}){
  for(const adapter of [prepare,observe,preflight,acquireSample,assemble,now])require(typeof adapter==="function","missing_adapter");
- let busy=false,lastFormedAnchor=null;
+ let busy=false;const formedAnchors=new Set();
  return async function run(source){
   require(!busy,"transaction_busy");
   require(SOURCES.has(source),"invalid_qrng_source");
@@ -44,17 +48,20 @@ export function createHeavenEarthTransaction({prepare,observe,preflight,acquireS
    await prepare();
    phase="casting_time_guard";
    const anchor=clock();summary.anchor_utc=utc(anchor);
-   require(anchor!==lastFormedAnchor,"duplicate_time");
+   require(!formedAnchors.has(anchor),"duplicate_time");
    phase="five_domain_acquisition";summary.events.push(phase);
-   const records=[];
+   const records=[],recordsJson=[];
    for(const domain of ACQUISITION_ORDER){
     if(domain!=="Earth")summary.five_domain_http_attempts++;
-    let r;
+    let r,raw=null;
     try{
-     r=freeze(clone(await observe(domain,summary.anchor_utc)));
+     // Keep native evidence JSON byte-for-byte; JS Number must not round evidence.
+     raw=await observe(domain,summary.anchor_utc);
+     require(typeof raw==="string"&&raw.length>0&&raw.length<=16*1024*1024,"invalid_observation_json");
+     r=freeze(JSON.parse(raw));
      require(r?.domain===domain,"domain_identity");
-    }catch{r=freeze({domain,status:"incomplete",reason:"execution_failed",error_type:"observation_error"})}
-    records.push(r);
+    }catch{raw=null;r=freeze({domain,status:"incomplete",reason:"execution_failed",error_type:"observation_error"})}
+    records.push(r);recordsJson.push(raw);
     summary.domains.push({domain,status:r.status,reason:r.reason});
    }
    const completed=clock();summary.five_domain_completed_at_utc=utc(completed);
@@ -67,7 +74,7 @@ export function createHeavenEarthTransaction({prepare,observe,preflight,acquireS
     }
     throw Error("incomplete_five_domain_evaluation");
    }
-   const ordered=Object.freeze([...records]);
+   const ordered=Object.freeze([...recordsJson]);
    const five=freeze(clone(await preflight(ordered,summary.anchor_utc,utc(completed))));
    require(Array.isArray(five)&&five.length===5&&five.every((v,i)=>validLine(v)&&v===records.find(r=>r.domain===LINE_ORDER[i]).line),"invalid_preflight_lines");
    const before=clock();summary.preflight_completed_at_utc=utc(before);summary.events.push("five_domain_preflight_pass");
@@ -75,7 +82,7 @@ export function createHeavenEarthTransaction({prepare,observe,preflight,acquireS
    const sample=freeze(clone(await acquireSample(source)));
    const after=clock();
    phase="qrng_response_validation";summary.events.push(phase);
-   require(sample?.source===source&&typeof sample.raw_hex==="string"&&/^[0-9a-f]{6}$/.test(sample.raw_hex)&&sample.timestamp_semantics===TIME_SEMANTICS,"invalid_qrng_identity");
+   require(sample?.source===source&&sample.source_endpoint===QRNG_IDENTITIES[source][0]&&sample.source_transport===QRNG_IDENTITIES[source][1]&&typeof sample.raw_hex==="string"&&/^[0-9a-f]{6}$/.test(sample.raw_hex)&&sample.timestamp_semantics===TIME_SEMANTICS,"invalid_qrng_identity");
    const requested=stampMs(sample.request_time_utc),received=stampMs(sample.receive_time_utc);
    require(before<=requested&&requested<=received&&received<=after,"qrng_chronology");
    summary.qrng_request_time_utc=sample.request_time_utc;summary.qrng_receive_time_utc=sample.receive_time_utc;
@@ -84,8 +91,8 @@ export function createHeavenEarthTransaction({prepare,observe,preflight,acquireS
    const cast=freeze(clone(await assemble(five,sample.raw_hex)));
    require(cast?.hexagram?.lines_bottom_to_top?.length===6&&five.every((v,i)=>v===cast.hexagram.lines_bottom_to_top[i])&&validLine(cast.hexagram.lines_bottom_to_top[5])&&/^[01]{4}$/.test(cast.top_line_bits),"invalid_assembly");
    summary.events.push("top_line_validation_pass","assembly_pass");
-   summary.status="assembled";summary.hexagram_assembled=true;lastFormedAnchor=anchor;
-   formed=freeze({anchor_utc:summary.anchor_utc,sample,records:LINE_ORDER.map(d=>records.find(r=>r.domain===d)),cast});
+   summary.status="assembled";summary.hexagram_assembled=true;formedAnchors.add(anchor);
+   formed=freeze({anchor_utc:summary.anchor_utc,sample,records_json:LINE_ORDER.map(d=>recordsJson[records.findIndex(r=>r.domain===d)]),cast});
   }catch(e){
    summary.failure_phase=phase;summary.error_type="transaction_error";
    // Do not copy provider bodies or exception strings into saved diagnostics.
