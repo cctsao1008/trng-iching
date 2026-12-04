@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Hexagram Casting — Beta</title>
+<title>Hexagram Casting — TRNG-I Ching</title>
 <style>
 :root{color-scheme:light dark;--bg:#f7f6f2;--paper:#fffefa;--ink:#242924;--muted:#606761;--line:#d5d9d2;--accent:#365f50;--chosen:#edf4ef;--move:#925f22;--notice:#f4eee1}
 @media(prefers-color-scheme:dark){:root{--bg:#151a17;--paper:#202822;--ink:#eef1eb;--muted:#bdc8bd;--line:#48564c;--accent:#a5d3b9;--chosen:#293c30;--move:#f0bd76;--notice:#353024}}
@@ -37,7 +37,7 @@ const $=id=>document.getElementById(id);
 const corpus=JSON.parse($("corpus").textContent);
 const referenceFixtures=JSON.parse($("reference-fixtures").textContent);
 function assemble(raw,matrix,triples,names){
- if(typeof raw!=="string"||!/^[0-9a-fA-F]{6}$/.test(raw))throw Error("invalid_response");
+ if(typeof raw!=="string"||raw.length!==6||!/^[0-9a-fA-F]{6}$/.test(raw))throw Error("invalid_response");
  const lines=[...raw].map(x=>{const v=parseInt(x,16);return v===0?6:v<=5?7:v<=12?8:9});
  const moving=lines.flatMap((v,i)=>v===6||v===9?[i+1]:[]);
  function figure(rel){const bits=lines.map(v=>rel?([6,7].includes(v)?1:0):([7,9].includes(v)?1:0)).join("");const id=matrix[triples.indexOf(bits.slice(0,3))][triples.indexOf(bits.slice(3))];return {number:id,name:names[id][0]}}
@@ -62,8 +62,8 @@ function derive(r,ref,corpus){
 const matrix=[[1,43,14,34,9,5,26,11],[10,58,38,54,61,60,41,19],[13,49,30,55,37,63,22,36],[25,17,21,51,42,3,27,24],[44,28,50,32,57,48,18,46],[6,47,64,40,59,29,4,7],[33,31,56,62,53,39,52,15],[12,45,35,16,20,8,23,2]],triples=["111","110","101","100","011","010","001","000"];
 const methods=["mph","quantum","heaven-earth"];
 const words={
-zh:{title:"起卦",notice:"量子卦已接入即時亂數服務（測試版）。天地卦及萬象卦尚未開放；完整曆象仍待整合。",methodLegend:"起卦方式",names:["萬象卦","量子卦","天地卦"],desc:["以六種自然物理現象的變化成卦，不另使用亂數。","以量子亂數成卦，採用傳統揲蓍的機率分布。","結合自然、人類活動與量子亂數成卦。"],guide:"若不確定如何選擇，可先從量子卦開始。三種方法的準確性並無已證實的高低之分。",cast:"起卦",again:"再起一卦",busy:"正在取得量子亂數…",advanced:"進階設定",provider:"量子亂數來源",providerHelp:"兩者皆提供量子亂數，採用相同的成卦規則。每次起卦只向選定來源取得一筆資料。",scenario:"原型測試情境",scenarios:["單一動爻","無動爻","六爻皆變（乾）","曆象不完整","未能成卦"],result:"卦象",brief:"簡明",detail:"詳細",primary:"本卦",relating:"之卦",moving:"動爻",none:"無動爻",line:"爻",text:"周易",judgment:"卦辭",tuan:"彖傳",image:"大象傳",small:"小象傳",variant:"異文",calendar:"天地曆象",date:"起卦時間（UTC+8）",missing:"尚未提供",partial:"農曆、節氣及年月柱尚待整合。",record:"起卦紀錄",method:"起卦方式",source:"量子亂數來源",references:"解卦參考",pending:"月柱尚未提供，月破從略。完整曆象尚待整合。",sources:"文獻出處",copy:"複製",copied:"已複製",export:"匯出 JSON",failure:"未能成卦",failureText:"未能取得有效亂數，沒有成卦。可稍後自行再次起卦。",formed:"已成卦。",copyFail:"無法使用剪貼簿，請手動複製下方文字。",exportFail:"無法匯出紀錄。",exported:"已建立紀錄檔下載。",about:"關於",fixture:"即時量子卦 · 測試版",original:"經文沿用中文原文。"},
-en:{title:"Hexagram Casting",notice:"Live Quantum beta. Heaven and Earth and Myriad Phenomena are not yet available; full calendar context is pending.",methodLegend:"Casting method",names:["Myriad Phenomena","Quantum","Heaven and Earth"],desc:["Cast from changes in six natural physical phenomena, without randomness as a separate input.","Cast using quantum randomness with traditional yarrow-stalk probabilities.","Cast from a combination of nature, human activity and quantum randomness."],guide:"Not sure which to choose? Start with Quantum. No method has demonstrated superior predictive accuracy.",cast:"Cast Hexagram",again:"Cast Again",busy:"Retrieving quantum randomness…",advanced:"Advanced settings",provider:"Randomness source",providerHelp:"Both provide quantum randomness and use the same casting rules. Each cast requests one sample from the selected provider.",scenario:"Prototype scenario",scenarios:["One moving line","No moving lines","Six moving lines (Qian)","Incomplete calendar context","No hexagram formed"],result:"Hexagram",brief:"Brief",detail:"Detailed",primary:"Primary",relating:"Relating",moving:"Moving lines",none:"No moving lines",line:"Line",text:"Zhouyi",judgment:"Judgment",tuan:"Tuan",image:"Greater Image",small:"Lesser Image",variant:"Variant",calendar:"Calendar & Astronomy",date:"Casting time (UTC+8)",missing:"Unavailable",partial:"Lunar date, solar term, year and month pillars are pending.",record:"Casting record",method:"Casting method",source:"Randomness source",references:"Interpretation references",pending:"Month pillar unavailable; month break omitted. Full astronomical context is pending.",sources:"References",copy:"Copy",copied:"Copied",export:"Export JSON",failure:"No hexagram formed",failureText:"No valid randomness received; no hexagram formed. You may deliberately try again.",formed:"Hexagram formed.",copyFail:"Clipboard unavailable. Please copy the text below manually.",exportFail:"Could not export record.",exported:"Record download created.",about:"About",fixture:"Live Quantum · Beta",original:"Classical Chinese text is preserved; translations are not included."}
+zh:{title:"起卦",notice:"量子卦已接入即時亂數服務（測試版）。天地卦及萬象卦尚未開放；完整曆象仍待整合。",methodLegend:"起卦方式",names:["萬象卦","量子卦","天地卦"],desc:["以六種自然物理現象的變化成卦，不另使用亂數。","以量子亂數成卦，採用傳統揲蓍的機率分布。","結合自然、人類活動與量子亂數成卦。"],guide:"若不確定如何選擇，可先從量子卦開始。三種方法的準確性並無已證實的高低之分。",cast:"起卦",again:"再起一卦",busy:"正在取得量子亂數…",advanced:"進階設定",provider:"量子亂數來源",providerHelp:"兩者皆提供量子亂數，採用相同的成卦規則。每次起卦只向選定來源取得一筆資料。",scenario:"原型測試情境",scenarios:["單一動爻","無動爻","六爻皆變（乾）","曆象不完整","未能成卦"],result:"卦象",brief:"簡明",detail:"詳細",primary:"本卦",relating:"之卦",moving:"動爻",none:"無動爻",line:"爻",text:"周易",judgment:"卦辭",tuan:"彖傳",image:"大象傳",small:"小象傳",variant:"異文",calendar:"天地曆象",date:"起卦時間（UTC+8）",missing:"尚未提供",partial:"節氣及年月柱尚待整合。",calendarBusy:"正在取得農曆資料…",lunar:"農曆",lunarUnavailable:"農曆資料暫未取得",record:"起卦紀錄",method:"起卦方式",source:"量子亂數來源",references:"解卦參考",pending:"月柱尚未提供，月破從略。完整曆象尚待整合。",sources:"文獻出處",copy:"複製",copied:"已複製",export:"匯出 JSON",failure:"未能成卦",failureText:"未能取得有效亂數，沒有成卦。可稍後自行再次起卦。",formed:"已成卦。",copyFail:"無法使用剪貼簿，請手動複製下方文字。",exportFail:"無法匯出紀錄。",exported:"已建立紀錄檔下載。",about:"關於",fixture:"即時量子卦 · 測試版",original:"經文沿用中文原文。"},
+en:{title:"Hexagram Casting",notice:"Live Quantum beta. Heaven and Earth and Myriad Phenomena are not yet available; full calendar context is pending.",methodLegend:"Casting method",names:["Myriad Phenomena","Quantum","Heaven and Earth"],desc:["Cast from changes in six natural physical phenomena, without randomness as a separate input.","Cast using quantum randomness with traditional yarrow-stalk probabilities.","Cast from a combination of nature, human activity and quantum randomness."],guide:"Not sure which to choose? Start with Quantum. No method has demonstrated superior predictive accuracy.",cast:"Cast Hexagram",again:"Cast Again",busy:"Retrieving quantum randomness…",advanced:"Advanced settings",provider:"Randomness source",providerHelp:"Both provide quantum randomness and use the same casting rules. Each cast requests one sample from the selected provider.",scenario:"Prototype scenario",scenarios:["One moving line","No moving lines","Six moving lines (Qian)","Incomplete calendar context","No hexagram formed"],result:"Hexagram",brief:"Brief",detail:"Detailed",primary:"Primary",relating:"Relating",moving:"Moving lines",none:"No moving lines",line:"Line",text:"Zhouyi",judgment:"Judgment",tuan:"Tuan",image:"Greater Image",small:"Lesser Image",variant:"Variant",calendar:"Calendar & Astronomy",date:"Casting time (UTC+8)",missing:"Unavailable",partial:"Solar term, year and month pillars are pending.",calendarBusy:"Retrieving lunar date…",lunar:"Lunar date",lunarUnavailable:"Lunar date unavailable",record:"Casting record",method:"Casting method",source:"Randomness source",references:"Interpretation references",pending:"Month pillar unavailable; month break omitted. Full astronomical context is pending.",sources:"References",copy:"Copy",copied:"Copied",export:"Export JSON",failure:"No hexagram formed",failureText:"No valid randomness received; no hexagram formed. You may deliberately try again.",formed:"Hexagram formed.",copyFail:"Clipboard unavailable. Please copy the text below manually.",exportFail:"Could not export record.",exported:"Record download created.",about:"About",fixture:"Live Quantum · Beta",original:"Classical Chinese text is preserved; translations are not included."}
 };
 
 const names={"1":["乾為天","乾"],"2":["坤為地","坤"],"3":["水雷屯","屯"],"4":["山水蒙","蒙"],"5":["水天需","需"],"6":["天水訟","訟"],"7":["地水師","師"],"8":["水地比","比"],"9":["風天小畜","小畜"],"10":["天澤履","履"],"11":["地天泰","泰"],"12":["天地否","否"],"13":["天火同人","同人"],"14":["火天大有","大有"],"15":["地山謙","謙"],"16":["雷地豫","豫"],"17":["澤雷隨","隨"],"18":["山風蠱","蠱"],"19":["地澤臨","臨"],"20":["風地觀","觀"],"21":["火雷噬嗑","噬嗑"],"22":["山火賁","賁"],"23":["山地剝","剝"],"24":["地雷復","復"],"25":["天雷無妄","無妄"],"26":["山天大畜","大畜"],"27":["山雷頤","頤"],"28":["澤風大過","大過"],"29":["坎為水","坎"],"30":["離為火","離"],"31":["澤山咸","咸"],"32":["雷風恆","恆"],"33":["天山遯","遯"],"34":["雷天大壯","大壯"],"35":["火地晉","晉"],"36":["地火明夷","明夷"],"37":["風火家人","家人"],"38":["火澤睽","睽"],"39":["水山蹇","蹇"],"40":["雷水解","解"],"41":["山澤損","損"],"42":["風雷益","益"],"43":["澤天夬","夬"],"44":["天風姤","姤"],"45":["澤地萃","萃"],"46":["地風升","升"],"47":["澤水困","困"],"48":["水風井","井"],"49":["澤火革","革"],"50":["火風鼎","鼎"],"51":["震為雷","震"],"52":["艮為山","艮"],"53":["風山漸","漸"],"54":["雷澤歸妹","歸妹"],"55":["雷火豐","豐"],"56":["火山旅","旅"],"57":["巽為風","巽"],"58":["兌為澤","兌"],"59":["風水渙","渙"],"60":["水澤節","節"],"61":["風澤中孚","中孚"],"62":["雷山小過","小過"],"63":["水火既濟","既濟"],"64":["火水未濟","未濟"]};
@@ -75,13 +75,13 @@ function el(tag,content,cls){const node=document.createElement(tag);if(content!=
 function append(parent,...nodes){parent.append(...nodes);return parent}
 function set(id,key){$(id).textContent=t(key)}
 function renderControls(){
- document.documentElement.lang=lang==="zh"?"zh-Hant":"en";document.title=t("title")+" — UX prototype";
+ document.documentElement.lang=lang==="zh"?"zh-Hant":"en";document.title=lang==="zh"?"起卦 — TRNG-I Ching":"Hexagram Casting — TRNG-I Ching";
  ["heading","notice","methodLegend","guide","advancedLabel","providerLabel","providerHelp","about"].forEach(id=>set(id,({heading:"title",advancedLabel:"advanced",providerLabel:"provider",scenarioLabel:"scenario"})[id]||id));
  $("zh").setAttribute("aria-pressed",String(lang==="zh"));$("en").setAttribute("aria-pressed",String(lang==="en"));
  $("methods").replaceChildren();
  methods.forEach((m,i)=>{const label=el("label",undefined,"method"),input=el("input"),body=el("span");input.type="radio";input.name="method";input.value=m;input.checked=m===method;input.disabled=busy||m!=="quantum";input.addEventListener("change",()=>{method=m;renderControls();const focus=$("methods").querySelector("input:checked");if(focus)focus.focus()});append(body,el("strong",t("names")[i]),el("span",t("desc")[i]+(m==="quantum"?"":lang==="zh"?"（尚未開放）":" (Not yet available)")));append(label,input,body);$("methods").append(label)});
  $("advanced").hidden=method==="mph";$("provider").value=provider;$("provider").disabled=busy;
- $("cast").disabled=busy;$("cast").textContent=t(busy?"busy":record?"again":"cast");$("status").textContent=statusKey?t(statusKey):"";
+ $("cast").disabled=busy;$("cast").textContent=t(busy?(statusKey==="calendarBusy"?"calendarBusy":"busy"):record?"again":"cast");$("status").textContent=statusKey?t(statusKey):"";
 }
 function movingLines(r){return r.lines_bottom_to_top.map((v,i)=>v===6||v===9?i+1:0).filter(Boolean)}
 function figure(r,isRelating){
@@ -97,7 +97,14 @@ function textParts(r){const parts=[];const detailed=depth==="detail";function wh
  whole(r.primary,t("primary"));const h=corpus[r.primary];for(const pos of movingLines(r)){const l=h.lines[pos-1];parts.push([l.label,l.text]);if(detailed&&l.text_with_variants)parts.push([t("variant"),l.text_with_variants]);if(detailed)parts.push([t("small"),h.line_images[pos-1]])}
  if(movingLines(r).length===6&&h.special_line){parts.push([h.special_line.label,h.special_line.text]);if(detailed)parts.push([t("small"),h.special_line.image])}if(r.relating)whole(r.relating,t("relating"));return parts;
 }
-function metadata(r){const z=lang==="zh",p=r.exportRecord.ganzhi;return [[t("method"),t("names")[1]],[t("source"),r.provider],[t("date"),r.exportRecord.timestamp],[z?"UTC 時間":"UTC time",r.received],[z?"干支（日／時）":"Day / hour pillars",p.day+" / "+p.hour],[t("calendar"),t("partial")],...(depth==="detail"?[[z?"原始亂數":"Raw randomness",r.exportRecord.randomness.raw_hex]]:[])]}
+function movingLabels(r){return movingLines(r).map(p=>corpus[r.primary].lines[p-1].label).join(lang==="zh"?"、":", ")||t("none")}
+function lunarLabel(lunar){if(!lunar)return t("lunarUnavailable");return lunar.year+(lang==="zh"?"年 ":" / ")+(lunar.is_leap_month?(lang==="zh"?"閏":"Leap "):"")+lunar.month+(lang==="zh"?"月":" / ")+lunar.day+(lang==="zh"?"日":"")}
+function metadata(r){const z=lang==="zh",p=r.exportRecord.ganzhi,ts=r.exportRecord.timestamp,lunar=r.exportRecord.calendar?.lunar;return [[t("method"),t("names")[1]],[t("source"),r.provider],[t("date"),ts.slice(0,19).replace("T"," ").replaceAll("-","/")],[t("lunar"),lunarLabel(lunar)],[z?"干支（日／時）":"Day / hour pillars",p.day+" / "+p.hour],[t("calendar"),t("partial")],...(depth==="detail"?[[z?"UTC 時間":"UTC time",r.received],[z?"原始亂數":"Raw randomness",r.exportRecord.randomness.raw_hex]]:[])]}
+const hkoDataset="https://data.gov.hk/en-data/dataset/hk-hko-rss-gregorian-lunar-calendar-conversion-table";
+const hkoTerms="https://data.gov.hk/en/terms-and-conditions";
+function hkoAttribution(){return lang==="zh"?"農曆來源：香港天文台、香港特別行政區政府及 DATA.GOV.HK；資料權利歸其所有。":"Lunar data: Hong Kong Observatory, HKSAR Government and DATA.GOV.HK; intellectual property rights belong to their respective owners."}
+function renderCalendarSources(root,r){if(!r.exportRecord.calendar)return;root.append(el("p",hkoAttribution(),"muted"));root.append(referenceDisclosure("calendar",[{label:lang==="zh"?"公曆與農曆對照表":"Gregorian–Lunar calendar conversion",url:hkoDataset},{label:lang==="zh"?"開放資料使用條款":"Open data terms",url:hkoTerms}]));}
+
 function citations(r){return [...new Set([r.primary,r.relating].filter(Boolean))].map(n=>corpus[n].source)}
 
 function referenceBlocks(r){
@@ -146,18 +153,18 @@ function renderReferences(root,r){
   if(b.table){const list=el("div",undefined,"najia-list");for(const x of b.table){const item=el("div",undefined,"najia-row");append(item,el("strong",x.line+(x.moving?" "+x.moving:"")),el("span",[x.spirit,x.relative,x.stem,x.role,x.marks].filter(Boolean).join(" · ")));if(x.changed)item.append(el("small",l("變爻：","Changed: ")+x.changed+(x.turn?" · "+x.turn:"")));list.append(item)}group.append(list);for(const x of b.hidden)group.append(el("p",l("伏神：","Hidden line: ")+x,"muted"))}
   group.append(referenceDisclosure("tradition-"+index,b.sources.map(s=>({label:s.title,url:s.url,locator:s.locator}))));
  }
- container.append(el("p",t("pending"),"muted"));
+ 
 }
 
-function readable(r){return [t("fixture"),t("primary")+": "+r.primary+" "+names[r.primary][lang==="zh"?0:1],t("moving")+": "+(movingLines(r).join(", ")||t("none")),...(r.relating?[t("relating")+": "+r.relating+" "+names[r.relating][lang==="zh"?0:1]]:[]),...metadata(r).map(x=>x.join(": ")),...textParts(r).map(x=>x.join("\n")),t("sources")+": Chinese Wikisource (CC BY-SA 4.0)",...citations(r),...(depth==="detail"?[...referenceText(r),t("pending")]:[])].join("\n")}
+function readable(r){return [t("fixture"),t("primary")+": "+r.primary+" "+names[r.primary][lang==="zh"?0:1],t("moving")+": "+(movingLabels(r)),...(r.relating?[t("relating")+": "+r.relating+" "+names[r.relating][lang==="zh"?0:1]]:[]),...metadata(r).map(x=>x.join(": ")),...textParts(r).map(x=>x.join("\n")),t("sources")+": Chinese Wikisource (CC BY-SA 4.0)",...citations(r),...(r.exportRecord.calendar?[hkoAttribution(),hkoDataset,hkoTerms]:[]),...(depth==="detail"?referenceText(r):[])].join("\n")}
 function renderResult(){
  const root=$("result");root.replaceChildren();root.hidden=!record;if(!record)return;
  const head=el("div",undefined,"row"),heading=el("h2",t("result"));heading.id="resultTitle";head.append(heading);root.append(head,el("p",record.status==="no_hexagram"?record.provider:t("fixture"),"muted"));
  if(record.status==="no_hexagram"){append(root,el("h3",t("failure")),el("p",t("failureText")),el("p",reasonText(record.reason),"muted"));return}
  const controls=el("div");controls.setAttribute("role","group");controls.setAttribute("aria-label",t("result"));for(const mode of ["brief","detail"]){const btn=el("button",t(mode));btn.type="button";btn.dataset.depth=mode;btn.setAttribute("aria-pressed",String(depth===mode));btn.addEventListener("click",()=>{depth=mode;renderResult();const next=root.querySelector('[data-depth="'+mode+'"]');if(next)next.focus()});controls.append(btn)}head.append(controls);
- const figs=el("div",undefined,"figures");figs.append(figure(record,false));if(record.relating)figs.append(figure(record,true));root.append(figs,el("p",movingLines(record).length?t("moving")+": "+movingLines(record).join(", "):t("none")));
+ const figs=el("div",undefined,"figures");figs.append(figure(record,false));if(record.relating)figs.append(figure(record,true));root.append(figs,el("p",movingLines(record).length?t("moving")+": "+movingLabels(record):t("none")));
  const texts=section(root,t("text"));for(const [label,value] of textParts(record))passage(texts,label,value);if(lang==="en")texts.append(el("p",t("original"),"muted"));renderZhouyiSources(texts,record);
- const meta=section(root,t("record")),dl=el("dl",undefined,"meta");for(const [key,value] of metadata(record))append(dl,el("dt",key),el("dd",value));meta.append(dl);
+ const meta=section(root,t("record")),dl=el("dl",undefined,"meta");for(const [key,value] of metadata(record))append(dl,el("dt",key),el("dd",value));meta.append(dl);renderCalendarSources(meta,record);
  if(depth==="detail")renderReferences(root,record);
  
  const actions=el("div",undefined,"actions"),copy=el("button",t("copy")),exp=el("button",t("export")),message=el("p",undefined,"muted");message.setAttribute("role","status");
@@ -191,9 +198,34 @@ async function acquireQuantum(source){
   return {status:"formed",method:"quantum",provider:source,primary:h.primary.number,relating:h.moving_lines.length?h.relating.number:null,lines_bottom_to_top:Object.freeze([...h.lines_bottom_to_top]),received:utc,exportRecord:exp};
  }catch(e){if(controller.signal.aborted)throw Error("timeout");throw e}finally{clearTimeout(timer)}
 }
+
+const hkoEndpoint="https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php";
+function parseHkoLunar(doc,civil){
+ if(!doc||typeof doc.LunarYear!=="string"||typeof doc.LunarDate!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(civil))throw Error("invalid_calendar");
+ const stems="甲乙丙丁戊己庚辛壬癸",branches="子丑寅卯辰巳午未申酉戌亥",months=["正","二","三","四","五","六","七","八","九","十","十一","十二"],days=["初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"];
+ const gz=doc.LunarYear.trim().match(/^([甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥])年(?:[，,].*)?$/);
+ const date=doc.LunarDate.trim().match(/^(閏)?(正|一|二|三|四|五|六|七|八|九|十|十一|十二|冬|臘)月(.+)$/);
+ if(!gz||!date)throw Error("invalid_calendar");
+ const cy=Number(civil.slice(0,4)), candidates=[cy,cy-1].filter(y=>{const i=((y-1984)%60+60)%60;return stems[i%10]+branches[i%12]===gz[1]});
+ const month=months.indexOf(({一:"正",冬:"十一",臘:"十二"})[date[2]]||date[2])+1,day=days.indexOf(date[3])+1;
+ if(candidates.length!==1||month<1||day<1)throw Error("invalid_calendar");
+ return {year:candidates[0],month,day,is_leap_month:!!date[1]};
+}
+async function attachLunar(r){
+ const civil=r.exportRecord.timestamp.slice(0,10),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+ try{
+  const res=await fetch(hkoEndpoint+"?date="+encodeURIComponent(civil),{method:"GET",mode:"cors",credentials:"omit",redirect:"error",signal:controller.signal});
+  if(res.status!==200||!/json/i.test(res.headers.get("content-type")||"")||!res.body)throw Error("invalid_calendar");
+  const reader=res.body.getReader();let bytes=[];while(true){const {done,value}=await reader.read();if(done)break;if(bytes.length+value.length>4096){await reader.cancel();throw Error("invalid_calendar")}bytes.push(...value)}
+  const lunar=parseHkoLunar(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(bytes))),civil);
+  const exp={...r.exportRecord,calendar:{lunar},errors:r.exportRecord.errors.filter(e=>e.component!=="calendar")};
+  return {...r,exportRecord:exp};
+ }catch{return r}finally{clearTimeout(timer)}
+}
+
 function reasonText(code){const zh=lang==="zh";if(/^HTTP \d{3}$/.test(code))return code;return ({invalid_response:zh?"亂數回應格式不正確":"Invalid randomness response",response_too_large:zh?"回應過大":"Response too large",timeout:zh?"連線逾時":"Request timed out",clock_error:zh?"裝置時鐘異常":"Client clock error",duplicate_time:zh?"同一時刻已成卦":"Duplicate formation instant"})[code]||(zh?"連線失敗（可能為網路或 CORS 限制）":"Connection failed (network or CORS restriction possible)")}
 $("cast").onclick=async()=>{if(busy||method!=="quantum")return;busy=true;statusKey="busy";record=null;renderControls();renderResult();const source=provider;
- try{record=Object.freeze(await acquireQuantum(source));statusKey="formed"}catch(e){record=Object.freeze({status:"no_hexagram",provider:source,reason:e.message});statusKey="failure"}
+ try{const formed=await acquireQuantum(source);statusKey="calendarBusy";renderControls();record=Object.freeze(await attachLunar(formed));statusKey="formed"}catch(e){record=Object.freeze({status:"no_hexagram",provider:source,reason:e.message});statusKey="failure"}
  finally{depth="brief";expandedReferences.clear();busy=false;renderControls();renderResult();$("result").focus()}
 };
 
