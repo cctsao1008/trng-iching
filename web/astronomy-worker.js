@@ -1,6 +1,7 @@
 // ChatGPT: browser adapter for the existing Python scientific model (#27).
 // No entropy or question requests. Synthetic operations remain offline.
-// Explicit live-noaa operations fetch one native NOAA response for a bounded internal probe.
+// Explicit live operations fetch one native response for a bounded internal probe.
+// Restricted research sources require explicit per-operation acknowledgement.
 "use strict";
 const PYODIDE="https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
 const KERNEL_SHA256="c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2";
@@ -73,7 +74,10 @@ import hashlib, base64
 from datetime import timedelta
 from decimal import Decimal
 from astronomy import validate_earth_endpoint
-from observations.myriad import myriad_window, myriad_block_trend
+from observations.myriad import (myriad_window, myriad_block_trend, native_source_url,
+    parse_intermagnet_iaga, parse_nmdb_nest)
+from method_profiles import MYRIAD_PRODUCTS
+from urllib.parse import urlencode
 from observations.heaven_earth import normalize, from_http
 from transport import endpoint, validate_payload, _decode_response, iso
 from observations.noaa import parse_water, parse_solar_product
@@ -126,6 +130,71 @@ def web_noaa_result(operation, stamp, metadata_json, body_b64):
                        "transport":meta, "result":result, "ready_for_cast":False,
                        "actual_source_use_approved":False},
                        ensure_ascii=False, allow_nan=False, default=str)
+
+def research_source(operation):
+    return {"geomagnetic":"D06", "cosmic":"D26-NEST"}[operation.split(":")[-1]]
+
+def web_research_plan(operation, stamp):
+    anchor = parse_iso(stamp)
+    start, end = myriad_window(anchor)
+    source = research_source(operation)
+    if source == "D06":
+        # Match acquire_intermagnet, not the separate USGS one-second probe.
+        days = ((end - timedelta(minutes=1)).date() - start.date()).days + 1
+        url = "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?" + urlencode(dict(
+            Request="GetData", format="iaga2002", observatoryIagaCode="BOU",
+            samplesPerDay=1440, dataStartDate=start.date().isoformat(),
+            dataDuration=days, publicationState="best-avail", orientation="Native"))
+    else:
+        url = native_source_url(source, start, end)
+    return json.dumps({"url":url,"source":source})
+
+def web_research_result(operation, stamp, metadata_json, body_b64):
+    anchor = parse_iso(stamp)
+    start, end = myriad_window(anchor)
+    source = research_source(operation)
+    body = base64.b64decode(body_b64, validate=True)
+    if not 0 < len(body) <= 16*1024*1024:
+        raise ValueError("physical response size")
+    live = operation.startswith("live-research:")
+    meta = json.loads(metadata_json) if live else None
+    received = None
+    if live:
+        plan = json.loads(web_research_plan(operation, stamp))
+        if type(meta["status"]) is not int or meta["status"] != 200 or meta["url"] != plan["url"]:
+            raise ValueError("physical response identity mismatch")
+        requested, receipt = parse_iso(meta["requested_at"]), parse_iso(meta["received_at"])
+        if not anchor <= requested <= receipt:
+            raise ValueError("physical request chronology")
+        received = iso(receipt)
+        if source == "D26-NEST" and not any(m in meta["content_type"].lower() for m in ("text/plain","text/html")):
+            raise ValueError("expected NEST ASCII response")
+    text = body.decode("utf-8-sig")
+    if source == "D06":
+        native, headers = parse_intermagnet_iaga(text)
+        credits = ["INTERMAGNET and USGS Boulder magnetic observatory; data via BGS GIN. Noncommercial research; derived results, not official products."]
+        terms = ["https://intermagnet.org/data_conditions.html"]
+    else:
+        native, headers = parse_nmdb_nest(text)
+        if (headers["query_start_utc"], headers["query_end_utc"]) != (iso(start),iso(end)):
+            raise ValueError("NEST response query bounds mismatch")
+        credits = ["NMDB database, established under EU FP7 contract 213007; Oulu neutron monitor data website and Sodankyla Geophysical Observatory, University of Oulu."]
+        terms = ["https://www.nmdb.eu/nest/statements.html","https://cosmicrays.oulu.fi/readme.html"]
+    rows = [dict(time=t,source=MYRIAD_PRODUCTS[source][0],value=v,
+                 eligible=v is not None and (source=="D06" or v>0)) for t,v in native]
+    sha = hashlib.sha256(body).hexdigest()
+    result = myriad_block_trend(source,rows,start,end)
+    result.update(input_sha256=sha,evidence_kind="native_observation_labels" if live else "caller_supplied_native_text",
+                  received_at=received)
+    if source=="D06":
+        result["native_metadata"]=headers
+    return json.dumps(dict(profile="mph",operation=operation,anchor_utc=iso_utc(anchor),
+        window_start_utc=iso_utc(start),window_end_utc=iso_utc(end),
+        transport=dict(meta,entity_sha256=sha,entity_bytes=len(body),row_count=len(native)) if live else None,
+        result=result,native_metadata=headers,attribution=credits,terms=terms,
+        research_only=True,ready_for_cast=False,actual_source_use_approved=False,
+        source_qc_validated=False,publication_finality_verified=False,historical_as_of_verified=False,
+        qrng_requests=0),ensure_ascii=False,allow_nan=False,default=str)
 
 def web_physical(operation, stamp, payload):
     # Fixed request time; caller may not override window, cadence or source.
@@ -180,12 +249,12 @@ def web_physical(operation, stamp, payload):
  return py;
 }
 // No polling, retries, redirects, credentials, fallback or caller-supplied URL.
-async function acquireNoaa(url, anchor){
+async function acquireNoaa(url, anchor, research=false){
  const u=new URL(url);
  if(u.protocol!=="https:"||u.username||u.password||u.port||u.hash||
-    !((u.hostname==="api.tidesandcurrents.noaa.gov"&&u.pathname==="/api/prod/datagetter")||
-      (u.hostname==="services.swpc.noaa.gov"&&["/json/rtsw/rtsw_mag_1m.json","/json/rtsw/rtsw_wind_1m.json"].includes(u.pathname)&&!u.search)))throw Error("noaa_endpoint");
- const max=16*1024*1024, controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+    !(research?((u.hostname==="imag-data.bgs.ac.uk"&&u.pathname==="/GIN_V1/GINServices")||(u.hostname==="www.nmdb.eu"&&u.pathname==="/nest/draw_graph.php")):((u.hostname==="api.tidesandcurrents.noaa.gov"&&u.pathname==="/api/prod/datagetter")||
+      (u.hostname==="services.swpc.noaa.gov"&&["/json/rtsw/rtsw_mag_1m.json","/json/rtsw/rtsw_wind_1m.json"].includes(u.pathname)&&!u.search))))throw Error("observation_endpoint");
+ const max=16*1024*1024, controller=new AbortController(),timer=setTimeout(()=>controller.abort(),research&&u.hostname==="imag-data.bgs.ac.uk"?60000:15000);
  const requested=Date.now(),started=performance.now();
  try{
   if(requested<Date.parse(anchor))throw Error("clock_error");
@@ -193,7 +262,7 @@ async function acquireNoaa(url, anchor){
   if(res.status!==200)throw Error("HTTP "+res.status);
   if(res.url!==url)throw Error("noaa_response_url");
   const content_type=res.headers.get("content-type")||"";
-  if(!/json/i.test(content_type)||!res.body)throw Error("noaa_content_type");
+  if(!res.body||(!research&&!/json/i.test(content_type)))throw Error("observation_content_type");
   // Content-Length may reflect compressed bytes; cap the actual decoded entity.
   const reader=res.body.getReader();let size=0;const chunks=[];
   while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw Error("noaa_body_size")}chunks.push(value)}
@@ -219,8 +288,11 @@ self.onmessage=async ({data})=>{
   if(typeof data?.timestamp!=="string"||!Number.isFinite(Date.parse(data.timestamp)))throw Error("invalid_timestamp");
   const operation=data.operation||"snapshot";
   const live=/^live-noaa:(mph|heaven-earth):(water|fire|metal)$/.test(operation);
-  if(operation!=="snapshot"&&!live&&!/^(mph|heaven-earth):(earth|water|fire|metal)$/.test(operation))throw Error("unsupported_operation");
-  if(live&&data.payload!==undefined)throw Error("unexpected_live_payload");
+  const research=/^live-research:mph:(geomagnetic|cosmic)$/.test(operation);
+  const fixture=/^mph:(geomagnetic|cosmic)$/.test(operation);
+  if(research&&data.research_acknowledged!==true)throw Error("research_acknowledgement_required");
+  if(operation!=="snapshot"&&!live&&!research&&!fixture&&!/^(mph|heaven-earth):(earth|water|fire|metal)$/.test(operation))throw Error("unsupported_operation");
+  if((live||research)&&data.payload!==undefined)throw Error("unexpected_live_payload");
   if(operation!=="snapshot"&&!data.timestamp.endsWith("Z"))throw Error("invalid_timestamp");
   if(typeof data.payload==="string"&&data.payload.length>16*1024*1024)throw Error("asset_size");
   stage="astronomy_initialize";
@@ -230,6 +302,26 @@ self.onmessage=async ({data})=>{
    stage="physical_initialize";
    if(!physicalRuntime)physicalRuntime=initializePhysical(py).catch(e=>{physicalRuntime=null;throw e});
    await physicalRuntime;
+  }
+  if(research||fixture){
+   const args={web_timestamp:data.timestamp,web_operation:operation};
+   let acquired;
+   if(research){
+    stage="research_plan";
+    const plan=runWithGlobals(py,args,"web_research_plan(web_operation, web_timestamp)");
+    stage="research_acquire";
+    acquired=await acquireNoaa(plan.url,data.timestamp,true);
+   }else{
+    stage="fixture_encode";
+    if(typeof data.payload!=="string"||!data.payload)throw Error("missing_native_text");
+    const bytes=new TextEncoder().encode(data.payload);
+    if(bytes.length>16*1024*1024)throw Error("asset_size");
+    let binary="";for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    acquired={body:btoa(binary),meta:null};
+   }
+   stage="research_normalize";
+   const result=runWithGlobals(py,{...args,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},"web_research_result(web_operation, web_timestamp, web_metadata, web_body)");
+   self.postMessage({id,ok:true,result});return;
   }
   if(live){
    stage="noaa_plan";
