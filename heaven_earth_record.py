@@ -19,7 +19,7 @@ def compact_provenance(records, summary, raw_hex, line_method):
     # Compact selected-endpoint provenance, not a source-byte replay artifact.
     keys = ('domain', 'source', 'status', 'anchor', 'endpoint_times', 'input_sha256', 'line')
     evidence = [{k: r[k] for k in keys} for r in records]
-    wood = next(r for r in formed['records'] if r['domain'] == 'Wood')
+    wood = next(r for r in records if r['domain'] == 'Wood')
     component_http_attempts = 3 + len(wood['component_requests'])
     digest = hashlib.sha256(json.dumps(evidence, sort_keys=True, separators=(',', ':'),
                                        allow_nan=False).encode()).hexdigest()
