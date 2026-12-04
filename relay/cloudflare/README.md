@@ -35,6 +35,12 @@ With live relay disabled, GET /diagnostics/rate-limit with the Pages Origin uses
 
 The Web LfD selection now uses the fixed /qrng/lfd URL, and reports 503/429 without automatic fallback or retry. Existing trng.info and Native CLI direct sources remain unchanged. New LfD Web exports keep schema 0.5.0 and randomness.source=lfdr.de, adding optional randomness.transport with method cloudflare_worker_relay_v1 and the fixed relay URL. Native reader validates this optional metadata and displays the relay. Old records without transport continue to work. Transport metadata is a reported path, not upstream entropy authentication.
 
+## Private operator smoke test (v0.3)
+
+A separate GET /diagnostics/live-lfd is available only with the public relay disabled, no Origin header and a valid Bearer token matching the Cloudflare Secret LFD_SMOKE_TOKEN (64 lowercase hexadecimal characters from a cryptographic generator). It uses the same live upstream implementation and production limiter key as /qrng/lfd. Missing secret/authentication fails closed. The secret is not forwarded to LfD or included in the response; never commit it, add it to frontend code, or log it. The route is not single-use enforced: the operator should issue one bounded request, then remove the Secret. This is a private transport smoke test, not public-use clearance. If applicable provider terms prohibit relaying, do not run it.
+
+Keep LFD_RELAY_ENABLED=false. The result may be replayed locally by a browser test harness as an explicitly labeled fixture, not represented as a new live cast. A replay is not proof of end-to-end public live Web acquisition.
+
 ## Live release gates
 
 1. Resolve provider permission, acceptable traffic and attribution. Do not infer permission from HTTP accessibility or CORS alone.
