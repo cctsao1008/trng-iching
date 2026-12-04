@@ -10,18 +10,11 @@ from timeutil import parse_iso, iso_utc
 SCHEMA = "heaven-earth-web-fixture-record-v0.1"
 MODE = "web_heaven_earth_fixture"
 
-def assemble_fixture(stamp, payload):
-    # Offline evidence replay only. This is neither an acquisition transaction
-    # nor a canonical live casting record. No fabricated provider provenance.
-    anchor = parse_iso(stamp)
-    doc = json.loads(payload)
-    if (not isinstance(doc, dict) or set(doc) != {"fixture_only", "completed_at_utc", "records", "raw_hex"}
-            or doc["fixture_only"] is not True):
-        raise ValueError("explicit Heaven and Earth fixture required")
-    completed = parse_iso(doc["completed_at_utc"])
+def preflight_observations(stamp, completed_stamp, records):
+    """Validate the complete five-domain evidence before requesting entropy."""
+    anchor, completed = parse_iso(stamp), parse_iso(completed_stamp)
     if anchor.utcoffset() != timedelta(0) or completed.utcoffset() != timedelta(0) or completed < anchor:
         raise ValueError("fixture chronology")
-    records = doc["records"]
     order = HEAVEN_EARTH_ACQUISITION_ORDER
     if (not isinstance(records, list) or len(records) != len(order)
             or any(not isinstance(r, dict) or r.get("domain") != domain
@@ -31,20 +24,41 @@ def assemble_fixture(stamp, payload):
     # Wood schedule/component digests and replays the trend before entropy.
     lines = {domain: validate_selected_observation(r, domain, anchor, completed)
              for domain, r in zip(order, records)}
-    by_domain = dict(zip(order, records))
-    raw = doc["raw_hex"]
+    return [lines[d] for d in HEAVEN_EARTH_LINE_ORDER[:-1]]
+
+
+def assemble_validated_lines(five, raw):
+    """Pure top-line fold and six-line assembly; no observation or entropy I/O."""
+    if (not isinstance(five, list) or len(five) != 5
+            or any(type(v) is not int or v not in (6, 7, 8, 9) for v in five)):
+        raise ValueError("invalid preflight lines")
     entropy = top_line_entropy(raw, method=YARROW_TOP_METHOD)
-    values = [lines[d] for d in HEAVEN_EARTH_LINE_ORDER[:-1]] + [entropy["top_line_value"]]
-    cast = cast_from_lines(values)
+    cast = cast_from_lines(five + [entropy["top_line_value"]])
     h = dict(lines_bottom_to_top=cast["lines_bottom_to_top"], moving_lines=cast["moving_lines"])
     for key in ("primary", "relating"):
         h[key] = dict(number=cast[key]["number"], name=cast[key]["display_name"])
+    return dict(hexagram=h, top_line_bits=entropy["top_line_bits"])
+
+def assemble_fixture(stamp, payload):
+    # Offline evidence replay only. This is neither an acquisition transaction
+    # nor a canonical live casting record. No fabricated provider provenance.
+    anchor = parse_iso(stamp)
+    doc = json.loads(payload)
+    if (not isinstance(doc, dict) or set(doc) != {"fixture_only", "completed_at_utc", "records", "raw_hex"}
+            or doc["fixture_only"] is not True):
+        raise ValueError("explicit Heaven and Earth fixture required")
+    completed = parse_iso(doc["completed_at_utc"])
+    records = doc["records"]
+    five = preflight_observations(stamp, doc["completed_at_utc"], records)
+    by_domain = dict(zip(HEAVEN_EARTH_ACQUISITION_ORDER, records))
+    raw = doc["raw_hex"]
+    result = assemble_validated_lines(five, raw)
     return dict(schema_version="heaven-earth-web-fixture-result-v0.1",
         status="fixture_assembled", fixture_only=True, anchor_utc=iso_utc(anchor),
         completed_at_utc=iso_utc(completed), line_order_version=HEAVEN_EARTH_LINE_ORDER_VERSION,
         domains_bottom_to_top=list(HEAVEN_EARTH_LINE_ORDER),
         fixture_raw_hex=raw.lower(), line_method=YARROW_TOP_METHOD,
-        top_line_bits=entropy["top_line_bits"], hexagram=h,
+        top_line_bits=result["top_line_bits"], hexagram=result["hexagram"],
         observation_requests=0, qrng_requests=0, ready_for_production=False,
         actual_source_use_approved=False,
         domain_evidence=[{k: by_domain[d][k] for k in ("domain", "source", "unit", "values", "signs", "endpoint_times", "line")}
