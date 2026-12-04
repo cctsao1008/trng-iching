@@ -8,9 +8,10 @@ from datetime import timedelta, timezone
 from decimal import Decimal
 from urllib.parse import urlencode
 
-from iching import line_from_trend
+from iching import line_from_trend, cast_from_lines
 from method_profiles import MYRIAD_PRODUCTS
 from observations.common import aware, grid_floor, number, utc_label
+from timeutil import parse_iso, iso_utc
 from observations.noaa import parse_solar_product, parse_water
 from transport import (MAX_BYTES, TIMEOUT, TransportError, _decode_response,
                        acquire_observation, default_fetch, iso, utcnow, windows_fetch, urllib_fetch)
@@ -298,6 +299,112 @@ def parse_oulu_station(doc, start, end):
 def oulu_candidate_trend(rows, start, end):
     """Use the same frozen block rule on a separately identified candidate."""
     return _myriad_product_trend(OULU_CANDIDATE_ID, OULU_CANDIDATE_PRODUCT, rows, start, end)
+
+
+# Separate Web research contract: native CLI still uses MYRIAD_ORDER and
+# MYRIAD_PROFILE. This is not a v0.4.0 native cast record.
+OULU_ASSEMBLY_PROFILE = 'physical-rtrend-label-mean-oulu-v0.1'
+OULU_ASSEMBLY_OPERATIONS = (
+    ('D12', 'live-noaa:mph:water'),
+    ('M01', 'mph:earth'),
+    ('D06', 'live-research:mph:geomagnetic'),
+    (OULU_CANDIDATE_ID, 'live-research:mph:cosmic-oulu'),
+    ('D02', 'live-noaa:mph:fire'),
+    ('D03', 'live-noaa:mph:metal'),
+)
+
+
+def assemble_oulu_candidate(anchor, entries):
+    """Validate common-anchor channel evidence, then form exactly one candidate.
+
+    The caller supplies internally acquired channel envelopes; this is replay
+    validation of evidence, not independent authentication of a provider.
+    Never return a hexagram when a channel failed or is unresolved.
+    """
+    if not aware(anchor) or anchor.utcoffset() != timedelta(0):
+        raise ValueError('UTC anchor required')
+    start, end = myriad_window(anchor)
+    if not isinstance(entries, list) or len(entries) != len(OULU_ASSEMBLY_OPERATIONS):
+        raise ValueError('six ordered channel entries required')
+    out = dict(
+        schema_version='myriad-web-research-assembly-v0.1',
+        mode='web_myriad_phenomena_research', profile=OULU_ASSEMBLY_PROFILE,
+        status='unresolved', hexagram_formed=False, experimental=True,
+        research_only=True, ready_for_cast=False, ready_for_production=False,
+        actual_source_use_approved=False, publication_finality_verified=False,
+        source_qc_validated=False, historical_as_of_verified=False,
+        qrng_requests=0, timestamp=iso_utc(anchor),
+        request_anchor_utc=iso_utc(anchor), window_start_utc=iso_utc(start),
+        window_end_utc=iso_utc(end), block_seconds=1800, fixed_lag_seconds=1800,
+        time_semantics='native_label_means_not_continuous_measurement_support',
+        uncertainty_semantics='reported_value_trends_no_calibrated_error_bound',
+        domains_bottom_to_top=[d for d, _ in OULU_ASSEMBLY_OPERATIONS],
+        channel_evidence=entries, reasons=[],
+        attribution=[
+            'NOAA CO-OPS water level and NOAA SWPC real-time solar wind; derived quantities are not official NOAA products.',
+            'JPL DE440s and Skyfield; modeled differential acceleration, not a measured channel.',
+            'INTERMAGNET, USGS Boulder magnetic observatory and BGS GIN; noncommercial research.',
+            'Oulu neutron monitor data website and Sodankyla Geophysical Observatory, University of Oulu; noncommercial research.',
+        ],
+        terms=['https://intermagnet.org/data_conditions.html',
+               'https://cosmicrays.oulu.fi/readme.html'],
+    )
+    lines = []
+    for (domain, operation), entry in zip(OULU_ASSEMBLY_OPERATIONS, entries):
+        try:
+            if entry['operation'] != operation or type(entry['ok']) is not bool:
+                raise ValueError('operation identity')
+            if not entry['ok']:
+                out['reasons'].append(dict(domain=domain, code='channel_error',
+                                           stage=entry.get('stage','unknown')))
+                continue
+            envelope = entry['result']
+            if (envelope['operation'] != operation or envelope['profile'] != 'mph'
+                    or parse_iso(envelope['anchor_utc']) != anchor
+                    or parse_iso(envelope['window_start_utc']) != start
+                    or parse_iso(envelope['window_end_utc']) != end
+                    or envelope['ready_for_cast'] is not False
+                    or envelope['actual_source_use_approved'] is not False):
+                raise ValueError('envelope identity')
+            item = envelope['result']
+            product = OULU_CANDIDATE_PRODUCT if domain == OULU_CANDIDATE_ID else MYRIAD_PRODUCTS[domain]
+            source, unit, step = product
+            if (item['domain'] != domain or item['source'] != source
+                    or item['unit'] != unit or item['cadence_seconds'] != step
+                    or not re.fullmatch(r'[0-9a-f]{64}', item['input_sha256'])):
+                raise ValueError('product identity')
+            if domain == 'M01':
+                if item['evidence_kind'] != 'modeled_point_samples' or item['received_at'] is not None:
+                    raise ValueError('model evidence identity')
+            else:
+                t = envelope['transport']
+                http = t.get('http_status', t.get('status'))
+                if (http != 200 or t['entity_sha256'] != item['input_sha256']
+                        or item['evidence_kind'] != 'native_observation_labels'
+                        or not anchor <= parse_iso(t['requested_at']) <= parse_iso(t['received_at'])
+                        or parse_iso(item['received_at']) != parse_iso(t['received_at'])):
+                    raise ValueError('transport evidence identity')
+            if item['line'] is None and item['status'] == 'unresolved':
+                out['reasons'].append(dict(domain=domain, code=item['reason']))
+                continue
+            trend = line_from_trend(item['values'])
+            if (item['status'] != 'candidate_resolved' or item['reason'] != 'ok'
+                    or item['expected_labels'] != 5400//step or item['observed_labels'] != 5400//step
+                    or type(item['line']) is not int or trend['line'] is None
+                    or item['line'] != trend['line'] or item['deltas'] != trend['deltas']
+                    or list(item['signs']) != list(trend['signs'])):
+                raise ValueError('invalid trend evidence')
+            lines.append(trend['line'])
+        except (KeyError, TypeError, ValueError, AttributeError):
+            out['reasons'].append(dict(domain=domain, code='invalid_channel_evidence'))
+    if not out['reasons']:
+        cast = cast_from_lines(lines)
+        out.update(status='candidate_formed', hexagram_formed=True,
+                   hexagram=dict(lines_bottom_to_top=cast['lines_bottom_to_top'],
+                                 moving_lines=cast['moving_lines'],
+                                 **{k:dict(number=cast[k]['number'], name=cast[k]['display_name'])
+                                    for k in ('primary','relating')}))
+    return out
 
 
 def myriad_block_trend(domain, rows, start, end):
