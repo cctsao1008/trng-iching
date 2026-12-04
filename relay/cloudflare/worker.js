@@ -1,7 +1,7 @@
 // LfD-only QRNG relay candidate. Disabled unless explicitly configured.
 const ORIGIN = "https://cctsao1008.github.io";
 const UPSTREAM = "https://lfdr.de/qrng_api/qrng?length=3&format=HEX";
-const VERSION = "lfd-relay-v0.2";
+const VERSION = "lfd-relay-v0.3";
 const MAX_BYTES = 4096;
 
 function reply(body, status, origin) {
@@ -48,10 +48,29 @@ export default {
         return error("rate_limit_unavailable", 503, origin);
       }
     }
-    if (url.pathname !== "/qrng/lfd") return error("not_found", 404, origin);
-    if (origin !== ORIGIN) return error("origin_not_allowed", 403, origin);
-    // Enable only after source-use review. CORS is not authentication.
-    if (env.LFD_RELAY_ENABLED !== "true") return error("relay_disabled", 503, origin);
+    // Private operator smoke test, using the same upstream implementation.
+    // No browser access, no public enablement, no credentials forwarded.
+    const smoke = url.pathname === "/diagnostics/live-lfd";
+    if (smoke) {
+      if (origin !== null) return error("origin_not_allowed", 403, null);
+      if (env.LFD_RELAY_ENABLED === "true") return error("diagnostic_disabled", 503, null);
+      const token = env.LFD_SMOKE_TOKEN;
+      if (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)) {
+        return error("not_found", 404, null);
+      }
+      const presented = request.headers.get("Authorization") || "";
+      if (presented.length !== 71 || !presented.startsWith("Bearer ")) {
+        return error("unauthorized", 401, null);
+      }
+      let diff = 0;
+      for (let i = 0; i < token.length; i++) diff |= token.charCodeAt(i) ^ presented.charCodeAt(i + 7);
+      if (diff !== 0) return error("unauthorized", 401, null);
+    } else {
+      if (url.pathname !== "/qrng/lfd") return error("not_found", 404, origin);
+      if (origin !== ORIGIN) return error("origin_not_allowed", 403, origin);
+      // Enable only after source-use review. CORS is not authentication.
+      if (env.LFD_RELAY_ENABLED !== "true") return error("relay_disabled", 503, origin);
+    }
     if (typeof env.LFD_RATE_LIMIT?.limit !== "function") {
       return error("rate_limit_unconfigured", 503, origin);
     }
