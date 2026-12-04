@@ -237,7 +237,7 @@ const LFD_RELAY_URL="https://trng-iching-relay.chiacheng-tsao.workers.dev/qrng/l
 const endpoints={"trng.info":"https://api.trng.info/random/bytes?length=3","lfdr.de":LFD_RELAY_URL};
 function providerLabel(source){return source==="lfdr.de"?"lfdr.de · Cloudflare Relay":source}
 const formedTimes=new Set();
-async function acquireQuantum(source){
+async function acquireQuantumSample(source){
  if(!Object.hasOwn(endpoints,source))throw Error("invalid_response");
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000),requested=Date.now();
  try{
@@ -253,12 +253,22 @@ async function acquireQuantum(source){
   if(!json||typeof json!=="object"||Array.isArray(json)||source==="lfdr.de"&&json.length!==3)throw Error("invalid_response");
   const raw=source==="trng.info"?json.data:json.qrn;
   if(source==="lfdr.de"&&(!/^[0-9a-fA-F]{6}$/.test(raw)||typeof raw!=="string"||Object.keys(json).length!==2))throw Error("invalid_response");
-  const h=assemble(raw,matrix,triples,names);
-  if(formedTimes.has(received))throw Error("duplicate_time");formedTimes.add(received);
-  const utc=new Date(received).toISOString(),stamp=new Date(received+8*3600000).toISOString().replace("Z","+08:00");
-  const exp={schema_version:"0.5.0",mode:"live_trng_cast",status:"partial",timestamp:stamp,randomness:{source,raw_hex:raw.toLowerCase(),line_method:"yarrow_probabilities_24bit_msb_first_v1",...(source==="lfdr.de"?{transport:{method:"cloudflare_worker_relay_v1",url:LFD_RELAY_URL}}:{})},hexagram:h,calendar:null,solar_term:null,ganzhi:pillars(received),errors:[{component:"calendar",error:"reference_unavailable"},{component:"astronomy",error:"reference_unavailable"}]};
-  return {status:"formed",method:"quantum",provider:providerLabel(source),primary:h.primary.number,relating:h.moving_lines.length?h.relating.number:null,lines_bottom_to_top:Object.freeze([...h.lines_bottom_to_top]),received:utc,exportRecord:exp};
+  if(typeof raw!=="string"||!/^[0-9a-fA-F]{6}$/.test(raw))throw Error("invalid_response");
+  return {source,raw_hex:raw.toLowerCase(),source_endpoint:endpoints[source],
+   source_transport:source==="lfdr.de"?"cloudflare_worker_relay_v1":"browser_fetch",
+   request_time_utc:new Date(requested).toISOString(),receive_time_utc:new Date(received).toISOString(),
+   timestamp_semantics:"client request and reception, not TRNG hardware generation"};
  }catch(e){if(controller.signal.aborted)throw Error("timeout");throw e}finally{clearTimeout(timer)}
+}
+
+async function acquireQuantum(source){
+ const sample=await acquireQuantumSample(source);
+ const received=Date.parse(sample.receive_time_utc);
+ const h=assemble(sample.raw_hex,matrix,triples,names);
+ if(formedTimes.has(received))throw Error("duplicate_time");formedTimes.add(received);
+ const utc=new Date(received).toISOString(),stamp=new Date(received+8*3600000).toISOString().replace("Z","+08:00");
+ const exp={schema_version:"0.5.0",mode:"live_trng_cast",status:"partial",timestamp:stamp,randomness:{source,raw_hex:sample.raw_hex,line_method:"yarrow_probabilities_24bit_msb_first_v1",...(source==="lfdr.de"?{transport:{method:"cloudflare_worker_relay_v1",url:LFD_RELAY_URL}}:{})},hexagram:h,calendar:null,solar_term:null,ganzhi:pillars(received),errors:[{component:"calendar",error:"reference_unavailable"},{component:"astronomy",error:"reference_unavailable"}]};
+ return {status:"formed",method:"quantum",provider:providerLabel(source),primary:h.primary.number,relating:h.moving_lines.length?h.relating.number:null,lines_bottom_to_top:Object.freeze([...h.lines_bottom_to_top]),received:utc,exportRecord:exp};
 }
 
 const hkoEndpoint="https://data.weather.gov.hk/weatherAPI/opendata/lunardate.php";
