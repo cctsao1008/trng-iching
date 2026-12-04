@@ -75,13 +75,21 @@ from datetime import timedelta
 from decimal import Decimal
 from astronomy import validate_earth_endpoint
 from observations.myriad import (myriad_window, myriad_block_trend, native_source_url,
-    parse_intermagnet_iaga, parse_nmdb_nest, oulu_station_url, parse_oulu_station, oulu_candidate_trend)
+    parse_intermagnet_iaga, parse_nmdb_nest, oulu_station_url, parse_oulu_station, oulu_candidate_trend,
+    OULU_ASSEMBLY_OPERATIONS, assemble_oulu_candidate)
 from method_profiles import MYRIAD_PRODUCTS
 from urllib.parse import urlencode
 from observations.heaven_earth import normalize, from_http
 from transport import endpoint, validate_payload, _decode_response, iso
 from observations.noaa import parse_water, parse_solar_product
 from timeutil import iso_utc
+
+def web_mph_plan():
+    return json.dumps([operation for _, operation in OULU_ASSEMBLY_OPERATIONS])
+
+def web_mph_assemble(stamp, entries_json):
+    return json.dumps(assemble_oulu_candidate(parse_iso(stamp),json.loads(entries_json)),
+                      ensure_ascii=False,allow_nan=False,default=str)
 
 def web_noaa_plan(operation, stamp):
     profile, domain = operation.split(":")[1:]
@@ -293,20 +301,55 @@ function runWithGlobals(py,values,expression){
  try{for(const [key,value] of Object.entries(values))py.globals.set(key,value);return JSON.parse(py.runPython(expression))}
  finally{for(const key of Object.keys(values))py.globals.delete(key)}
 }
+// Sequential, bounded, one common request anchor. No caller-supplied
+// evidence, provider substitution, automatic retry, or QRNG in this transaction.
+let assembling=false;
+async function acquireMphCandidate(py,stamp){
+ const operations=runWithGlobals(py,{},"web_mph_plan()");
+ const entries=[];
+ for(const operation of operations){
+  let stage="channel_plan";
+  const args={web_timestamp:stamp,web_operation:operation};
+  try{
+   let result;
+   if(operation==="mph:earth"){
+    stage="channel_compute";
+    result=runWithGlobals(py,{...args,web_payload:""},"web_physical(web_operation, web_timestamp, web_payload)");
+   }else{
+    const research=operation.startsWith("live-research:");
+    const plan=runWithGlobals(py,args,research?"web_research_plan(web_operation, web_timestamp)":"web_noaa_plan(web_operation, web_timestamp)");
+    stage="channel_acquire";
+    const acquired=await acquireObservation(plan.url,stamp,research);
+    stage="channel_normalize";
+    result=runWithGlobals(py,{...args,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},
+      research?"web_research_result(web_operation, web_timestamp, web_metadata, web_body)":"web_noaa_result(web_operation, web_timestamp, web_metadata, web_body)");
+   }
+   entries.push({operation,ok:true,result});
+  }catch(e){
+   const detail=String(e?.message||e).split("\n").filter(Boolean).at(-1)||"unknown";
+   console.error("[mph-assembly]",operation,stage,e);
+   entries.push({operation,ok:false,stage,detail:detail.slice(0,400)});
+  }
+ }
+ return runWithGlobals(py,{web_timestamp:stamp,web_entries:JSON.stringify(entries)},"web_mph_assemble(web_timestamp, web_entries)");
+}
 self.onmessage=async ({data})=>{
  const id=data?.id;
- let stage="validate_request";
+ let stage="validate_request",ownsAssembly=false;
  try{
   if(typeof data?.timestamp!=="string"||!Number.isFinite(Date.parse(data.timestamp)))throw Error("invalid_timestamp");
   const operation=data.operation||"snapshot";
+  const assembly=operation==="live-research:mph:assemble-oulu";
+  if(assembling)throw Error("assembly_busy");
   const live=/^live-noaa:(mph|heaven-earth):(water|fire|metal)$/.test(operation);
   const research=/^live-research:mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
   const fixture=/^mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
-  if(research&&data.research_acknowledged!==true)throw Error("research_acknowledgement_required");
-  if(operation!=="snapshot"&&!live&&!research&&!fixture&&!/^(mph|heaven-earth):(earth|water|fire|metal)$/.test(operation))throw Error("unsupported_operation");
-  if((live||research)&&data.payload!==undefined)throw Error("unexpected_live_payload");
+  if((research||assembly)&&data.research_acknowledged!==true)throw Error("research_acknowledgement_required");
+  if(operation!=="snapshot"&&!assembly&&!live&&!research&&!fixture&&!/^(mph|heaven-earth):(earth|water|fire|metal)$/.test(operation))throw Error("unsupported_operation");
+  if((live||research||assembly)&&data.payload!==undefined)throw Error("unexpected_live_payload");
   if(operation!=="snapshot"&&!data.timestamp.endsWith("Z"))throw Error("invalid_timestamp");
   if(typeof data.payload==="string"&&data.payload.length>16*1024*1024)throw Error("asset_size");
+  if(assembly){assembling=true;ownsAssembly=true}
   stage="astronomy_initialize";
   if(!runtime)runtime=initialize().catch(e=>{runtime=null;throw e});
   const py=await runtime;
@@ -314,6 +357,11 @@ self.onmessage=async ({data})=>{
    stage="physical_initialize";
    if(!physicalRuntime)physicalRuntime=initializePhysical(py).catch(e=>{physicalRuntime=null;throw e});
    await physicalRuntime;
+  }
+  if(assembly){
+   stage="mph_assembly";
+   const result=await acquireMphCandidate(py,data.timestamp);
+   self.postMessage({id,ok:true,result});return;
   }
   if(research||fixture){
    const args={web_timestamp:data.timestamp,web_operation:operation};
@@ -360,5 +408,5 @@ self.onmessage=async ({data})=>{
   const detail=String(e?.message||e).split("\n").filter(Boolean).at(-1)||"unknown";
   console.error("[astronomy-worker]",stage,e);
   self.postMessage({id,ok:false,error:"astronomy_unavailable",stage,detail:detail.slice(0,400)});
- }
+ }finally{if(ownsAssembly)assembling=false}
 };
