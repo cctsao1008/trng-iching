@@ -1,0 +1,2 @@
+# Preserve byte-for-byte SHA-256 identity of the pinned solar-term table.
+web/solar_terms.json text eol=lf
