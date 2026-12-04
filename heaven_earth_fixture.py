@@ -56,10 +56,17 @@ def validate_fixture_record(record):
     from records import validate_record_context, validate_record_timestamp
 
     if (record.get("schema_version") != SCHEMA or record.get("mode") != MODE
-            or record.get("fixture_only") is not True or "randomness" in record
+            or record.get("fixture_only") is not True
+            or set(record) - {"schema_version", "mode", "status", "fixture_only", "timestamp",
+                              "hexagram", "calendar", "solar_term", "ganzhi", "errors", "heaven_earth_fixture"}
             or record.get("status") not in ("partial", "complete")):
         raise ValueError("Invalid Heaven and Earth fixture record")
     result = record["heaven_earth_fixture"]
+    if (result.get("fixture_only") is not True or result.get("ready_for_production") is not False
+            or result.get("actual_source_use_approved") is not False
+            or type(result.get("observation_requests")) is not int or result["observation_requests"] != 0
+            or type(result.get("qrng_requests")) is not int or result["qrng_requests"] != 0):
+        raise ValueError("Invalid Heaven and Earth fixture boundary")
     replay = json.loads(json.dumps(assemble_fixture(result["anchor_utc"], result["fixture_input_json"]),
                                    ensure_ascii=False, allow_nan=False))
     if (replay != result or record["hexagram"] != replay["hexagram"]
