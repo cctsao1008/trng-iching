@@ -192,6 +192,45 @@ def validate_myriad_record(record):
         raise ValueError('Inconsistent Myriad Phenomena hexagram')
 
 
+def validate_web_myriad_record(record):
+    """Read-only replay for the separate Oulu Web research record.
+
+    Calendar context is optional presentation data; the embedded assembly is
+    replayed exactly. No provider is contacted and no native profile is changed.
+    """
+    from observations.myriad import assemble_oulu_candidate
+
+    if (record.get('schema_version') != 'myriad-web-research-record-v0.1'
+            or record.get('mode') != 'web_myriad_phenomena_research'
+            or 'randomness' in record or record.get('status') not in ('complete', 'partial')):
+        raise ValueError('Invalid Web Myriad research record')
+    assembly = record['myriad_web_research']
+    anchor = parse_iso(assembly['request_anchor_utc'])
+    replay = assemble_oulu_candidate(anchor, assembly['channel_evidence'])
+    expected = json.loads(json.dumps(replay, default=str, allow_nan=False))
+    if (expected != assembly or replay['hexagram_formed'] is not True
+            or record['hexagram'] != replay['hexagram']
+            or validate_record_timestamp(record['timestamp']) != anchor):
+        raise ValueError('Inconsistent Web Myriad research assembly')
+    validate_record_lunar(record.get('calendar'))
+    pillars = record.get('ganzhi')
+    if not isinstance(pillars, dict) or set(pillars) != {'year','month','day','hour'}:
+        raise ValueError('Invalid Web Myriad calendar context')
+    stems, branches = '甲乙丙丁戊己庚辛壬癸', '子丑寅卯辰巳午未申酉戌亥'
+    valid = {stems[i%10]+branches[i%12] for i in range(60)}
+    if any(v is not None and (not isinstance(v,str) or v not in valid) for v in pillars.values()):
+        raise ValueError('Invalid Web Myriad pillars')
+    errors = record.get('errors', [])
+    if not isinstance(errors, list) or any(not isinstance(e,dict) for e in errors):
+        raise ValueError('Invalid Web Myriad context errors')
+    term = record.get('solar_term')
+    if term is not None and not isinstance(term,str):
+        raise ValueError('Invalid Web Myriad solar term')
+    complete = bool(record.get('calendar') and term and all(pillars.values()) and not errors)
+    if (record['status'] == 'complete') != complete:
+        raise ValueError('Inconsistent Web Myriad context status')
+
+
 def validate_quantum_record(record):
     h = record['hexagram']
     lines = h['lines_bottom_to_top']
@@ -232,9 +271,12 @@ def validate_no_hexagram(outcome):
 # ---------------------------------------------------------------------------
 
 def validate_cast_schema(record):
-    """Formed cast records readable today: schema v0.4.0 (Myriad) or v0.5.0."""
-    if not isinstance(record, dict) or record.get("schema_version") not in ("0.4.0", "0.5.0"):
-        raise ValueError("Human View requires a v0.4.0 or v0.5.0 cast record")
+    """Recognize existing cast records and the separate Web research record."""
+    if not isinstance(record, dict) or record.get("schema_version") not in ("0.4.0", "0.5.0", "myriad-web-research-record-v0.1"):
+        raise ValueError("Unsupported Human View cast record schema")
+    if ((record.get("schema_version") == "myriad-web-research-record-v0.1")
+            != (record.get("mode") == "web_myriad_phenomena_research")):
+        raise ValueError("Web Myriad research schema/mode mismatch")
 
 
 def validate_record_timestamp(stamp):
