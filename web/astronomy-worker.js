@@ -404,7 +404,8 @@ async function runHeavenEarthFixtureTransaction(py,stamp,payload){
  // Never expose the synthetic transport identity as a live sample/record.
  const {five_domain_http_attempts,qrng_logical_attempts,source,...summary}=result.summary;
  return {fixture_only:true,observation_requests:0,qrng_requests:0,
-  simulated_domain_adapter_invocations:five_domain_http_attempts,
+  simulated_observation_adapter_invocations:reads,
+  simulated_http_domain_adapter_invocations:five_domain_http_attempts,
   simulated_qrng_adapter_invocations:qrng_logical_attempts,
   summary,cast:result.formed?.cast||null};
 }
