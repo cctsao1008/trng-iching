@@ -253,7 +253,7 @@ async function attachLunar(r,signal){
  const civil=r.exportRecord.timestamp.slice(0,10),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);const abort=()=>controller.abort();if(signal?.aborted)abort();else signal?.addEventListener("abort",abort,{once:true});
  try{
   const res=await fetch(hkoEndpoint+"?date="+encodeURIComponent(civil),{method:"GET",mode:"cors",credentials:"omit",redirect:"error",signal:controller.signal});
-  if(res.status!==200||!/json/i.test(res.headers.get("content-type")||"")||!res.body)throw Error("invalid_calendar");
+  if(res.status!==200||!res.body)throw Error("invalid_calendar");// HKO serves JSON as text/html; the body is parsed strictly below
   const reader=res.body.getReader();let bytes=[];while(true){const {done,value}=await reader.read();if(done)break;if(bytes.length+value.length>4096){await reader.cancel();throw Error("invalid_calendar")}bytes.push(...value)}
   const lunar=parseHkoLunar(JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(bytes))),civil);
   const exp={...r.exportRecord,calendar:{lunar},errors:r.exportRecord.errors.filter(e=>e.component!=="calendar")};
