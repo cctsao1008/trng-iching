@@ -1,7 +1,7 @@
 // LfD-only QRNG relay candidate. Disabled unless explicitly configured.
 const ORIGIN = "https://cctsao1008.github.io";
 const UPSTREAM = "https://lfdr.de/qrng_api/qrng?length=3&format=HEX";
-const VERSION = "lfd-relay-v0.3";
+const VERSION = "lfd-relay-v0.4";
 const MAX_BYTES = 4096;
 
 function reply(body, status, origin) {
@@ -84,6 +84,10 @@ export default {
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
+    let stage = "fetch";
+    const fail = (code, status, detail = {}) => smoke
+      ? reply(JSON.stringify({ error: code, stage, ...detail }), status, null)
+      : error(code, status, origin);
     try {
       const res = await fetch(UPSTREAM, {
         method: "GET",
@@ -92,12 +96,14 @@ export default {
         headers: { Accept: "application/json", "Cache-Control": "no-cache, no-store" },
         signal: controller.signal
       });
+      stage = "response_headers";
       if (res.status !== 200 || res.url !== UPSTREAM ||
           !/^application\/json(?:\s*;|$)/i.test(res.headers.get("content-type") || "") ||
           !res.body) {
         await res.body?.cancel();
-        return error("invalid_upstream_response", 502, origin);
+        return fail("invalid_upstream_response", 502, { upstream_status: res.status, url_matches: res.url === UPSTREAM, json_content_type: /^application\/json(?:\s*;|$)/i.test(res.headers.get("content-type") || ""), body_present: !!res.body });
       }
+      stage = "response_body";
       const reader = res.body.getReader();
       const chunks = [];
       let size = 0;
@@ -107,7 +113,7 @@ export default {
         size += value.byteLength;
         if (size > MAX_BYTES) {
           await reader.cancel();
-          return error("upstream_body_too_large", 502, origin);
+          return fail("upstream_body_too_large", 502);
         }
         chunks.push(value);
       }
@@ -117,17 +123,30 @@ export default {
         bytes.set(chunk, offset);
         offset += chunk.byteLength;
       }
-      const data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+      stage = "utf8_decode";
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      stage = "json_parse";
+      const data = JSON.parse(text);
+      stage = "payload_validate";
       if (!data || typeof data !== "object" || Array.isArray(data) ||
           Object.keys(data).length !== 2 || data.length !== 3 ||
           typeof data.qrn !== "string" || !/^[0-9a-fA-F]{6}$/.test(data.qrn)) {
-        return error("invalid_upstream_payload", 502, origin);
+        return fail("invalid_upstream_payload", 502);
       }
       // Preserve the validated original response bytes; no synthesis or retry.
+      stage = "response_build";
       return reply(bytes, 200, origin);
-    } catch {
-      return error(controller.signal.aborted ? "upstream_timeout" : "upstream_failed",
-                   controller.signal.aborted ? 504 : 502, origin);
+    } catch (e) {
+      // Do not expose arbitrary exception messages, credentials or QRNG bytes.
+      const message = String(e?.message || "");
+      const cause = /cache.*(?:not implemented|unsupported|not supported)|unsupported cache mode/i.test(message) ? "cache_option_unsupported"
+        : /redirect/i.test(message) ? "redirect_error"
+        : /tls|ssl|certificate/i.test(message) ? "tls_error"
+        : /dns|resolve host/i.test(message) ? "dns_error"
+        : /network|connect|fetch failed/i.test(message) ? "network_error"
+        : "unclassified";
+      return fail(controller.signal.aborted ? "upstream_timeout" : "upstream_failed",
+                  controller.signal.aborted ? 504 : 502, { cause });
     } finally {
       clearTimeout(timer);
     }
