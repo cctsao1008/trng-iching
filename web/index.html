@@ -100,7 +100,7 @@ function renderControls(){
  $("zh").setAttribute("aria-pressed",String(lang==="zh"));$("en").setAttribute("aria-pressed",String(lang==="en"));
  $("methods").replaceChildren();
  methods.forEach((m,i)=>{const label=el("label",undefined,"method"),input=el("input"),body=el("span");input.type="radio";input.name="method";input.value=m;input.checked=m===method;input.disabled=busy||!publicMethodAvailable(m);input.addEventListener("change",()=>{if(busy||!publicMethodAvailable(m))return;method=m;renderControls();const focus=$("methods").querySelector("input:checked");if(focus)focus.focus()});append(body,el("strong",t("names")[i]),el("span",t("desc")[i]+(m==="mph"?t("mphBeta"):publicMethodAvailable(m)?"":t("heUnavailable"))));append(label,input,body);$("methods").append(label)});
- $("mph-terms").hidden=method!=="mph";set("mph-terms-text","mphTerms");
+ $("mph-terms").hidden=method!=="mph"||(busy&&(statusKey==="heLoading"||statusKey==="heBusy"));set("mph-terms-text","mphTerms");
  
  $("cast").disabled=busy||!publicMethodAvailable(method);$("cancel-cast").hidden=!(busy&&castController);$("cancel-cast").textContent=t("cancelCast");$("cast").textContent=t(castLabelKey());$("status").textContent=statusKey?t(statusKey):"";
 }
