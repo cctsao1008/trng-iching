@@ -2,9 +2,14 @@
 
 Web-only diagnostics and archived tooling. Nothing here is loaded by the public page (`web/index.html`).
 
+Run the three `check_*` scripts after changing `web/` or the data they mirror. None of them makes network requests.
+
 | File | Purpose |
 | --- | --- |
 | `wood_openapi_probe.py` | Probes the TWSE/TAIFEX OpenAPI coverage needed by Wood (#21). It is not a cast. Run with `python -m tools.web.wood_openapi_probe`. |
+| `check_parity.py` | Offline Web/native parity of logic duplicated in the page: line assembly, the hex mapping, 變占/梅花/納甲, day/hour pillars, the solar-term table. Needs Node.js. `python -m tools.web.check_parity` |
+| `check_worker.py` | Offline check of the Python embedded in the Worker: pyflakes (if installed), every entry point the JavaScript calls exists, native execution of all Myriad channel plans, Earth and the snapshot. `python -m tools.web.check_worker` |
+| `check_lifecycle.py` | Browser check of the Worker lifecycle (cancel, restart, time limits, recast) against a fake Worker. Needs Playwright. `python -m tools.web.check_lifecycle --channel msedge` |
 | `heaven-earth-fixture-worker.js` | Archived Heaven and Earth fixture and diagnostic Worker (#27). See below. |
 | `heaven-earth-transaction.js` | Heaven and Earth transaction controller. The archived Worker imports it. |
 

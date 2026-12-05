@@ -1,0 +1,148 @@
+"""Browser check of the page's Worker lifecycle with a fake Worker (#27).
+
+Run from the repository root:
+    python -m tools.web.check_lifecycle                    # Playwright's bundled Chromium
+    python -m tools.web.check_lifecycle --channel msedge   # or chrome
+Needs: pip install playwright (and `python -m playwright install chromium` for the default).
+
+Serves the repository on a local port and replaces astronomy-worker.js with a fake
+Worker that follows the real message protocol (init delay, "ready", cancel set, assembly
+lock after init) and records acquisitions. All external requests are blocked. Checks
+cancel/keep/restart, init and operation time limits (fake clock), late cancel and
+recast-after-cancel. No Pyodide, no providers, no files written.
+"""
+import argparse
+import asyncio
+import functools
+import json
+import sys
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.async_api import async_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+URL = None
+WRAP = "(()=>{const W=window.Worker;window.__w={made:0,term:0};window.Worker=function(u,o){const w=new W(u,o);__w.made++;const t=w.terminate.bind(w);w.terminate=()=>{__w.term++;t()};return w};})()"
+
+
+def fake(init_ms, mode):
+    # Models the real Worker protocol: cancel set, lock taken after init, acquisition beacon.
+    return f"""let initDone=null,assembling=false;const cancelled=new Set();
+self.onmessage=async({{data}})=>{{
+ if(data.cancel!==undefined){{if('{mode}'!=='ignorecancel')cancelled.add(data.cancel);return}}
+ if(!initDone)initDone=new Promise(r=>setTimeout(r,{init_ms}));
+ await initDone;
+ if('{mode}'==='initfail'){{postMessage({{id:data.id,ok:false,error:'astronomy_unavailable',stage:'astronomy_initialize'}});return}}
+ if(cancelled.delete(data.id))return;
+ if(data.operation&&assembling){{postMessage({{id:data.id,ok:false,error:'astronomy_unavailable',stage:'assembly_lock'}});return}}
+ if(data.operation)assembling=true;
+ if(data.progress===true)postMessage({{id:data.id,progress:'ready'}});
+ await new Promise(r=>setTimeout(r,200));
+ fetch('/__acquire?id='+data.id).catch(()=>{{}});
+ if('{mode}'==='hang'||'{mode}'==='ignorecancel')return;
+ assembling=false;
+ postMessage({{id:data.id,ok:false,error:'astronomy_unavailable',stage:'mph_assembly',detail:'x'}});
+}};"""
+results=[]
+def check(name,cond,info=""):
+    results.append((name,bool(cond))); print(("PASS " if cond else "FAIL ")+name, info)
+async def page_for(b, init_ms, mode, clock=False):
+    ctx=await b.new_context(locale="zh-TW")
+    p=await ctx.new_page()
+    await p.add_init_script(WRAP)
+    async def w(r): await r.fulfill(status=200,content_type="text/javascript",body=fake(init_ms,mode))
+    await p.route("**/astronomy-worker.js?*",w)
+    await p.route("https://**",lambda r: r.abort())   # no external traffic
+    p.acq=[]
+    async def acq(r): p.acq.append(r.request.url); await r.fulfill(status=204,body="")
+    await p.route("**/__acquire*",acq)
+    if clock: await p.clock.install()
+    await p.goto(URL)
+    await p.check('input[value="mph"]')
+    return p
+st=lambda p:p.evaluate("({status:statusKey,busy,warm:astronomyWarm,rec:record&&record.reason||record&&record.status||null,w:{...__w},cancelHidden:document.getElementById('cancel-cast').hidden,cast:document.getElementById('cast').textContent})")
+async def main(launch):
+    async with async_playwright() as pw:
+        b=await pw.chromium.launch(**launch)
+        # A: cancel during init keeps worker; cancel during operation restarts it
+        p=await page_for(b,2000,"hang")
+        await p.click("#cast"); await p.wait_for_timeout(300); s=await st(p)
+        check("A1 loading status + cancel visible", s["status"]=="mphLoading" and s["busy"] and not s["cancelHidden"], s)
+        await p.click("#cancel-cast"); await p.wait_for_timeout(100); s=await st(p)
+        check("A2 cancel during init: no record, worker kept", s["status"]=="mphCancelled" and not s["busy"] and s["rec"] is None and s["w"]=={"made":1,"term":0} and s["cancelHidden"], s)
+        await p.wait_for_timeout(2200); await p.click("#cast"); await p.wait_for_timeout(300); s=await st(p)
+        check("A3 warm worker reused, acquiring status", s["status"]=="mphBusy" and s["w"]["made"]==1, s)
+        await p.click("#cancel-cast"); await p.wait_for_timeout(100); s=await st(p)
+        check("A4 cancel during acquisition terminates worker", s["status"]=="mphCancelled" and s["w"]=={"made":1,"term":1} and not s["warm"], s)
+        await p.close()
+        # B: reported failure keeps warm runtime
+        p=await page_for(b,200,"fail")
+        await p.click("#cast"); await p.wait_for_timeout(800); s=await st(p)
+        check("B1 reported failure: no_hexagram, worker kept", s["rec"]=="research_worker_failed" and s["w"]=={"made":1,"term":0} and not s["busy"], s)
+        await p.close()
+        # C: init limit 600 s and operation limit 180 s, fake clock
+        p=await page_for(b,10**9,"hang",clock=True)
+        await p.click("#cast"); await p.clock.run_for(599000); s=await st(p)
+        check("C1 still loading at 599 s", s["busy"] and s["status"]=="mphLoading" and s["w"]["term"]==0, s)
+        await p.clock.run_for(2000); await p.wait_for_timeout(100); s=await st(p)
+        check("C2 init limit -> research_timeout, worker restarted", s["rec"]=="research_timeout" and s["w"]["term"]==1 and not s["busy"], s)
+        await p.close()
+        p=await page_for(b,100,"hang",clock=True)
+        await p.click("#cast"); await p.clock.run_for(1000); await p.wait_for_timeout(300); await p.clock.run_for(1000); s=await st(p)
+        check("C3 ready -> acquiring", s["status"]=="mphBusy" and s["busy"], s)
+        await p.clock.run_for(178000); s=await st(p)
+        check("C4 still acquiring before 180 s", s["busy"] and s["w"]["term"]==0, s)
+        await p.clock.run_for(3000); await p.wait_for_timeout(100); s=await st(p)
+        check("C5 operation limit -> research_timeout + restart", s["rec"]=="research_timeout" and s["w"]["term"]==1, s)
+        await p.close()
+        # D: precise-longitude snapshot cancelled by a new cast keeps an initializing worker
+        p=await page_for(b,3000,"hang")
+        await p.check('input[value="quantum"]')
+        await p.route("https://api.trng.info/**",lambda r: r.fulfill(status=200,content_type="application/json",body=json.dumps({"data":"c92625"})))
+        await p.click("#cast"); await p.wait_for_timeout(500)
+        await p.evaluate("setTimeout(()=>startAstronomy(currentContext))"); await p.wait_for_timeout(300)
+        a=await p.evaluate("currentContext.astro")
+        await p.click("#cast"); await p.wait_for_timeout(500); s=await st(p)
+        b2=await p.evaluate("currentContext.astro"); check("D1 snapshot cancelled by new cast: worker kept", a=="loading" and b2=="idle" and s["w"]=={"made":1,"term":0}, (a,b2,s))
+        await p.close()
+        # F: cancel during init, immediate recast: second request proceeds, cancelled one acquires nothing
+        p=await page_for(b,1500,"hang")
+        await p.click("#cast"); await p.wait_for_timeout(200); await p.click("#cancel-cast"); await p.wait_for_timeout(50)
+        await p.click("#cast"); await p.wait_for_timeout(2200); s=await st(p)
+        check("F1 recast after init-cancel acquires once, no busy failure", s["status"]=="mphBusy" and s["busy"] and len(p.acq)==1 and s["w"]=={"made":1,"term":0}, (s,p.acq))
+        await p.close()
+        # G: cancel arrives too late (Worker already past init): page restarts, nothing acquired
+        p=await page_for(b,400,"ignorecancel")
+        await p.click("#cast"); await p.wait_for_timeout(150); await p.click("#cancel-cast"); await p.wait_for_timeout(1000); s=await st(p)
+        check("G1 late cancel restarts Worker before acquisition", s["status"]=="mphCancelled" and s["w"]["term"]==1 and len(p.acq)==0, (s,p.acq))
+        await p.close()
+        p=await page_for(b,100,"initfail")
+        await p.click("#cast"); await p.wait_for_timeout(600); s=await st(p)
+        check("E1 init failure restarts worker", s["rec"]=="research_worker_failed" and s["w"]["term"]==1, s)
+        await p.close()
+        await b.close()
+    passed=sum(ok for _,ok in results)
+    print(passed,"/",len(results))
+    return 0 if passed==len(results) else 1
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+if __name__=="__main__":
+    ap=argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--channel",help="installed browser channel, e.g. msedge or chrome")
+    ap.add_argument("--executable",help="path to a Chromium-based browser")
+    a=ap.parse_args()
+    launch={"channel":a.channel} if a.channel else {"executable_path":a.executable,"args":["--no-sandbox"]} if a.executable else {}
+    server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(ROOT)))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    URL=f"http://127.0.0.1:{server.server_port}/web/index.html"
+    try:
+        sys.exit(asyncio.run(main(launch)))
+    finally:
+        server.shutdown()
