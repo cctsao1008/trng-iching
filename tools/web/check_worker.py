@@ -11,11 +11,17 @@ Pyodide is not needed. The script:
 4. plans all six Myriad channels and computes the snapshot and the modeled Earth
    channel;
 5. feeds both research channels an invalid body, so that each must reach its own
-   parser instead of failing on a missing helper.
+   parser instead of failing on a missing helper;
+6. runs the Heaven and Earth Worker path on synthetic, test-only provider bodies
+   (NOAA JSON, TWSE JSON and TAIFEX CSV built here; Earth from the real kernel):
+   native preflight, assembly and canonical record projection, which runs
+   validate_heaven_earth_record, then Human View. Also checks that a pending Wood
+   source leaves the cast unresolved, and that tampered evidence is rejected.
 
 No network requests. A temporary directory is created and removed.
 """
 import base64
+from datetime import datetime, timedelta, timezone
 import importlib.util
 import json
 import re
@@ -32,6 +38,122 @@ STAMP = "2026-12-05T11:40:00.000Z"
 
 def python_blocks(js):
     return [b.replace("\\\\", "\\") for b in re.findall(r"runPythonAsync\(`(.*?)`\)", js, re.S)]
+
+
+HE_ANCHOR = "2026-12-03T03:00:00.000Z"  # Thursday 11:00 Asia/Taipei
+
+
+def _meta(url, content_type="application/json"):
+    now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    return dict(status=200, url=url, content_type=content_type, http_date=None, last_modified=None,
+                requested_at=now, received_at=now, elapsed_seconds=0.1)
+
+
+def _noaa_bodies(anchor):
+    """Test-only NOAA documents with exact native grids and clean QC."""
+    end = anchor.replace(second=0, microsecond=0) - timedelta(minutes=2)
+    minutes = [end - timedelta(minutes=m) for m in range(120, -1, -1)]
+    label = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S")
+    metal = [dict(time_tag=label(t), source="SOLAR1", active=True, bt=round(5 + i * 0.01, 2),
+                  overall_quality=0, max_telemetry_flag=0, max_data_flag=0) for i, t in enumerate(minutes)]
+    flags = dict.fromkeys(("overall_quality", "max_convergence_flag", "max_data_flag", "max_error_count_flag",
+                           "max_processing_flag", "max_range_flag", "max_sample_count_flag", "max_telemetry_flag"), 0)
+    fire = [dict(time_tag=label(t), source="SOLAR1", active=True, proton_density=round(4 - i * 0.005, 3),
+                 proton_temperature=100000 + i * 37, **flags) for i, t in enumerate(minutes)]
+    six = [t for t in minutes if t.minute % 6 == 0]
+    water = dict(metadata=dict(id="9414290", name="San Francisco"),
+                 data=[dict(t=t.strftime("%Y-%m-%d %H:%M"), v=f"{1.5 + 0.013 * i:.3f}", s="0.004", f="0,0,0,0", q="p")
+                       for i, t in enumerate(six)])
+    return {"metal": metal, "fire": fire, "water": water}
+
+
+def _wood_record(ns, anchor):
+    """Test-only TWSE/TAIFEX responses for exactly the scheduled rows, through native market code."""
+    market = sys.modules["observations.market"]
+    schedule, specs = market.wood_requests(anchor)
+    days = sorted({s["day"] for s in schedule})
+    nights = [s for s in schedule if s["kind"] == "night"]
+
+    def roc(day):
+        y, m, d = day.split("-")
+        return f"{int(y) - 1911}/{m}/{d}"
+    header = ["交易日期", "契約", "到期月份(週別)", "a", "b", "c", "收盤價", "d", "e", "成交量",
+              "f", "g", "h", "i", "j", "k", "l", "交易時段"]
+    rows = [",".join(header)]
+    for i, s in enumerate(nights):
+        for day, session, price in ((s["day"], "一般", 23000 + 50 * i), (s["trade_date"], "盤後", 23040 + 70 * i)):
+            row = [day.replace("-", "/"), "TX", s["contract"], "", "", "", str(price), "", "", "1000",
+                   "", "", "", "", "", "", "", session]
+            rows.append(",".join(row))
+
+    def fetch(url, timeout=30, form=None):
+        if url.startswith(market.TWSE_INDEX):
+            month = url.split("date=")[1][:6]
+            data = [[roc(d), f"{40000 + 37 * i:,}.00"] for i, d in enumerate(days) if d.replace("-", "")[:6] == month]
+            body = json.dumps(dict(stat="OK", fields=["日　期", "發行量加權股價報酬指數"], data=data),
+                              ensure_ascii=False).encode()
+            return _meta(url), body
+        return _meta(url, "text/csv"), ("\n".join(rows) + "\n").encode("utf-8")
+    original = market.default_fetch
+    market.default_fetch = lambda: fetch
+    try:
+        record = market.observe_wood_composite(anchor)
+    finally:
+        market.default_fetch = original
+    return json.dumps(record, ensure_ascii=False, default=str)
+
+
+def heaven_earth_path(ns, failures):
+    anchor = ns["parse_iso"](HE_ANCHOR)
+    bodies = _noaa_bodies(anchor)
+    records = {}
+    for domain in ("Metal", "Wood", "Water", "Fire", "Earth"):
+        if domain == "Earth":
+            records[domain] = json.loads(ns["web_he_earth_json"](HE_ANCHOR))
+        elif domain == "Wood":
+            records[domain] = _wood_record(ns, anchor)
+        else:
+            op = "live-noaa:heaven-earth:" + domain.lower()
+            url = json.loads(ns["web_noaa_plan"](op, HE_ANCHOR))["url"]
+            body = json.dumps(bodies[domain.lower()]).encode()
+            records[domain] = json.loads(ns["web_he_observation_json"](
+                op, HE_ANCHOR, json.dumps(_meta(url)), base64.b64encode(body).decode()))
+    now = lambda: datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    completed = now()
+    pre = json.loads(ns["web_he_preflight"](HE_ANCHOR, completed, json.dumps(records)))
+    print("HE preflight:", pre["status"], [(d["domain"], d["status"], d["line"]) for d in pre["domains"]])
+    if pre["status"] != "validated":
+        failures.append("HE preflight on clean test data: " + str(pre["domains"]))
+        return
+    before = now()
+    sample = dict(source="trng.info", raw_hex="3a7f0c", source_endpoint="https://api.trng.info/random/bytes?length=3",
+                  source_transport="browser_fetch", request_time_utc=now(), receive_time_utc=now(),
+                  timestamp_semantics="client request and reception, not TRNG hardware generation")
+    record = json.loads(json.loads(ns["web_he_project"](HE_ANCHOR, completed, before, json.dumps(records), json.dumps(sample))))
+    h = record["hexagram"]
+    print("HE record:", record["mode"], record["status"], h["lines_bottom_to_top"],
+          h["primary"]["number"], "->", h["relating"]["number"])
+    from human_view import render_human
+    from records import validate_heaven_earth_record
+    validate_heaven_earth_record(record)
+    render_human(record)
+    print("HE record: native validator and Human View accept it")
+
+    pending = dict(records, Wood=json.dumps(dict(domain="Wood", status="incomplete", reason="wood_source_pending")))
+    pre = json.loads(ns["web_he_preflight"](HE_ANCHOR, now(), json.dumps(pending)))
+    wood = next(d for d in pre["domains"] if d["domain"] == "Wood")
+    print("HE with Wood pending:", pre["status"], wood["reason"])
+    if pre["status"] != "unresolved" or pre["five"] is not None or wood["reason"] != "wood_source_pending":
+        failures.append("pending Wood did not leave the cast unresolved")
+
+    tampered = json.loads(records["Water"])
+    tampered["line"] = 6 if tampered["line"] != 6 else 7
+    bad = dict(records, Water=json.dumps(tampered))
+    pre = json.loads(ns["web_he_preflight"](HE_ANCHOR, now(), json.dumps(bad)))
+    water = next(d for d in pre["domains"] if d["domain"] == "Water")
+    print("HE with tampered Water line:", pre["status"], water["reason"])
+    if pre["status"] != "unresolved" or water["status"] != "error":
+        failures.append("tampered Water evidence was not rejected")
 
 
 def main():
@@ -92,6 +214,10 @@ def main():
                         print(f"{'':32s} invalid body rejected by parser ({type(exc).__name__})")
             except Exception as exc:
                 failures.append(f"{op}: {type(exc).__name__} {exc}")
+        try:
+            heaven_earth_path(ns, failures)
+        except Exception as exc:
+            failures.append(f"Heaven and Earth path: {type(exc).__name__} {exc}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

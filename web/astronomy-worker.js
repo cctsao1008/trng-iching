@@ -6,7 +6,7 @@
 const PYODIDE="https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
 const KERNEL_SHA256="c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2";
 const KERNEL_BYTES=32726016;
-let runtime=null,physicalRuntime=null;
+let runtime=null,physicalRuntime=null,heavenEarthRuntime=null;
 const DIRECTORY="/tmp/trng_iching_web";
 async function sameOriginFile(path,maxBytes){
  // Revalidate (ETag/304) so project modules and the kernel never lag a deployment.
@@ -269,6 +269,90 @@ def web_physical(operation, stamp, payload):
 `);
  return py;
 }
+// Heaven and Earth only: Wood's XTAI calendar (pandas, exchange-calendars) and the
+// shared native preflight/projection modules. Quantum and Myriad never load these.
+async function initializeHeavenEarth(py){
+ await py.loadPackage(["pandas"]);
+ await py.runPythonAsync("import micropip\nawait micropip.install(['exchange-calendars==4.13.1', 'tzdata'])");
+ await loadModules(py,["records.py","heaven_earth_fixture.py","heaven_earth_record.py"]);
+ await py.runPythonAsync(`
+from datetime import datetime, timezone, timedelta
+from importlib.metadata import version
+from zoneinfo import ZoneInfo
+import exchange_calendars as xc
+assert version("exchange-calendars") == xc.__version__ == "4.13.1"
+ZoneInfo("Asia/Taipei")
+from method_profiles import HEAVEN_EARTH_ACQUISITION_ORDER, HEAVEN_EARTH_LINE_ORDER
+
+def web_he_observation_json(operation, stamp, metadata_json, body_b64):
+    # The normalized native record travels as a JSON string to keep exact decimals.
+    result = json.loads(web_noaa_result(operation, stamp, metadata_json, body_b64))
+    return json.dumps(json.dumps(result["result"], ensure_ascii=False, allow_nan=False),
+                      ensure_ascii=False, allow_nan=False)
+
+def web_he_earth_json(stamp):
+    anchor = parse_iso(stamp)
+    rows, sha = session.earth_observations(anchor)
+    record = normalize("Earth", rows, anchor, sha, "local_model_candidate")
+    # Browser clocks resolve milliseconds; truncate the computation time to match.
+    now = datetime.now(timezone.utc)
+    record.update(computed_at=iso(now.replace(microsecond=now.microsecond//1000*1000)),
+                  model_reproduction_verified=False)
+    return json.dumps(json.dumps(record, ensure_ascii=False, allow_nan=False, default=str),
+                      ensure_ascii=False, allow_nan=False)
+
+def web_he_preflight(stamp, completed, records_json):
+    """Native validation of all five domains before any entropy is requested."""
+    from observations.heaven_earth import validate_selected_observation
+    anchor, end = parse_iso(stamp), parse_iso(completed)
+    if anchor.utcoffset() != timedelta(0) or end.utcoffset() != timedelta(0) or end < anchor:
+        raise ValueError("five-domain chronology")
+    raw = json.loads(records_json)
+    if list(raw) != list(HEAVEN_EARTH_ACQUISITION_ORDER):
+        raise ValueError("five-domain acquisition order")
+    domains, lines = [], {}
+    for domain in HEAVEN_EARTH_ACQUISITION_ORDER:
+        record = json.loads(raw[domain])
+        if record.get("domain") != domain:
+            domains.append(dict(domain=domain, status="error", reason="domain_identity", line=None))
+        elif record.get("status") != "candidate_resolved":
+            domains.append(dict(domain=domain, status="unresolved", reason=record.get("reason") or "unresolved", line=None))
+        else:
+            try:
+                lines[domain] = validate_selected_observation(record, domain, anchor, end)
+                domains.append(dict(domain=domain, status="validated", reason="ok", line=lines[domain]))
+            except (ValueError, KeyError, TypeError):
+                domains.append(dict(domain=domain, status="error", reason="invalid_channel_evidence", line=None))
+    ok = len(lines) == 5
+    return json.dumps(dict(status="validated" if ok else "unresolved", domains=domains,
+                           five=[lines[d] for d in HEAVEN_EARTH_LINE_ORDER[:-1]] if ok else None))
+
+def web_he_project(stamp, completed, before, records_json, sample_json):
+    """Assemble once and project the canonical 0.5.0 record; native validators run inside."""
+    from heaven_earth_fixture import assemble_validated_lines
+    from heaven_earth_record import project_browser_formed
+    raw = json.loads(records_json)
+    symbolic = [raw[d] for d in HEAVEN_EARTH_LINE_ORDER[:-1]]
+    sample = json.loads(sample_json)
+    five = json.loads(web_he_preflight(stamp, completed, records_json))["five"]
+    if five is None:
+        raise ValueError("preflight did not pass")
+    formed = dict(anchor_utc=stamp, records_json=symbolic, sample=sample,
+                  cast=assemble_validated_lines(five, sample["raw_hex"]))
+    summary = dict(status="assembled", hexagram_assembled=True, actual_source_use_approved=False,
+                   ready_for_production=False, five_domain_http_attempts=4, qrng_logical_attempts=1,
+                   source=sample["source"], anchor_utc=stamp, five_domain_completed_at_utc=completed,
+                   preflight_completed_at_utc=before,
+                   qrng_request_time_utc=sample["request_time_utc"],
+                   qrng_receive_time_utc=sample["receive_time_utc"],
+                   events=["five_domain_acquisition", "five_domain_preflight", "five_domain_preflight_pass",
+                           "qrng_acquisition", "qrng_response_validation", "top_line_validation",
+                           "top_line_validation_pass", "assembly_pass"])
+    record = project_browser_formed(formed, summary)
+    return json.dumps(json.dumps(record, ensure_ascii=False, allow_nan=False, default=str),
+                      ensure_ascii=False, allow_nan=False)
+`);
+}
 // No polling, retries, redirects, credentials, fallback or caller-supplied URL.
 async function acquireObservation(url, anchor, research=false){
  const u=new URL(url);
@@ -301,6 +385,67 @@ async function acquireObservation(url, anchor, research=false){
 function runWithGlobals(py,values,expression){
  try{for(const [key,value] of Object.entries(values))py.globals.set(key,value);return JSON.parse(py.runPython(expression))}
  finally{for(const key of Object.keys(values))py.globals.delete(key)}
+}
+// Wood has no approved Web transport yet (#21). This adapter is the only piece
+// that changes when one is agreed; until then Heaven and Earth stays unresolved
+// and no QRNG is requested. Never substitute another source.
+async function acquireWoodRecord(py,stamp){
+ throw Error("wood_source_pending");
+}
+// One trng.info sample after a passed preflight; same checks as the page's Quantum.
+const TRNG_URL="https://api.trng.info/random/bytes?length=3";
+async function acquireTrngSample(){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000),requested=Date.now();
+ try{
+  const res=await fetch(TRNG_URL,{method:"GET",mode:"cors",credentials:"omit",cache:"no-store",redirect:"error",signal:controller.signal});
+  if(res.status!==200||res.url!==TRNG_URL||!/json/i.test(res.headers.get("content-type")||"")||!res.body)throw Error("qrng_invalid_response");
+  const reader=res.body.getReader();let length=0;const parts=[];
+  while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>4096){await reader.cancel();throw Error("qrng_response_too_large")}parts.push(value)}
+  const received=Date.now();if(received<requested)throw Error("clock_error");
+  const bytes=new Uint8Array(length);let offset=0;for(const p of parts){bytes.set(p,offset);offset+=p.length}
+  let doc;try{doc=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes))}catch{throw Error("qrng_invalid_response")}
+  const raw=doc&&typeof doc==="object"&&!Array.isArray(doc)?doc.data:null;
+  if(typeof raw!=="string"||!/^[0-9a-fA-F]{6}$/.test(raw))throw Error("qrng_invalid_response");
+  return {source:"trng.info",raw_hex:raw.toLowerCase(),source_endpoint:TRNG_URL,source_transport:"browser_fetch",
+   request_time_utc:new Date(requested).toISOString(),receive_time_utc:new Date(received).toISOString(),
+   timestamp_semantics:"client request and reception, not TRNG hardware generation"};
+ }catch(e){if(controller.signal.aborted)throw Error("qrng_timeout");throw e}finally{clearTimeout(timer)}
+}
+// Live Heaven and Earth transaction: one frozen anchor, five domains in native
+// acquisition order, native preflight, then exactly one QRNG request only if all
+// five pass, then one assembly and the canonical record. No retry or fallback.
+async function heavenEarthCast(py){
+ const stamp=new Date().toISOString(),records={},failures={};
+ let httpAttempts=0;
+ for(const domain of ["Metal","Wood","Water","Fire","Earth"]){
+  try{
+   if(domain==="Earth")records[domain]=runWithGlobals(py,{web_timestamp:stamp},"web_he_earth_json(web_timestamp)");
+   else if(domain==="Wood"){httpAttempts++;records[domain]=await acquireWoodRecord(py,stamp)}
+   else{
+    httpAttempts++;
+    const args={web_timestamp:stamp,web_operation:"live-noaa:heaven-earth:"+domain.toLowerCase()};
+    const plan=runWithGlobals(py,args,"web_noaa_plan(web_operation, web_timestamp)");
+    const acquired=await acquireObservation(plan.url,stamp);
+    records[domain]=runWithGlobals(py,{...args,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},
+      "web_he_observation_json(web_operation, web_timestamp, web_metadata, web_body)");
+   }
+  }catch(e){
+   const code=/^(wood_source_pending|observation_timeout|HTTP \d{3})$/.test(e?.message)?e.message:"channel_error";
+   console.error("[he-cast]",domain,e);failures[domain]=code;
+   records[domain]=JSON.stringify({domain,status:"incomplete",reason:code});
+  }
+ }
+ const completed=new Date().toISOString();
+ const preflight=runWithGlobals(py,{web_timestamp:stamp,web_completed:completed,web_records:JSON.stringify(records)},
+   "web_he_preflight(web_timestamp, web_completed, web_records)");
+ const base={anchor_utc:stamp,completed_at_utc:completed,domains:preflight.domains,observation_http_attempts:httpAttempts};
+ if(preflight.status!=="validated"||httpAttempts!==4)return {...base,status:"unresolved",qrng_requests:0,hexagram_formed:false};
+ const before=new Date().toISOString();
+ const sample=await acquireTrngSample();
+ const record=runWithGlobals(py,{web_timestamp:stamp,web_completed:completed,web_before:before,
+   web_records:JSON.stringify(records),web_sample:JSON.stringify(sample)},
+   "web_he_project(web_timestamp, web_completed, web_before, web_records, web_sample)");
+ return {...base,status:"formed",qrng_requests:1,hexagram_formed:true,record_json:record};
 }
 // Sequential, bounded, one common request anchor. No caller-supplied
 // evidence, provider substitution, automatic retry, or QRNG in this transaction.
@@ -344,12 +489,15 @@ self.onmessage=async ({data})=>{
   if(typeof data?.timestamp!=="string"||!Number.isFinite(Date.parse(data.timestamp)))throw Error("invalid_timestamp");
   const operation=data.operation||"snapshot";
   const assembly=operation==="live-research:mph:assemble-oulu";
+  const heCast=operation==="heaven-earth:cast";
   const live=/^live-noaa:mph:(water|fire|metal)$/.test(operation);
   const research=/^live-research:mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
   const fixture=/^mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
   if((research||assembly)&&data.research_acknowledged!==true)throw Error("research_acknowledgement_required");
-  if(operation!=="snapshot"&&!assembly&&!live&&!research&&!fixture&&!/^mph:(earth|water|fire|metal)$/.test(operation))throw Error("unsupported_operation");
-  if((live||research||assembly)&&data.payload!==undefined)throw Error("unexpected_live_payload");
+  // Heaven and Earth is not public; its internal entry must acknowledge that explicitly.
+  if(heCast&&data.heaven_earth_acknowledged!==true)throw Error("heaven_earth_acknowledgement_required");
+  if(operation!=="snapshot"&&!assembly&&!heCast&&!live&&!research&&!fixture&&!/^mph:(earth|water|fire|metal)$/.test(operation))throw Error("unsupported_operation");
+  if((live||research||assembly||heCast)&&data.payload!==undefined)throw Error("unexpected_live_payload");
   if(operation!=="snapshot"&&!data.timestamp.endsWith("Z"))throw Error("invalid_timestamp");
   if(typeof data.payload==="string"&&data.payload.length>16*1024*1024)throw Error("asset_size");
   stage="astronomy_initialize";
@@ -360,14 +508,24 @@ self.onmessage=async ({data})=>{
    if(!physicalRuntime)physicalRuntime=initializePhysical(py).catch(e=>{physicalRuntime=null;throw e});
    await physicalRuntime;
   }
+  if(heCast){
+   stage="heaven_earth_initialize";
+   if(!heavenEarthRuntime)heavenEarthRuntime=initializeHeavenEarth(py).catch(e=>{heavenEarthRuntime=null;throw e});
+   await heavenEarthRuntime;
+  }
   // A request cancelled during initialization ends here: no acquisition, no reply.
   if(cancelledRequests.delete(id))return;
   // The assembly lock is taken only after initialization, so a cancelled request
   // that was waiting on the runtime never blocks the next one.
   stage="assembly_lock";
-  if(assembly){if(assembling)throw Error("assembly_busy");assembling=true;ownsAssembly=true}
+  if(assembly||heCast){if(assembling)throw Error("assembly_busy");assembling=true;ownsAssembly=true}
   // Initialization is complete; the page now applies its operation time limit.
   if(data.progress===true)self.postMessage({id,progress:"ready"});  // opt-in: older cached pages treat any message as a result
+  if(heCast){
+   stage="heaven_earth_cast";
+   const result=await heavenEarthCast(py);
+   self.postMessage({id,ok:true,result});return;
+  }
   if(assembly){
    stage="mph_assembly";
    const result=await acquireMphCandidate(py,data.timestamp);
