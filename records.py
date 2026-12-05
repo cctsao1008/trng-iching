@@ -171,14 +171,15 @@ def validate_heaven_earth_record(record: dict) -> None:
 
 def validate_myriad_record(record):
     """Replay the reported block means and shared assembly; no network I/O."""
-    from method_profiles import MYRIAD_ORDER, MYRIAD_PROFILE, MYRIAD_PRODUCTS
-    from observations.myriad import myriad_window
+    from method_profiles import MYRIAD_ORDER, MYRIAD_PROFILE, MYRIAD_PRODUCTS, MYRIAD_MIN_COVERAGE_PERCENT
+    from observations.myriad import myriad_window, valid_block_coverage
 
     if record.get('schema_version') != '0.4.0' or record.get('mode') != MYRIAD_MODE or 'randomness' in record:
         raise ValueError('Invalid Myriad Phenomena profile')
     p = record['myriad_phenomena']
     if (p.get('profile') != MYRIAD_PROFILE
             or p.get('experimental') is not True
+            or p.get('min_block_coverage_percent') != MYRIAD_MIN_COVERAGE_PERCENT
             or p.get('domains_bottom_to_top') != list(MYRIAD_ORDER)):
         raise ValueError('Invalid Myriad Phenomena profile')
     anchor = parse_iso(p['request_anchor_utc'])
@@ -197,8 +198,7 @@ def validate_myriad_record(record):
         trend = line_from_trend(item['values'])
         if (item.get('source') != source or item.get('unit') != unit
                 or item.get('cadence_seconds') != step
-                or item.get('expected_labels') != 5400//step
-                or item.get('observed_labels') != 5400//step
+                or not valid_block_coverage(item, step)
                 or item.get('status') != 'candidate_resolved'
                 or trend['line'] is None or trend['line'] != item['line']
                 or trend['deltas'] != item['deltas'] or list(trend['signs']) != list(item['signs'])):

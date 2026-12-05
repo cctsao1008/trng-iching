@@ -237,7 +237,7 @@ function observationText(r){
  }
  const a=r.exportRecord.myriad_web_research;if(!a)return [];
  const z=lang==="zh",labels=z?["海洋水位","日月差分引力（模型）","地磁場","宇宙射線","太陽風熱壓力","太陽風磁場"]:["Ocean water level","Lunar–solar differential gravity (modeled)","Geomagnetic field","Cosmic rays","Solar wind thermal pressure","Solar wind magnetic field"];
- return [...(depth==="detail"?[a.profile]:[]),(z?"共同觀測區間（UTC）：":"Common observation window (UTC): ")+a.window_start_utc+" – "+a.window_end_utc,...(depth==="detail"?a.channel_evidence.map((entry,i)=>{const x=entry.result.result;return (i+1)+". "+labels[i]+" · "+x.source+" · "+x.values.join(" / ")+" "+x.unit+" · "+x.signs.map(n=>n>0?"+":n<0?"−":"0").join(", ")+" · "+x.observed_labels+"/"+x.expected_labels+" · "+x.line}).reverse():[]),...a.attribution,...a.terms];
+ return [...(depth==="detail"?[a.profile]:[]),(z?"共同觀測區間（UTC）：":"Common observation window (UTC): ")+a.window_start_utc+" – "+a.window_end_utc,...(depth==="detail"?a.channel_evidence.map((entry,i)=>{const x=entry.result.result;return (i+1)+". "+labels[i]+" · "+x.source+" · "+x.values.join(" / ")+" "+x.unit+" · "+x.signs.map(n=>n>0?"+":n<0?"−":"0").join(", ")+" · "+(z?"有效筆數（A/B/C）：":"Valid labels (A/B/C): ")+x.block_coverage.map(b=>b.valid+"/"+b.expected).join(" / ")+" · "+x.line}).reverse():[]),...a.attribution,...a.terms];
 }
 function readable(r){return [researchNotice(r),t("primary")+": "+r.primary+" "+names[r.primary][lang==="zh"?0:1],t("moving")+": "+(movingLabels(r)),...(r.relating?[t("relating")+": "+r.relating+" "+names[r.relating][lang==="zh"?0:1]]:[]),...metadata(r).map(x=>x.join(": ")),...observationText(r),...textParts(r).map(x=>x.join("\n")),t("sources")+": Chinese Wikisource (CC BY-SA 4.0)",...citations(r),...(r.exportRecord.calendar?[hkoAttribution(),hkoDataset,hkoTerms]:[]),...(r.solarTable?[t("solarNote")]:[]),...(r.astronomy||r.solarTable?astroSources.map(x=>x.label+" "+x.url):[]),...(depth==="detail"?referenceText(r):[])].join("\n")}
 // Export is a view of the existing formed record, not a new cast.
@@ -498,12 +498,12 @@ async function startAstronomy(c){
 
 // Research projection is deliberately not connected to a public cast control.
 function projectMyriadResearch(assembly){
- if(!assembly||assembly.schema_version!=="myriad-web-research-assembly-v0.1"||assembly.mode!=="web_myriad_phenomena_research"||assembly.profile!=="physical-rtrend-label-mean-oulu-v0.1"||assembly.research_only!==true||assembly.actual_source_use_approved!==false||assembly.ready_for_production!==false||assembly.qrng_requests!==0)throw Error("invalid_research_assembly");
+ if(!assembly||assembly.schema_version!=="myriad-web-research-assembly-v0.1"||assembly.mode!=="web_myriad_phenomena_research"||assembly.profile!=="physical-rtrend-label-mean-oulu-v0.3"||assembly.min_block_coverage_percent!==90||assembly.research_only!==true||assembly.actual_source_use_approved!==false||assembly.ready_for_production!==false||assembly.qrng_requests!==0)throw Error("invalid_research_assembly");
  const ms=Date.parse(assembly.request_anchor_utc);
  if(!Number.isFinite(ms)||Date.parse(assembly.timestamp)!==ms)throw Error("invalid_research_anchor");
  const expected=["D12","M01","D06","D26-OULU","D02","D03"];
  if(JSON.stringify(assembly.domains_bottom_to_top)!==JSON.stringify(expected)||assembly.channel_evidence?.length!==6)throw Error("invalid_research_channels");
- if(assembly.hexagram_formed===false&&assembly.status==="unresolved"&&!assembly.hexagram)return {status:"no_hexagram",method:"mph",provider:"Oulu Web research",reason:assembly.reasons.map(x=>x.domain+": "+x.code).join(" · "),reasons:assembly.reasons.map(x=>({domain:x.domain,code:x.code,stage:x.stage}))};
+ if(assembly.hexagram_formed===false&&assembly.status==="unresolved"&&!assembly.hexagram)return {status:"no_hexagram",method:"mph",provider:"Oulu Web research",reason:assembly.reasons.map(x=>x.domain+": "+x.code).join(" · "),reasons:assembly.reasons.map(x=>({domain:x.domain,code:x.code,stage:x.stage,block_coverage:x.block_coverage}))};
  if(assembly.hexagram_formed!==true||assembly.status!=="candidate_formed"||assembly.reasons?.length!==0)throw Error("invalid_research_assembly");
  const h=assembleLines(assembly.hexagram?.lines_bottom_to_top,matrix,triples,names);
  if(JSON.stringify(h.moving_lines)!==JSON.stringify(assembly.hexagram.moving_lines)||["primary","relating"].some(k=>h[k].number!==assembly.hexagram[k]?.number||h[k].name!==assembly.hexagram[k]?.name)||assembly.channel_evidence.some((e,i)=>e.ok!==true||e.result?.result?.domain!==expected[i]||e.result.result.line!==h.lines_bottom_to_top[i]))throw Error("invalid_research_hexagram");
@@ -566,6 +566,7 @@ const MPH_REASONS={
  duplicate_epoch:["時間標記重複","Duplicate time labels"],
  source_mismatch:["資料來源識別不符","Source identity mismatch"],
  ineligible_endpoint:["端點資料不符合品質條件","Endpoint data did not meet quality conditions"],
+ insufficient_block_coverage:["至少一個 30 分鐘區段的有效資料不足 90%","At least one 30-minute block has less than 90% valid observations"],
  zero_change:["觀測值沒有變化，無法定爻","No change in the observed values; no line can be formed"],
  nonfinite:["數值無效","Invalid value"],invalid_value:["數值無效","Invalid value"],
  invalid_channel_evidence:["觀測證據未通過完整性檢查","Observation evidence failed integrity checks"],
@@ -579,7 +580,7 @@ const MPH_REASONS={
 };
 function mphReasonNodes(r){
  const zh=lang==="zh",pick=k=>(MPH_REASONS[k]||[k,k])[zh?0:1];
- const items=(r.reasons||[]).map(x=>{const name=(MPH_CHANNELS[x.domain]||[x.domain,x.domain])[zh?0:1];return name+(zh?"：":": ")+pick(x.code==="channel_error"&&MPH_REASONS[x.stage]?x.stage:x.code)});
+ const items=(r.reasons||[]).map(x=>{const name=(MPH_CHANNELS[x.domain]||[x.domain,x.domain])[zh?0:1];return name+(zh?"：":": ")+pick(x.code==="channel_error"&&MPH_REASONS[x.stage]?x.stage:x.code)+(x.block_coverage?" · "+(zh?"有效筆數（A/B/C）：":"Valid labels (A/B/C): ")+x.block_coverage.map(b=>b.valid+"/"+b.expected).join(" / "):"")});
  const list=el("ul");for(const text of items.length?items:[pick(r.reason)])list.append(el("li",text));
  return [list];
 }

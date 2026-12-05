@@ -184,7 +184,7 @@ Wood profile `mph-wood-twse-return-daily-v0.3` uses the three latest scheduled c
 | 5 | Solar-wind thermal pressure | D02:SOLAR1 | 1 min |
 | 6 | Solar-wind magnetic magnitude | D03:SOLAR1 | 1 min |
 
-Complete eligible labels and two nonzero changes per domain are required; incomplete observations return no hexagram (exit 3). 
+The current v0.3 profile requires at least 90% eligible native labels in **each** of the three fixed blocks: at least 27/30 at one-minute cadence, and all 5/5 at six-minute cadence. Missing or ineligible samples are excluded; each mean uses only eligible samples. Duplicates, off-grid labels, and source mismatches still fail closed. No interpolation, fallback, redraw, or separate maximum-gap rule. A deficient block or zero change returns no hexagram (exit 3). JSON records expected/observed/valid counts per block; earlier Myriad profiles are not replayed by the current reader. Use the corresponding Git revision. The Oulu Web research profile uses the same v0.3 reduction with its own source identity. Coverage tolerance is an experimental engineering choice, not calibrated scientific support; nonrandom gaps may bias means.
 
 The geomagnetic input uses INTERMAGNET/BGS native BOUF, one-minute USGS observations. No fallback, redraw or calibrated uncertainty claim.
 

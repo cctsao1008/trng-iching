@@ -30,7 +30,7 @@ the serialized identifiers current records write (modes, keys, profile IDs) are 
 | --- | --- | --- | --- | --- |
 | Quantum | `quantum` | `cast_from_hex` | `live_trng_cast`, `manual_reference_cast` / `randomness` | — |
 | Heaven and Earth | `heaven-earth` | `_heaven_earth_*`, `HEAVEN_EARTH_*` | `live_heaven_earth_cast` / `heaven_earth` | `mph-line-order-v2`, `mph-data-contract-candidate-v0.3`, `mph-wood-twse-taifex-v0.2` |
-| Myriad Phenomena | `mph` | `_myriad_run`, `MYRIAD_*`, `myriad_*` | `live_myriad_phenomena_cast` / `myriad_phenomena` | `physical-rtrend-label-mean-v0.2` |
+| Myriad Phenomena | `mph` | `_myriad_run`, `MYRIAD_*`, `myriad_*` | `live_myriad_phenomena_cast` / `myriad_phenomena` | `physical-rtrend-label-mean-v0.3` |
 
 The CLI string `mph` denotes Myriad Phenomena; serialized identifiers with `mph-` refer
 to Heaven and Earth. They are what current records write, so do not rename them or change
@@ -41,7 +41,7 @@ Phenomena selects native product IDs D12/D02/D03 directly.
 Readers accept only the formats that current code writes. Records from earlier development
 formats (three-coin 0.4.0 Quantum/Heaven and Earth, `live_mph_cast`,
 `mph_private_live_evaluation`, `live_physical_cast`, `mph-line-order-v1`, contract v0.2, the
-VTI Wood source, Myriad profile v0.1 and the `physical` outcome method) are rejected; read
+VTI Wood source, Myriad profiles prior to v0.3 and the `physical` outcome method) are rejected; read
 them with a commit before the removal (`8c2eb04`). Owner decision reported 2026-12-02:
 no backward compatibility is kept during development.
 

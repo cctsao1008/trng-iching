@@ -129,6 +129,7 @@ _OUTCOME_REASONS = {
     'source_mismatch': 'Observation source does not match the required source',
     'off_grid': 'Observation timestamps do not match the required grid',
     'ineligible_endpoint': 'Required observations did not pass quality checks',
+    'insufficient_block_coverage': 'At least one 30-minute block has less than 90% valid observations',
     'invalid_value': 'Invalid observation values',
     'nonfinite': 'Invalid observation values',
     'zero_change': 'Observation changes do not determine a line',
@@ -253,6 +254,8 @@ def _observation_rows(record, lines, *, myriad, domains=None, observations=None)
             item = evidence[i]
             values, signs = _checked_inputs(item, lines[i])
             rows += [""] + _observation_block(i + 1, _MYRIAD_LABELS[i], values, signs, item['unit'])
+            rows.append('   Valid labels (A/B/C): ' + ' / '.join(
+                f"{b['valid']}/{b['expected']}" for b in item['block_coverage']))
             if web:
                 rows.append('   Source: ' + item['source'])
         return rows

@@ -172,6 +172,74 @@ def heaven_earth_path(ns, failures):
         failures.append("tampered Water evidence was not rejected")
 
 
+def myriad_coverage_path(ns):
+    """Offline v0.3 boundary tests, including the owner's four-null pattern."""
+    from copy import deepcopy
+    from decimal import Decimal
+    from observations.noaa import parse_solar_product
+    from observations.myriad import myriad_block_trend, myriad_window, valid_block_coverage
+    anchor = ns["parse_iso"](STAMP)
+    start, end = myriad_window(anchor)
+    flags = dict.fromkeys(("overall_quality", "max_convergence_flag", "max_data_flag",
+                           "max_error_count_flag", "max_processing_flag", "max_range_flag",
+                           "max_sample_count_flag", "max_telemetry_flag"), 0)
+    doc = [dict(time_tag=(start + timedelta(minutes=i)).strftime("%Y-%m-%dT%H:%M:%S"),
+                source="SOLAR1", active=True, proton_density=4,
+                proton_temperature=100000 + i * 100, **flags) for i in range(90)]
+    for i in (11, 12, 23, 35):
+        doc[i].update(proton_density=None, proton_temperature=None)
+    rows = parse_solar_product("D02", doc)
+    def reduce(items):
+        return myriad_block_trend("D02", items, start, end)
+    result = reduce(rows)
+    counts = lambda x: [b["valid"] for b in x["block_coverage"]]
+    if result["status"] != "candidate_resolved" or counts(result) != [27,29,30]:
+        raise ValueError("four-null pattern rejected")
+    if not valid_block_coverage(result, 60):
+        raise ValueError("valid coverage rejected")
+    expected = [sum(r["value"] for r in rows[i:i+30] if r["eligible"]) /
+                Decimal(counts(result)[i//30]) for i in (0,30,60)]
+    if result["values"] != [str(v) for v in expected]:
+        # line_from_trend serializes Decimal inputs as exact decimal strings.
+        if [Decimal(v) for v in result["values"]] != expected:
+            raise ValueError("mean includes invalid samples")
+    if reduce([r for r in rows if r["eligible"]])["values"] != result["values"]:
+        raise ValueError("missing vs ineligible label changed eligible mean")
+    fail = deepcopy(rows)
+    fail[0]["eligible"] = False
+    if reduce(fail)["reason"] != "insufficient_block_coverage":
+        raise ValueError("26/30 accepted")
+    bad = deepcopy(result)
+    bad["block_coverage"][0]["valid"] = 26
+    if valid_block_coverage(bad, 60):
+        raise ValueError("tampered coverage accepted")
+    if reduce(rows + [rows[0]])["reason"] != "duplicate_epoch":
+        raise ValueError("duplicate accepted")
+    wrong = deepcopy(rows)
+    wrong[0]["source"] = "D02:WRONG"
+    if reduce(wrong)["reason"] != "source_mismatch":
+        raise ValueError("wrong source accepted")
+    off = deepcopy(rows)
+    off[0]["time"] += timedelta(seconds=1)
+    if reduce(off)["reason"] != "off_grid":
+        raise ValueError("off-grid label accepted")
+    six = [dict(time=start+timedelta(minutes=6*i), source="9414290:MLLW",
+                value=i+1, eligible=True) for i in range(15)]
+    if myriad_block_trend("D12", six, start, end)["status"] != "candidate_resolved":
+        raise ValueError("full six-minute coverage rejected")
+    if myriad_block_trend("D12", six[1:], start, end)["reason"] != "insufficient_block_coverage":
+        raise ValueError("4/5 accepted")
+    op = "live-noaa:mph:fire"
+    url = json.loads(ns["web_noaa_plan"](op, STAMP))["url"]
+    meta = _meta(url)
+    web = json.loads(ns["web_noaa_result"](op, STAMP, json.dumps(meta),
+                        base64.b64encode(json.dumps(doc).encode()).decode()))["result"]
+    for key in ("values", "line", "block_coverage", "valid_labels"):
+        if web[key] != result[key]:
+            raise ValueError("Worker/native coverage mismatch: " + key)
+    print("Myriad v0.3: 27/30 boundary, null/missing exclusion, 26/30 rejection, six-minute grid, tampering, source/grid checks and Worker/native parity PASS")
+
+
 def main():
     js = WORKER.read_text(encoding="utf-8")
     blocks = python_blocks(js)
@@ -230,6 +298,10 @@ def main():
                         print(f"{'':32s} invalid body rejected by parser ({type(exc).__name__})")
             except Exception as exc:
                 failures.append(f"{op}: {type(exc).__name__} {exc}")
+        try:
+            myriad_coverage_path(ns)
+        except Exception as exc:
+            failures.append(f"Myriad coverage path: {type(exc).__name__} {exc}")
         try:
             heaven_earth_path(ns, failures)
         except Exception as exc:

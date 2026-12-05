@@ -50,3 +50,7 @@ The real deployed Pages transaction and UI JSON export passed in Actions run [47
 ## Depth-aware JSON export
 
 Both `brief` and `detail` downloads preserve the original casting record and its schema, including evidence required by native validators. An additive `web_presentation` object (`web-presentation-v1`) stores the chosen depth, display language, selected classical passages and source citations, and observation summary. Detail adds the same deterministic bianzhan, meihua and najia derivations used in the page; it includes precise astronomy only if already loaded. It is presentation data, not additional audit evidence or a new cast. Native Human View validates the core record and derives its own output; it does not trust the exported presentation as validation evidence. Filenames end in `-brief.json` or `-detail.json`. Offline lifecycle checks download both modes from one fixed-input Quantum cast and validate the unchanged core with Native Human View.
+
+## Myriad v0.3 coverage
+
+Native and Oulu Web share `observations/myriad.py`: each fixed 30-minute block must have at least 90% eligible labels. The profile and block counts are validated on readback. Missing/invalid samples are excluded without interpolation; source mismatch, duplicates and off-grid labels still fail. Old Myriad profiles require their original Git revision. The Heaven and Earth observation rules are unchanged. `check_worker.py` exercises synthetic partial-coverage cases and the real embedded NOAA processing path without network I/O.

@@ -16,7 +16,7 @@ from casting import (
     present_cast_result,
 )
 from iching import cast_from_lines
-from method_profiles import MYRIAD_ORDER, MYRIAD_PROFILE
+from method_profiles import MYRIAD_ORDER, MYRIAD_PROFILE, MYRIAD_MIN_COVERAGE_PERCENT
 from observations.myriad import myriad_window, observe_myriad_domain
 from records import validate_myriad_record
 from timeutil import iso_utc
@@ -60,7 +60,10 @@ def observe_and_cast(attempt: Attempt, *, ephemeris, reference, audit) -> None:
                                              session=session, anchor=attempt.anchor)
                 attempt.evidence.append(item)
                 if item['line'] is None:
-                    attempt.reasons.append(dict(domain=domain, code=item['reason']))
+                    reason = dict(domain=domain, code=item['reason'])
+                    if 'block_coverage' in item:
+                        reason['block_coverage'] = item['block_coverage']
+                    attempt.reasons.append(reason)
             except Exception as exc:
                 debug_failure('physical_' + domain, exc)
                 attempt.reasons.append(dict(domain=domain, **failure_reason(exc)))
@@ -77,6 +80,7 @@ def observe_and_cast(attempt: Attempt, *, ephemeris, reference, audit) -> None:
             domains_bottom_to_top=list(MYRIAD_ORDER),
             request_anchor_utc=iso_utc(attempt.anchor), window_start_utc=iso_utc(attempt.start),
             window_end_utc=iso_utc(attempt.end), block_seconds=1800, fixed_lag_seconds=1800,
+            min_block_coverage_percent=MYRIAD_MIN_COVERAGE_PERCENT,
             time_semantics='native_label_means_not_continuous_measurement_support',
             uncertainty_semantics='reported_value_trends_no_calibrated_error_bound',
             domain_evidence=attempt.evidence)

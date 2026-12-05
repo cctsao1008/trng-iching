@@ -15,7 +15,8 @@ HEAVEN_EARTH_ACQUISITION_ORDER = ('Metal', 'Wood', 'Water', 'Fire', 'Earth')
 
 
 # Experimental Myriad Phenomena profile: fixed native-label means, not calibrated support.
-MYRIAD_PROFILE = 'physical-rtrend-label-mean-v0.2'
+MYRIAD_PROFILE = 'physical-rtrend-label-mean-v0.3'
+MYRIAD_MIN_COVERAGE_PERCENT = 90
 MYRIAD_ORDER = ('D12', 'M01', 'D06', 'D26-NEST', 'D02', 'D03')
 MYRIAD_PRODUCTS = {
     'D12': ('9414290:MLLW', 'mm', 360),

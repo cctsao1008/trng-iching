@@ -9,7 +9,7 @@ from decimal import Decimal
 from urllib.parse import urlencode
 
 from iching import line_from_trend, cast_from_lines
-from method_profiles import MYRIAD_PRODUCTS
+from method_profiles import MYRIAD_PRODUCTS, MYRIAD_MIN_COVERAGE_PERCENT
 from observations.common import aware, grid_floor, number, utc_label
 from timeutil import parse_iso, iso_utc
 from observations.noaa import parse_solar_product, parse_water
@@ -303,7 +303,7 @@ def oulu_candidate_trend(rows, start, end):
 
 # Separate Web research contract: native CLI still uses MYRIAD_ORDER and
 # MYRIAD_PROFILE. This is not a v0.4.0 native cast record.
-OULU_ASSEMBLY_PROFILE = 'physical-rtrend-label-mean-oulu-v0.1'
+OULU_ASSEMBLY_PROFILE = 'physical-rtrend-label-mean-oulu-v0.3'
 OULU_ASSEMBLY_OPERATIONS = (
     ('D12', 'live-noaa:mph:water'),
     ('M01', 'mph:earth'),
@@ -336,6 +336,7 @@ def assemble_oulu_candidate(anchor, entries):
         qrng_requests=0, timestamp=iso_utc(anchor),
         request_anchor_utc=iso_utc(anchor), window_start_utc=iso_utc(start),
         window_end_utc=iso_utc(end), block_seconds=1800, fixed_lag_seconds=1800,
+        min_block_coverage_percent=MYRIAD_MIN_COVERAGE_PERCENT,
         time_semantics='native_label_means_not_continuous_measurement_support',
         uncertainty_semantics='reported_value_trends_no_calibrated_error_bound',
         domains_bottom_to_top=[d for d, _ in OULU_ASSEMBLY_OPERATIONS],
@@ -385,11 +386,14 @@ def assemble_oulu_candidate(anchor, entries):
                         or parse_iso(item['received_at']) != parse_iso(t['received_at'])):
                     raise ValueError('transport evidence identity')
             if item['line'] is None and item['status'] == 'unresolved':
-                out['reasons'].append(dict(domain=domain, code=item['reason']))
+                reason = dict(domain=domain, code=item['reason'])
+                if 'block_coverage' in item:
+                    reason['block_coverage'] = item['block_coverage']
+                out['reasons'].append(reason)
                 continue
             trend = line_from_trend(item['values'])
             if (item['status'] != 'candidate_resolved' or item['reason'] != 'ok'
-                    or item['expected_labels'] != 5400//step or item['observed_labels'] != 5400//step
+                    or not valid_block_coverage(item, step)
                     or type(item['line']) is not int or trend['line'] is None
                     or item['line'] != trend['line'] or item['deltas'] != trend['deltas']
                     or list(item['signs']) != list(trend['signs'])):
@@ -408,8 +412,31 @@ def assemble_oulu_candidate(anchor, entries):
 
 
 def myriad_block_trend(domain, rows, start, end):
-    """Average complete unique eligible native labels; never fill gaps."""
+    """Average eligible native labels with per-block coverage; never fill gaps."""
     return _myriad_product_trend(domain, MYRIAD_PRODUCTS[domain], rows, start, end)
+
+
+def valid_block_coverage(item, step):
+    """Check serialized v0.3 coverage counts, not provider authenticity."""
+    count = 1800 // step
+    blocks = item.get('block_coverage')
+    if not isinstance(blocks, list) or len(blocks) != 3:
+        return False
+    if item.get('min_block_coverage_percent') != MYRIAD_MIN_COVERAGE_PERCENT:
+        return False
+    for b in blocks:
+        if (not isinstance(b, dict) or set(b) != {'expected', 'observed', 'valid'}
+                or any(type(b[k]) is not int for k in b)
+                or b['expected'] != count
+                or not 0 <= b['valid'] <= b['observed'] <= count
+                or b['valid'] * 100 < count * MYRIAD_MIN_COVERAGE_PERCENT):
+            return False
+    return (type(item.get('expected_labels')) is int
+            and type(item.get('observed_labels')) is int
+            and type(item.get('valid_labels')) is int
+            and item['expected_labels'] == count * 3
+            and item['observed_labels'] == sum(b['observed'] for b in blocks)
+            and item['valid_labels'] == sum(b['valid'] for b in blocks))
 
 
 def _myriad_product_trend(domain, product, rows, start, end):
@@ -433,24 +460,28 @@ def _myriad_product_trend(domain, product, rows, start, end):
         if stamp in indexed:
             return dict(result, reason='duplicate_epoch')
         indexed[stamp] = row
-    result.update(expected_labels=expected, observed_labels=len(indexed))
-    if len(indexed) != expected:
-        return dict(result, reason='missing_endpoint')
-    values = []
+    result.update(expected_labels=expected, observed_labels=len(indexed),
+                  min_block_coverage_percent=MYRIAD_MIN_COVERAGE_PERCENT)
+    values, coverage = [], []
     count = 1800 // step
     for i in range(3):
-        block = []
+        block, observed = [], 0
         for j in range(count):
             row = indexed.get(start + timedelta(seconds=(i*count+j)*step))
             if row is None:
-                return dict(result, reason='missing_endpoint')
+                continue
+            observed += 1
             if row.get('source') != source:
                 return dict(result, reason='source_mismatch')
             v = number(row.get('value'))
-            if row.get('eligible') is not True or v is None:
-                return dict(result, reason='ineligible_endpoint')
-            block.append(v)
-        values.append(sum(block, Decimal(0))/Decimal(count))
+            if row.get('eligible') is True and v is not None:
+                block.append(v)
+        coverage.append(dict(expected=count, observed=observed, valid=len(block)))
+        if block:
+            values.append(sum(block, Decimal(0)) / Decimal(len(block)))
+    result.update(block_coverage=coverage, valid_labels=sum(b['valid'] for b in coverage))
+    if not valid_block_coverage(result, step):
+        return dict(result, reason='insufficient_block_coverage')
     trend = line_from_trend(values)
     result.update(trend)
     result['status'] = 'candidate_resolved' if trend['line'] is not None else 'unresolved'
@@ -554,7 +585,7 @@ def observe_myriad_domain(domain, *, start, end, session, anchor):
                         evidence_kind='native_observation_labels',
                         received_at=meta['received_at'])
     result = myriad_block_trend(domain, rows, start, end) | evidence
-    _LOG.debug("physical domain=%s status=%s reason=%s expected_labels=%s observed_labels=%s",
-               domain, result['status'], result['reason'],
-               result.get('expected_labels'), result.get('observed_labels'))
+    _LOG.debug("physical domain=%s status=%s reason=%s expected_labels=%s observed_labels=%s valid_labels=%s block_coverage=%s",
+               domain, result['status'], result['reason'], result.get('expected_labels'),
+               result.get('observed_labels'), result.get('valid_labels'), result.get('block_coverage'))
     return result
