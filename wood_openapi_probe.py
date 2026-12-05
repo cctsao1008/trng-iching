@@ -4,12 +4,15 @@ Run from the repository root: python wood_openapi_probe.py
 No market prices are written to disk or printed. No QRNG, retries, fallback,
 legacy report endpoints, live record writer, or source-contract migration.
 """
+import argparse
 import json
 import re
+import ssl
+import sys
 from collections import Counter
 from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPSHandler, HTTPRedirectHandler, Request, build_opener
 
 from observations.market import wood_schedule
 
@@ -26,17 +29,31 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def fetch(url):
+def fetch(url, twse_compat_tls=False):
+    if url not in ENDPOINTS.values():
+        raise ValueError("unexpected endpoint")
+    ctx = ssl.create_default_context()
+    if url == ENDPOINTS["TWSE"] and twse_compat_tls:
+        # Explicit diagnostic only: relax strict RFC 5280 checks, not CA or
+        # hostname validation. Never use this as a production TLS policy.
+        ctx.verify_flags &= ~ssl.VERIFY_X509_STRICT
+        print("TLS: TWSE diagnostic compatibility (X509_STRICT off; CA/hostname verification on)")
+    if ctx.verify_mode != ssl.CERT_REQUIRED or not ctx.check_hostname:
+        raise ValueError("TLS verification must remain enabled")
     req = Request(url, headers={"Accept": "application/json",
                                 "Origin": ORIGIN,
                                 "Cache-Control": "no-cache"})
-    with build_opener(NoRedirect()).open(req, timeout=30) as res:
+    with build_opener(NoRedirect(), HTTPSHandler(context=ctx)).open(req, timeout=30) as res:
         if res.status != 200 or res.geturl() != url:
             raise ValueError("unexpected response identity")
         print("HTTP:", res.status, "Content-Type:", res.headers.get("Content-Type"))
         print("Access-Control-Allow-Origin:", res.headers.get("Access-Control-Allow-Origin", "(absent)"))
-        if res.headers.get_content_type() != "application/json":
+        mime = res.headers.get_content_type()
+        if mime != "application/json" and not (
+                url == ENDPOINTS["TAIFEX"] and mime == "application/octet-stream"):
             raise ValueError("unexpected content type")
+        if mime == "application/octet-stream":
+            print("MIME: binary-labeled response; validating UTF-8 JSON body")
         body = res.read(LIMIT + 1)
     if not 0 < len(body) <= LIMIT:
         raise ValueError("invalid response size")
@@ -70,18 +87,17 @@ def positive(value):
 
 
 def cash_coverage(rows, needed):
-    # Date names are exploratory candidates, not an approved field mapping.
-    keys = set.intersection(*(set(r) for r in rows))
-    candidates = keys.intersection({"Date", "date", "日期", "日　期"})
-    if len(candidates) != 1:
-        raise ValueError("TWSE date field needs review: " + repr(sorted(candidates)))
-    key = next(iter(candidates))
-    counts = Counter(day_label(r[key]) for r in rows)
-    print("TWSE date field:", key, "Dates:", len(counts), "Range:", min(counts), max(counts))
-    missing = [d for d in sorted(needed) if counts[d] != 1]
+    # Candidate mapping from published OpenAPI inventory; not a source migration.
+    fields = {"Date", "TAIEXTotalReturnIndex"}
+    if any(not fields <= r.keys() for r in rows):
+        raise ValueError("TWSE candidate field mapping needs review")
+    days = [day_label(r["Date"]) for r in rows]
+    counts = Counter(days)
+    valid = {d for d, r in zip(days, rows) if positive(r["TAIEXTotalReturnIndex"])}
+    print("TWSE Dates:", len(counts), "Range:", min(counts), max(counts))
     for d in sorted(needed):
-        print("CASH", d, "unique row" if counts[d] == 1 else "missing or duplicate")
-    return not missing
+        print("CASH", d, "unique positive row" if counts[d] == 1 and d in valid else "missing/duplicate/invalid")
+    return all(counts[d] == 1 and d in valid for d in needed)
 
 
 def futures_coverage(rows, needed):
@@ -105,6 +121,11 @@ def futures_coverage(rows, needed):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--twse-compat-tls", action="store_true",
+                        help="TWSE diagnostic only: relax X509_STRICT while retaining CA and hostname verification")
+    args = parser.parse_args()
+    print("Python:", sys.version.split()[0], "TLS:", ssl.OPENSSL_VERSION)
     anchor = datetime.now(timezone.utc)
     schedule = wood_schedule(anchor)
     cash = {s["day"] for s in schedule}
@@ -119,7 +140,7 @@ def main():
     for source, url in ENDPOINTS.items():
         print("\n[" + source + "]", url)
         try:
-            rows = fetch(url)
+            rows = fetch(url, twse_compat_tls=args.twse_compat_tls)
             results[source] = (cash_coverage(rows, cash) if source == "TWSE"
                                else futures_coverage(rows, futures))
         except Exception as exc:
