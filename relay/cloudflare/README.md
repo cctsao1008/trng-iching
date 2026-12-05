@@ -1,5 +1,7 @@
 # LfD QRNG relay candidate
 
+> **Status, 2026-12-05.** Owner decision, reported by Claude: lfdr.de is removed from the Web app. The Web page no longer calls this relay. This Worker, its configuration and deployment are unchanged; disabling or deleting the deployed Worker is an owner action in Cloudflare. The Native CLI still reaches LfD directly, and the native reader still accepts existing records that carry `randomness.transport`. Statements below about the Web adapter are historical.
+
 The Web app is hosted on GitHub Pages. LfD's direct API responded with HTTP 200 and valid QRNG JSON, but its Access-Control-Allow-Origin was https://lfdr.de rather than the Pages origin. The relay is an optional transport adapter, not a random number generator.
 
 ## Status and release boundary
