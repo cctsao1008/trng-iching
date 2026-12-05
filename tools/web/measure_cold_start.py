@@ -4,18 +4,23 @@ Run from the repository root (needs: pip install playwright):
     python -m tools.web.measure_cold_start --channel msedge
     python -m tools.web.measure_cold_start --channel msedge --url http://127.0.0.1:8000/web/index.html
 
-Loads the deployed page in a fresh browser profile (empty HTTP cache) and starts
+Loads the deployed page in a fresh on-disk browser profile (empty HTTP cache) and starts
 the same Worker initialization that a Myriad cast needs: Pyodide, numpy, micropip
 packages, project modules and the DE440s kernel. It does this through a snapshot
 request, so it contacts no observation provider and no QRNG and forms no hexagram.
-It then repeats the run in a new page of the same profile (HTTP cache warm).
+It then repeats the run in a new page of the same profile (HTTP cache warm). The
+profile is a temporary on-disk one, like a real user's, because a non-persistent
+browser context keeps an in-memory cache that may not hold the 31 MiB kernel.
+The temporary profile is deleted afterwards.
 
 For each run it prints the time until the Worker reports "ready", and the bytes
-transferred, grouped by origin and asset kind. Nothing is written to disk.
+transferred, grouped by origin and asset kind.
 """
 import argparse
 import asyncio
+import shutil
 import sys
+import tempfile
 import time
 from collections import defaultdict
 from urllib.parse import urlparse
@@ -86,12 +91,16 @@ async def run(context, url, label):
 
 
 async def main(url, launch):
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(**launch)
-        context = await browser.new_context()  # fresh profile: empty HTTP cache
-        ok = await run(context, url, "cold: empty cache")
-        ok = await run(context, url, "warm: same profile, new page (HTTP cache only)") and ok
-        await browser.close()
+    profile = tempfile.mkdtemp(prefix="trng-iching-profile-")
+    try:
+        async with async_playwright() as p:
+            # Fresh on-disk profile: empty, persistent HTTP cache like a real browser.
+            context = await p.chromium.launch_persistent_context(profile, **launch)
+            ok = await run(context, url, "cold: empty cache")
+            ok = await run(context, url, "warm: same profile, new page (HTTP cache only)") and ok
+            await context.close()
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
     print("\nThe warm run still starts Pyodide from scratch in a new Worker; only downloads are cached.")
     return 0 if ok else 1
 
