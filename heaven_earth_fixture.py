@@ -22,7 +22,9 @@ def preflight_observations(stamp, completed_stamp, records):
         raise ValueError("fixture acquisition order")
     # The native validator checks identity, receipt, selected endpoints, QC,
     # Wood schedule/component digests and replays the trend before entropy.
-    lines = {domain: validate_selected_observation(r, domain, anchor, completed)
+    if len({r.get('contract') for r in records}) != 1:
+        raise ValueError('mixed fixture observation contracts')
+    lines = {domain: validate_selected_observation(r, domain, anchor, completed, allow_legacy=True)
              for domain, r in zip(order, records)}
     return [lines[d] for d in HEAVEN_EARTH_LINE_ORDER[:-1]]
 

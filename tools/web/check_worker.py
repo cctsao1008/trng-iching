@@ -13,7 +13,7 @@ Pyodide is not needed. The script:
 5. feeds both research channels an invalid body, so that each must reach its own
    parser instead of failing on a missing helper;
 6. runs the Heaven and Earth Worker path on synthetic, test-only provider bodies
-   (NOAA JSON, TWSE JSON and TAIFEX CSV built here; Earth from the real kernel):
+   (NOAA JSON and synthetic TWSE snapshots; Earth from the real kernel):
    native preflight, assembly and canonical record projection, which runs
    validate_heaven_earth_record, then Human View. Also checks that a pending Wood
    source leaves the cast unresolved, and that tampered evidence is rejected.
@@ -68,39 +68,41 @@ def _noaa_bodies(anchor):
 
 
 def _wood_record(ns, anchor):
-    """Test-only TWSE/TAIFEX responses for exactly the scheduled rows, through native market code."""
-    market = sys.modules["observations.market"]
-    schedule, specs = market.wood_requests(anchor)
-    days = sorted({s["day"] for s in schedule})
-    nights = [s for s in schedule if s["kind"] == "night"]
-
-    def roc(day):
-        y, m, d = day.split("-")
-        return f"{int(y) - 1911}/{m}/{d}"
-    header = ["交易日期", "契約", "到期月份(週別)", "a", "b", "c", "收盤價", "d", "e", "成交量",
-              "f", "g", "h", "i", "j", "k", "l", "交易時段"]
-    rows = [",".join(header)]
-    for i, s in enumerate(nights):
-        for day, session, price in ((s["day"], "一般", 23000 + 50 * i), (s["trade_date"], "盤後", 23040 + 70 * i)):
-            row = [day.replace("-", "/"), "TX", s["contract"], "", "", "", str(price), "", "", "1000",
-                   "", "", "", "", "", "", "", session]
-            rows.append(",".join(row))
-
-    def fetch(url, timeout=30, form=None):
-        if url.startswith(market.TWSE_INDEX):
-            month = url.split("date=")[1][:6]
-            data = [[roc(d), f"{40000 + 37 * i:,}.00"] for i, d in enumerate(days) if d.replace("-", "")[:6] == month]
-            body = json.dumps(dict(stat="OK", fields=["日　期", "發行量加權股價報酬指數"], data=data),
-                              ensure_ascii=False).encode()
-            return _meta(url), body
-        return _meta(url, "text/csv"), ("\n".join(rows) + "\n").encode("utf-8")
-    original = market.default_fetch
-    market.default_fetch = lambda: fetch
+    """Test-only TWSE archive, including a previous-month close."""
+    import hashlib
+    from observations import wood_daily as market
+    schedule = market.schedule(anchor)
+    snapshots = []
+    for month in sorted({s["day"][:7] for s in schedule}):
+        selected = [(i, s) for i, s in enumerate(schedule) if s["day"][:7] == month]
+        body = json.dumps([dict(Date=s["day"].replace("-", ""),
+                                TAIEXTotalReturnIndex=str(40000 + 37 * i))
+                           for i, s in selected], ensure_ascii=False)
+        received = ns["parse_iso"](selected[-1][1]["time"]) + timedelta(hours=1)
+        snapshots.append(dict(requested_at_utc=(received-timedelta(seconds=1)).isoformat(),
+                              retrieved_at_utc=received.isoformat(),
+                              sha256=hashlib.sha256(body.encode()).hexdigest(), body_utf8=body))
+    archive = dict(schema=market.ARCHIVE_SCHEMA, dataset=11871, source_endpoint=market.SOURCE_URL,
+                   snapshots=snapshots)
+    meta = _meta(market.ARCHIVE_URL)
+    def normalize(doc):
+        body = json.dumps(doc, ensure_ascii=False).encode()
+        return json.loads(ns["web_he_wood_json"](HE_ANCHOR, json.dumps(meta),
+                                                base64.b64encode(body).decode()))
+    result = normalize(archive)
+    if json.loads(result)["status"] != "candidate_resolved":
+        raise ValueError("complete cross-month Wood archive did not resolve")
+    if json.loads(normalize(dict(archive, snapshots=snapshots[:-1])))["reason"] != "missing_expected_session":
+        raise ValueError("missing scheduled close accepted")
+    bad = dict(archive, snapshots=[dict(snapshots[0], sha256="0"*64), *snapshots[1:]])
     try:
-        record = market.observe_wood_composite(anchor)
-    finally:
-        market.default_fetch = original
-    return json.dumps(record, ensure_ascii=False, default=str)
+        normalize(bad)
+    except ValueError:
+        pass
+    else:
+        raise ValueError("tampered snapshot accepted")
+    print("Wood: cross-month archive, missing close and digest checks pass")
+    return result
 
 
 def heaven_earth_path(ns, failures):

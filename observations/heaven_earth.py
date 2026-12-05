@@ -16,10 +16,12 @@ from decimal import Decimal
 from iching import line_from_trend
 from timeutil import parse_iso
 from method_profiles import (EARTH_KERNEL_SHA256, HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_PROFILES,
-                             WOOD_COMPOSITE_PROFILE)
+                             WOOD_COMPOSITE_PROFILE, WOOD_COMPOSITE_SOURCE, WOOD_DAILY_PROFILE,
+                             LEGACY_HEAVEN_EARTH_CONTRACT_VERSION)
 from transport import _decode_response, acquire_observation, endpoint
 from observations.common import aware, base, epoch, grid_floor, number
-from observations.market import observe_wood_composite, replay_wood_composite, wood_requests
+from observations.market import replay_wood_composite, wood_requests
+from observations import wood_daily
 from observations.noaa import FLAGS, parse_solar, parse_water
 
 _LOG = logging.getLogger("trng_iching."+__name__)
@@ -128,7 +130,7 @@ def from_http(domain,meta,body,anchor):
 def observe_domain(domain, anchor):
     """Fetch and normalize one external domain; orchestration belongs in main."""
     if domain == 'Wood':
-        return observe_wood_composite(anchor)
+        return wood_daily.observe(anchor)
     meta, body = acquire_observation(HEAVEN_EARTH_HTTP[domain], anchor=anchor)
     return from_http(domain, meta, body, anchor)
 
@@ -151,11 +153,14 @@ def _observation_utc(value):
     return value
 
 
-def _validate_observation_identity(record, domain, anchor):
+def _validate_observation_identity(record, domain, anchor, allow_legacy=False):
     """Validate contract identity, resolved line state and selected endpoint times."""
     r = record
     source, unit, *_ = HEAVEN_EARTH_PROFILES[domain]
-    _require_observation(r['domain'] == domain and r['contract'] == HEAVEN_EARTH_CONTRACT_VERSION
+    legacy = allow_legacy and r['contract'] == LEGACY_HEAVEN_EARTH_CONTRACT_VERSION
+    if legacy and domain == 'Wood':
+        source = WOOD_COMPOSITE_SOURCE
+    _require_observation(r['domain'] == domain and (legacy or r['contract'] == HEAVEN_EARTH_CONTRACT_VERSION)
                  and r['source'] == source and r['unit'] == unit, 'domain identity')
     _require_observation(r['status'] == 'candidate_resolved' and r['reason'] == 'ok'
                  and type(r['line']) is int and r['line'] in (6, 7, 8, 9), 'domain state')
@@ -172,7 +177,8 @@ def _validate_observation_provenance(r, domain, anchor, completed):
         _require_observation(r['input_sha256'] == EARTH_KERNEL_SHA256 and anchor <= _observation_utc(r['computed_at']) <= completed,
                      'Earth computation provenance')
     elif domain == 'Wood':
-        _, specs = wood_requests(anchor)
+        legacy = r['contract'] == LEGACY_HEAVEN_EARTH_CONTRACT_VERSION
+        _, specs = (wood_requests if legacy else wood_daily.requests)(anchor)
         records = r['component_requests']
         _require_observation(len(records) == len(specs), 'Wood component count')
         for spec, item in zip(specs, records):
@@ -203,9 +209,12 @@ def _replay_selected_observation(r, domain, anchor, times):
     from astronomy import validate_earth_endpoint
 
     if domain == 'Wood':
-        _require_observation(r['profile'] == WOOD_COMPOSITE_PROFILE
+        legacy = r['contract'] == LEGACY_HEAVEN_EARTH_CONTRACT_VERSION
+        _require_observation(r['profile'] == (WOOD_COMPOSITE_PROFILE if legacy else WOOD_DAILY_PROFILE)
                              and [e['time'] for e in r['endpoints']] == r['endpoint_times'], 'Wood profile')
-        trend = replay_wood_composite(r['endpoints'], anchor)
+        trend = (replay_wood_composite if legacy else wood_daily.replay)(r['endpoints'], anchor)
+        if not legacy:
+            _require_observation(r['evidence_kind'] == 'request_anchored_snapshot', 'Wood evidence kind')
         replay = trend | dict(status='candidate_resolved' if trend['line'] is not None else 'incomplete')
     else:
         if domain in ('Metal', 'Fire'):
@@ -251,14 +260,14 @@ def _replay_selected_observation(r, domain, anchor, times):
     return replay
 
 
-def validate_selected_observation(record, domain, anchor, completed):
+def validate_selected_observation(record, domain, anchor, completed, *, allow_legacy=False):
     """Return the verified line before entropy acquisition.
 
     Checks in-process evidence consistency, not independent provider
     authentication, historical completeness, or publication finality.
     """
     r = record
-    times = _validate_observation_identity(r, domain, anchor)
+    times = _validate_observation_identity(r, domain, anchor, allow_legacy)
     _validate_observation_provenance(r, domain, anchor, completed)
     replay = _replay_selected_observation(r, domain, anchor, times)
     _require_observation(replay['status'] == 'candidate_resolved', 'endpoint replay incomplete')

@@ -29,9 +29,11 @@ def validate_heaven_earth_record(record: dict) -> None:
     """Check saved record consistency, not provider authenticity or finality."""
     import hashlib
     from iching import cast_from_lines, line_from_trend
-    from method_profiles import HEAVEN_EARTH_PROFILES, HEAVEN_EARTH_CONTRACT_VERSION
+    from method_profiles import (HEAVEN_EARTH_PROFILES, HEAVEN_EARTH_CONTRACT_VERSION,
+        LEGACY_HEAVEN_EARTH_CONTRACT_VERSION, WOOD_COMPOSITE_SOURCE, WOOD_DAILY_PROFILE)
     from transport import QRNG_ENDPOINTS
     from observations.market import wood_requests, replay_wood_composite
+    from observations import wood_daily
 
     def require(condition, message):
         if not condition:
@@ -64,8 +66,11 @@ def validate_heaven_earth_record(record: dict) -> None:
     entropy = top_line_entropy(raw, method=method)
     require(entropy['top_line_value'] == lines[5] and m['top_line_bits'] == entropy['top_line_bits'],
             'Inconsistent Heaven and Earth top line')
+    legacy = m.get('upstream_contract_version') == LEGACY_HEAVEN_EARTH_CONTRACT_VERSION
     require(m['source_kind'] == 'fresh_observation'
-            and m.get('upstream_contract_version') == HEAVEN_EARTH_CONTRACT_VERSION, 'Invalid Heaven and Earth contract')
+            and (legacy or m.get('upstream_contract_version') == HEAVEN_EARTH_CONTRACT_VERSION), 'Invalid Heaven and Earth contract')
+    requests = wood_requests if legacy else wood_daily.requests
+    replay_wood = replay_wood_composite if legacy else wood_daily.replay
     require(all(m[k] is False for k in ('actual_source_use_approved', 'ready_for_production'))
             and m['source_policy_review'] == SOURCE_POLICY_REVIEW
             and 'ready_for_cast' not in m, 'Invalid Heaven and Earth release flags')
@@ -73,7 +78,7 @@ def validate_heaven_earth_record(record: dict) -> None:
             and type(m['qrng_logical_attempts']) is int and m['qrng_logical_attempts'] == 1,
             'Invalid Heaven and Earth logical acquisition count')
     require(type(m.get('component_http_attempts')) is int
-            and m['component_http_attempts'] == 3 + len(wood_requests(utc(m['request_anchor_utc']))[1]),
+            and m['component_http_attempts'] == 3 + len(requests(utc(m['request_anchor_utc']))[1]),
             'Invalid component acquisition count')
     require(m['network_count_semantics'] == 'logical_interface_invocations_not_packet_count'
             and m['validation_boundary'] == 'selected_endpoints_not_full_history_or_independent_provider_authentication',
@@ -93,7 +98,8 @@ def validate_heaven_earth_record(record: dict) -> None:
     digest = hashlib.sha256(json.dumps(evidence, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
     require(digest == m['selected_evidence_sha256'], 'Heaven and Earth selected evidence digest mismatch')
     for i, (domain, e) in enumerate(zip(domains[:5], evidence)):
-        require(e['domain'] == domain and e['source'] == HEAVEN_EARTH_PROFILES[domain][0]
+        source = WOOD_COMPOSITE_SOURCE if legacy and domain == 'Wood' else HEAVEN_EARTH_PROFILES[domain][0]
+        require(e['domain'] == domain and e['source'] == source
                 and e['status'] == 'candidate_resolved' and utc(e['anchor']) == anchor
                 and type(e['line']) is int and e['line'] == lines[i], 'Heaven and Earth selected evidence mismatch')
         times = [utc(t) for t in e['endpoint_times']]
@@ -101,6 +107,10 @@ def validate_heaven_earth_record(record: dict) -> None:
         sha = e['input_sha256']
         require(isinstance(sha, str) and len(sha) == 64 and all(c in '0123456789abcdef' for c in sha),
                 'Heaven and Earth evidence hash shape')
+        if domain == 'Wood' and not legacy:
+            require(e.get('wood_profile') == WOOD_DAILY_PROFILE and e.get('wood_attribution') == wood_daily.ATTRIBUTION
+                    and [x['time'] for x in e['wood_endpoints']] == e['endpoint_times'], 'Wood daily record identity')
+            require(replay_wood(e['wood_endpoints'], anchor)['line'] == e['line'], 'Wood daily record replay')
         if domain != 'Wood':
             cadence, cap = HEAVEN_EARTH_PROFILES[domain][2:4]
             require(times[1]-times[0] == times[2]-times[1] == timedelta(minutes=30), 'Heaven and Earth horizon mismatch')
@@ -140,7 +150,7 @@ def validate_heaven_earth_record(record: dict) -> None:
                     and list(trend['signs']) == list(a['signs']), 'Heaven and Earth audit trend mismatch')
         components = audit['heaven_earth']['wood_components']
         endpoints = audit['heaven_earth']['wood_endpoints']
-        schedule, specs = wood_requests(anchor)
+        schedule, specs = requests(anchor)
         require(len(components) == len(specs)
                 and all(all(item.get(k) == v for k, v in spec.items())
                         and anchor <= utc(item['requested_at']) <= utc(item['received_at'])
@@ -150,7 +160,9 @@ def validate_heaven_earth_record(record: dict) -> None:
         require(digest == evidence[wood_index]['input_sha256']
                 and [e['time'] for e in endpoints] == evidence[wood_index]['endpoint_times'],
                 'Wood endpoint audit')
-        trend = replay_wood_composite(endpoints, anchor)
+        if not legacy:
+            require(endpoints == evidence[wood_index]['wood_endpoints'], 'Wood daily audit mismatch')
+        trend = replay_wood(endpoints, anchor)
         require(all(json.dumps(trend[k]) == json.dumps(ae[wood_index][k])
                     for k in ('line', 'values', 'deltas', 'signs')), 'Wood composite replay')
         require(audit['heaven_earth']['entropy'] == entropy

@@ -20,6 +20,8 @@ def compact_provenance(records, summary, raw_hex, line_method):
     keys = ('domain', 'source', 'status', 'anchor', 'endpoint_times', 'input_sha256', 'line')
     evidence = [{k: r[k] for k in keys} for r in records]
     wood = next(r for r in records if r['domain'] == 'Wood')
+    from observations.wood_daily import ATTRIBUTION
+    evidence[2].update(wood_profile=wood['profile'], wood_endpoints=wood['endpoints'], wood_attribution=ATTRIBUTION)
     component_http_attempts = 3 + len(wood['component_requests'])
     digest = hashlib.sha256(json.dumps(evidence, sort_keys=True, separators=(',', ':'),
                                        allow_nan=False).encode()).hexdigest()
@@ -80,7 +82,7 @@ def project_browser_formed(formed, summary):
     require([r.get('domain') for r in records] == list(_HEAVEN_EARTH_DOMAINS),
             'browser evidence order')
     expected_kinds = {'Water':'request_anchored_observation', 'Earth':'local_model_candidate',
-                      'Wood':'request_anchored_composite', 'Fire':'request_anchored_observation',
+                      'Wood':'request_anchored_snapshot', 'Fire':'request_anchored_observation',
                       'Metal':'request_anchored_observation'}
     for r in records:
         require(r.get('evidence_kind') == expected_kinds[r['domain']], 'non-live evidence kind')

@@ -6,6 +6,7 @@
 const PYODIDE="https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
 const KERNEL_SHA256="c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2";
 const KERNEL_BYTES=32726016;
+const WOOD_ARCHIVE_URL="https://trng-iching-relay.chiacheng-tsao.workers.dev/wood/twse";
 let runtime=null,physicalRuntime=null,heavenEarthRuntime=null;
 const DIRECTORY="/tmp/trng_iching_web";
 async function sameOriginFile(path,maxBytes){
@@ -69,7 +70,7 @@ async function initializePhysical(py){
  // omit underscore-prefixed files, so create the package marker in WASM FS.
  py.FS.mkdirTree(DIRECTORY+"/observations");
  py.FS.writeFile(DIRECTORY+"/observations/__init__.py",new Uint8Array(0));
- await loadModules(py,["iching.py","method_profiles.py","transport.py","observations/common.py","observations/noaa.py","observations/myriad.py","observations/heaven_earth.py","observations/market.py"]);
+ await loadModules(py,["iching.py","method_profiles.py","transport.py","observations/common.py","observations/noaa.py","observations/myriad.py","observations/heaven_earth.py","observations/market.py","observations/wood_daily.py"]);
  await py.runPythonAsync(`
 import hashlib, base64
 from datetime import timedelta
@@ -290,6 +291,13 @@ def web_he_observation_json(operation, stamp, metadata_json, body_b64):
     return json.dumps(json.dumps(result["result"], ensure_ascii=False, allow_nan=False),
                       ensure_ascii=False, allow_nan=False)
 
+def web_he_wood_json(stamp, metadata_json, body_b64):
+    from observations.wood_daily import from_archive
+    record = from_archive(parse_iso(stamp), json.loads(metadata_json),
+                          base64.b64decode(body_b64, validate=True))
+    return json.dumps(json.dumps(record, ensure_ascii=False, allow_nan=False, default=str),
+                      ensure_ascii=False, allow_nan=False)
+
 def web_he_earth_json(stamp):
     anchor = parse_iso(stamp)
     rows, sha = session.earth_observations(anchor)
@@ -357,7 +365,7 @@ def web_he_project(stamp, completed, before, records_json, sample_json):
 async function acquireObservation(url, anchor, research=false){
  const u=new URL(url);
  if(u.protocol!=="https:"||u.username||u.password||u.port||u.hash||
-    !(research?((u.hostname==="imag-data.bgs.ac.uk"&&u.pathname==="/GIN_V1/GINServices")||(u.hostname==="www.nmdb.eu"&&u.pathname==="/nest/draw_graph.php")||(u.hostname==="cosmicrays.oulu.fi"&&u.pathname==="/webform/onlinequery.cgi")):((u.hostname==="api.tidesandcurrents.noaa.gov"&&u.pathname==="/api/prod/datagetter")||
+    !(research?((u.hostname==="imag-data.bgs.ac.uk"&&u.pathname==="/GIN_V1/GINServices")||(u.hostname==="www.nmdb.eu"&&u.pathname==="/nest/draw_graph.php")||(u.hostname==="cosmicrays.oulu.fi"&&u.pathname==="/webform/onlinequery.cgi")):((u.href===WOOD_ARCHIVE_URL)||(u.hostname==="api.tidesandcurrents.noaa.gov"&&u.pathname==="/api/prod/datagetter")||
       (u.hostname==="services.swpc.noaa.gov"&&["/json/rtsw/rtsw_mag_1m.json","/json/rtsw/rtsw_wind_1m.json"].includes(u.pathname)&&!u.search))))throw Error("observation_endpoint");
  const max=16*1024*1024, controller=new AbortController(),timer=setTimeout(()=>controller.abort(),research&&u.hostname==="imag-data.bgs.ac.uk"?60000:15000);
  const requested=Date.now(),started=performance.now();
@@ -386,11 +394,11 @@ function runWithGlobals(py,values,expression){
  try{for(const [key,value] of Object.entries(values))py.globals.set(key,value);return JSON.parse(py.runPython(expression))}
  finally{for(const key of Object.keys(values))py.globals.delete(key)}
 }
-// Wood has no approved Web transport yet (#21). This adapter is the only piece
-// that changes when one is agreed; until then Heaven and Earth stays unresolved
-// and no QRNG is requested. Never substitute another source.
+// Fixed read-only archive; cast requests never collect upstream.
 async function acquireWoodRecord(py,stamp){
- throw Error("wood_source_pending");
+ const acquired=await acquireObservation(WOOD_ARCHIVE_URL,stamp);
+ return runWithGlobals(py,{web_timestamp:stamp,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},
+   "web_he_wood_json(web_timestamp, web_metadata, web_body)");
 }
 // One trng.info sample after a passed preflight; same checks as the page's Quantum.
 const TRNG_URL="https://api.trng.info/random/bytes?length=3";
