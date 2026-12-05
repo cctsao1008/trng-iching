@@ -31,6 +31,22 @@ def load(name):
     return json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
 
 
+def cited(refs):
+    """The references a reader is shown for one dataset record, by native traditions_view's
+    rule: a digital transcription ("text") is dropped when a printed witness of the same
+    work supports the same record; exact duplicates are dropped; order is kept."""
+    from traditions_view import _WORKS  # the native citation catalog: one rule for both surfaces
+    printed = {_WORKS[r["source_id"]][0] for r in refs if _WORKS[r["source_id"]][1] == "print"}
+    out = []
+    for r in refs:
+        work, kind = _WORKS[r["source_id"]]
+        if kind == "text" and work in printed:
+            continue
+        if not any(o["source_id"] == r["source_id"] and o["locator"] == r["locator"] for o in out):
+            out.append(r)
+    return out
+
+
 def resolver(name):
     """Return refs -> [{title, url, locator}] for one dataset's paired source file."""
     sources = load(f"{name}_sources")
@@ -40,7 +56,7 @@ def resolver(name):
 
     def resolve(refs):
         return [dict(title=table[r["source_id"]]["title"], url=table[r["source_id"]]["url"],
-                     locator=r["locator"]) for r in refs]
+                     locator=r["locator"]) for r in cited(refs)]
     return resolve
 
 
@@ -80,10 +96,7 @@ def build_traditions():
         trigrams=[dict(name=t["name"], element=t["element"], bits=t["lines_bottom_to_top"]) for t in meihua["trigrams"]],
         relations=[dict(id=r["id"], label=r["label"], source_text=r["source_text"])
                    for r in meihua["tables"]["body_use_relations"]["rows"]],
-        # As embedded before this generator existed: the first (printed-witness) reference
-        # of each rule only. Native traditions_view applies a fuller witness rule; aligning
-        # the page's citations with it is a separate, visible change.
-        meihuaSources={k: rm(mh_rules[k].get("source_refs", [])[:1]) for k in MEIHUA_RULES},
+        meihuaSources={k: rm(mh_rules[k].get("source_refs", [])) for k in MEIHUA_RULES},
         palaces={p["id"]: p["element"] for p in profile["palaces"]},
         charts=charts,
         generates=pairs(tables["element_relations"]["generates"]),
