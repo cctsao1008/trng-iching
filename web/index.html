@@ -213,7 +213,7 @@ function readable(r){return [researchNotice(r),t("primary")+": "+r.primary+" "+n
 function renderResult(){
  const root=$("result");root.replaceChildren();root.hidden=!record;if(!record)return;
  const head=el("div",undefined,"row"),heading=el("h2",t("result"));heading.id="resultTitle";head.append(heading);root.append(head,el("p",record.status==="no_hexagram"?record.provider:researchNotice(record),"muted"));
- if(record.status==="no_hexagram"){append(root,el("h3",t("failure")),el("p",record.method==="mph"?(lang==="zh"?"觀測資料不足或未通過驗證，未成卦。":"Observations are incomplete or did not pass validation; no hexagram formed."):t("failureText")),el("p",record.method==="mph"?record.reason:reasonText(record.reason),"muted"));return}
+ if(record.status==="no_hexagram"){append(root,el("h3",t("failure")),el("p",record.method==="mph"?(lang==="zh"?"觀測資料不足或未通過驗證，未成卦。":"Observations are incomplete or did not pass validation; no hexagram formed."):t("failureText")),...(record.method==="mph"?mphReasonNodes(record):[el("p",reasonText(record.reason),"muted")]));return}
  const controls=el("div");controls.setAttribute("role","group");controls.setAttribute("aria-label",t("result"));for(const mode of ["brief","detail"]){const btn=el("button",t(mode));btn.type="button";btn.dataset.depth=mode;btn.setAttribute("aria-pressed",String(depth===mode));btn.addEventListener("click",()=>{depth=mode;renderResult();const next=root.querySelector('[data-depth="'+mode+'"]');if(next)next.focus()});controls.append(btn)}head.append(controls);
  const figs=el("div",undefined,"figures");figs.append(figure(record,false));if(record.relating)figs.append(figure(record,true));root.append(figs,el("p",movingLines(record).length?t("moving")+": "+movingLabels(record):t("none")));
  const texts=section(root,t("text"));for(const [label,value] of textParts(record))passage(texts,label,value);if(lang==="en")texts.append(el("p",t("original"),"muted"));renderZhouyiSources(texts,record);
@@ -458,7 +458,7 @@ function projectMyriadResearch(assembly){
  if(!Number.isFinite(ms)||Date.parse(assembly.timestamp)!==ms)throw Error("invalid_research_anchor");
  const expected=["D12","M01","D06","D26-OULU","D02","D03"];
  if(JSON.stringify(assembly.domains_bottom_to_top)!==JSON.stringify(expected)||assembly.channel_evidence?.length!==6)throw Error("invalid_research_channels");
- if(assembly.hexagram_formed===false&&assembly.status==="unresolved"&&!assembly.hexagram)return {status:"no_hexagram",method:"mph",provider:"Oulu Web research",reason:assembly.reasons.map(x=>x.domain+": "+x.code).join(" · ")};
+ if(assembly.hexagram_formed===false&&assembly.status==="unresolved"&&!assembly.hexagram)return {status:"no_hexagram",method:"mph",provider:"Oulu Web research",reason:assembly.reasons.map(x=>x.domain+": "+x.code).join(" · "),reasons:assembly.reasons.map(x=>({domain:x.domain,code:x.code,stage:x.stage}))};
  if(assembly.hexagram_formed!==true||assembly.status!=="candidate_formed"||assembly.reasons?.length!==0)throw Error("invalid_research_assembly");
  const h=assembleLines(assembly.hexagram?.lines_bottom_to_top,matrix,triples,names);
  if(JSON.stringify(h.moving_lines)!==JSON.stringify(assembly.hexagram.moving_lines)||["primary","relating"].some(k=>h[k].number!==assembly.hexagram[k]?.number||h[k].name!==assembly.hexagram[k]?.name)||assembly.channel_evidence.some((e,i)=>e.ok!==true||e.result?.result?.domain!==expected[i]||e.result.result.line!==h.lines_bottom_to_top[i]))throw Error("invalid_research_hexagram");
@@ -509,6 +509,30 @@ async function runMyriadResearch(researchAcknowledged){
  // No second formation is performed when calendar context arrives.
  presentFormed(projected,true);
  return assembly;
+}
+// Plain-language Myriad failure reasons; the raw codes stay visible below them.
+const MPH_CHANNELS={D12:["海洋水位","Ocean water level"],M01:["日月差分引力（模型）","Lunar–solar differential gravity (modeled)"],D06:["地磁場","Geomagnetic field"],"D26-OULU":["宇宙射線","Cosmic rays"],D02:["太陽風熱壓力","Solar-wind thermal pressure"],D03:["太陽風磁場","Solar-wind magnetic field"]};
+const MPH_REASONS={
+ channel_acquire:["連線或下載失敗（網路、逾時或來源暫時無法使用）","Connection or download failed (network, timeout or source unavailable)"],
+ channel_normalize:["回應內容未通過格式或內容驗證","Response failed format or content validation"],
+ channel_error:["處理此通道時發生錯誤","An error occurred while processing this channel"],
+ missing_endpoint:["觀測區間的端點資料缺漏（可能尚未發布）","An endpoint of the observation window is missing (possibly not yet published)"],
+ off_grid:["時間標記不在預期的時間格點上","Time labels are off the expected grid"],
+ duplicate_epoch:["時間標記重複","Duplicate time labels"],
+ source_mismatch:["資料來源識別不符","Source identity mismatch"],
+ ineligible_endpoint:["端點資料不符合品質條件","Endpoint data did not meet quality conditions"],
+ zero_change:["觀測值沒有變化，無法定爻","No change in the observed values; no line can be formed"],
+ nonfinite:["數值無效","Invalid value"],invalid_value:["數值無效","Invalid value"],
+ invalid_channel_evidence:["觀測證據未通過完整性檢查","Observation evidence failed integrity checks"],
+ research_timeout:["取得觀測資料逾時","Acquiring observations timed out"],
+ research_worker_failed:["運算環境發生錯誤","The computation runtime reported an error"],
+ duplicate_time:["同一時刻已成卦","Duplicate formation instant"]
+};
+function mphReasonNodes(r){
+ const zh=lang==="zh",pick=k=>(MPH_REASONS[k]||[k,k])[zh?0:1];
+ const items=(r.reasons||[]).map(x=>{const name=(MPH_CHANNELS[x.domain]||[x.domain,x.domain])[zh?0:1];return name+(zh?"：":": ")+pick(x.code==="channel_error"&&MPH_REASONS[x.stage]?x.stage:x.code)});
+ const list=el("ul");for(const text of items.length?items:[pick(r.reason)])list.append(el("li",text));
+ return [list,el("p",r.reason,"muted")];
 }
 function reasonText(code){const zh=lang==="zh";if(/^HTTP \d{3}$/.test(code))return code;return ({relay_unavailable:zh?"LfD 轉發服務暫未啟用或不可用":"LfD relay disabled or unavailable",relay_rate_limited:zh?"LfD 請求達到上限，請稍後自行再試":"LfD relay rate limit reached; retry manually later",invalid_response:zh?"亂數回應格式不正確":"Invalid randomness response",response_too_large:zh?"回應過大":"Response too large",timeout:zh?"連線逾時":"Request timed out",clock_error:zh?"裝置時鐘異常":"Client clock error",duplicate_time:zh?"同一時刻已成卦":"Duplicate formation instant"})[code]||(zh?"連線失敗（可能為網路或 CORS 限制）":"Connection failed (network or CORS restriction possible)")}
 $("cast").onclick=async()=>{
