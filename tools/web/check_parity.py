@@ -145,7 +145,7 @@ def main():
 
     payload = json.dumps(dict(lines=all_lines, hex=hexes, derive=derive_cases, instants=instants, solar=solar))
     res = subprocess.run(["node", "-e", NODE, str(PAGE), str(ROOT / "web" / "solar_terms.json")],
-                         input=payload, capture_output=True, text=True, check=True)
+                         input=payload, capture_output=True, text=True, encoding="utf-8", check=True)  # not the Windows locale (cp950)
     js = json.loads(res.stdout)
     corpus = js["corpus"]
     fails = {}

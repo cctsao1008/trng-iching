@@ -42,7 +42,7 @@ def main():
         import pyflakes  # noqa: F401
         with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as f:
             f.write("\n".join(blocks))
-        out = subprocess.run([sys.executable, "-m", "pyflakes", f.name], capture_output=True, text=True).stdout
+        out = subprocess.run([sys.executable, "-m", "pyflakes", f.name], capture_output=True, text=True, encoding="utf-8").stdout
         Path(f.name).unlink()
         undefined = [line for line in out.splitlines() if "undefined name" in line]
         print("pyflakes:", "no undefined names" if not undefined else undefined)
