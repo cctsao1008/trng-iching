@@ -26,6 +26,7 @@ from trng_iching.lunisolar import lookup_hko_date, sync_hko_years
 from trng_iching.method_profiles import HEAVEN_EARTH_MODE, SOURCE_POLICY_REVIEW
 from trng_iching.records import validate_heaven_earth_record
 from trng_iching.transport import QRNG_ENDPOINTS
+from trng_iching.timeutil import query_sntp, use_cast_clock, attach_time_reference
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -118,6 +119,7 @@ def _heaven_earth_run(args):
                                                   reference=args.reference, audit=args.audit,
                                                   session=session)
                 validate_heaven_earth_record(record)
+                attach_time_reference(record)
                 payload = json.dumps(record, ensure_ascii=True, indent=2, allow_nan=False) + '\n'
                 summary['reference_context'] = ('COMPLETE' if record['status'] == 'complete' else 'PARTIAL')
                 summary['events'].append('projection_pass')
@@ -170,7 +172,7 @@ def _heaven_earth_run(args):
             summary['hexagram_assembled'] = True
             # Recover the formed record if projection fails, except in summary view.
             if args.view != 'summary' and not output_attempted:
-                recovery = payload or json.dumps(heaven_earth_cast.assembly_only_record(formed), ensure_ascii=True, indent=2) + '\n'
+                recovery = payload or json.dumps(attach_time_reference(heaven_earth_cast.assembly_only_record(formed)), ensure_ascii=True, indent=2) + '\n'
                 sys.stdout.write(recovery)
     # Keep diagnostics separate from the normal JSON or Human View output.
     summary['disclosure'] = 'Redacted diagnostic summary; no raw entropy, observed values, lines or hexagram'
@@ -206,7 +208,7 @@ def _myriad_run(args: argparse.Namespace) -> int:
                                      audit=args.audit)
         if attempt.reasons:
             return _emit_no_hexagram(args, myriad_cast.unresolved_outcome(attempt))
-        record = attempt.record
+        record = attach_time_reference(attempt.record)
         payload = json.dumps(record, ensure_ascii=True, indent=2, allow_nan=False) + '\n'
         if args.json_out is not None:
             phase = 'save'
@@ -228,7 +230,7 @@ def _myriad_run(args: argparse.Namespace) -> int:
         debug_failure('physical_execution', exc)
         if attempt.cast is not None:
             recovery = attempt.record if attempt.record is not None else myriad_cast.assembly_only_record(attempt)
-            sys.stdout.write(json.dumps(recovery, ensure_ascii=True, indent=2) + '\n')
+            sys.stdout.write(json.dumps(attach_time_reference(recovery), ensure_ascii=True, indent=2) + '\n')
             _report_formed_failure('Myriad Phenomena', phase, exc)
             return 1
         code = ('casting_time_already_formed' if isinstance(exc, _CastingTimeAlreadyFormed)
@@ -376,6 +378,18 @@ def main(argv: list[str] | None = None) -> int:
     _configure_debug(args.debug)
     _LOG.debug("command=%s method=%s", args.command, getattr(args, "method", None))
     _validate_cast_args(parser, args)
+    if args.command == "cast" and args.reference_hex is None:
+        try:
+            reference = query_sntp()
+        except (OSError, ValueError):
+            return _emit_no_hexagram(args, no_hexagram(
+                args.method, 'error', [dict(domain=None, code='time_reference_unavailable')]))
+        with use_cast_clock(reference):
+            return _dispatch(args)
+    return _dispatch(args)
+
+
+def _dispatch(args) -> int:
     if args.command == "cast" and args.method == "mph":
         return _myriad_run(args)
     if args.command == "cast" and args.method == "heaven-earth":
@@ -430,7 +444,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if args.command == "cast":
-        result = present_cast_result(result, audit=args.audit)
+        result = attach_time_reference(present_cast_result(result, audit=args.audit))
 
     # Keep the canonical JSON ASCII-safe for existing consumers.
     payload = json.dumps(result, ensure_ascii=True, indent=2) + "\n"

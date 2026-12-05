@@ -125,7 +125,7 @@ def heaven_earth_path(ns, failures):
     records = {}
     for domain in ("Metal", "Wood", "Water", "Fire", "Earth"):
         if domain == "Earth":
-            records[domain] = json.loads(ns["web_he_earth_json"](HE_ANCHOR))
+            records[domain] = json.loads(ns["web_he_earth_json"](HE_ANCHOR, now()))
         elif domain == "Wood":
             records[domain] = _wood_record(ns, anchor)
         else:

@@ -61,7 +61,7 @@ self.onmessage=async({{data}})=>{{
 results=[]
 def check(name,cond,info=""):
     results.append((name,bool(cond))); print(("PASS " if cond else "FAIL ")+name, info)
-async def page_for(b, init_ms, mode, clock=False):
+async def page_for(b, init_ms, mode, clock=False, real_time_reference=False):
     ctx=await b.new_context(locale="zh-TW")
     p=await ctx.new_page()
     await p.add_init_script(WRAP)
@@ -73,12 +73,39 @@ async def page_for(b, init_ms, mode, clock=False):
     await p.route("**/__acquire*",acq)
     if clock: await p.clock.install()
     await p.goto(URL)
+    if not real_time_reference:
+        # Lifecycle tests use the fake clock, not a real HTTP exchange.
+        await p.evaluate("""synchronizeWebClock = async () => ({now: () => Date.now(),
+            reference: {method: "http_date", source: location.origin}})""")
     await p.check('input[value="mph"]')
     return p
 st=lambda p:p.evaluate("({status:statusKey,busy,warm:astronomyWarm,rec:record&&record.reason||record&&record.status||null,w:{...__w},cancelHidden:document.getElementById('cancel-cast').hidden,cast:document.getElementById('cast').textContent})")
 async def main(launch):
     async with async_playwright() as pw:
         b=await pw.chromium.launch(**launch)
+        # Network clock: deliberately different server time, then stale-cache rejection.
+        p=await page_for(b,100,"hang",real_time_reference=True)
+        async def fresh_clock(r):
+            await r.fulfill(status=200, headers={"Date":"Sat, 05 Dec 2026 17:41:28 GMT","Age":"0"})
+        await p.route("**/index.html?clock=*",fresh_clock)
+        value=await p.evaluate("""async () => {const c=await synchronizeWebClock();
+            return {now:c.now(),method:c.reference.method}}""")
+        check("T1 network Date drives clock", value["method"]=="http_date"
+              and 1796492488000 <= value["now"] < 1796492494000, value)
+        await p.unroute("**/index.html?clock=*")
+        async def stale_clock(r):
+            await r.fulfill(status=200, headers={"Date":"Sat, 05 Dec 2026 17:41:28 GMT","Age":"60"})
+        await p.route("**/index.html?clock=*",stale_clock)
+        await p.check('input[value="quantum"]')
+        samples=[]
+        async def unexpected_sample(r):
+            samples.append(r.request.url)
+            await r.abort()
+        await p.route("https://api.trng.info/**",unexpected_sample)
+        await p.click("#cast")
+        await p.wait_for_function("!busy && record?.status==='no_hexagram'")
+        check("T2 stale time rejected before QRNG", await p.evaluate("record.reason")=="time_reference_unavailable" and not samples)
+        await p.close()
         # A: cancel during init keeps worker; cancel during operation restarts it
         p=await page_for(b,2000,"hang")
         await p.click("#cast"); await p.wait_for_timeout(300); s=await st(p)

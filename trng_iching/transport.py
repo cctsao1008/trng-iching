@@ -15,6 +15,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
+from trng_iching.timeutil import current_utc
+
 _LOG = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
@@ -68,7 +70,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def utcnow():
-    return datetime.now(timezone.utc)
+    return current_utc()
 
 
 def transport_label():

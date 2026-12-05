@@ -142,6 +142,7 @@ _OUTCOME_REASONS = {
     'connection_failed': 'Provider connection failed',
     'invalid_response': 'Provider response could not be validated',
     'execution_failed': 'Execution or validation failed',
+    'time_reference_unavailable': 'Network time unavailable; no live acquisition was attempted',
     'casting_time_already_formed': 'A hexagram already formed at this casting time in this process',
     'model_not_ready': 'Myriad Phenomena model is not ready; no observations acquired',
 }
@@ -382,6 +383,9 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
 
     rows.extend(["", "Calendar / 天地曆象"])
     rows.extend(_calendar_rows(record))
+    reference = record.get("time_reference")
+    if isinstance(reference, dict) and reference.get("method") in ("sntp", "http_date"):
+        rows.append(f"Time source  : {reference['method']} / {reference.get('source', '')}")
     if myriad:
         p = record['myriad_web_research'] if web_myriad else record['myriad_phenomena']
         rows.append(f"{'Observation':<13}: {p['window_start_utc']} to {p['window_end_utc']} (UTC labels)")

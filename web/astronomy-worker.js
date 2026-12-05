@@ -284,7 +284,8 @@ async function initializeHeavenEarth(py){
  await py.runPythonAsync("import micropip\nawait micropip.install(['exchange-calendars==4.13.1', 'tzdata==2025.3', 'pyluach==2.3.0', 'korean_lunar_calendar==0.4.0', 'toolz==1.0.0'])");
  await loadModules(py,["trng_iching/records.py","trng_iching/heaven_earth_fixture.py","trng_iching/heaven_earth_record.py"]);
  await py.runPythonAsync(`
-from datetime import datetime, timezone, timedelta
+from datetime import timedelta
+from time import monotonic
 from importlib.metadata import version
 from zoneinfo import ZoneInfo
 import exchange_calendars as xc
@@ -305,12 +306,13 @@ def web_he_wood_json(stamp, metadata_json, body_b64):
     return json.dumps(json.dumps(record, ensure_ascii=False, allow_nan=False, default=str),
                       ensure_ascii=False, allow_nan=False)
 
-def web_he_earth_json(stamp):
+def web_he_earth_json(stamp, computed_start):
+    started = monotonic()
     anchor = parse_iso(stamp)
     rows, sha = session.earth_observations(anchor)
     record = normalize("Earth", rows, anchor, sha, "local_model_candidate")
     # Browser clocks resolve milliseconds; truncate the computation time to match.
-    now = datetime.now(timezone.utc)
+    now = parse_iso(computed_start) + timedelta(seconds=monotonic() - started)
     record.update(computed_at=iso(now.replace(microsecond=now.microsecond//1000*1000)),
                   model_reproduction_verified=False)
     return json.dumps(json.dumps(record, ensure_ascii=False, allow_nan=False, default=str),
@@ -369,13 +371,13 @@ def web_he_project(stamp, completed, before, records_json, sample_json):
 `);
 }
 // No polling, retries, redirects, credentials, fallback or caller-supplied URL.
-async function acquireObservation(url, anchor, research=false){
+async function acquireObservation(url, anchor, now, research=false){
  const u=new URL(url);
  if(u.protocol!=="https:"||u.username||u.password||u.port||u.hash||
     !(research?((u.hostname==="imag-data.bgs.ac.uk"&&u.pathname==="/GIN_V1/GINServices")||(u.hostname==="www.nmdb.eu"&&u.pathname==="/nest/draw_graph.php")||(u.hostname==="cosmicrays.oulu.fi"&&u.pathname==="/webform/onlinequery.cgi")):((u.href===WOOD_ARCHIVE_URL)||(u.hostname==="api.tidesandcurrents.noaa.gov"&&u.pathname==="/api/prod/datagetter")||
       (u.hostname==="services.swpc.noaa.gov"&&["/json/rtsw/rtsw_mag_1m.json","/json/rtsw/rtsw_wind_1m.json"].includes(u.pathname)&&!u.search))))throw Error("observation_endpoint");
  const max=url===WOOD_ARCHIVE_URL?2*1024*1024:16*1024*1024, controller=new AbortController(),timer=setTimeout(()=>controller.abort(),research&&u.hostname==="imag-data.bgs.ac.uk"?60000:15000);
- const requested=Date.now(),started=performance.now();
+ const requested=now(),started=performance.now();
  try{
   if(requested<Date.parse(anchor))throw Error("clock_error");
   const res=await fetch(url,{method:"GET",mode:"cors",credentials:"omit",cache:"no-store",redirect:"error",signal:controller.signal});
@@ -386,7 +388,7 @@ async function acquireObservation(url, anchor, research=false){
   // Content-Length may reflect compressed bytes; cap the actual decoded entity.
   const reader=res.body.getReader();let size=0;const chunks=[];
   while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw Error("observation_body_size")}chunks.push(value)}
-  const received=Date.now();
+  const received=now();
   if(received<requested)throw Error("clock_error");
   if(!size)throw Error("observation_body_size");
   const bytes=new Uint8Array(size);let offset=0;
@@ -402,21 +404,21 @@ function runWithGlobals(py,values,expression){
  finally{for(const key of Object.keys(values))py.globals.delete(key)}
 }
 // Fixed read-only archive; cast requests never collect upstream.
-async function acquireWoodRecord(py,stamp){
- const acquired=await acquireObservation(WOOD_ARCHIVE_URL,stamp);
+async function acquireWoodRecord(py,stamp,now){
+ const acquired=await acquireObservation(WOOD_ARCHIVE_URL,stamp,now);
  return runWithGlobals(py,{web_timestamp:stamp,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},
    "web_he_wood_json(web_timestamp, web_metadata, web_body)");
 }
 // One trng.info sample after a passed preflight; same checks as the page's Quantum.
 const TRNG_URL="https://api.trng.info/random/bytes?length=3";
-async function acquireTrngSample(){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000),requested=Date.now();
+async function acquireTrngSample(now){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000),requested=now();
  try{
   const res=await fetch(TRNG_URL,{method:"GET",mode:"cors",credentials:"omit",cache:"no-store",redirect:"error",signal:controller.signal});
   if(res.status!==200||res.url!==TRNG_URL||!/json/i.test(res.headers.get("content-type")||"")||!res.body)throw Error("qrng_invalid_response");
   const reader=res.body.getReader();let length=0;const parts=[];
   while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>4096){await reader.cancel();throw Error("qrng_response_too_large")}parts.push(value)}
-  const received=Date.now();if(received<requested)throw Error("clock_error");
+  const received=now();if(received<requested)throw Error("clock_error");
   const bytes=new Uint8Array(length);let offset=0;for(const p of parts){bytes.set(p,offset);offset+=p.length}
   let doc;try{doc=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes))}catch{throw Error("qrng_invalid_response")}
   const raw=doc&&typeof doc==="object"&&!Array.isArray(doc)?doc.data:null;
@@ -429,18 +431,18 @@ async function acquireTrngSample(){
 // Live Heaven and Earth transaction: one frozen anchor, five domains in native
 // acquisition order, native preflight, then exactly one QRNG request only if all
 // five pass, then one assembly and the canonical record. No retry or fallback.
-async function heavenEarthCast(py){
- const stamp=new Date().toISOString(),records={},failures={};
+async function heavenEarthCast(py,now){
+ const stamp=new Date(now()).toISOString(),records={},failures={};
  let httpAttempts=0;
  for(const domain of ["Metal","Wood","Water","Fire","Earth"]){
   try{
-   if(domain==="Earth")records[domain]=runWithGlobals(py,{web_timestamp:stamp},"web_he_earth_json(web_timestamp)");
-   else if(domain==="Wood"){httpAttempts++;records[domain]=await acquireWoodRecord(py,stamp)}
+   if(domain==="Earth")records[domain]=runWithGlobals(py,{web_timestamp:stamp,web_computed_start:new Date(now()).toISOString()},"web_he_earth_json(web_timestamp, web_computed_start)");
+   else if(domain==="Wood"){httpAttempts++;records[domain]=await acquireWoodRecord(py,stamp,now)}
    else{
     httpAttempts++;
     const args={web_timestamp:stamp,web_operation:"live-noaa:heaven-earth:"+domain.toLowerCase()};
     const plan=runWithGlobals(py,args,"web_noaa_plan(web_operation, web_timestamp)");
-    const acquired=await acquireObservation(plan.url,stamp);
+    const acquired=await acquireObservation(plan.url,stamp,now);
     records[domain]=runWithGlobals(py,{...args,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},
       "web_he_observation_json(web_operation, web_timestamp, web_metadata, web_body)");
    }
@@ -450,13 +452,13 @@ async function heavenEarthCast(py){
    records[domain]=JSON.stringify({domain,status:"incomplete",reason:code});
   }
  }
- const completed=new Date().toISOString();
+ const completed=new Date(now()).toISOString();
  const preflight=runWithGlobals(py,{web_timestamp:stamp,web_completed:completed,web_records:JSON.stringify(records)},
    "web_he_preflight(web_timestamp, web_completed, web_records)");
  const base={anchor_utc:stamp,completed_at_utc:completed,domains:preflight.domains,observation_http_attempts:httpAttempts};
  if(preflight.status!=="validated"||httpAttempts!==4)return {...base,status:"unresolved",qrng_requests:0,hexagram_formed:false};
- const before=new Date().toISOString();
- const sample=await acquireTrngSample();
+ const before=new Date(now()).toISOString();
+ const sample=await acquireTrngSample(now);
  const record=runWithGlobals(py,{web_timestamp:stamp,web_completed:completed,web_before:before,
    web_records:JSON.stringify(records),web_sample:JSON.stringify(sample)},
    "web_he_project(web_timestamp, web_completed, web_before, web_records, web_sample)");
@@ -467,7 +469,7 @@ async function heavenEarthCast(py){
 let assembling=false;
 // Requests the page cancelled while the runtime was still initializing.
 const cancelledRequests=new Set();
-async function acquireMphCandidate(py,stamp){
+async function acquireMphCandidate(py,stamp,now){
  const operations=runWithGlobals(py,{},"web_mph_plan()");
  const entries=[];
  for(const operation of operations){
@@ -482,7 +484,7 @@ async function acquireMphCandidate(py,stamp){
     const research=operation.startsWith("live-research:");
     const plan=runWithGlobals(py,args,research?"web_research_plan(web_operation, web_timestamp)":"web_noaa_plan(web_operation, web_timestamp)");
     stage="channel_acquire";
-    const acquired=await acquireObservation(plan.url,stamp,research);
+    const acquired=await acquireObservation(plan.url,stamp,now,research);
     stage="channel_normalize";
     result=runWithGlobals(py,{...args,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},
       research?"web_research_result(web_operation, web_timestamp, web_metadata, web_body)":"web_noaa_result(web_operation, web_timestamp, web_metadata, web_body)");
@@ -502,6 +504,10 @@ self.onmessage=async ({data})=>{
  let stage="validate_request",ownsAssembly=false;
  try{
   if(typeof data?.timestamp!=="string"||!Number.isFinite(Date.parse(data.timestamp)))throw Error("invalid_timestamp");
+  // The page sends its network-referenced UTC at dispatch. Advance it only
+  // with the Worker monotonic clock, including time spent initializing.
+  const entered=performance.now(),epoch=Date.parse(data.timestamp);
+  const now=()=>Math.floor(epoch+performance.now()-entered);
   const operation=data.operation||"snapshot";
   const assembly=operation==="live-research:mph:assemble-oulu";
   const heCast=operation==="heaven-earth:cast";
@@ -538,12 +544,12 @@ self.onmessage=async ({data})=>{
   if(data.progress===true)self.postMessage({id,progress:"ready"});  // opt-in: older cached pages treat any message as a result
   if(heCast){
    stage="heaven_earth_cast";
-   const result=await heavenEarthCast(py);
+   const result=await heavenEarthCast(py,now);
    self.postMessage({id,ok:true,result});return;
   }
   if(assembly){
    stage="mph_assembly";
-   const result=await acquireMphCandidate(py,data.timestamp);
+   const result=await acquireMphCandidate(py,data.timestamp,now);
    self.postMessage({id,ok:true,result});return;
   }
   if(research||fixture){
@@ -553,7 +559,7 @@ self.onmessage=async ({data})=>{
     stage="research_plan";
     const plan=runWithGlobals(py,args,"web_research_plan(web_operation, web_timestamp)");
     stage="research_acquire";
-    acquired=await acquireObservation(plan.url,data.timestamp,true);
+    acquired=await acquireObservation(plan.url,data.timestamp,now,true);
    }else{
     stage="fixture_encode";
     if(typeof data.payload!=="string"||!data.payload)throw Error("missing_native_text");
@@ -571,7 +577,7 @@ self.onmessage=async ({data})=>{
    const args={web_timestamp:data.timestamp,web_operation:operation};
    const plan=runWithGlobals(py,args,"web_noaa_plan(web_operation, web_timestamp)");
    stage="noaa_acquire";
-   const acquired=await acquireObservation(plan.url,data.timestamp);
+   const acquired=await acquireObservation(plan.url,data.timestamp,now);
    stage="noaa_normalize";
    const result=runWithGlobals(py,{...args,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},"web_noaa_result(web_operation, web_timestamp, web_metadata, web_body)");
    self.postMessage({id,ok:true,result});return;

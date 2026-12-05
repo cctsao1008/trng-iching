@@ -262,6 +262,8 @@ py .\main.py cast --method mph --view human --text
 
 本專案記錄起卦時間、節氣、農曆日期及四柱干支。量子卦使用客戶端收到亂數的時間；天地卦與萬象卦使用各自的觀測請求時間錨點。曆法背景與經文不改變已形成的卦象。
 
+即時 CLI 起卦先向臺灣國家標準時間服務（`time.stdtime.gov.tw`，UDP 123）取得一次 SNTP 時間參考；Web 起卦則向本站發送避免快取的 HTTPS HEAD 請求，以 Date 標頭估算 UTC，拒絕 Age 非零的回應。兩端均以單調時鐘推進取得的時間，只保留校準後的起卦與證據時間、時間來源識別（`time_reference`），不保存未校準的裝置時間。HTTP Date 為秒級伺服器時間，不是 NTP；一般 SNTP 亦未經密碼學驗證。若無法取得可用的時間參考，即時起卦在取得觀測或量子亂數之前停止，不默默改用裝置時鐘。手動參照、既有紀錄閱讀、天文與曆法指令及排程股市資料收集維持原有行為。
+
 四柱以 UTC+08:00 民用時間計算。日柱於 00:00 換日；時柱採兩小時一個時辰，且子時（23:00–00:59）保持連續：晚子時（23:00–23:59）的時干取自次日日干，與午夜後的早子時相同。Convention 識別碼為 `four_pillars_solar_jie_midnight_late_zi_next_day_stem_utc_plus_8_v2`，Audit 輸出另含 `hour_stem_day`，即時干所依據的日柱。先前以 `..._v1` 識別碼儲存的紀錄，在 23:00–23:59 使用當日日干，因此該時段的時柱不同。
 
 **天文與曆法。** 使用 [NASA JPL DE440s](https://ssd.jpl.nasa.gov/) 與 [Skyfield](https://rhodesmill.org/skyfield/) 進行天文計算，並採用[香港天文台](https://www.hko.gov.hk/en/gts/time/conversion1_text.htm)的官方農曆資料。
