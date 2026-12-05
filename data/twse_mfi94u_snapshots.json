@@ -1,0 +1,13 @@
+{
+  "schema": "twse-mfi94u-snapshots-v1",
+  "dataset": 11871,
+  "source_endpoint": "https://openapi.twse.com.tw/v1/indicesReport/MFI94U",
+  "snapshots": [
+    {
+      "requested_at_utc": "2026-12-05T16:14:50.766150+00:00",
+      "retrieved_at_utc": "2026-12-05T16:14:52.345554+00:00",
+      "sha256": "fce706e3f49136a4cee5e1f273902769a79327423531da131f612e52bc49c341",
+      "body_utf8": "[\n{\"Date\":\"1151201\",\"TAIEXTotalReturnIndex\":\"96064.46\"},\n{\"Date\":\"1151202\",\"TAIEXTotalReturnIndex\":\"95398.35\"},\n{\"Date\":\"1151203\",\"TAIEXTotalReturnIndex\":\"97227.89\"},\n{\"Date\":\"1151204\",\"TAIEXTotalReturnIndex\":\"94731.26\"}]\n"
+    }
+  ]
+}
