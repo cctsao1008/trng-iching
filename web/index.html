@@ -294,6 +294,9 @@ async function attachLunar(r,signal){
 
 let astronomyWorker=null,astronomyRequestId=0,castController=null;
 const pendingAstronomy=new Set();
+// GitHub Pages serves max-age=600; a per-load Worker URL keeps a stale cached Worker
+// (about 24 KB) from pairing with a newer page after a deployment.
+const PAGE_LOAD=Date.now().toString(36);
 // Cold initialization (Pyodide, packages, 32.7 MB kernel) is bounded separately
 // from the operation, which starts when the Worker reports "ready".
 const ASTRONOMY_INIT_LIMIT=600000,ASTRONOMY_OPERATION_LIMIT={snapshot:60000,mph:180000};
@@ -328,7 +331,7 @@ function requestAstronomy(timestamp,signal,operation="snapshot",onProgress){
   function onRestart(w){if(w===worker)finish(Error("astronomy_restarted"))}
   try{
    if(signal?.aborted){onAbort();return}signal?.addEventListener("abort",onAbort,{once:true});
-   worker=astronomyWorker||(astronomyWorker=new Worker(new URL("astronomy-worker.js",location.href),{type:"module"}));
+   worker=astronomyWorker||(astronomyWorker=new Worker(new URL("astronomy-worker.js?load="+PAGE_LOAD,location.href),{type:"module"}));
    pendingAstronomy.add(onRestart);
    worker.addEventListener("message",onMessage);worker.addEventListener("error",onError);worker.addEventListener("messageerror",onError);
    arm(ASTRONOMY_INIT_LIMIT,prefix+"_timeout");

@@ -9,7 +9,8 @@ const KERNEL_BYTES=32726016;
 let runtime=null,physicalRuntime=null;
 const DIRECTORY="/tmp/trng_iching_web";
 async function sameOriginFile(path,maxBytes){
- const response=await fetch(new URL(path,self.location.href),{credentials:"omit",redirect:"error"});
+ // Revalidate (ETag/304) so project modules and the kernel never lag a deployment.
+ const response=await fetch(new URL(path,self.location.href),{credentials:"omit",redirect:"error",cache:"no-cache"});
  if(!response.ok)throw Error("asset_unavailable: "+path+" HTTP "+response.status);
  const declared=Number(response.headers.get("content-length"));
  if(declared>maxBytes)throw Error("asset_size: "+path);
