@@ -38,7 +38,11 @@ If you are curious about the details, see the [casting and technical reference](
 
 ## 🪙 Give It a Try
 
-With Python installed, clone the repository and install its dependencies:
+**[Try it online — 不懂就問](https://cctsao1008.github.io/trng-iching/web/)**
+
+Cast a hexagram directly in your browser, without installing Python. You can read the result and export its casting record for later study.
+
+Alternatively, with Python installed, clone the repository and install its dependencies:
 
 ```powershell
 git clone https://github.com/cctsao1008/trng-iching.git
@@ -54,7 +58,7 @@ py .\main.py cast --method quantum --view human --text       # Quantum
 py .\main.py cast --method heaven-earth --view human --text  # Heaven and Earth
 ```
 
-Quantum is also available simply as `py .\main.py cast --view human --text`. Quantum and Heaven and Earth use [TRNG.info](https://trng.info/) by default; add `--source lfdr.de` to use [LfD QRNG](https://lfdr.de/QRNG/) instead. Neither provider requires an API key. Myriad Phenomena does not use a quantum provider.
+In the local CLI, Quantum is also available simply as `py .\main.py cast --view human --text`. Quantum and Heaven and Earth use [TRNG.info](https://trng.info/) by default; add `--source lfdr.de` to use [LfD QRNG](https://lfdr.de/QRNG/) instead. Neither provider requires an API key. Myriad Phenomena does not use a quantum provider.
 
 ### What does a cast look like?
 
@@ -169,7 +173,7 @@ More commands, replay compatibility and diagnostics are in the [technical refere
 
 Getting a hexagram is only the beginning. What we do with it is a separate question.
 
-The local [Zhouyi text](data/zhouyi.json) includes the judgments, line statements, Tuan, Greater and Lesser Image, and Wenyan. It comes from Chinese Wikisource, with later corrections and a limited comparison across editions. The [source and attribution notes](data/LICENSE.md) explain the details.
+The local [Zhouyi text](data/zhouyi.json) includes the judgments, line statements, Tuan, Greater and Lesser Image, and Wenyan. It comes from Chinese Wikisource, with later corrections and a limited comparison across editions. The additional reference texts — [Xici (繫辭傳)](data/xici.json), [Shuogua (說卦傳)](data/shuogua.json), [Xugua (序卦傳)](data/xugua.json), and [Zagua (雜卦傳)](data/zagua.json) — together with the commentaries in the Zhouyi corpus, provide textual coverage of the received Ten Wings for study. They are reference transcriptions, not a critical edition. The [source and attribution notes](data/LICENSE.md) explain the details.
 
 As part of our own reading, we have also put together an [interpretation methodology](docs/interpretation-methodology.md), drawing on classical texts, historical cases and related studies. It is a way to organize our thinking, not a rule that everyone has to follow. The [practical guide](docs/interpretation-guide.md) helps apply it, and the [research reference index](docs/interpretation-reference.md) points to the underlying materials.
 

@@ -36,7 +36,11 @@
 
 ## 🪙 試著起一卦
 
-安裝 Python 後，下載專案並安裝所需套件：
+**[線上起卦 — 不懂就問](https://cctsao1008.github.io/trng-iching/web/)**
+
+直接透過瀏覽器起卦，無須安裝 Python。你可以閱讀卦象，也可以匯出起卦紀錄，供日後閱讀與研究。
+
+你也可以在本機執行。安裝 Python 後，下載專案並安裝所需套件：
 
 ```powershell
 git clone https://github.com/cctsao1008/trng-iching.git
@@ -52,7 +56,7 @@ py .\main.py cast --method quantum --view human --text       # 量子卦
 py .\main.py cast --method heaven-earth --view human --text  # 天地卦
 ```
 
-量子卦也可以直接使用 `py .\main.py cast --view human --text`。量子卦與天地卦預設使用 [TRNG.info](https://trng.info/)，加上 `--source lfdr.de` 則可改用 [LfD QRNG](https://lfdr.de/QRNG/)。兩個來源都不需要 API Key。萬象卦不使用量子亂數來源。
+在本機命令列中，量子卦也可以直接使用 `py .\main.py cast --view human --text`。量子卦與天地卦預設使用 [TRNG.info](https://trng.info/)，加上 `--source lfdr.de` 則可改用 [LfD QRNG](https://lfdr.de/QRNG/)。兩個來源都不需要 API Key。萬象卦不使用量子亂數來源。
 
 ### 起卦結果是什麼樣子？
 
@@ -166,7 +170,7 @@ Casting Record / 起卦紀錄
 
 得到卦象只是開始。接下來怎麼理解它，是另一件值得思考的事。
 
-本機的[《周易》經文資料](data/zhouyi.json)收錄卦辭、爻辭、彖傳、大象、小象與文言。經文以中文維基文庫為基礎，後續也做了部分修訂及跨版本比對，詳細情況記錄在[來源與授權說明](data/LICENSE.md)。
+本機的[《周易》經文資料](data/zhouyi.json)收錄卦辭、爻辭、彖傳、大象、小象與文言。經文以中文維基文庫為基礎，後續也做了部分修訂及跨版本比對，另收錄[繫辭傳](data/xici.json)、[說卦傳](data/shuogua.json)、[序卦傳](data/xugua.json)及[雜卦傳](data/zagua.json)，與《周易》資料中的傳文合為傳世十翼的研究參考資料，而非校勘定本。詳細情況記錄在[來源與授權說明](data/LICENSE.md)。
 
 閱讀古典經傳、歷史筮例及相關研究的過程中，我們整理了一份[解卦方法論](docs/interpretation-methodology.zh-TW.md)，幫助自己理清思路，而不是規定大家應該如何解卦。實際解卦可參考[應用指引](docs/interpretation-guide.zh-TW.md)，相關資料可以從[解卦研究知識庫索引](docs/interpretation-reference.md)找到。
 
