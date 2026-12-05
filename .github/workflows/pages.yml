@@ -1,0 +1,56 @@
+# Deploy the repository to GitHub Pages, only after the offline Web checks pass (#27).
+# Owner switched Pages to "GitHub Actions"; this replaces the former branch deployment.
+# The checks are offline: no provider, QRNG or network requests beyond package install.
+name: Pages (check and deploy)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install -r requirements.txt pyflakes
+      - name: Page data generated from data/*.json
+        run: python -m tools.web.build_page_data --check
+      - name: Web/native parity
+        run: python -m tools.web.check_parity
+      - name: Worker embedded Python
+        run: python -m tools.web.check_worker
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      # Same Jekyll build the former branch deployment ran, so the site is unchanged
+      # (README at the site root; root *.py and data/ served for the Web Worker).
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+      - id: deployment
+        uses: actions/deploy-pages@v4
