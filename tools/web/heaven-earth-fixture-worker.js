@@ -1,0 +1,598 @@
+// Archived Heaven and Earth fixture/diagnostic Worker (#27). Not used by the
+// public page. Copied from web/astronomy-worker.js at 35aacea before the HE
+// fixture operations were removed from production; it is not kept in sync.
+// Paths are relative to /tools/web/. See tools/web/README.md.
+// ChatGPT: browser adapter for the existing Python scientific model (#27).
+// No entropy or question requests. Synthetic operations remain offline.
+// Explicit live operations fetch one native response for a bounded internal probe.
+// Restricted research sources require explicit per-operation acknowledgement.
+"use strict";
+const PYODIDE="https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
+const KERNEL_SHA256="c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2";
+const KERNEL_BYTES=32726016;
+let runtime=null,physicalRuntime=null,woodRuntime=null;
+const DIRECTORY="/tmp/trng_iching_web";
+async function sameOriginFile(path,maxBytes){
+ const response=await fetch(new URL(path,self.location.href),{credentials:"omit",redirect:"error"});
+ if(!response.ok)throw Error("asset_unavailable: "+path+" HTTP "+response.status);
+ const declared=Number(response.headers.get("content-length"));
+ if(declared>maxBytes)throw Error("asset_size: "+path);
+ const bytes=new Uint8Array(await response.arrayBuffer());
+ if(bytes.byteLength>maxBytes)throw Error("asset_size: "+path);
+ return bytes;
+}
+async function loadModules(py,files){
+ py.FS.mkdirTree(DIRECTORY);
+ for(const file of files){
+  const bytes=await sameOriginFile("../../"+file,262144);
+  if(file.includes("/"))py.FS.mkdirTree(DIRECTORY+"/"+file.slice(0,file.lastIndexOf("/")));
+  py.FS.writeFile(DIRECTORY+"/"+file,bytes);
+ }
+}
+async function initialize(){
+ // Pin the runtime and scientific dependencies; the kernel is checked again by
+ // PinnedEphemeris itself. All original project modules are read from Pages.
+ const {loadPyodide}=await import(PYODIDE+"pyodide.mjs");
+ const py=await loadPyodide({indexURL:PYODIDE});
+ await py.loadPackage(["numpy","micropip","certifi"]);
+ await py.runPythonAsync("import micropip\nawait micropip.install(['skyfield==1.55','jplephem==2.24','sgp4==2.27'])");
+ await loadModules(py,["timeutil.py","astronomy.py","lunisolar.py"]);
+ const kernel=await sameOriginFile("../../data/de440s.bsp",KERNEL_BYTES);
+ if(kernel.length!==KERNEL_BYTES)throw Error("kernel_size");
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",kernel)),b=>b.toString(16).padStart(2,"0")).join("");
+ if(digest!==KERNEL_SHA256)throw Error("kernel_hash");
+ py.FS.writeFile(DIRECTORY+"/de440s.bsp",kernel);
+ await py.runPythonAsync(`
+import sys, json, skyfield
+from pathlib import Path
+from importlib.metadata import version
+sys.path.insert(0, "/tmp/trng_iching_web")
+from timeutil import parse_iso
+from astronomy import PinnedEphemeris
+from lunisolar import calculate_four_pillars
+assert skyfield.__version__ == "1.55"
+assert version("jplephem") == "2.24"
+assert version("sgp4") == "2.27"
+session = PinnedEphemeris(Path("/tmp/trng_iching_web/de440s.bsp"))
+session.__enter__()
+def web_snapshot(stamp):
+    instant = parse_iso(stamp)
+    snapshot = session.snapshot(instant)
+    pillars = calculate_four_pillars(cast_time_utc=instant,
+        sun_longitude_degrees=snapshot["sun_apparent_ecliptic_longitude_degrees"])
+    return json.dumps({"astronomy": snapshot, "ganzhi": {
+        key: pillars[key] for key in ("year", "month", "day", "hour")
+    }}, ensure_ascii=False, allow_nan=False)
+
+`);
+ return py;
+}
+async function initializePhysical(py){
+ // The native observations/__init__.py contains only a docstring. Jekyll may
+ // omit underscore-prefixed files, so create the package marker in WASM FS.
+ py.FS.mkdirTree(DIRECTORY+"/observations");
+ py.FS.writeFile(DIRECTORY+"/observations/__init__.py",new Uint8Array(0));
+ await loadModules(py,["iching.py","method_profiles.py","transport.py","observations/common.py","observations/noaa.py","observations/myriad.py","observations/heaven_earth.py","observations/market.py","heaven_earth_fixture.py"]);
+ await py.runPythonAsync(`
+import hashlib, base64
+from datetime import timedelta, datetime, timezone
+from decimal import Decimal
+from astronomy import validate_earth_endpoint
+from observations.myriad import (myriad_window, myriad_block_trend, native_source_url,
+    parse_intermagnet_iaga, parse_nmdb_nest, oulu_station_url, parse_oulu_station, oulu_candidate_trend,
+    OULU_ASSEMBLY_OPERATIONS, assemble_oulu_candidate)
+from method_profiles import MYRIAD_PRODUCTS
+from observations.market import wood_requests
+from urllib.parse import urlencode
+from observations.heaven_earth import normalize, from_http
+from transport import endpoint, validate_payload, _decode_response, iso
+from observations.noaa import parse_water, parse_solar_product
+from timeutil import iso_utc
+
+def web_heaven_earth_wood_plan(stamp):
+    anchor = parse_iso(stamp)
+    if anchor.utcoffset() != timedelta(0):
+        raise ValueError("UTC required")
+    schedule, specs = wood_requests(anchor)
+    return json.dumps(dict(operation="heaven-earth:wood-plan", fixture_only=True,
+        anchor_utc=iso_utc(anchor), schedule=schedule, requests=specs,
+        observation_requests=0, qrng_requests=0, ready_for_production=False,
+        actual_source_use_approved=False), ensure_ascii=False, allow_nan=False)
+
+def web_heaven_earth_fixture(stamp, payload):
+    from heaven_earth_fixture import assemble_fixture
+    return json.dumps(assemble_fixture(stamp, payload), ensure_ascii=False, allow_nan=False)
+
+def web_he_transaction_input(payload):
+    # The mock transaction reads supplied fixture data, never a provider.
+    doc = json.loads(payload)
+    if (not isinstance(doc, dict) or set(doc) != {"fixture_only", "completed_at_utc", "records", "raw_hex"}
+            or doc["fixture_only"] is not True or not isinstance(doc["records"], list)):
+        raise ValueError("explicit Heaven and Earth fixture required")
+    return json.dumps(dict(records_json=[json.dumps(r, ensure_ascii=False, allow_nan=False) for r in doc["records"]],
+        raw_hex=doc["raw_hex"], completed_at_utc=doc["completed_at_utc"]), ensure_ascii=False, allow_nan=False)
+
+def web_he_transaction_preflight(stamp, completed, records_json):
+    from heaven_earth_fixture import preflight_observations
+    records = [json.loads(r) for r in json.loads(records_json)]
+    return json.dumps(preflight_observations(stamp, completed, records), allow_nan=False)
+
+def web_he_transaction_assemble(lines_json, raw):
+    from heaven_earth_fixture import assemble_validated_lines
+    return json.dumps(assemble_validated_lines(json.loads(lines_json), raw), ensure_ascii=False, allow_nan=False)
+
+def web_mph_plan():
+    return json.dumps([operation for _, operation in OULU_ASSEMBLY_OPERATIONS])
+
+def web_mph_assemble(stamp, entries_json):
+    return json.dumps(assemble_oulu_candidate(parse_iso(stamp),json.loads(entries_json)),
+                      ensure_ascii=False,allow_nan=False,default=str)
+
+def web_noaa_plan(operation, stamp):
+    profile, domain = operation.split(":")[1:]
+    anchor = parse_iso(stamp)
+    if anchor.utcoffset() != timedelta(0):
+        raise ValueError("UTC required")
+    start, end = myriad_window(anchor)
+    source_anchor = end if profile == "mph" and domain == "water" else anchor
+    return json.dumps({"url": endpoint(domain, source_anchor),
+                       "source_anchor": iso(source_anchor)})
+
+def web_noaa_result(operation, stamp, metadata_json, body_b64):
+    profile, domain = operation.split(":")[1:]
+    anchor = parse_iso(stamp)
+    start, end = myriad_window(anchor)
+    plan = json.loads(web_noaa_plan(operation, stamp))
+    incoming = json.loads(metadata_json)
+    body = base64.b64decode(body_b64, validate=True)
+    url = plan["url"]
+    count = validate_payload(domain, url, incoming, body)
+    requested, received = parse_iso(incoming["requested_at"]), parse_iso(incoming["received_at"])
+    if not anchor <= requested <= received:
+        raise ValueError("client clock moved backwards")
+    sha = hashlib.sha256(body).hexdigest()
+    meta = dict(status="transport_shape_pass", source=domain,
+                anchor=plan["source_anchor"], requested_at=iso(requested),
+                received_at=iso(received), elapsed_seconds=incoming["elapsed_seconds"],
+                transport="browser_fetch", http_status=incoming["status"],
+                endpoint=url, content_type=incoming["content_type"],
+                http_date=incoming.get("http_date"), last_modified=incoming.get("last_modified"),
+                entity_bytes=len(body), entity_sha256=sha, row_count=count,
+                source_qc_validated=False, publication_finality_verified=False,
+                historical_as_of_verified=False, ready_for_cast=False, qrng_requests=0)
+    if profile == "mph":
+        native = {"water":"D12","fire":"D02","metal":"D03"}[domain]
+        doc = _decode_response(url, incoming, body, parse_float=Decimal)
+        rows = parse_water(doc) if domain == "water" else parse_solar_product(native, doc)
+        result = myriad_block_trend(native, rows, start, end)
+        result.update(input_sha256=sha, evidence_kind="native_observation_labels",
+                      received_at=meta["received_at"])
+    else:
+        result = from_http(domain.capitalize(), meta, body, anchor)
+    return json.dumps({"profile":profile, "operation":operation, "anchor_utc":iso_utc(anchor),
+                       "window_start_utc":iso_utc(start) if profile=="mph" else None,
+                       "window_end_utc":iso_utc(end) if profile=="mph" else None,
+                       "transport":meta, "result":result, "ready_for_cast":False,
+                       "actual_source_use_approved":False},
+                       ensure_ascii=False, allow_nan=False, default=str)
+
+def web_he_observation_json(operation, stamp, metadata_json, body_b64):
+    # Return the normalized native record as a JSON string, not a JS object.
+    # Preserve exact large integers and decimal evidence across the Worker.
+    result = json.loads(web_noaa_result(operation, stamp, metadata_json, body_b64))
+    return json.dumps(json.dumps(result["result"], ensure_ascii=False, allow_nan=False),
+                      ensure_ascii=False, allow_nan=False)
+
+def web_he_earth_json(stamp):
+    anchor = parse_iso(stamp)
+    rows, sha = session.earth_observations(anchor)
+    record = normalize("Earth", rows, anchor, sha, "local_model_candidate")
+    # Browser receipt/completion clocks resolve milliseconds. Truncate the
+    # measured post-computation time to the same precision, never the anchor.
+    now = datetime.now(timezone.utc)
+    record.update(computed_at=iso(now.replace(microsecond=now.microsecond//1000*1000)),
+                  model_reproduction_verified=False)
+    return json.dumps(json.dumps(record, ensure_ascii=False, allow_nan=False, default=str),
+                      ensure_ascii=False, allow_nan=False)
+
+def web_he_four_domain_validate(stamp, completed, records_json):
+    from observations.heaven_earth import validate_selected_observation
+    anchor, end = parse_iso(stamp), parse_iso(completed)
+    if anchor.utcoffset() != timedelta(0) or end.utcoffset() != timedelta(0) or end < anchor:
+        raise ValueError("four-domain chronology")
+    records = json.loads(records_json)
+    if list(records) != ["Metal", "Water", "Fire", "Earth"]:
+        raise ValueError("four-domain order")
+    entries = []
+    for domain, raw in records.items():
+        if raw is None:
+            entries.append(dict(domain=domain, status="error", reason="adapter_failed", line=None))
+            continue
+        record = json.loads(raw)
+        if record.get("domain") != domain:
+            entries.append(dict(domain=domain, status="error", reason="domain_identity", line=None))
+            continue
+        if record.get("status") != "candidate_resolved":
+            entries.append(dict(domain=domain, status="unresolved", reason=record.get("reason"), line=None))
+            continue
+        try:
+            line = validate_selected_observation(record, domain, anchor, end)
+        except (ValueError, KeyError, TypeError):
+            entries.append(dict(domain=domain, status="error", reason="native_qc_failed", line=None))
+            continue
+        entries.append(dict(domain=domain, status="validated", reason="ok", line=line,
+                            source=record["source"], endpoint_times=record["endpoint_times"],
+                            input_sha256=record["input_sha256"]))
+    return json.dumps(entries, ensure_ascii=False, allow_nan=False)
+
+def research_source(operation):
+    return {"geomagnetic":"D06", "cosmic":"D26-NEST", "cosmic-oulu":"D26-OULU"}[operation.split(":")[-1]]
+
+def web_research_plan(operation, stamp):
+    anchor = parse_iso(stamp)
+    start, end = myriad_window(anchor)
+    source = research_source(operation)
+    if source == "D06":
+        # Match acquire_intermagnet, not the separate USGS one-second probe.
+        days = ((end - timedelta(minutes=1)).date() - start.date()).days + 1
+        url = "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?" + urlencode(dict(
+            Request="GetData", format="iaga2002", observatoryIagaCode="BOU",
+            samplesPerDay=1440, dataStartDate=start.date().isoformat(),
+            dataDuration=days, publicationState="best-avail", orientation="Native"))
+    elif source == "D26-OULU":
+        url = oulu_station_url(start, end)
+    else:
+        url = native_source_url(source, start, end)
+    return json.dumps({"url":url,"source":source})
+
+def web_research_result(operation, stamp, metadata_json, body_b64):
+    anchor = parse_iso(stamp)
+    start, end = myriad_window(anchor)
+    source = research_source(operation)
+    body = base64.b64decode(body_b64, validate=True)
+    if not 0 < len(body) <= 16*1024*1024:
+        raise ValueError("physical response size")
+    live = operation.startswith("live-research:")
+    meta = json.loads(metadata_json) if live else None
+    received = None
+    if live:
+        plan = json.loads(web_research_plan(operation, stamp))
+        if type(meta["status"]) is not int or meta["status"] != 200 or meta["url"] != plan["url"]:
+            raise ValueError("physical response identity mismatch")
+        requested, receipt = parse_iso(meta["requested_at"]), parse_iso(meta["received_at"])
+        if not anchor <= requested <= receipt:
+            raise ValueError("physical request chronology")
+        received = iso(receipt)
+        if source == "D26-NEST" and not any(m in meta["content_type"].lower() for m in ("text/plain","text/html")):
+            raise ValueError("expected NEST ASCII response")
+    text = body.decode("utf-8-sig")
+    if source == "D26-OULU":
+        # Reuse strict JSON decoding; fixture metadata is validation-only,
+        # not acquisition evidence.
+        decoder_meta = meta if live else dict(status=200,url="fixture",content_type="application/json")
+        doc = _decode_response(decoder_meta["url"],decoder_meta,body,parse_float=Decimal)
+        rows, headers = parse_oulu_station(doc,start,end)
+        native = rows
+        credits = ["Oulu neutron monitor data website and Sodankyla Geophysical Observatory, University of Oulu; noncommercial research."]
+        terms = ["https://cosmicrays.oulu.fi/readme.html"]
+    elif source == "D06":
+        native, headers = parse_intermagnet_iaga(text)
+        credits = ["INTERMAGNET and USGS Boulder magnetic observatory; data via BGS GIN. Noncommercial research; derived results, not official products."]
+        terms = ["https://intermagnet.org/data_conditions.html"]
+    else:
+        native, headers = parse_nmdb_nest(text)
+        if (headers["query_start_utc"], headers["query_end_utc"]) != (iso(start),iso(end)):
+            raise ValueError("NEST response query bounds mismatch")
+        credits = ["NMDB database, established under EU FP7 contract 213007; Oulu neutron monitor data website and Sodankyla Geophysical Observatory, University of Oulu."]
+        terms = ["https://www.nmdb.eu/nest/statements.html","https://cosmicrays.oulu.fi/readme.html"]
+    if source != "D26-OULU":
+        rows = [dict(time=t,source=MYRIAD_PRODUCTS[source][0],value=v,
+                     eligible=v is not None and (source=="D06" or v>0)) for t,v in native]
+    sha = hashlib.sha256(body).hexdigest()
+    result = oulu_candidate_trend(rows,start,end) if source=="D26-OULU" else myriad_block_trend(source,rows,start,end)
+    result.update(input_sha256=sha,evidence_kind="native_observation_labels" if live else ("caller_supplied_native_json" if source=="D26-OULU" else "caller_supplied_native_text"),
+                  received_at=received)
+    if source in ("D06","D26-OULU"):
+        result["native_metadata"]=headers
+    return json.dumps(dict(profile="mph",operation=operation,anchor_utc=iso_utc(anchor),
+        window_start_utc=iso_utc(start),window_end_utc=iso_utc(end),
+        transport=dict(meta,entity_sha256=sha,entity_bytes=len(body),row_count=len(native)) if live else None,
+        result=result,native_metadata=headers,attribution=credits,terms=terms,
+        research_only=True,ready_for_cast=False,actual_source_use_approved=False,
+        source_qc_validated=False,publication_finality_verified=False,historical_as_of_verified=False,
+        qrng_requests=0),ensure_ascii=False,allow_nan=False,default=str)
+
+def web_physical(operation, stamp, payload):
+    # Fixed request time; caller may not override window, cadence or source.
+    anchor = parse_iso(stamp)
+    if anchor.utcoffset() != timedelta(0):
+        raise ValueError("UTC required")
+    profile, domain = operation.split(":")
+    if profile not in ("mph", "heaven-earth"):
+        raise ValueError("unsupported profile")
+    start, end = myriad_window(anchor)
+    if domain == "earth":
+        if profile == "mph":
+            stamps = [start + timedelta(seconds=360*i) for i in range(15)]
+            rows, sha = session.earth_samples(stamps)
+            result = myriad_block_trend("M01", rows, start, end)
+        else:
+            rows, sha = session.earth_observations(anchor)
+            result = normalize("Earth", rows, anchor, sha, "modeled_point_samples")
+            for endpoint in result.get("endpoints", []):
+                validate_earth_endpoint(endpoint)
+        result.update(input_sha256=sha, evidence_kind="modeled_point_samples", received_at=None)
+    elif domain in ("water", "fire", "metal"):
+        # Native JSON is parsed with Decimal; never round through JS Number.
+        # No provider request is performed by this operation. A digest identifies
+        # the supplied UTF-8 payload, not the authenticity of a remote response.
+        if not isinstance(payload, str) or not payload:
+            raise ValueError("missing native JSON")
+        raw = payload.encode("utf-8")
+        if len(raw) > 16 * 1024 * 1024:
+            raise ValueError("payload too large")
+        doc = json.loads(payload, parse_float=Decimal)
+        native = {"water":"D12", "fire":"D02", "metal":"D03"}[domain]
+        rows = parse_water(doc) if domain == "water" else parse_solar_product(native, doc)
+        sha = hashlib.sha256(raw).hexdigest()
+        if profile == "mph":
+            result = myriad_block_trend(native, rows, start, end)
+        else:
+            name = {"water":"Water", "fire":"Fire", "metal":"Metal"}[domain]
+            result = normalize(name, rows, anchor, sha, "caller_supplied_native_json")
+        result.update(input_sha256=sha, evidence_kind="caller_supplied_native_json",
+                      received_at=None, actual_source_use_approved=False)
+    else:
+        raise ValueError("unsupported domain")
+    return json.dumps({
+        "profile": profile, "operation": operation, "anchor_utc": iso_utc(anchor),
+        "window_start_utc": iso_utc(start) if profile == "mph" else None,
+        "window_end_utc": iso_utc(end) if profile == "mph" else None,
+        "result": result, "ready_for_cast": False,
+        "actual_source_use_approved": False
+    }, ensure_ascii=False, allow_nan=False, default=str)
+`);
+ return py;
+}
+// Wood's exchange calendar is needed only for explicit offline HE operations.
+// Keep the existing Quantum/MPH cold-start path independent of pandas.
+async function initializeWood(py){
+ await py.loadPackage(["pandas"]);
+ await py.runPythonAsync(`
+import micropip
+await micropip.install(["exchange-calendars==4.13.1", "tzdata"])
+from importlib.metadata import version
+from zoneinfo import ZoneInfo
+import exchange_calendars as xc
+assert version("exchange-calendars") == xc.__version__ == "4.13.1"
+ZoneInfo("Asia/Taipei")
+`);
+}
+// No polling, retries, redirects, credentials, fallback or caller-supplied URL.
+async function acquireObservation(url, anchor, research=false){
+ const u=new URL(url);
+ if(u.protocol!=="https:"||u.username||u.password||u.port||u.hash||
+    !(research?((u.hostname==="imag-data.bgs.ac.uk"&&u.pathname==="/GIN_V1/GINServices")||(u.hostname==="www.nmdb.eu"&&u.pathname==="/nest/draw_graph.php")||(u.hostname==="cosmicrays.oulu.fi"&&u.pathname==="/webform/onlinequery.cgi")):((u.hostname==="api.tidesandcurrents.noaa.gov"&&u.pathname==="/api/prod/datagetter")||
+      (u.hostname==="services.swpc.noaa.gov"&&["/json/rtsw/rtsw_mag_1m.json","/json/rtsw/rtsw_wind_1m.json"].includes(u.pathname)&&!u.search))))throw Error("observation_endpoint");
+ const max=16*1024*1024, controller=new AbortController(),timer=setTimeout(()=>controller.abort(),research&&u.hostname==="imag-data.bgs.ac.uk"?60000:15000);
+ const requested=Date.now(),started=performance.now();
+ try{
+  if(requested<Date.parse(anchor))throw Error("clock_error");
+  const res=await fetch(url,{method:"GET",mode:"cors",credentials:"omit",cache:"no-store",redirect:"error",signal:controller.signal});
+  if(res.status!==200)throw Error("HTTP "+res.status);
+  if(res.url!==url)throw Error("observation_response_url");
+  const content_type=res.headers.get("content-type")||"";
+  if(!res.body||(!research&&!/json/i.test(content_type)))throw Error("observation_content_type");
+  // Content-Length may reflect compressed bytes; cap the actual decoded entity.
+  const reader=res.body.getReader();let size=0;const chunks=[];
+  while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw Error("observation_body_size")}chunks.push(value)}
+  const received=Date.now();
+  if(received<requested)throw Error("clock_error");
+  if(!size)throw Error("observation_body_size");
+  const bytes=new Uint8Array(size);let offset=0;
+  for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength}
+  let binary="";for(let i=0;i<size;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  return {body:btoa(binary),meta:{status:res.status,url:res.url,content_type,http_date:res.headers.get("date"),
+      last_modified:res.headers.get("last-modified"),requested_at:new Date(requested).toISOString(),
+      received_at:new Date(received).toISOString(),elapsed_seconds:(performance.now()-started)/1000}};
+ }catch(e){if(controller.signal.aborted)throw Error("observation_timeout");throw e}finally{clearTimeout(timer)}
+}
+function runWithGlobals(py,values,expression){
+ try{for(const [key,value] of Object.entries(values))py.globals.set(key,value);return JSON.parse(py.runPython(expression))}
+ finally{for(const key of Object.keys(values))py.globals.delete(key)}
+}
+// Sequential, bounded, one common request anchor. No caller-supplied
+// evidence, provider substitution, automatic retry, or QRNG in this transaction.
+let assembling=false;
+async function acquireMphCandidate(py,stamp){
+ const operations=runWithGlobals(py,{},"web_mph_plan()");
+ const entries=[];
+ for(const operation of operations){
+  let stage="channel_plan";
+  const args={web_timestamp:stamp,web_operation:operation};
+  try{
+   let result;
+   if(operation==="mph:earth"){
+    stage="channel_compute";
+    result=runWithGlobals(py,{...args,web_payload:""},"web_physical(web_operation, web_timestamp, web_payload)");
+   }else{
+    const research=operation.startsWith("live-research:");
+    const plan=runWithGlobals(py,args,research?"web_research_plan(web_operation, web_timestamp)":"web_noaa_plan(web_operation, web_timestamp)");
+    stage="channel_acquire";
+    const acquired=await acquireObservation(plan.url,stamp,research);
+    stage="channel_normalize";
+    result=runWithGlobals(py,{...args,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},
+      research?"web_research_result(web_operation, web_timestamp, web_metadata, web_body)":"web_noaa_result(web_operation, web_timestamp, web_metadata, web_body)");
+   }
+   entries.push({operation,ok:true,result});
+  }catch(e){
+   const detail=String(e?.message||e).split("\n").filter(Boolean).at(-1)||"unknown";
+   console.error("[mph-assembly]",operation,stage,e);
+   entries.push({operation,ok:false,stage,detail:detail.slice(0,400)});
+  }
+ }
+ return runWithGlobals(py,{web_timestamp:stamp,web_entries:JSON.stringify(entries)},"web_mph_assemble(web_timestamp, web_entries)");
+}
+// Reusable native-evidence adapter. Wood is deliberately unavailable; there
+// is no replacement data source and this function cannot request entropy.
+async function acquireHeavenEarthDomain(py,domain,stamp){
+ if(domain==="Wood")throw Error("wood_transport_not_approved");
+ if(domain==="Earth")return runWithGlobals(py,{web_timestamp:stamp},"web_he_earth_json(web_timestamp)");
+ if(!["Metal","Water","Fire"].includes(domain))throw Error("unknown_domain");
+ const args={web_timestamp:stamp,web_operation:"live-noaa:heaven-earth:"+domain.toLowerCase()};
+ const plan=runWithGlobals(py,args,"web_noaa_plan(web_operation, web_timestamp)");
+ const acquired=await acquireObservation(plan.url,stamp);
+ return runWithGlobals(py,{...args,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},
+   "web_he_observation_json(web_operation, web_timestamp, web_metadata, web_body)");
+}
+// Explicit bounded diagnostic, never a casting transaction. Freeze the anchor
+// after initializing the scientific runtime; the caller supplies no data/URL.
+async function probeHeavenEarthFourDomains(py){
+ const stamp=new Date().toISOString(),records={};
+ let observationRequests=0;
+ for(const domain of ["Metal","Water","Fire","Earth"]){
+  if(domain!=="Earth")observationRequests++;
+  try{records[domain]=await acquireHeavenEarthDomain(py,domain,stamp)}
+  catch(e){console.error("[he-four-domain]",domain,e);records[domain]=null}
+ }
+ const completed=new Date().toISOString();
+ const entries=runWithGlobals(py,{web_timestamp:stamp,web_completed:completed,web_records:JSON.stringify(records)},
+   "web_he_four_domain_validate(web_timestamp, web_completed, web_records)");
+ return {diagnostic_only:true,status:entries.every(e=>e.status==="validated")?"four_domains_validated":"four_domains_incomplete",
+  anchor_utc:stamp,completed_at_utc:completed,domains:entries,
+  wood:{status:"blocked",reason:"wood_transport_not_approved"},observation_logical_attempts:observationRequests,
+  qrng_requests:0,hexagram_formed:false,ready_for_production:false,actual_source_use_approved:false};
+}
+// Internal synthetic transaction acceptance. Never connects live adapters.
+async function runHeavenEarthFixtureTransaction(py,stamp,payload){
+ const input=runWithGlobals(py,{web_payload:payload},"web_he_transaction_input(web_payload)");
+ const anchor=Date.parse(stamp),completed=Date.parse(input.completed_at_utc);
+ if(!Number.isFinite(completed)||completed<anchor||input.records_json.length>5)throw Error("fixture_chronology_or_count");
+ const {createHeavenEarthTransaction}=await import("./heaven-earth-transaction.js");
+ let reads=0,clockCalls=0;
+ const run=createHeavenEarthTransaction({
+  now:()=>clockCalls++===0?anchor:completed,
+  prepare:async()=>{},
+  observe:async()=>input.records_json[reads++],
+  preflight:async(records,a,c)=>runWithGlobals(py,{web_timestamp:a,web_completed:c,web_records:JSON.stringify(records)},"web_he_transaction_preflight(web_timestamp, web_completed, web_records)"),
+  acquireSample:async(source)=>({
+   source,source_endpoint:"https://api.trng.info/random/bytes?length=3",source_transport:"browser_fetch",
+   raw_hex:typeof input.raw_hex==="string"?input.raw_hex.toLowerCase():input.raw_hex,
+   request_time_utc:new Date(completed).toISOString(),receive_time_utc:new Date(completed).toISOString(),
+   timestamp_semantics:"client request and reception, not TRNG hardware generation"
+  }),
+  assemble:async(five,raw)=>runWithGlobals(py,{web_lines:JSON.stringify(five),web_raw:raw},"web_he_transaction_assemble(web_lines, web_raw)")
+ });
+ const result=await run("trng.info");
+ // Never expose the synthetic transport identity as a live sample/record.
+ const {five_domain_http_attempts,qrng_logical_attempts,source,...summary}=result.summary;
+ return {fixture_only:true,observation_requests:0,qrng_requests:0,
+  simulated_observation_adapter_invocations:reads,
+  simulated_http_domain_adapter_invocations:five_domain_http_attempts,
+  simulated_qrng_adapter_invocations:qrng_logical_attempts,
+  summary,cast:result.formed?.cast||null};
+}
+self.onmessage=async ({data})=>{
+ const id=data?.id;
+ let stage="validate_request",ownsAssembly=false;
+ try{
+  if(typeof data?.timestamp!=="string"||!Number.isFinite(Date.parse(data.timestamp)))throw Error("invalid_timestamp");
+  const operation=data.operation||"snapshot";
+  const assembly=operation==="live-research:mph:assemble-oulu";
+  const heProbe=operation==="heaven-earth:four-domain-probe";
+  const hePlan=operation==="heaven-earth:wood-plan",heTransaction=operation==="heaven-earth:fixture-transaction",heFixture=operation==="heaven-earth:fixture-assemble"||heTransaction;
+  if(assembling)throw Error("assembly_busy");
+  const live=/^live-noaa:(mph|heaven-earth):(water|fire|metal)$/.test(operation);
+  const research=/^live-research:mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
+  const fixture=/^mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
+  if((research||assembly||heProbe)&&data.research_acknowledged!==true)throw Error("research_acknowledgement_required");
+  if((hePlan||heFixture)&&data.fixture_acknowledged!==true)throw Error("fixture_acknowledgement_required");
+  if(hePlan&&data.payload!==undefined)throw Error("unexpected_fixture_payload");
+  if(heFixture&&(typeof data.payload!=="string"||!data.payload))throw Error("missing_fixture_payload");
+  if(operation!=="snapshot"&&!assembly&&!heProbe&&!hePlan&&!heFixture&&!live&&!research&&!fixture&&!/^(mph|heaven-earth):(earth|water|fire|metal)$/.test(operation))throw Error("unsupported_operation");
+  if((live||research||assembly||heProbe)&&data.payload!==undefined)throw Error("unexpected_live_payload");
+  if(operation!=="snapshot"&&!data.timestamp.endsWith("Z"))throw Error("invalid_timestamp");
+  if(typeof data.payload==="string"&&data.payload.length>16*1024*1024)throw Error("asset_size");
+  if(assembly||hePlan||heFixture||heProbe){assembling=true;ownsAssembly=true}
+  stage="astronomy_initialize";
+  if(!runtime)runtime=initialize().catch(e=>{runtime=null;throw e});
+  const py=await runtime;
+  if(operation!=="snapshot"){
+   stage="physical_initialize";
+   if(!physicalRuntime)physicalRuntime=initializePhysical(py).catch(e=>{physicalRuntime=null;throw e});
+   await physicalRuntime;
+  }
+  if(hePlan||heFixture){
+   stage="wood_initialize";
+   if(!woodRuntime)woodRuntime=initializeWood(py).catch(e=>{woodRuntime=null;throw e});
+   await woodRuntime;
+  }
+  // Initialization is complete; the page now applies its operation time limit.
+  if(data.progress===true)self.postMessage({id,progress:"ready"});  // opt-in: older cached pages treat any message as a result
+  if(hePlan||heFixture){
+   stage=hePlan?"heaven_earth_wood_plan":"heaven_earth_fixture";
+   const args={web_timestamp:data.timestamp};
+   if(heFixture){
+    if(new TextEncoder().encode(data.payload).length>16*1024*1024)throw Error("asset_size");
+    args.web_payload=data.payload;
+   }
+   const result=heTransaction?await runHeavenEarthFixtureTransaction(py,data.timestamp,data.payload):runWithGlobals(py,args,hePlan?"web_heaven_earth_wood_plan(web_timestamp)":"web_heaven_earth_fixture(web_timestamp, web_payload)");
+   self.postMessage({id,ok:true,result});return;
+  }
+  if(heProbe){
+   stage="he_four_domain_probe";
+   const result=await probeHeavenEarthFourDomains(py);
+   self.postMessage({id,ok:true,result});return;
+  }
+  if(assembly){
+   stage="mph_assembly";
+   const result=await acquireMphCandidate(py,data.timestamp);
+   self.postMessage({id,ok:true,result});return;
+  }
+  if(research||fixture){
+   const args={web_timestamp:data.timestamp,web_operation:operation};
+   let acquired;
+   if(research){
+    stage="research_plan";
+    const plan=runWithGlobals(py,args,"web_research_plan(web_operation, web_timestamp)");
+    stage="research_acquire";
+    acquired=await acquireObservation(plan.url,data.timestamp,true);
+   }else{
+    stage="fixture_encode";
+    if(typeof data.payload!=="string"||!data.payload)throw Error("missing_native_text");
+    const bytes=new TextEncoder().encode(data.payload);
+    if(bytes.length>16*1024*1024)throw Error("asset_size");
+    let binary="";for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    acquired={body:btoa(binary),meta:null};
+   }
+   stage="research_normalize";
+   const result=runWithGlobals(py,{...args,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},"web_research_result(web_operation, web_timestamp, web_metadata, web_body)");
+   self.postMessage({id,ok:true,result});return;
+  }
+  if(live){
+   stage="noaa_plan";
+   const args={web_timestamp:data.timestamp,web_operation:operation};
+   const plan=runWithGlobals(py,args,"web_noaa_plan(web_operation, web_timestamp)");
+   stage="noaa_acquire";
+   const acquired=await acquireObservation(plan.url,data.timestamp);
+   stage="noaa_normalize";
+   const result=runWithGlobals(py,{...args,web_metadata:JSON.stringify(acquired.meta),web_body:acquired.body},"web_noaa_result(web_operation, web_timestamp, web_metadata, web_body)");
+   self.postMessage({id,ok:true,result});return;
+  }
+  // Passing the instant via globals avoids constructing executable Python from input.
+  stage="compute";
+  py.globals.set("web_timestamp",data.timestamp);
+  py.globals.set("web_operation",operation);
+  py.globals.set("web_payload",typeof data.payload==="string"?data.payload:"");
+  try{
+   const result=JSON.parse(py.runPython(operation==="snapshot"?"web_snapshot(web_timestamp)":"web_physical(web_operation, web_timestamp, web_payload)"));
+   self.postMessage({id,ok:true,result});
+  }finally{for(const key of ["web_timestamp","web_operation","web_payload"])py.globals.delete(key)}
+ }catch(e){
+  // Do not echo caller-supplied payloads or full Python tracebacks in responses.
+  // The browser developer console can inspect the error type and stack locally.
+  const detail=String(e?.message||e).split("\n").filter(Boolean).at(-1)||"unknown";
+  console.error("[astronomy-worker]",stage,e);
+  self.postMessage({id,ok:false,error:"astronomy_unavailable",stage,detail:detail.slice(0,400)});
+ }finally{if(ownsAssembly)assembling=false}
+};
