@@ -320,14 +320,22 @@ function requestAstronomy(timestamp,signal,operation="snapshot",onProgress){
   function onMessage(event){
    const m=event.data;if(m?.id!==id)return;
    if(m.progress==="ready"){if(!ready){ready=true;astronomyWarm=true;arm(ASTRONOMY_OPERATION_LIMIT[kind],prefix+"_timeout");onProgress?.("ready")}return}
-   // A failure after "ready" (e.g. a source error) leaves the runtime usable; a failed
+   // A source or validation failure leaves the runtime usable; a failed
    // initialization restarts the Worker so the next attempt starts clean.
-   m.ok?finish(null,m.result):finish(Error(mph?"research_worker_failed":"astronomy_unavailable"),undefined,!ready);
+   m.ok?finish(null,m.result):finish(Error(mph?"research_worker_failed":"astronomy_unavailable"),undefined,/_initialize$/.test(m.stage||""));
   }
   function onError(){finish(Error("astronomy_unavailable"),undefined,true)}
   // Cancelling during initialization keeps the Worker warming up for the next request.
   // Cancelling a running Myriad acquisition stops it, so nothing is acquired after cancel.
-  function onAbort(){finish(Error("astronomy_cancelled"),undefined,ready&&kind!=="snapshot")}
+  function onAbort(){
+   // During initialization the Worker keeps warming but drops this request (no acquisition).
+   if(!ready&&worker){
+    try{worker.postMessage({cancel:id})}catch{}
+    // If "ready" was already in flight, the cancel came too late: restart so it acquires nothing.
+    if(kind!=="snapshot"){const w=worker,late=e=>{if(e.data?.id===id&&e.data.progress==="ready"){w.removeEventListener("message",late);if(astronomyWorker===w)restartAstronomyWorker(w)}};w.addEventListener("message",late)}
+   }
+   finish(Error("astronomy_cancelled"),undefined,ready&&kind!=="snapshot");
+  }
   function onRestart(w){if(w===worker)finish(Error("astronomy_restarted"))}
   try{
    if(signal?.aborted){onAbort();return}signal?.addEventListener("abort",onAbort,{once:true});

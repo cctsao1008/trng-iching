@@ -305,6 +305,8 @@ function runWithGlobals(py,values,expression){
 // Sequential, bounded, one common request anchor. No caller-supplied
 // evidence, provider substitution, automatic retry, or QRNG in this transaction.
 let assembling=false;
+// Requests the page cancelled while the runtime was still initializing.
+const cancelledRequests=new Set();
 async function acquireMphCandidate(py,stamp){
  const operations=runWithGlobals(py,{},"web_mph_plan()");
  const entries=[];
@@ -335,13 +337,13 @@ async function acquireMphCandidate(py,stamp){
  return runWithGlobals(py,{web_timestamp:stamp,web_entries:JSON.stringify(entries)},"web_mph_assemble(web_timestamp, web_entries)");
 }
 self.onmessage=async ({data})=>{
+ if(data?.cancel!==undefined){cancelledRequests.add(data.cancel);return}
  const id=data?.id;
  let stage="validate_request",ownsAssembly=false;
  try{
   if(typeof data?.timestamp!=="string"||!Number.isFinite(Date.parse(data.timestamp)))throw Error("invalid_timestamp");
   const operation=data.operation||"snapshot";
   const assembly=operation==="live-research:mph:assemble-oulu";
-  if(assembling)throw Error("assembly_busy");
   const live=/^live-noaa:mph:(water|fire|metal)$/.test(operation);
   const research=/^live-research:mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
   const fixture=/^mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
@@ -350,7 +352,6 @@ self.onmessage=async ({data})=>{
   if((live||research||assembly)&&data.payload!==undefined)throw Error("unexpected_live_payload");
   if(operation!=="snapshot"&&!data.timestamp.endsWith("Z"))throw Error("invalid_timestamp");
   if(typeof data.payload==="string"&&data.payload.length>16*1024*1024)throw Error("asset_size");
-  if(assembly){assembling=true;ownsAssembly=true}
   stage="astronomy_initialize";
   if(!runtime)runtime=initialize().catch(e=>{runtime=null;throw e});
   const py=await runtime;
@@ -359,6 +360,12 @@ self.onmessage=async ({data})=>{
    if(!physicalRuntime)physicalRuntime=initializePhysical(py).catch(e=>{physicalRuntime=null;throw e});
    await physicalRuntime;
   }
+  // A request cancelled during initialization ends here: no acquisition, no reply.
+  if(cancelledRequests.delete(id))return;
+  // The assembly lock is taken only after initialization, so a cancelled request
+  // that was waiting on the runtime never blocks the next one.
+  stage="assembly_lock";
+  if(assembly){if(assembling)throw Error("assembly_busy");assembling=true;ownsAssembly=true}
   // Initialization is complete; the page now applies its operation time limit.
   if(data.progress===true)self.postMessage({id,progress:"ready"});  // opt-in: older cached pages treat any message as a result
   if(assembly){
