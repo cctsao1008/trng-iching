@@ -531,7 +531,8 @@ const MPH_REASONS={
  wood_source_pending:["木域資料來源尚待整合（#21），未取量子亂數","The Wood data source is still pending (#21); no quantum sample was requested"],
  observation_timeout:["連線逾時","Request timed out"],stale:["資料過舊","Data too old"],no_observation:["沒有觀測資料","No observation"],missing_expected_session:["缺少應有的交易時段資料","An expected trading session is missing"],domain_identity:["資料身分不符","Identity mismatch"],
  qrng_invalid_response:["量子亂數回應格式不正確","Invalid quantum randomness response"],qrng_timeout:["量子亂數連線逾時","Quantum randomness request timed out"],
- research_worker_failed:["運算環境發生錯誤","The computation runtime reported an error"],
+ research_worker_failed:["運算環境發生錯誤","The computation runtime reported an error"],heaven_earth_worker_failed:["運算環境發生錯誤","The computation runtime reported an error"],
+ astronomy_unavailable:["運算環境無法使用","The computation runtime is unavailable"],astronomy_restarted:["運算環境已重新啟動","The computation runtime was restarted"],heaven_earth_record_identity:["成卦紀錄未通過身分檢查","The formed record failed identity checks"],
  duplicate_time:["同一時刻已成卦","Duplicate formation instant"]
 };
 function mphReasonNodes(r){
@@ -564,8 +565,11 @@ async function runHeavenEarth(acknowledged){
   busy=false;statusKey="failure";renderControls();renderResult();$("result").focus();
   return result;
  }
- const exp=JSON.parse(result.record_json),h=exp.hexagram,received=Date.parse(exp.heaven_earth.request_anchor_utc);
- if(exp.mode!=="live_heaven_earth_cast"||!Number.isFinite(received)||formedTimes.has(received))throw Error("heaven_earth_record_identity");
+ const fail=reason=>{record=Object.freeze({status:"no_hexagram",method:"heaven-earth",provider:"Heaven and Earth",reason});busy=false;statusKey="failure";renderControls();renderResult();$("result").focus();return {status:"error",hexagram_formed:false,reason}};
+ let exp,h,received;
+ try{exp=JSON.parse(result.record_json);h=exp.hexagram;received=Date.parse(exp.heaven_earth.request_anchor_utc)}catch{return fail("heaven_earth_record_identity")}
+ if(exp?.mode!=="live_heaven_earth_cast"||!Number.isFinite(received))return fail("heaven_earth_record_identity");
+ if(formedTimes.has(received))return fail("duplicate_time");
  formedTimes.add(received);
  presentFormed({status:"formed",method:"heaven-earth",provider:"trng.info",primary:h.primary.number,relating:h.moving_lines.length?h.relating.number:null,
   lines_bottom_to_top:Object.freeze([...h.lines_bottom_to_top]),received:new Date(received).toISOString(),exportRecord:exp},true);

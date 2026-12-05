@@ -35,6 +35,11 @@ jobs:
         run: python -m tools.web.check_parity
       - name: Worker embedded Python
         run: python -m tools.web.check_worker
+      # Fake Worker, all external requests blocked; uses the runner's preinstalled Chrome.
+      - name: Page Worker lifecycle (Myriad and internal Heaven and Earth)
+        run: |
+          python -m pip install playwright
+          python -m tools.web.check_lifecycle --executable "$(command -v google-chrome)"
 
   deploy:
     needs: check

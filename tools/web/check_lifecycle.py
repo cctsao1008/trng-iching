@@ -9,7 +9,8 @@ Serves the repository on a local port and replaces astronomy-worker.js with a fa
 Worker that follows the real message protocol (init delay, "ready", cancel set, assembly
 lock after init) and records acquisitions. All external requests are blocked. Checks
 cancel/keep/restart, init and operation time limits (fake clock), late cancel and
-recast-after-cancel. No Pyodide, no providers, no files written.
+recast-after-cancel, and the internal Heaven and Earth entry (cancel, busy refusal,
+240 s limit, init failure, record identity failure). No Pyodide, no providers, no files written.
 """
 import argparse
 import asyncio
@@ -42,6 +43,7 @@ self.onmessage=async({{data}})=>{{
  await new Promise(r=>setTimeout(r,200));
  fetch('/__acquire?id='+data.id).catch(()=>{{}});
  if('{mode}'==='hang'||'{mode}'==='ignorecancel')return;
+ if('{mode}'==='badrecord'){{assembling=false;postMessage({{id:data.id,ok:true,result:{{status:'formed',domains:[],record_json:'{{"mode":"other"}}'}}}});return}}
  assembling=false;
  postMessage({{id:data.id,ok:false,error:'astronomy_unavailable',stage:'mph_assembly',detail:'x'}});
 }};"""
@@ -117,6 +119,38 @@ async def main(launch):
         p=await page_for(b,400,"ignorecancel")
         await p.click("#cast"); await p.wait_for_timeout(150); await p.click("#cancel-cast"); await p.wait_for_timeout(1000); s=await st(p)
         check("G1 late cancel restarts Worker before acquisition", s["status"]=="mphCancelled" and s["w"]["term"]==1 and len(p.acq)==0, (s,p.acq))
+        await p.close()
+        # H: Heaven and Earth internal entry shares the lifecycle, with its own limit (240 s)
+        he="setTimeout(()=>{window.__he=runHeavenEarth(true).catch(e=>'threw:'+e.message)})"
+        p=await page_for(b,2000,"hang")
+        await p.evaluate(he); await p.wait_for_timeout(300); s=await st(p)
+        terms=await p.evaluate("document.getElementById('mph-terms').hidden")
+        check("H1 HE loading, cancel visible, Myriad terms hidden", s["status"]=="heLoading" and s["busy"] and not s["cancelHidden"] and terms, (s,terms))
+        busy=await p.evaluate("runHeavenEarth(true).then(()=>'ran',e=>e.message)")
+        check("H2 second HE call while busy is refused", busy=="busy", busy)
+        await p.click("#cancel-cast"); await p.wait_for_timeout(100); s=await st(p)
+        check("H3 HE cancel during init: no record, worker kept", s["status"]=="mphCancelled" and s["rec"] is None and s["w"]=={"made":1,"term":0}, s)
+        await p.wait_for_timeout(2200); await p.evaluate(he); await p.wait_for_timeout(300); s=await st(p)
+        check("H4 warm worker reused, HE acquiring", s["status"]=="heBusy" and s["w"]["made"]==1, s)
+        await p.click("#cancel-cast"); await p.wait_for_timeout(100); s=await st(p)
+        check("H5 HE cancel during acquisition terminates worker", s["status"]=="mphCancelled" and s["w"]=={"made":1,"term":1} and not s["warm"], s)
+        await p.close()
+        p=await page_for(b,100,"hang",clock=True)
+        await p.evaluate(he); await p.clock.run_for(1000); await p.wait_for_timeout(300); await p.clock.run_for(1000); s=await st(p)
+        check("H6 HE ready -> acquiring", s["status"]=="heBusy" and s["busy"], s)
+        await p.clock.run_for(237000); s=await st(p)
+        check("H7 HE still acquiring before 240 s", s["busy"] and s["w"]["term"]==0, s)
+        await p.clock.run_for(3000); await p.wait_for_timeout(100); s=await st(p)
+        check("H8 HE operation limit -> heaven_earth_timeout + restart", s["rec"]=="heaven_earth_timeout" and s["w"]["term"]==1 and not s["busy"], s)
+        await p.close()
+        p=await page_for(b,100,"initfail")
+        await p.evaluate(he); await p.wait_for_timeout(600); s=await st(p)
+        check("H9 HE init failure restarts worker", s["rec"]=="heaven_earth_worker_failed" and s["w"]["term"]==1 and not s["busy"], s)
+        await p.close()
+        p=await page_for(b,100,"badrecord")
+        await p.evaluate(he); await p.wait_for_timeout(800); s=await st(p)
+        text=await p.locator("#result").inner_text()
+        check("H10 formed result failing identity -> no_hexagram, not stuck busy", s["rec"]=="heaven_earth_record_identity" and not s["busy"] and s["w"]["term"]==0 and "成卦紀錄未通過身分檢查" in text, (s,text[-80:]))
         await p.close()
         p=await page_for(b,100,"initfail")
         await p.click("#cast"); await p.wait_for_timeout(600); s=await st(p)
