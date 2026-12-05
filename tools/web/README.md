@@ -13,31 +13,10 @@ Run the three `check_*` scripts after changing `web/` or the data they mirror. N
 | `check_worker.py` | Offline check of the Python embedded in the Worker: pyflakes (if installed), every entry point the JavaScript calls exists, native execution of all Myriad channel plans, Earth and the snapshot. `python -m tools.web.check_worker` |
 | `check_lifecycle.py` | Browser check of the Worker lifecycle (cancel, restart, time limits, recast) against a fake Worker. Needs Playwright. `python -m tools.web.check_lifecycle --channel msedge` |
 | `measure_cold_start.py` | Measures the scientific runtime's cold start and its start from the warm HTTP cache: time to "ready" and MiB transferred by asset kind. It contacts the page, jsDelivr and PyPI only; there are no observation or QRNG requests and no cast. `python -m tools.web.measure_cold_start --channel msedge` |
-| `heaven-earth-fixture-worker.js` | Archived Heaven and Earth fixture and diagnostic Worker (#27). See below. |
-| `heaven-earth-transaction.js` | Heaven and Earth transaction controller. The archived Worker imports it. |
 
-## Heaven and Earth fixture Worker
+## Removed Heaven and Earth fixture Worker
 
-The production Worker no longer carries the Heaven and Earth operations; they were removed in the commit that added this file. Owner decision reported 2026-12-05: move them out of `web/`. This file is a copy of `web/astronomy-worker.js` at `35aacea`, with module paths adjusted for `/tools/web/`. Nothing keeps it in sync with the production Worker or current v0.4 observation contract; use its historical commit for old diagnostic runs. Before reusing it, compare it with the current production Worker.
-
-It supports these fixture-only operations, each requiring `fixture_acknowledged: true`:
-- `heaven-earth:wood-plan`
-- `heaven-earth:fixture-assemble`
-- `heaven-earth:fixture-transaction`
-
-It also supports the research diagnostic `heaven-earth:four-domain-probe`, which requires `research_acknowledged: true` and makes real NOAA requests.
-
-A harness can load it from a page on the same origin:
-
-```js
-const w = new Worker("/trng-iching/tools/web/heaven-earth-fixture-worker.js", {type: "module"});
-w.postMessage({id: 1, timestamp, operation: "heaven-earth:fixture-assemble",
-               fixture_acknowledged: true, payload});
-```
-
-The Web page projection that turned a fixture result into a `heaven-earth-web-fixture-record-v0.1` export (`runHeavenEarthFixture`) was removed from `web/index.html`; it is in git history at `35aacea`. The native reader still validates existing fixture records (`heaven_earth_fixture.py`).
-
-Fixture output is never a live cast. Keep exports in a clearly named fixture location.
+The archived fixture/diagnostic Worker (`heaven-earth-fixture-worker.js`), its `heaven-earth-transaction.js` controller and `measure_cold_start --he` were removed in #28 (owner decision 2026-12-06): their flat-layout module paths no longer exist. They remain in Git history; the last revision containing them is `d4d4e16`. The production Heaven and Earth path (`web/astronomy-worker.js`, `trng_iching/heaven_earth_fixture.py`, `trng_iching/heaven_earth_record.py`) is unchanged.
 
 ## Wood data publication
 
