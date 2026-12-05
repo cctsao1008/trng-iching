@@ -117,7 +117,7 @@ py .\main.py cast --method mph --view human --text
 
 萬象卦觀萬物之象、察自然之變，以六種自然物理觀測形成卦象。天地卦則以五行觀測、人事活動與量子隨機性相參，取「**天無定象，地有其形；人在其間，萬物相參。**」之意。量子上爻象徵不確定性與可能性，並非古典天道與量子物理的科學等價關係。三種方法均可於同一套程式中執行，象徵映射不代表已驗證的預測能力。詳見[萬象研究 #3](https://github.com/cctsao1008/trng-iching/issues/3)、[天地研究 #4](https://github.com/cctsao1008/trng-iching/issues/4)與[程式整合 #5](https://github.com/cctsao1008/trng-iching/issues/5)，以及[萬象卦整合 #6](https://github.com/cctsao1008/trng-iching/issues/6)。
 
-格點及來源 ID 依固定的 [method_profiles.py](../method_profiles.py)，不等同資料正式發布或精度保證。
+格點及來源 ID 依固定的 [method_profiles.py](../trng_iching/method_profiles.py)，不等同資料正式發布或精度保證。
 
 ### 量子卦（Quantum）
 
@@ -338,7 +338,7 @@ Casting Record / 起卦紀錄
 成爻：蓍草法機率
 ```
 
-**重播相容性。** `cast --hex` 一律採用現行量子卦編碼。它可由量子卦 0.5.0 紀錄的 raw hex 重現六爻，但不會還原原始即時取得的來源履歷。`view --input` 只讀取現行格式；早期三銅錢 0.4.0 格式的量子卦或天地卦紀錄會被拒絕（見[維護參考](../MAINTENANCE.md)）。僅有 raw hex 無法重現天地卦的五條觀測爻。
+**重播相容性。** `cast --hex` 一律採用現行量子卦編碼。它可由量子卦 0.5.0 紀錄的 raw hex 重現六爻，但不會還原原始即時取得的來源履歷。`view --input` 只讀取現行格式；早期三銅錢 0.4.0 格式的量子卦或天地卦紀錄會被拒絕（見[維護參考](maintenance.md)）。僅有 raw hex 無法重現天地卦的五條觀測爻。
 
 沒有動爻時，Human View 僅顯示本卦；有動爻時，並列本卦與之卦，並標示動爻。萬象卦與天地卦隨後列出 `Domain Observations` 觀測區塊：由第六爻至初爻標示領域，再以三列列出三個 R-Trend 輸入值：依時間順序的數值、最小值／平均值／最大值，以及兩個趨勢符號（萬象卦為三個 30 分鐘平均值；天地卦為三個選定觀測點，木為市場合成值）。這些並非全部原始資料的統計。數值以六位有效數字顯示，必要時增加位數以免呈現不實的相等；紀錄保留精確數值。天地卦量子上爻沒有統計；未保留稽核輸入值的天地卦精簡紀錄只列出領域，不顯示數字。Human View 亦會在資料可用時呈現西曆、傳統農曆日期（含閏月）、UTC 與本地日期時間、節氣及四柱。JSON 保留原始數值欄位及完整時間戳精度。加入 `--text` 時，卦辭後附〈彖〉及〈大象〉，動爻（乾、坤六爻皆動時含用九／用六）後附〈小象〉，並顯示可讀的維基文庫連結；適用經文有異文註記時亦會顯示 `Variants / 異文`。此固定範例用於展示輸出格式，不代表即時起卦會挑選或重抽吉利卦象。
 
@@ -426,9 +426,11 @@ flowchart TD
 
 ### 軟體組件
 
+模組位於 `trng_iching/` 套件；root 的 `main.py` 只負責啟動 `trng_iching/cli.py`。
+
 | 模組 | 職責 |
 | --- | --- |
-| `main.py` | CLI：參數解析與驗證、方法分派、所有終端輸出、`--json-out` 及結束碼 |
+| `cli.py` | CLI：參數解析與驗證、方法分派、所有終端輸出、`--json-out` 及結束碼 |
 | `casting.py` | 共用起卦核心：曆象參照、公開 JSON 投影、成卦時刻防重、未成卦結果、量子卦與手動參照 |
 | `heaven_earth_cast.py` | 天地卦流程：五域取樣、單次 QRNG、成卦與紀錄投影 |
 | `myriad_cast.py` | 萬象卦流程：六個自然來源、成卦與紀錄投影 |
@@ -446,7 +448,7 @@ flowchart TD
 | `timeutil.py` | 共用的 ISO 8601 解析與 UTC 格式化 |
 | `data/` | 本機星曆、農曆資料與周易經文 |
 
-內部命名、序列化識別碼及 Schema 關係請參考 [Maintenance reference](../MAINTENANCE.md)。
+內部命名、序列化識別碼及 Schema 關係請參考 [Maintenance reference](maintenance.md)。
 
 ## 9. 周易經文
 

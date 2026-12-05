@@ -43,7 +43,7 @@ Human–AI collaborative research, development, and repository management guidel
 - Coordinate changes to avoid conflicting or concurrent writes.
 - Check the latest state before writing and verify changes afterwards.
 - Keep changes focused on the relevant task.
-- Keep repository-root files limited to project entry points, core modules, configuration, and top-level documentation. Put Web-specific development, verification, and diagnostic scripts under `tools/web/`, not the root or the Web runtime directory. Keep temporary test outputs outside the tracked source tree.
+- Keep repository-root files limited to the entry point (`main.py`), configuration, and top-level documentation. Python modules live in the `trng_iching/` package. Put Web-specific development, verification, and diagnostic scripts under `tools/web/`, not the root or the Web runtime directory. Keep temporary test outputs outside the tracked source tree.
 - Identify the contributor in comments and commits when authorship is not otherwise clear, especially when using another person's account.
 - Do not expose secrets or sensitive personal information.
 - Perform destructive or irreversible operations only with explicit owner authorization.

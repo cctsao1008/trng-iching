@@ -220,7 +220,7 @@ flowchart TD
 
 起卦與解卦彼此獨立。已有的卦象可以再次查看或分享，不必重新起卦；心中所問的事也不會傳送給亂數供應者。
 
-想進一步了解，可參考[起卦與技術參考](docs/casting-reference.zh-TW.md)、[維護說明](MAINTENANCE.md)、[解卦研究索引](docs/interpretation-reference.md)、[研究討論](https://github.com/cctsao1008/trng-iching/issues)及[協作準則](AGENTS.md)。觀測型卦法屬於研究實作，資料來源使用條件與限制詳見技術參考。
+想進一步了解，可參考[起卦與技術參考](docs/casting-reference.zh-TW.md)、[維護說明](docs/maintenance.md)、[解卦研究索引](docs/interpretation-reference.md)、[研究討論](https://github.com/cctsao1008/trng-iching/issues)及[協作準則](AGENTS.md)。觀測型卦法屬於研究實作，資料來源使用條件與限制詳見技術參考。
 
 ---
 

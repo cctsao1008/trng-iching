@@ -117,7 +117,7 @@ For additional technical options, use `py .\main.py --help` or `py .\main.py cas
 
 Myriad Phenomena (萬象卦) observes six natural physical quantities using an experimental native-label trend profile. Heaven and Earth (天地卦) brings together Five Phase observations, human activity and quantum randomness: **天無定象，地有其形；人在其間，萬物相參。** The quantum top line symbolizes indeterminacy and possibility, not a scientific equivalence with the classical concept of Heaven. All three methods are executable in one casting application. The symbolic mappings do not establish predictive validity. See [Myriad Phenomena research #3](https://github.com/cctsao1008/trng-iching/issues/3), [Heaven and Earth research #4](https://github.com/cctsao1008/trng-iching/issues/4), [implementation #5](https://github.com/cctsao1008/trng-iching/issues/5), and [Myriad Phenomena integration #6](https://github.com/cctsao1008/trng-iching/issues/6).
 
-Source IDs and native grids follow [method_profiles.py](../method_profiles.py); spacing is not a publication-finality or accuracy guarantee.
+Source IDs and native grids follow [method_profiles.py](../trng_iching/method_profiles.py); spacing is not a publication-finality or accuracy guarantee.
 
 ### Quantum
 
@@ -338,7 +338,7 @@ Casting Record / 起卦紀錄
 成爻：蓍草法機率
 ```
 
-**Replay compatibility.** `cast --hex` always uses the current Quantum encoder. It reproduces the six lines of a Quantum 0.5.0 record from its raw hex, but does not restore the original live acquisition provenance. `view --input` reads only current formats; Quantum and Heaven and Earth records from the earlier three-coin 0.4.0 format are rejected (see [Maintenance reference](../MAINTENANCE.md)). A raw hex alone does not reproduce the five observed lines of Heaven and Earth.
+**Replay compatibility.** `cast --hex` always uses the current Quantum encoder. It reproduces the six lines of a Quantum 0.5.0 record from its raw hex, but does not restore the original live acquisition provenance. `view --input` reads only current formats; Quantum and Heaven and Earth records from the earlier three-coin 0.4.0 format are rejected (see [Maintenance reference](maintenance.md)). A raw hex alone does not reproduce the five observed lines of Heaven and Earth.
 
 When no lines change, the human view displays only the primary hexagram. When lines change, it displays the primary and relating hexagrams side by side, marking the changing lines. For Myriad Phenomena and Heaven and Earth, a `Domain Observations` section follows: for each line from 6 to 1, the domain, then three rows for the three R-Trend inputs: chronological values, minimum/average/maximum, and the two trend signs (MPH: three 30-minute means; Heaven and Earth: three selected observation points, Wood as three cash closes). These are not statistics of every raw sample. Values are shown at six significant digits or more when needed to avoid a false tie; records keep the exact values. The Heaven and Earth quantum line has no statistics; saved compact Heaven and Earth records without retained audit inputs list the domains without numbers. The human view shows the Gregorian date, traditional Chinese lunar date (including leap months), UTC and local date/time, solar term and four pillars when available. The JSON retains the original numeric calendar fields and full timestamp precision. With `--text`, the terminal displays each judgment followed by its 彖 and 大象 commentary, each moving line (and 用九/用六 when all six lines of 乾/坤 move) followed by its 小象, readable links to the Wikisource pages, and a `Variants / 異文` row when an applicable passage has an annotated variant. This fixed example illustrates the output format; live casts are never selected or redrawn for a favorable result.
 
@@ -424,9 +424,11 @@ In Quantum, astronomical and calendrical context describes the moment without in
 
 ### Software Components
 
+Modules live in the `trng_iching/` package; the root `main.py` only starts `trng_iching/cli.py`.
+
 | Module | Responsibility |
 | --- | --- |
-| `main.py` | CLI: argument parsing and validation, method dispatch, all terminal output, `--json-out` and exit codes |
+| `cli.py` | CLI: argument parsing and validation, method dispatch, all terminal output, `--json-out` and exit codes |
 | `casting.py` | Shared casting core: reference context, public JSON projection, formation guard, no-hexagram outcomes, Quantum and manual casts |
 | `heaven_earth_cast.py` | Heaven and Earth transaction: five-domain acquisition, single QRNG request, assembly and record projection |
 | `myriad_cast.py` | Myriad Phenomena transaction: six natural sources, assembly and record projection |
@@ -444,7 +446,7 @@ In Quantum, astronomical and calendrical context describes the moment without in
 | `timeutil.py` | Shared ISO 8601 parsing and UTC formatting |
 | `data/` | Local ephemeris, lunar calendar and Zhouyi references |
 
-For internal names, serialized identifiers and schema relationships, see [Maintenance reference](../MAINTENANCE.md).
+For internal names, serialized identifiers and schema relationships, see [Maintenance reference](maintenance.md).
 
 ## 9. Classical text
 

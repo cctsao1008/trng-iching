@@ -8,6 +8,8 @@ Single entry point for [Issue #6](https://github.com/cctsao1008/trng-iching/issu
 
 Research scripts are not part of the CLI install. Beyond `requirements.txt` they import **numpy** and **scipy** (`scipy.io.netcdf_file`), and a few use **pyswisseph** (`import swisseph`) and **jplephem**. None of these are pinned; record the versions you use with any result.
 
+Scripts here reflect the flat module layout before [#28](https://github.com/cctsao1008/trng-iching/issues/28) (e.g. root `astronomy.py`, now `trng_iching/astronomy.py`). They are historical records and were not updated; run them against a pre-#28 checkout.
+
 ## Directory structure and historical aliases
 
 | Directory | Purpose | Historical aliases |

@@ -223,7 +223,7 @@ flowchart TD
 
 The casting code and interpretation are separate. A record can be examined or shared without casting again, and the question itself is not sent to the randomness provider.
 
-For deeper details, see the [casting and technical reference](docs/casting-reference.md), [maintenance notes](MAINTENANCE.md), [interpretation research](docs/interpretation-reference.md), [research discussions](https://github.com/cctsao1008/trng-iching/issues) and [collaboration guidelines](AGENTS.md). The observation-based methods are research implementations; source-use conditions and limitations are documented in the technical reference.
+For deeper details, see the [casting and technical reference](docs/casting-reference.md), [maintenance notes](docs/maintenance.md), [interpretation research](docs/interpretation-reference.md), [research discussions](https://github.com/cctsao1008/trng-iching/issues) and [collaboration guidelines](AGENTS.md). The observation-based methods are research implementations; source-use conditions and limitations are documented in the technical reference.
 
 ---
 

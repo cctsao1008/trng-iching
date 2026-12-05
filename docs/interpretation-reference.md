@@ -15,7 +15,7 @@ This index is a retrieval map, not a copy of the underlying knowledge or proof t
 | [README](https://github.com/cctsao1008/trng-iching/blob/main/README.md) / [繁中](https://github.com/cctsao1008/trng-iching/blob/main/README.zh-TW.md) | Current casting methods, input and record semantics / 起卦方法及紀錄語義 |
 | [Zhouyi corpus](https://github.com/cctsao1008/trng-iching/blob/main/data/zhouyi.json) | Received Chinese judgments, line statements and commentaries / 經傳原文；保留異文 |
 | [Source metadata](https://github.com/cctsao1008/trng-iching/blob/main/data/zhouyi_sources.json), [attribution](https://github.com/cctsao1008/trng-iching/blob/main/data/LICENSE.md) | Corpus provenance and limitations / 經文來源與授權 |
-| [Method profiles](https://github.com/cctsao1008/trng-iching/blob/main/method_profiles.py) | Current line orders and products / 成卦來源及爻位設定；歷史紀錄不可直接套用最新版本 |
+| [Method profiles](https://github.com/cctsao1008/trng-iching/blob/main/trng_iching/method_profiles.py) | Current line orders and products / 成卦來源及爻位設定；歷史紀錄不可直接套用最新版本 |
 | [Calendar reference](https://github.com/cctsao1008/trng-iching/blob/main/data/calendar_reference.json) | HKO calendar cache / 香港天文台曆法參考 |
 | [#7](https://github.com/cctsao1008/trng-iching/issues/7) | 天官書、天象與古代天文學 / celestial observation and history |
 | [#8](https://github.com/cctsao1008/trng-iching/issues/8) | 古典易學、歷史筮例與出土文獻 / classical and excavated evidence |

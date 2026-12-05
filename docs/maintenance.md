@@ -2,7 +2,8 @@
 
 ## Boundaries
 
-`main.py` is the command-line interface: parsing, dispatch, all stdout/stderr output, `--json-out`
+Python modules live in the `trng_iching/` package; the root `main.py` only starts
+`trng_iching/cli.py`. `cli.py` is the command-line interface: parsing, dispatch, all stdout/stderr output, `--json-out`
 and exit codes. `casting.py` owns the shared casting core (reference context, public JSON
 projection, the process-local formation guard, no-hexagram outcomes, Quantum and manual
 reference casts); `heaven_earth_cast.py` and `myriad_cast.py` own their method transactions. None of
@@ -87,7 +88,7 @@ remains subject to the existing pinned exchange-calendars dependency constraints
 
 ## Collaboration and issue history
 
-Shared collaboration guidelines are in [AGENTS.md](AGENTS.md). Main holds only maintained
+Shared collaboration guidelines are in [AGENTS.md](../AGENTS.md). Main holds only maintained
 code, data and documentation; earlier implementations and copies stay in Git history, not in
 archive directories. The verbatim copies of the original #2, #3, #8 and #10 issue bodies and
 the retired research tools were removed from main; read them at `49a90e5`, the last commit
