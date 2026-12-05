@@ -71,7 +71,7 @@ async function initializePhysical(py){
  await loadModules(py,["iching.py","method_profiles.py","transport.py","observations/common.py","observations/noaa.py","observations/myriad.py","observations/heaven_earth.py","observations/market.py"]);
  await py.runPythonAsync(`
 import hashlib, base64
-from datetime import timedelta, datetime, timezone
+from datetime import timedelta
 from decimal import Decimal
 from astronomy import validate_earth_endpoint
 from observations.myriad import (myriad_window, myriad_block_trend, native_source_url,
@@ -138,6 +138,9 @@ def web_noaa_result(operation, stamp, metadata_json, body_b64):
                        "transport":meta, "result":result, "ready_for_cast":False,
                        "actual_source_use_approved":False},
                        ensure_ascii=False, allow_nan=False, default=str)
+
+def research_source(operation):
+    return {"geomagnetic":"D06", "cosmic":"D26-NEST", "cosmic-oulu":"D26-OULU"}[operation.split(":")[-1]]
 
 def web_research_plan(operation, stamp):
     anchor = parse_iso(stamp)
