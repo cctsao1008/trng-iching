@@ -112,6 +112,46 @@ async def main(launch):
         await p.click("#cast"); await p.wait_for_timeout(500); s=await st(p)
         b2=await p.evaluate("currentContext.astro"); check("D1 snapshot cancelled by new cast: worker kept", a=="loading" and b2=="idle" and s["w"]=={"made":1,"term":0}, (a,b2,s))
         await p.close()
+        # Export both depths from one offline, fixed-input Quantum transaction.
+        from human_view import render_human
+        p=await page_for(b,100,"hang")
+        await p.check('input[value="quantum"]')
+        samples=[]
+        async def sample(r):
+            samples.append(r.request.url)
+            await r.fulfill(status=200,content_type="application/json",body=json.dumps({"data":"c92625"}))
+        await p.route("https://api.trng.info/**",sample)
+        await p.click("#cast")
+        await p.wait_for_function("record?.status==='formed' && !currentContext?.lunarPending && !currentContext?.solarPending")
+        core=await p.evaluate("record.exportRecord")
+        async def download_record(mode):
+            await p.locator('[data-depth="'+mode+'"]').click()
+            async with p.expect_download() as dl:
+                await p.get_by_role("button",name="匯出 JSON（"+("簡明" if mode=="brief" else "詳細")+"）",exact=True).click()
+            download=await dl.value
+            with tempfile.TemporaryDirectory(prefix="web-export-") as tmp:
+                path=Path(tmp)/"record.json"
+                await download.save_as(path)
+                payload=json.loads(path.read_text(encoding="utf-8"))
+            render_human(payload)
+            return payload,download.suggested_filename
+        brief,brief_name=await download_record("brief")
+        detail,detail_name=await download_record("detail")
+        bp,dp=brief.pop("web_presentation"),detail.pop("web_presentation")
+        check("X1 export depths preserve native record and one sample",
+              brief==detail==core and len(samples)==1 and brief_name.endswith("-brief.json") and detail_name.endswith("-detail.json"))
+        check("X2 selected depth controls classical passages and traditions",
+              bp["depth"]=="brief" and dp["depth"]=="detail" and "traditions" not in bp
+              and set(dp["traditions"])=={"bianzhan","meihua","najia"}
+              and len(dp["classical_text"])>len(bp["classical_text"])
+              and bp["classical_sources"]==dp["classical_sources"])
+        await p.click("#en")
+        check("X3 localized single title, language controls and export label",
+              await p.locator("#heading").inner_text()=="Just Ask!"
+              and await p.locator("#zh").inner_text()=="繁體中文"
+              and await p.locator("#en").inner_text()=="English"
+              and await p.get_by_role("button",name="Export JSON（Detailed）",exact=True).count()==1)
+        await p.close()
         # F: cancel during init, immediate recast: second request proceeds, cancelled one acquires nothing
         p=await page_for(b,1500,"hang")
         await p.click("#cast"); await p.wait_for_timeout(200); await p.click("#cancel-cast"); await p.wait_for_timeout(50)
@@ -238,7 +278,7 @@ async def live_he(launch):
             # Download the actual UI export, then read through the native validators.
             # A partial reference context is legal; no need to re-cast for calendar.
             async with page.expect_download(timeout=30000) as download:
-                await page.get_by_role("button", name="匯出 JSON", exact=True).click()
+                await page.get_by_role("button", name="匯出 JSON（簡明）", exact=True).click()
             item = await download.value
             with tempfile.TemporaryDirectory(prefix="he-live-") as tmp:
                 path = Path(tmp) / "record.json"
