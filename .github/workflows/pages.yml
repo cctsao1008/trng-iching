@@ -32,6 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      deployments: read   # scheduled runs: find the last deployed (verified) revision
     outputs:
       sha: ${{ steps.revision.outputs.sha }}
       deploy: ${{ steps.revision.outputs.deploy }}
@@ -42,18 +43,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - uses: actions/setup-node@v4
+      # Code checks need third-party packages (PyPI). They run on push and manual runs.
+      # Scheduled runs only collect Wood (standard library + trng_iching), so a PyPI
+      # outage cannot stop collection; their deploy is gated in the revision step (#29).
+      - if: github.event_name != 'schedule'
+        uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: python -m pip install -r requirements.txt pyflakes
+      - if: github.event_name != 'schedule'
+        run: python -m pip install -r requirements.txt pyflakes
       - name: Page data generated from data/*.json
+        if: github.event_name != 'schedule'
         run: python -m tools.web.build_page_data --check
       - name: Web/native parity
+        if: github.event_name != 'schedule'
         run: python -m tools.web.check_parity
       - name: Worker embedded Python
+        if: github.event_name != 'schedule'
         run: python -m tools.web.check_worker
       # Fake Worker, all external requests blocked; uses the runner's preinstalled Chrome.
       - name: Page Worker lifecycle (Myriad and internal Heaven and Earth)
+        if: github.event_name != 'schedule'
         run: |
           python -m pip install playwright
           python -m tools.web.check_lifecycle --executable "$(command -v google-chrome)"
@@ -77,6 +87,8 @@ jobs:
           fi
       - name: Commit and select checked revision
         id: revision
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           changed=false
           if [ "${{ steps.collect.outcome }}" = success ] && [ -f data/twse_mfi94u_snapshots.json ]; then
@@ -90,11 +102,28 @@ jobs:
             fi
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event_name }}" != schedule ] || [ "$changed" = true ]; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          deploy=false
+          if [ "${{ github.event_name }}" != schedule ]; then
+            deploy=true   # code checks above passed for this revision
+          elif [ "$changed" = true ]; then
+            # Checks were skipped: deploy only if, relative to the live (last successfully
+            # deployed, hence verified) revision, the Wood archive is the only change.
+            # Otherwise keep the committed data and leave deployment to the next push.
+            base=""
+            for id in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=20" --jq '.[].id' || true); do
+              if [ "$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state' || true)" = success ]; then
+                base=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id" --jq .sha || true); break
+              fi
+            done
+            if [ -n "$base" ] && git fetch -q --depth=1 origin "$base" \
+               && [ -z "$(git diff --name-only "$base" HEAD -- . ':(exclude)data/twse_mfi94u_snapshots.json')" ]; then
+              echo "Only the Wood archive changed since deployed ${base}; deploying."
+              deploy=true
+            else
+              echo "::warning::Wood archive committed but not deployed: could not confirm that it is the only change since the last deployed revision (${base:-unknown}). The next push deploys it after checks."
+            fi
           fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: check
