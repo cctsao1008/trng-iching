@@ -58,3 +58,7 @@ Keep LFD_RELAY_ENABLED=false. The result may be replayed locally by a browser te
 - Official contact: https://www.lfdr.de/contact.html
 - Cloudflare binding: https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
 - Development and acceptance: https://github.com/cctsao1008/trng-iching/issues/27
+
+## TWSE-only Wood archive (staged)
+
+`wood.js` retains source-native JSON for designated open dataset [11871](https://data.gov.tw/dataset/11871) ([OGDL v1.0](https://data.gov.tw/license)), including actual retrieval timestamps and original SHA-256. `GET /wood/twse` reads KV only; it never collects in response to a cast. No TAIFEX fallback. Retention: 60 days, at most 128 snapshots; later revisions retained. Current baseline disabled. No KV or cron is provisioned. Operator must bind `WOOD_ARCHIVE` KV, retain rate-limit binding, set weekday Cron Trigger (candidate `30 6,9 * * 1-5` UTC, publication timing unverified), then explicitly enable `WOOD_ENABLED`. Keep LfD disabled. The initial collection and actual service acceptance have not been performed. Browser and Native will share the archive decoder; missing scheduled closes fail closed.

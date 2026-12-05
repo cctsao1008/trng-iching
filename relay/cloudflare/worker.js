@@ -1,3 +1,4 @@
+import { collectWood, readWood } from "./wood.js";
 // LfD-only QRNG relay candidate. Disabled unless explicitly configured.
 const ORIGIN = "https://cctsao1008.github.io";
 const UPSTREAM = "https://lfdr.de/qrng_api/qrng?length=3&format=HEX";
@@ -19,11 +20,13 @@ function error(code, status, origin) {
 }
 
 export default {
+  async scheduled(controller, env) { await collectWood(env); },
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin");
     if (request.method !== "GET") return error("method_not_allowed", 405, origin);
     if (url.search) return error("unexpected_query", 400, origin);
+    if (url.pathname === "/wood/twse") return readWood(env,origin,ORIGIN,reply,error);
     if (url.pathname === "/health") {
       return reply(JSON.stringify({
         service: "trng-iching-relay",

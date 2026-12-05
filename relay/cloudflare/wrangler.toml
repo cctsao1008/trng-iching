@@ -5,6 +5,7 @@ compatibility_date = "2026-12-04"
 # Keep the candidate disabled until upstream use conditions are resolved.
 [vars]
 LFD_RELAY_ENABLED = "false"
+WOOD_ENABLED = "false" # archive binding and cron deliberately not provisioned
 
 # Matches the owner's Production Dashboard configuration.
 [[ratelimits]]
