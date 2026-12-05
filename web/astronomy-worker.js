@@ -502,7 +502,7 @@ self.onmessage=async ({data})=>{
   const research=/^live-research:mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
   const fixture=/^mph:(geomagnetic|cosmic|cosmic-oulu)$/.test(operation);
   if((research||assembly)&&data.research_acknowledged!==true)throw Error("research_acknowledgement_required");
-  // Heaven and Earth is not public; its internal entry must acknowledge that explicitly.
+  // Heaven and Earth is an experimental method: require a deliberate cast request.
   if(heCast&&data.heaven_earth_acknowledged!==true)throw Error("heaven_earth_acknowledgement_required");
   if(operation!=="snapshot"&&!assembly&&!heCast&&!live&&!research&&!fixture&&!/^mph:(earth|water|fire|metal)$/.test(operation))throw Error("unsupported_operation");
   if((live||research||assembly||heCast)&&data.payload!==undefined)throw Error("unexpected_live_payload");

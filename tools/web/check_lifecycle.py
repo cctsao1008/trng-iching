@@ -9,7 +9,7 @@ Serves the repository on a local port and replaces astronomy-worker.js with a fa
 Worker that follows the real message protocol (init delay, "ready", cancel set, assembly
 lock after init) and records acquisitions. All external requests are blocked. Checks
 cancel/keep/restart, init and operation time limits (fake clock), late cancel and
-recast-after-cancel, and the internal Heaven and Earth entry (cancel, busy refusal,
+recast-after-cancel, and Heaven and Earth (public selection, cancel, busy refusal,
 240 s limit, init failure, record identity failure). No Pyodide, no providers, no files written.
 """
 import argparse
@@ -122,12 +122,15 @@ async def main(launch):
         await p.click("#cast"); await p.wait_for_timeout(150); await p.click("#cancel-cast"); await p.wait_for_timeout(1000); s=await st(p)
         check("G1 late cancel restarts Worker before acquisition", s["status"]=="mphCancelled" and s["w"]["term"]==1 and len(p.acq)==0, (s,p.acq))
         await p.close()
-        # H: Heaven and Earth internal entry shares the lifecycle, with its own limit (240 s)
+        # H: public Heaven and Earth entry shares the lifecycle, with its own limit (240 s)
         he="setTimeout(()=>{window.__he=runHeavenEarth(true).catch(e=>'threw:'+e.message)})"
         p=await page_for(b,2000,"hang")
-        await p.evaluate(he); await p.wait_for_timeout(300); s=await st(p)
+        await p.check('input[value="heaven-earth"]')
+        ready = await p.evaluate('({method, label:document.getElementById("cast").textContent, terms:document.getElementById("mph-terms-text").textContent})')
+        check("H0 HE publicly selectable, correct cast label and terms", ready["method"]=="heaven-earth" and ready["label"]=="起天地卦" and "證交所" in ready["terms"], ready)
+        await p.click("#cast"); await p.wait_for_timeout(300); s=await st(p)
         terms=await p.evaluate("document.getElementById('mph-terms').hidden")
-        check("H1 HE loading, cancel visible, Myriad terms hidden", s["status"]=="heLoading" and s["busy"] and not s["cancelHidden"] and terms, (s,terms))
+        check("H1 HE loading, cancel visible, terms hidden while busy", s["status"]=="heLoading" and s["busy"] and not s["cancelHidden"] and terms, (s,terms))
         busy=await p.evaluate("runHeavenEarth(true).then(()=>'ran',e=>e.message)")
         check("H2 second HE call while busy is refused", busy=="busy", busy)
         await p.click("#cancel-cast"); await p.wait_for_timeout(100); s=await st(p)
@@ -200,6 +203,8 @@ async def live_he(launch):
                 raise ValueError("Pages HTML unavailable")
             # Existing internal entry: same real Worker, no fake requests or injected data.
             # Exactly one deliberate cast, no retries or resampling.
+            # Use the public control after activation; retain the return value for
+            # exact transaction/record validation by observing the same function.
             result = await asyncio.wait_for(page.evaluate("runHeavenEarth(true)"), timeout=840)
             print("LIVE HE outcome:", json.dumps({k:v for k,v in result.items()
                                                 if k != "record_json"}, ensure_ascii=False), flush=True)

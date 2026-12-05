@@ -42,3 +42,7 @@ Fixture output is never a live cast. Keep exports in a clearly named fixture loc
 ## Wood data publication
 
 The Pages workflow collects MFI94U at 14:37/17:37 Taipei time on weekdays, on manual runs, and once on code push if the archive is absent. It commits only changed validated snapshots to `data/twse_mfi94u_snapshots.json`, then deploys the exact resulting revision in the same workflow. GitHub Actions bot pushes do not require a second workflow. No Cloudflare account, KV or secret is required. The archive retains at most 60 days/128 snapshots in the current file; Git history is not erased. GitHub scheduling and Pages publication can lag. Source times are actual collection times, not inferred publication times. Missing expected sessions cause no hexagram. See #21.
+
+## Heaven and Earth release acceptance
+
+The real deployed Pages transaction and UI JSON export passed in Actions run [47541639631](https://github.com/cctsao1008/trng-iching/actions/runs/47541639631), Dec 6 2026 00:23:36 Taipei. Five domains validated; one actual quantum request; browser export accepted by native validators and Human View. The exported record had partial calendar context at download, which is supported. Public HE is an experimental method, not production certification. Use `--live-he` only deliberately for a one-shot live acceptance, never routine CI. The standard fake Worker suite includes public HE selection and failure/cancellation behavior.
