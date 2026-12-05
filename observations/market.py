@@ -1,4 +1,4 @@
-"""Wood market observation adapter: TWSE cash index and TAIFEX TX night session."""
+"""Historical v0.2 Wood composite replay; not the current live acquisition path."""
 from __future__ import annotations
 
 import hashlib

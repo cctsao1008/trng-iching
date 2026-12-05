@@ -14,8 +14,7 @@ from iching import line_from_trend
 from observations.common import base, epoch, number
 from transport import _decode_response, default_fetch, iso, utcnow
 
-PROFILE = "mph-wood-twse-return-daily-v0.3"
-SOURCE = "TWSE:MFI94U"
+from method_profiles import WOOD_DAILY_PROFILE as PROFILE, WOOD_DAILY_SOURCE as SOURCE
 SOURCE_URL = "https://openapi.twse.com.tw/v1/indicesReport/MFI94U"
 ARCHIVE_URL = "https://trng-iching-relay.chiacheng-tsao.workers.dev/wood/twse"
 ARCHIVE_SCHEMA = "twse-mfi94u-snapshots-v1"
@@ -23,6 +22,7 @@ MAX_BYTES = 2 * 1024 * 1024
 RETENTION_DAYS = 60
 ATTRIBUTION = dict(provider="Taiwan Stock Exchange", dataset="11871: 發行量加權股價報酬指數",
                    dataset_url="https://data.gov.tw/dataset/11871",
+                   license="Government Open Data License, version 1.0",
                    license_url="https://data.gov.tw/license")
 
 

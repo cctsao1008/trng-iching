@@ -205,10 +205,10 @@ function researchNotice(r){return r.method==="heaven-earth"?t("heResult"):r.meth
 function observationText(r){
  const he=r.exportRecord.heaven_earth;
  if(he){
-  const z=lang==="zh",names={Water:["水 · 海洋水位","Water · ocean level"],Earth:["土 · 日月差分引力（模型）","Earth · modeled tidal gravity"],Wood:["木 · 市場複合","Wood · market composite"],Fire:["火 · 太陽風熱壓力","Fire · solar wind thermal pressure"],Metal:["金 · 太陽風磁場","Metal · solar wind magnetic field"]};
+  const z=lang==="zh",names={Water:["水 · 海洋水位","Water · ocean level"],Earth:["土 · 日月差分引力（模型）","Earth · modeled tidal gravity"],Wood:["木 · 臺灣股價報酬指數","Wood · TWSE total-return index"],Fire:["火 · 太陽風熱壓力","Fire · solar wind thermal pressure"],Metal:["金 · 太陽風磁場","Metal · solar wind magnetic field"]};
   const rows=he.domain_evidence.map((e,i)=>(i+1)+". "+names[e.domain][z?0:1]+" · "+e.line+(depth==="detail"?" · "+e.source+" · "+e.endpoint_times.join(" / "):""));
   rows.push("6. "+(z?"量子 · trng.info 樣本折疊":"Quantum · folded trng.info sample")+" · "+r.lines_bottom_to_top[5]+(depth==="detail"?" · "+r.exportRecord.randomness.raw_hex+" → XOR "+he.top_line_bits:""));
-  return [(z?"共同觀測錨點（UTC）：":"Common observation anchor (UTC): ")+he.request_anchor_utc,...rows.reverse()];
+  return [(z?"共同觀測錨點（UTC）：":"Common observation anchor (UTC): ")+he.request_anchor_utc,...rows.reverse(),(z?"木域資料：臺灣證券交易所，發行量加權股價報酬指數（政府資料開放授權條款第 1 版）。":"Wood data: Taiwan Stock Exchange total-return index (Government Open Data License v1.0).")+" https://data.gov.tw/dataset/11871 · https://data.gov.tw/license"];
  }
  const a=r.exportRecord.myriad_web_research;if(!a)return [];
  const z=lang==="zh",labels=z?["海洋水位","日月差分引力（模型）","地磁場","宇宙射線","太陽風熱壓力","太陽風磁場"]:["Ocean water level","Lunar–solar differential gravity (modeled)","Geomagnetic field","Cosmic rays","Solar wind thermal pressure","Solar wind magnetic field"];
@@ -514,7 +514,7 @@ async function runMyriadResearch(researchAcknowledged){
  return assembly;
 }
 // Plain-language Myriad failure reasons; the raw codes stay visible below them.
-const MPH_CHANNELS={Metal:["金 · 太陽風磁場","Metal · solar wind magnetic field"],Wood:["木 · 市場複合","Wood · market composite"],Water:["水 · 海洋水位","Water · ocean level"],Fire:["火 · 太陽風熱壓力","Fire · solar wind thermal pressure"],Earth:["土 · 日月差分引力","Earth · modeled tidal gravity"],D12:["海洋水位","Ocean water level"],M01:["日月差分引力（模型）","Lunar–solar differential gravity (modeled)"],D06:["地磁場","Geomagnetic field"],"D26-OULU":["宇宙射線","Cosmic rays"],D02:["太陽風熱壓力","Solar-wind thermal pressure"],D03:["太陽風磁場","Solar-wind magnetic field"]};
+const MPH_CHANNELS={Metal:["金 · 太陽風磁場","Metal · solar wind magnetic field"],Wood:["木 · 臺灣股價報酬指數","Wood · TWSE total-return index"],Water:["水 · 海洋水位","Water · ocean level"],Fire:["火 · 太陽風熱壓力","Fire · solar wind thermal pressure"],Earth:["土 · 日月差分引力","Earth · modeled tidal gravity"],D12:["海洋水位","Ocean water level"],M01:["日月差分引力（模型）","Lunar–solar differential gravity (modeled)"],D06:["地磁場","Geomagnetic field"],"D26-OULU":["宇宙射線","Cosmic rays"],D02:["太陽風熱壓力","Solar-wind thermal pressure"],D03:["太陽風磁場","Solar-wind magnetic field"]};
 const MPH_REASONS={
  channel_acquire:["連線或下載失敗（網路、逾時或來源暫時無法使用）","Connection or download failed (network, timeout or source unavailable)"],
  channel_normalize:["回應內容未通過格式或內容驗證","Response failed format or content validation"],

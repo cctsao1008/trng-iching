@@ -264,7 +264,7 @@ def _observation_rows(record, lines, *, myriad, domains=None, observations=None)
     if evidence is not None and [e['domain'] for e in evidence] != list(domains[:5]):
         raise ValueError("Observation inputs do not match the Heaven and Earth line order")
     rows = ["", "Domain Observations / 天地觀測",
-            "Statistics of three selected observation points (Wood: market composite)",
+            "Statistics of three selected observation points (Wood: market data)",
             _TREND_LEGEND]
     for i in range(5, -1, -1):
         domain = domains[i]
