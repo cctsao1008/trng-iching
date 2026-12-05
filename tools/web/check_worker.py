@@ -89,7 +89,21 @@ def _wood_record(ns, anchor):
         body = json.dumps(doc, ensure_ascii=False).encode()
         return json.loads(ns["web_he_wood_json"](HE_ANCHOR, json.dumps(meta),
                                                 base64.b64encode(body).decode()))
-    result = normalize(archive)
+    from tools.web.collect_wood import append_snapshot, empty_archive
+    merged = empty_archive()
+    for snap in snapshots:
+        merged = append_snapshot(merged, snap["body_utf8"].encode("utf-8"),
+                                 ns["parse_iso"](snap["requested_at_utc"]),
+                                 ns["parse_iso"](snap["retrieved_at_utc"]))
+    if merged != archive:
+        raise ValueError("collector/archive parity mismatch")
+    last = snapshots[-1]
+    repeated = append_snapshot(merged, last["body_utf8"].encode("utf-8"),
+                               ns["parse_iso"](last["requested_at_utc"]) + timedelta(minutes=1),
+                               ns["parse_iso"](last["retrieved_at_utc"]) + timedelta(minutes=1))
+    if repeated != merged:
+        raise ValueError("unchanged TWSE snapshot was duplicated")
+    result = normalize(merged)
     if json.loads(result)["status"] != "candidate_resolved":
         raise ValueError("complete cross-month Wood archive did not resolve")
     if json.loads(normalize(dict(archive, snapshots=snapshots[:-1])))["reason"] != "missing_expected_session":

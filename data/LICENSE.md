@@ -99,3 +99,7 @@ rules or research results are added to these textual datasets.
 
 The Zhouyi license statement is not a blanket license for the JPL or HKO
 reference files or the Python source code. Their respective source terms apply.
+
+## TWSE total-return index snapshots
+
+`twse_mfi94u_snapshots.json` (when collected) contains original source-native UTF-8 JSON responses from Taiwan Stock Exchange (臺灣證券交易所), [government dataset 11871](https://data.gov.tw/dataset/11871), [Government Open Data License v1.0](https://data.gov.tw/license). Original bodies and SHA-256 hashes are retained with actual request/retrieval times, wrapped in a bounded archive by this project. No official publication timestamps are inferred. Git history may retain older versions even after removal from the current 60-day archive. No provider endorsement implied.

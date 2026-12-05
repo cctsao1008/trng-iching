@@ -6,6 +6,7 @@ Run the three `check_*` scripts after changing `web/` or the data they mirror. N
 
 | File | Purpose |
 | --- | --- |
+| `collect_wood.py` | Production collector for TWSE open dataset 11871; one verified HTTPS GET and bounded archive merge. Used by Pages workflow, not a diagnostic. `python -m tools.web.collect_wood` |
 | `wood_openapi_probe.py` | Historical v0.2 composite coverage probe (#21), retained as evidence; not the current TWSE-only archive. It is not a cast. Run with `python -m tools.web.wood_openapi_probe`. |
 | `build_page_data.py` | Generates the page's embedded `corpus` and `traditions-data` blocks from `data/*.json`, the single source. Run it after editing `zhouyi`, `bianzhan`, `meihua`, `najia` or their `*_sources.json`, then commit `web/index.html`. `--check` only reports whether the blocks are stale; `check_parity` checks the same. `python -m tools.web.build_page_data` |
 | `check_parity.py` | Offline Web/native parity of logic duplicated in the page: line assembly, the hex mapping, 變占/梅花/納甲, day/hour pillars, the solar-term table. Needs Node.js. `python -m tools.web.check_parity` |
@@ -37,3 +38,7 @@ w.postMessage({id: 1, timestamp, operation: "heaven-earth:fixture-assemble",
 The Web page projection that turned a fixture result into a `heaven-earth-web-fixture-record-v0.1` export (`runHeavenEarthFixture`) was removed from `web/index.html`; it is in git history at `35aacea`. The native reader still validates existing fixture records (`heaven_earth_fixture.py`).
 
 Fixture output is never a live cast. Keep exports in a clearly named fixture location.
+
+## Wood data publication
+
+The Pages workflow collects MFI94U at 14:37/17:37 Taipei time on weekdays, on manual runs, and once on code push if the archive is absent. It commits only changed validated snapshots to `data/twse_mfi94u_snapshots.json`, then deploys the exact resulting revision in the same workflow. GitHub Actions bot pushes do not require a second workflow. No Cloudflare account, KV or secret is required. The archive retains at most 60 days/128 snapshots in the current file; Git history is not erased. GitHub scheduling and Pages publication can lag. Source times are actual collection times, not inferred publication times. Missing expected sessions cause no hexagram. See #21.

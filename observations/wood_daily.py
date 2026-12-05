@@ -16,7 +16,7 @@ from transport import _decode_response, default_fetch, iso, utcnow
 
 from method_profiles import WOOD_DAILY_PROFILE as PROFILE, WOOD_DAILY_SOURCE as SOURCE
 SOURCE_URL = "https://openapi.twse.com.tw/v1/indicesReport/MFI94U"
-ARCHIVE_URL = "https://trng-iching-relay.chiacheng-tsao.workers.dev/wood/twse"
+ARCHIVE_URL = "https://cctsao1008.github.io/trng-iching/data/twse_mfi94u_snapshots.json"
 ARCHIVE_SCHEMA = "twse-mfi94u-snapshots-v1"
 MAX_BYTES = 2 * 1024 * 1024
 RETENTION_DAYS = 60
@@ -112,25 +112,21 @@ def replay(endpoints, anchor):
     return line_from_trend(values)
 
 
-def from_archive(anchor, meta, body):
-    points, specs = requests(anchor)
-    start, end = utc(meta["requested_at"]), utc(meta["received_at"])
-    if not anchor <= start <= end:
-        raise ValueError("Wood archive receipt chronology")
-    doc = _decode_response(ARCHIVE_URL, meta, body, max_bytes=MAX_BYTES)
+def validate_archive(doc, cutoff):
+    """Validate stored source bytes, hashes, dates and chronology without acquisition."""
     if (not isinstance(doc, dict) or set(doc) != {"schema", "dataset", "source_endpoint", "snapshots"}
             or doc["schema"] != ARCHIVE_SCHEMA or doc["dataset"] != 11871
             or doc["source_endpoint"] != SOURCE_URL or not isinstance(doc["snapshots"], list)
             or len(doc["snapshots"]) > 128):
         raise ValueError("Wood archive identity")
-    selected = {}
+    validated = []
     previous = None
     for snapshot in doc["snapshots"]:
         if (not isinstance(snapshot, dict) or set(snapshot) !=
                 {"requested_at_utc", "retrieved_at_utc", "sha256", "body_utf8"}):
             raise ValueError("Wood snapshot shape")
         requested, received = utc(snapshot["requested_at_utc"]), utc(snapshot["retrieved_at_utc"])
-        if not requested <= received <= end or (previous is not None and received <= previous):
+        if not requested <= received <= cutoff or (previous is not None and received <= previous):
             raise ValueError("Wood archive chronology")
         previous = received
         raw = snapshot["body_utf8"].encode("utf-8")
@@ -139,6 +135,18 @@ def from_archive(anchor, meta, body):
         rows = parse_rows(raw)
         if any(d > received.astimezone(ZoneInfo("Asia/Taipei")).date().isoformat() for d in rows):
             raise ValueError("Wood snapshot contains future date")
+        validated.append((snapshot, rows, requested, received))
+    return validated
+
+
+def from_archive(anchor, meta, body):
+    points, specs = requests(anchor)
+    start, end = utc(meta["requested_at"]), utc(meta["received_at"])
+    if not anchor <= start <= end:
+        raise ValueError("Wood archive receipt chronology")
+    doc = _decode_response(ARCHIVE_URL, meta, body, max_bytes=MAX_BYTES)
+    selected = {}
+    for snapshot, rows, requested, received in validate_archive(doc, end):
         if not anchor - timedelta(days=RETENTION_DAYS) <= received <= anchor:
             continue
         for spec in points:

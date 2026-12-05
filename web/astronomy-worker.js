@@ -6,7 +6,7 @@
 const PYODIDE="https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
 const KERNEL_SHA256="c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2";
 const KERNEL_BYTES=32726016;
-const WOOD_ARCHIVE_URL="https://trng-iching-relay.chiacheng-tsao.workers.dev/wood/twse";
+const WOOD_ARCHIVE_URL="https://cctsao1008.github.io/trng-iching/data/twse_mfi94u_snapshots.json";
 let runtime=null,physicalRuntime=null,heavenEarthRuntime=null;
 const DIRECTORY="/tmp/trng_iching_web";
 async function sameOriginFile(path,maxBytes){
@@ -367,7 +367,7 @@ async function acquireObservation(url, anchor, research=false){
  if(u.protocol!=="https:"||u.username||u.password||u.port||u.hash||
     !(research?((u.hostname==="imag-data.bgs.ac.uk"&&u.pathname==="/GIN_V1/GINServices")||(u.hostname==="www.nmdb.eu"&&u.pathname==="/nest/draw_graph.php")||(u.hostname==="cosmicrays.oulu.fi"&&u.pathname==="/webform/onlinequery.cgi")):((u.href===WOOD_ARCHIVE_URL)||(u.hostname==="api.tidesandcurrents.noaa.gov"&&u.pathname==="/api/prod/datagetter")||
       (u.hostname==="services.swpc.noaa.gov"&&["/json/rtsw/rtsw_mag_1m.json","/json/rtsw/rtsw_wind_1m.json"].includes(u.pathname)&&!u.search))))throw Error("observation_endpoint");
- const max=16*1024*1024, controller=new AbortController(),timer=setTimeout(()=>controller.abort(),research&&u.hostname==="imag-data.bgs.ac.uk"?60000:15000);
+ const max=url===WOOD_ARCHIVE_URL?2*1024*1024:16*1024*1024, controller=new AbortController(),timer=setTimeout(()=>controller.abort(),research&&u.hostname==="imag-data.bgs.ac.uk"?60000:15000);
  const requested=Date.now(),started=performance.now();
  try{
   if(requested<Date.parse(anchor))throw Error("clock_error");

@@ -147,12 +147,12 @@ The mapping matches ideal yarrow-stalk line probabilities, not the physical stal
 | --- | --- | --- | --- |
 | 1 | Water | 9414290:MLLW | 6 min |
 | 2 | Earth | M01:SF:DE440s | 6 min |
-| 3 | Wood | TWSE:MFI94U+TAIFEX:TX | scheduled cash/night |
+| 3 | Wood | TWSE:MFI94U | three completed cash closes |
 | 4 | Fire | D02:SOLAR1 | 1 min |
 | 5 | Metal | D03:SOLAR1 | 1 min |
 | 6 | Quantum | TRNG.info / lfdr.de | N/A |
 
-**Mixed observations (Heaven and Earth).** The six lines, bottom to top, are Water (NOAA observed water level), Earth (JPL Sun/Moon radial differential acceleration at the fixed model site), Wood (TWSE total-return index and TAIFEX TX completed-night composite), Fire (NOAA proton thermal pressure), Metal (NOAA solar-wind magnetic field magnitude), and Quantum. 
+**Mixed observations (Heaven and Earth).** The six lines, bottom to top, are Water (NOAA observed water level), Earth (JPL Sun/Moon radial differential acceleration at the fixed model site), Wood (TWSE total-return index), Fire (NOAA proton thermal pressure), Metal (NOAA solar-wind magnetic field magnitude), and Quantum. 
 
 This `mph-line-order-v2` mapping groups Earth-side observations and human activity in the lower trigram, upstream solar-wind observations and quantum randomness in the upper trigram. It is a symbolic convention, not a causal or historical claim. Records explicitly identify `heaven_earth.line_order_version` and `heaven_earth.domains_bottom_to_top`. The internal mapping identifier `mph-line-order-v2` remains unchanged. 
 
@@ -164,7 +164,7 @@ Source labels, observation epochs and client receipt times do not establish publ
 
 The JSON, Human View, classical text, audit and optional file-output interfaces are shared with Quantum (see §2). `--view summary` is a redacted acquisition diagnostic that makes a new cast; `--audit` with the desired view reports diagnostics on stderr.
 
-Wood uses the official TWSE TAIEX Total Return Index and TAIFEX TX completed night-session observations without an API key. Night synthetic level = cash index × same-contract night last / regular last; the latest three completed scheduled observations feed R-Trend. Source: [TWSE](https://data.gov.tw/dataset/11871), [TAIFEX](https://data.gov.tw/dataset/11319).
+Wood profile `mph-wood-twse-return-daily-v0.3` uses the three latest scheduled completed XTAI cash closes of the official TWSE TAIEX Total Return Index. GitHub Actions collects the designated [open dataset 11871](https://data.gov.tw/dataset/11871) into a 60-day snapshot archive published by GitHub Pages. Native and Web select only actual snapshots retrieved at or before the common anchor; missing closes remain unresolved. No TAIFEX or night-session extrapolation. Retrieval time is not official publication time; Actions and Pages may lag. Historical v0.2 composite records remain separate.
 
 ### Myriad Phenomena
 
@@ -340,7 +340,7 @@ Casting Record / 起卦紀錄
 
 **Replay compatibility.** `cast --hex` always uses the current Quantum encoder. It reproduces the six lines of a Quantum 0.5.0 record from its raw hex, but does not restore the original live acquisition provenance. `view --input` reads only current formats; Quantum and Heaven and Earth records from the earlier three-coin 0.4.0 format are rejected (see [Maintenance reference](../MAINTENANCE.md)). A raw hex alone does not reproduce the five observed lines of Heaven and Earth.
 
-When no lines change, the human view displays only the primary hexagram. When lines change, it displays the primary and relating hexagrams side by side, marking the changing lines. For Myriad Phenomena and Heaven and Earth, a `Domain Observations` section follows: for each line from 6 to 1, the domain, then three rows for the three R-Trend inputs: chronological values, minimum/average/maximum, and the two trend signs (MPH: three 30-minute means; Heaven and Earth: three selected observation points, Wood as its market composite). These are not statistics of every raw sample. Values are shown at six significant digits or more when needed to avoid a false tie; records keep the exact values. The Heaven and Earth quantum line has no statistics; saved compact Heaven and Earth records without retained audit inputs list the domains without numbers. The human view shows the Gregorian date, traditional Chinese lunar date (including leap months), UTC and local date/time, solar term and four pillars when available. The JSON retains the original numeric calendar fields and full timestamp precision. With `--text`, the terminal displays each judgment followed by its 彖 and 大象 commentary, each moving line (and 用九/用六 when all six lines of 乾/坤 move) followed by its 小象, readable links to the Wikisource pages, and a `Variants / 異文` row when an applicable passage has an annotated variant. This fixed example illustrates the output format; live casts are never selected or redrawn for a favorable result.
+When no lines change, the human view displays only the primary hexagram. When lines change, it displays the primary and relating hexagrams side by side, marking the changing lines. For Myriad Phenomena and Heaven and Earth, a `Domain Observations` section follows: for each line from 6 to 1, the domain, then three rows for the three R-Trend inputs: chronological values, minimum/average/maximum, and the two trend signs (MPH: three 30-minute means; Heaven and Earth: three selected observation points, Wood as three cash closes). These are not statistics of every raw sample. Values are shown at six significant digits or more when needed to avoid a false tie; records keep the exact values. The Heaven and Earth quantum line has no statistics; saved compact Heaven and Earth records without retained audit inputs list the domains without numbers. The human view shows the Gregorian date, traditional Chinese lunar date (including leap months), UTC and local date/time, solar term and four pillars when available. The JSON retains the original numeric calendar fields and full timestamp precision. With `--text`, the terminal displays each judgment followed by its 彖 and 大象 commentary, each moving line (and 用九/用六 when all six lines of 乾/坤 move) followed by its 小象, readable links to the Wikisource pages, and a `Variants / 異文` row when an applicable passage has an annotated variant. This fixed example illustrates the output format; live casts are never selected or redrawn for a favorable result.
 
 For a separate historical three-coin reference reading in Traditional Chinese, English, or both languages, see [Reference Interpretation — Meng to Kun (蒙之坤)](https://github.com/cctsao1008/trng-iching/issues/1#issuecomment-7153460638). These readings are examples, not prescribed interpretations.
 
@@ -431,7 +431,7 @@ In Quantum, astronomical and calendrical context describes the moment without in
 | `heaven_earth_cast.py` | Heaven and Earth transaction: five-domain acquisition, single QRNG request, assembly and record projection |
 | `myriad_cast.py` | Myriad Phenomena transaction: six natural sources, assembly and record projection |
 | `transport.py` | Strict HTTP transport, QRNG/observation acquisition, provider endpoints and payload validation |
-| `observations/` | `common` evidence helpers, `noaa` NOAA parsing, `market` Wood adapter, `myriad` Myriad Phenomena selection, `heaven_earth` Heaven and Earth normalization and preflight |
+| `observations/` | `common` evidence helpers, `noaa` NOAA parsing, `wood_daily` current Wood archive adapter, `market` historical composite replay, `myriad` Myriad Phenomena selection, `heaven_earth` Heaven and Earth normalization and preflight |
 | `method_profiles.py` | Method identities, line orders and frozen source profiles |
 | `iching.py` | Pure quantum/trend line conversion and common hexagram assembly |
 | `astronomy.py` | Pinned JPL session, Earth observation model and astronomical context |

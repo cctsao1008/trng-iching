@@ -1,12 +1,17 @@
 # Deploy the repository to GitHub Pages, only after the offline Web checks pass (#27).
 # Owner switched Pages to "GitHub Actions"; this replaces the former branch deployment.
-# The checks are offline: no provider, QRNG or network requests beyond package install.
+# Offline checks remain offline. Wood collection is a separate bounded step;
+# the same run deploys the exact checked revision after a bot archive commit.
 name: Pages (check and deploy)
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Taipei 14:37 and 17:37 weekdays; offset from the busy half-hour boundary.
+    # GitHub schedules can be delayed. Missing latest cash closes fail closed.
+    - cron: '37 6,9 * * 1-5'
 
 permissions:
   contents: read
@@ -20,8 +25,15 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.revision.outputs.sha }}
+      deploy: ${{ steps.revision.outputs.deploy }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -41,14 +53,49 @@ jobs:
           python -m pip install playwright
           python -m tools.web.check_lifecycle --executable "$(command -v google-chrome)"
 
+      # Bootstrap once when absent, otherwise collect on schedule or manual run.
+      # A bootstrap failure on a code push must not block Quantum/Myriad deployment.
+      - name: Collect TWSE Wood archive
+        id: collect
+        continue-on-error: ${{ github.event_name == 'push' }}
+        run: |
+          if [ "${{ github.event_name }}" = push ] && [ -s data/twse_mfi94u_snapshots.json ]; then
+            echo "Existing archive; collection skipped on code push."
+          else
+            python -m tools.web.collect_wood
+          fi
+      - name: Commit and select checked revision
+        id: revision
+        run: |
+          changed=false
+          if [ "${{ steps.collect.outcome }}" = success ] && [ -f data/twse_mfi94u_snapshots.json ]; then
+            git add -- data/twse_mfi94u_snapshots.json
+            if ! git diff --cached --quiet; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "data(wood): retain official TWSE snapshot"
+              git push origin HEAD:main
+              changed=true
+            fi
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" != schedule ] || [ "$changed" = true ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
   deploy:
     needs: check
+    if: needs.check.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.check.outputs.sha }}
       - uses: actions/configure-pages@v5
       # Same Jekyll build the former branch deployment ran, so the site is unchanged
       # (README at the site root; root *.py and data/ served for the Web Worker).

@@ -147,16 +147,16 @@ py .\main.py cast --method mph --view human --text
 | --- | --- | --- | --- |
 | 1 | 水 | 9414290:MLLW | 6 分鐘 |
 | 2 | 土 | M01:SF:DE440s | 6 分鐘 |
-| 3 | 木 | TWSE:MFI94U+TAIFEX:TX | 排定現貨／夜盤 |
+| 3 | 木 | TWSE:MFI94U | 三個已完成現貨收盤 |
 | 4 | 火 | D02:SOLAR1 | 1 分鐘 |
 | 5 | 金 | D03:SOLAR1 | 1 分鐘 |
 | 6 | 量子 | TRNG.info / lfdr.de | 不適用 |
 
-**天地卦（五行與量子）。** 六爻由下而上依序為水（NOAA 實測水位）、土（JPL 日月在固定模型位置的徑向差分引力）、木（TWSE 加權股價報酬指數與 TAIFEX 台指期已完成夜盤合成值）、火（NOAA 質子熱壓）、金（NOAA 太陽風磁場強度）、量子。
+**天地卦（五行與量子）。** 六爻由下而上依序為水（NOAA 實測水位）、土（JPL 日月在固定模型位置的徑向差分引力）、木（TWSE 發行量加權股價報酬指數）、火（NOAA 質子熱壓）、金（NOAA 太陽風磁場強度）、量子。
 
 此 `mph-line-order-v2` 排列將地球端觀測及人類活動置於下卦，太陽風觀測及量子隨機性置於上卦，屬象徵設計，並非因果或古典定論。紀錄明確標示 `heaven_earth.line_order_version` 與 `heaven_earth.domains_bottom_to_top`，內部映射識別碼 `mph-line-order-v2` 維持不變。
 
-觀測取得順序及爻值轉換規則不變。前五爻分別使用原生時間格點或已完成現貨／夜盤的三個排定觀測值，依第 5 節 R-Trend 規則成爻。零差值或不合格端點即停止起卦，不插值、不替換來源、不重抽。五行通過預檢後才取得一次量子亂數。
+觀測取得順序及爻值轉換規則不變。前五爻分別使用原生時間格點或已完成現貨收盤的三個排定觀測值，依第 5 節 R-Trend 規則成爻。零差值或不合格端點即停止起卦，不插值、不替換來源、不重抽。五行通過預檢後才取得一次量子亂數。
 
 天地卦在五行觀測通過驗證後，將六組值 XOR 折疊為一組 4-bit 值形成上爻，使用相同映射。每一個輸入位元都參與運算；在輸入位元獨立均勻的假設下，XOR 結果為均勻的 4-bit 值，但並非在單一 4-bit 值中保留全部 24-bit 熵。
 
@@ -164,7 +164,7 @@ py .\main.py cast --method mph --view human --text
 
 與量子卦共用 JSON、Human View、經文、Audit 及選用的檔案輸出介面（見第 2 節）。`--view summary` 是取得流程的去識別化診斷，會重新起卦；指定顯示方式時亦可加入 `--audit`，診斷輸出至 stderr。
 
-木行使用 TWSE 加權股價報酬指數及 TAIFEX 台指期已完成夜盤行情，不需 API Key。夜盤合成值＝現貨指數 × 同契約夜盤最後成交價／日盤最後成交價；取最近三個已完成的排定觀測點。來源：[證交所](https://data.gov.tw/dataset/11871)、[期交所](https://data.gov.tw/dataset/11319)。
+木行採用 `mph-wood-twse-return-daily-v0.3`，取最近三個已完成的 XTAI 交易日收盤報酬指數。GitHub Actions 定期取得[證交所政府開放資料集 11871](https://data.gov.tw/dataset/11871)，保留近期 60 天快照並透過 GitHub Pages 發布。Native／Web 共用資料，僅選取共同觀測錨點前實際取得的快照；缺少應有交易日則不成卦。不再依賴 TAIFEX，不換算夜盤。資料取得時間不等於官方發布時間，排程與部署可能延遲。舊 v0.2 複合模型紀錄維持獨立。
 
 ### 萬象卦（Myriad Phenomena）
 
@@ -433,7 +433,7 @@ flowchart TD
 | `heaven_earth_cast.py` | 天地卦流程：五域取樣、單次 QRNG、成卦與紀錄投影 |
 | `myriad_cast.py` | 萬象卦流程：六個自然來源、成卦與紀錄投影 |
 | `transport.py` | 嚴格 HTTP 傳輸、QRNG／觀測擷取、供應者端點與回應驗證 |
-| `observations/` | `common` 共用證據工具、`noaa` NOAA 原生解析、`market` 木行市場轉接、`myriad` 萬象卦取樣、`heaven_earth` 天地卦正規化與成卦前檢查 |
+| `observations/` | `common` 共用證據工具、`noaa` NOAA 原生解析、`wood_daily` 現行木行快照轉接、`market` 舊複合模型重播、`myriad` 萬象卦取樣、`heaven_earth` 天地卦正規化與成卦前檢查 |
 | `method_profiles.py` | 方法識別、爻序及固定來源規格 |
 | `iching.py` | 量子及趨勢成爻演算法、共用成卦引擎 |
 | `astronomy.py` | 固定 JPL 星曆 Session、土行模型及天文參照 |
