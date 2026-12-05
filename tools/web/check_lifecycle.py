@@ -18,6 +18,7 @@ import functools
 import hashlib
 import json
 import sys
+import subprocess
 import threading
 import tempfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -178,8 +179,22 @@ async def live_he(launch):
     anchor = utcnow()
     meta, raw = default_fetch()(wood.ARCHIVE_URL, timeout=30, max_bytes=wood.MAX_BYTES)
     receipt = utcnow()
-    if raw != archive.read_bytes():
-        raise ValueError("deployed archive differs from checked Git revision")
+    # Compare against the committed Git blob, not checkout bytes: Windows
+    # core.autocrlf may change the outer JSON's line endings. Never normalize
+    # provider bytes or the actual HTTP body used for provenance validation.
+    committed = subprocess.check_output(
+        ["git", "show", "HEAD:data/twse_mfi94u_snapshots.json"], cwd=ROOT)
+    local = archive.read_bytes()
+    if local != committed:
+        if local.replace(b"\r\n", b"\n") == committed:
+            print("Local archive checkout: CRLF only; comparing committed Git bytes.", flush=True)
+        else:
+            print("Local archive differs from HEAD; using committed Git bytes for comparison.", flush=True)
+    if raw != committed:
+        raise ValueError("deployed archive differs from checked Git revision; "
+                         "Pages SHA256=" + hashlib.sha256(raw).hexdigest()
+                         + "; Git HEAD SHA256=" + hashlib.sha256(committed).hexdigest()
+                         + "; check git pull and Pages deployment status")
     observed = wood.from_archive(anchor, dict(meta, requested_at=iso(anchor),
                                                received_at=iso(receipt)), raw)
     print("LIVE Pages archive HTTP 200; SHA256:", hashlib.sha256(raw).hexdigest(),

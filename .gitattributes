@@ -1,2 +1,5 @@
 # Preserve byte-for-byte SHA-256 identity of the pinned solar-term table.
 web/solar_terms.json text eol=lf
+
+# Keep the published Wood archive byte-identical across Windows and CI.
+data/twse_mfi94u_snapshots.json text eol=lf
