@@ -279,7 +279,9 @@ def web_physical(operation, stamp, payload):
 // shared native preflight/projection modules. Quantum and Myriad never load these.
 async function initializeHeavenEarth(py){
  await py.loadPackage(["pandas"]);
- await py.runPythonAsync("import micropip\nawait micropip.install(['exchange-calendars==4.13.1', 'tzdata'])");
+ // pandas, numpy, pytz and python-dateutil come from the Pyodide 0.29.3 lock; pin the rest
+ // to the versions in requirements.txt (#29) so the XTAI calendar does not float.
+ await py.runPythonAsync("import micropip\nawait micropip.install(['exchange-calendars==4.13.1', 'tzdata==2025.3', 'pyluach==2.3.0', 'korean_lunar_calendar==0.4.0', 'toolz==1.0.0'])");
  await loadModules(py,["trng_iching/records.py","trng_iching/heaven_earth_fixture.py","trng_iching/heaven_earth_record.py"]);
  await py.runPythonAsync(`
 from datetime import datetime, timezone, timedelta

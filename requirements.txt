@@ -1,4 +1,16 @@
+# Pinned where versions affect scientific computation, the XTAI trading calendar or
+# time-zone decisions (#29). Web (Pyodide 0.29.3) uses the same versions except numpy,
+# which Pyodide fixes at 2.2.5 (see web/astronomy-worker.js).
 skyfield==1.55
+jplephem==2.24
+sgp4==2.27
+numpy==2.2.5; python_version < "3.14"
+numpy>=2.3.2,<2.4; python_version >= "3.14"  # numpy 2.2.5 has no Python 3.14 wheels
+pandas==2.3.3
 exchange-calendars==4.13.1
-tzdata
-pandas
+tzdata==2025.3
+pytz==2025.2
+python-dateutil==2.9.0.post0
+pyluach==2.3.0
+korean_lunar_calendar==0.4.0
+toolz==1.0.0
