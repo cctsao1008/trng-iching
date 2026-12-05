@@ -15,9 +15,11 @@ recast-after-cancel, and the internal Heaven and Earth entry (cancel, busy refus
 import argparse
 import asyncio
 import functools
+import hashlib
 import json
 import sys
 import threading
+import tempfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -162,6 +164,83 @@ async def main(launch):
     return 0 if passed==len(results) else 1
 
 
+async def live_he(launch):
+    """Explicit one-shot acceptance against deployed Pages; never run on schedule."""
+    from observations import wood_daily as wood
+    from records import validate_heaven_earth_record, validate_record_context
+    from human_view import render_human
+    from transport import default_fetch, utcnow, iso
+
+    archive = ROOT / "data" / "twse_mfi94u_snapshots.json"
+    anchor = utcnow()
+    meta, raw = default_fetch()(wood.ARCHIVE_URL, timeout=30, max_bytes=wood.MAX_BYTES)
+    receipt = utcnow()
+    if raw != archive.read_bytes():
+        raise ValueError("deployed archive differs from checked Git revision")
+    observed = wood.from_archive(anchor, dict(meta, requested_at=iso(anchor),
+                                               received_at=iso(receipt)), raw)
+    print("LIVE Pages archive HTTP 200; SHA256:", hashlib.sha256(raw).hexdigest(),
+          "Wood status:", observed["status"], "line:", observed["line"], flush=True)
+    if observed["status"] != "candidate_resolved":
+        raise ValueError("actual Wood observation unresolved: " + observed["reason"])
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch(**launch)
+        try:
+            context = await browser.new_context(locale="zh-TW", accept_downloads=True)
+            page = await context.new_page()
+            requests, failures = [], []
+            context.on("request", lambda req: requests.append(req.url))
+            context.on("requestfailed", lambda req: failures.append((req.url.split("?")[0], req.failure)))
+            page.on("pageerror", lambda e: print("Page error:", str(e)[:500], flush=True))
+            page.on("console", lambda msg: print("Worker:", msg.text[:500], flush=True)
+                    if msg.type == "error" and "[he-cast]" in msg.text else None)
+            response = await page.goto("https://cctsao1008.github.io/trng-iching/web/",
+                                       wait_until="domcontentloaded", timeout=60000)
+            if response is None or response.status != 200:
+                raise ValueError("Pages HTML unavailable")
+            # Existing internal entry: same real Worker, no fake requests or injected data.
+            # Exactly one deliberate cast, no retries or resampling.
+            result = await asyncio.wait_for(page.evaluate("runHeavenEarth(true)"), timeout=840)
+            print("LIVE HE outcome:", json.dumps({k:v for k,v in result.items()
+                                                if k != "record_json"}, ensure_ascii=False), flush=True)
+            print("Network failures:", failures, flush=True)
+            if result["status"] != "formed":
+                if result.get("qrng_requests") == 0:
+                    print("Fail-closed: no quantum sample requested.", flush=True)
+                return 2
+            if result.get("qrng_requests") != 1 or not result.get("hexagram_formed"):
+                raise ValueError("unexpected formed transaction counters")
+            qrng = [u for u in requests if u.startswith("https://api.trng.info/")]
+            if len(qrng) != 1:
+                raise ValueError("unexpected observed QRNG request count: " + str(len(qrng)))
+            if requests.count(wood.ARCHIVE_URL) != 1:
+                raise ValueError("unexpected observed Wood archive request count")
+            # Download the actual UI export, then read through the native validators.
+            # A partial reference context is legal; no need to re-cast for calendar.
+            async with page.expect_download(timeout=30000) as download:
+                await page.get_by_role("button", name="匯出 JSON", exact=True).click()
+            item = await download.value
+            with tempfile.TemporaryDirectory(prefix="he-live-") as tmp:
+                path = Path(tmp) / "record.json"
+                await item.save_as(path)
+                record = json.loads(path.read_text(encoding="utf-8"))
+                validate_heaven_earth_record(record)
+                validate_record_context(record)
+                render_human(record)
+            worker_record = json.loads(result["record_json"])
+            if (record["hexagram"] != worker_record["hexagram"]
+                    or record["heaven_earth"] != worker_record["heaven_earth"]
+                    or record["randomness"] != worker_record["randomness"]):
+                raise ValueError("export changed the formed record")
+            print("LIVE HE export/native readback PASS:", json.dumps({
+                "timestamp":record["timestamp"],"status":record["status"],
+                "hexagram":record["hexagram"],"observations":result["domains"],
+                "source":record["randomness"]["source"]}, ensure_ascii=False), flush=True)
+            return 0
+        finally:
+            await browser.close()
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -171,8 +250,11 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--channel",help="installed browser channel, e.g. msedge or chrome")
     ap.add_argument("--executable",help="path to a Chromium-based browser")
+    ap.add_argument("--live-he", action="store_true", help="One explicit live Pages HE acceptance; no retry")
     a=ap.parse_args()
     launch={"channel":a.channel} if a.channel else {"executable_path":a.executable,"args":["--no-sandbox"]} if a.executable else {}
+    if a.live_he:
+        sys.exit(asyncio.run(live_he(launch)))
     server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     URL=f"http://127.0.0.1:{server.server_port}/web/index.html"

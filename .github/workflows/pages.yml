@@ -8,6 +8,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      live_he:
+        description: 'One actual HE Pages cast and JSON export acceptance (no retry)'
+        type: boolean
+        default: false
   schedule:
     # Taipei 14:37 and 17:37 weekdays; offset from the busy half-hour boundary.
     # GitHub schedules can be delayed. Missing latest cash closes fail closed.
@@ -52,6 +57,12 @@ jobs:
         run: |
           python -m pip install playwright
           python -m tools.web.check_lifecycle --executable "$(command -v google-chrome)"
+
+      # A deliberate one-shot acceptance only. Never consume live entropy in recurring CI.
+      - name: Live Heaven and Earth Pages acceptance
+        if: (github.event_name == 'push' && contains(github.event.head_commit.message, '[he-live-acceptance]')) || (github.event_name == 'workflow_dispatch' && inputs.live_he)
+        timeout-minutes: 16
+        run: python -m tools.web.check_lifecycle --live-he --executable "$(command -v google-chrome)"
 
       # Bootstrap once when absent, otherwise collect on schedule or manual run.
       # A bootstrap failure on a code push must not block Quantum/Myriad deployment.
