@@ -522,6 +522,10 @@ self.onmessage=async ({data})=>{
    stage="wood_initialize";
    if(!woodRuntime)woodRuntime=initializeWood(py).catch(e=>{woodRuntime=null;throw e});
    await woodRuntime;
+  }
+  // Initialization is complete; the page now applies its operation time limit.
+  if(data.progress===true)self.postMessage({id,progress:"ready"});  // opt-in: older cached pages treat any message as a result
+  if(hePlan||heFixture){
    stage=hePlan?"heaven_earth_wood_plan":"heaven_earth_fixture";
    const args={web_timestamp:data.timestamp};
    if(heFixture){
