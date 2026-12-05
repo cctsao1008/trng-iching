@@ -196,7 +196,7 @@ def lookup_hko_date(*, day: date, path: Path = REFERENCE_FILE) -> dict:
             "source_sha256": provenance["source_sha256"],
             "calendar_offset": "UTC+08:00 civil date",
             "method": DATA_VERSION,
-            "cache_file": str(path),
+            "cache_file": Path(path).name,  # file name only; never expose a local absolute path (#29)
         },
     }
 
