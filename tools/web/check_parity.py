@@ -20,10 +20,10 @@ from datetime import datetime, timedelta, timezone
 from itertools import product
 from pathlib import Path
 
-from iching import YARROW_METHOD, cast_from_hex, cast_from_lines
-from lunisolar import BRANCHES, STEMS, calculate_four_pillars
-import records
-import traditions as T
+from trng_iching.iching import YARROW_METHOD, cast_from_hex, cast_from_lines
+from trng_iching.lunisolar import BRANCHES, STEMS, calculate_four_pillars
+from trng_iching import records
+from trng_iching import traditions as T
 from tools.web.build_page_data import stale as stale_page_data
 
 ROOT = Path(__file__).resolve().parents[2]

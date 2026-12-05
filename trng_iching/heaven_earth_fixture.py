@@ -2,10 +2,10 @@
 import json
 from datetime import timedelta
 
-from iching import top_line_entropy, cast_from_lines, YARROW_TOP_METHOD
-from method_profiles import HEAVEN_EARTH_ACQUISITION_ORDER, HEAVEN_EARTH_LINE_ORDER, HEAVEN_EARTH_LINE_ORDER_VERSION
-from observations.heaven_earth import validate_selected_observation
-from timeutil import parse_iso, iso_utc
+from trng_iching.iching import top_line_entropy, cast_from_lines, YARROW_TOP_METHOD
+from trng_iching.method_profiles import HEAVEN_EARTH_ACQUISITION_ORDER, HEAVEN_EARTH_LINE_ORDER, HEAVEN_EARTH_LINE_ORDER_VERSION
+from trng_iching.observations.heaven_earth import validate_selected_observation
+from trng_iching.timeutil import parse_iso, iso_utc
 
 SCHEMA = "heaven-earth-web-fixture-record-v0.1"
 MODE = "web_heaven_earth_fixture"
@@ -69,7 +69,7 @@ def assemble_fixture(stamp, payload):
 
 def validate_fixture_record(record):
     """Recompute the exported fixture from the original JSON text, offline."""
-    from records import validate_record_context, validate_record_timestamp
+    from trng_iching.records import validate_record_context, validate_record_timestamp
 
     if (record.get("schema_version") != SCHEMA or record.get("mode") != MODE
             or record.get("fixture_only") is not True

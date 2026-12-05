@@ -5,19 +5,19 @@ from datetime import timezone
 from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 from statistics import mean
 
-from iching import MOVING, YANG, line_from_trend
-from lunisolar import BRANCHES, STEMS
-from display_text import DATA, display_width, indented, line_name, readable_url, variant_rows
-from method_profiles import HEAVEN_EARTH_MODE, HEAVEN_EARTH_PROFILES, MYRIAD_MODE
-from traditions_view import reference_rows
-from traditions import TRADITIONS
-from records import (
+from trng_iching.iching import MOVING, YANG, line_from_trend
+from trng_iching.lunisolar import BRANCHES, STEMS
+from trng_iching.display_text import DATA, display_width, indented, line_name, readable_url, variant_rows
+from trng_iching.method_profiles import HEAVEN_EARTH_MODE, HEAVEN_EARTH_PROFILES, MYRIAD_MODE
+from trng_iching.traditions_view import reference_rows
+from trng_iching.traditions import TRADITIONS
+from trng_iching.records import (
     heaven_earth_record_domains, validate_cast_schema, validate_heaven_earth_record,
     validate_myriad_record, validate_web_myriad_record, validate_no_hexagram, validate_quantum_record,
     validate_record_context, validate_record_lunar, validate_record_timestamp,
 )
 
-_LOG = logging.getLogger("trng_iching."+__name__)
+_LOG = logging.getLogger(__name__)
 
 
 
@@ -309,7 +309,7 @@ def render_human(record: dict, *, classical: bool = False, observations=None,
     elif myriad:
         validate_myriad_record(record)
     elif web_heaven_earth_fixture:
-        from heaven_earth_fixture import validate_fixture_record
+        from trng_iching.heaven_earth_fixture import validate_fixture_record
         fixture = validate_fixture_record(record)
         heaven_earth_domains = heaven_earth_record_domains(fixture)
         observations = fixture["domain_evidence"]

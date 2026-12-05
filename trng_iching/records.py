@@ -7,11 +7,11 @@ import json
 from bisect import bisect_right
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from timeutil import parse_iso
+from trng_iching.timeutil import parse_iso
 
-from lunisolar import BRANCHES, STEMS, calculate_four_pillars, lookup_hko_date
-from iching import cast_from_lines, line_from_trend, cast_from_hex, top_line_entropy, YARROW_METHOD, YARROW_TOP_METHOD
-from method_profiles import (
+from trng_iching.lunisolar import BRANCHES, STEMS, calculate_four_pillars, lookup_hko_date
+from trng_iching.iching import cast_from_lines, line_from_trend, cast_from_hex, top_line_entropy, YARROW_METHOD, YARROW_TOP_METHOD
+from trng_iching.method_profiles import (
     HEAVEN_EARTH_LINE_ORDER, HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
     MYRIAD_MODE, SOURCE_POLICY_REVIEW,
 )
@@ -28,12 +28,12 @@ def heaven_earth_record_domains(m):
 def validate_heaven_earth_record(record: dict) -> None:
     """Check saved record consistency, not provider authenticity or finality."""
     import hashlib
-    from iching import cast_from_lines, line_from_trend
-    from method_profiles import (HEAVEN_EARTH_PROFILES, HEAVEN_EARTH_CONTRACT_VERSION,
+    from trng_iching.iching import cast_from_lines, line_from_trend
+    from trng_iching.method_profiles import (HEAVEN_EARTH_PROFILES, HEAVEN_EARTH_CONTRACT_VERSION,
         LEGACY_HEAVEN_EARTH_CONTRACT_VERSION, WOOD_COMPOSITE_SOURCE, WOOD_DAILY_PROFILE)
-    from transport import QRNG_ENDPOINTS
-    from observations.market import wood_requests, replay_wood_composite
-    from observations import wood_daily
+    from trng_iching.transport import QRNG_ENDPOINTS
+    from trng_iching.observations.market import wood_requests, replay_wood_composite
+    from trng_iching.observations import wood_daily
 
     def require(condition, message):
         if not condition:
@@ -119,7 +119,7 @@ def validate_heaven_earth_record(record: dict) -> None:
             age = (anchor-times[-1]).total_seconds()
             require(age < cap if domain == 'Earth' else age <= cap, 'Heaven and Earth endpoint freshness')
         if domain == 'Earth':
-            from astronomy import JPL_DE440S_SHA256
+            from trng_iching.astronomy import JPL_DE440S_SHA256
             require(sha == JPL_DE440S_SHA256, 'Heaven and Earth Earth kernel mismatch')
     if record['status'] == 'complete':
         require(record.get('calendar') is not None and record.get('solar_term') is not None
@@ -171,8 +171,8 @@ def validate_heaven_earth_record(record: dict) -> None:
 
 def validate_myriad_record(record):
     """Replay the reported block means and shared assembly; no network I/O."""
-    from method_profiles import MYRIAD_ORDER, MYRIAD_PROFILE, MYRIAD_PRODUCTS, MYRIAD_MIN_COVERAGE_PERCENT
-    from observations.myriad import myriad_window, valid_block_coverage
+    from trng_iching.method_profiles import MYRIAD_ORDER, MYRIAD_PROFILE, MYRIAD_PRODUCTS, MYRIAD_MIN_COVERAGE_PERCENT
+    from trng_iching.observations.myriad import myriad_window, valid_block_coverage
 
     if record.get('schema_version') != '0.4.0' or record.get('mode') != MYRIAD_MODE or 'randomness' in record:
         raise ValueError('Invalid Myriad Phenomena profile')
@@ -219,7 +219,7 @@ def validate_web_myriad_record(record):
     Calendar context is optional presentation data; the embedded assembly is
     replayed exactly. No provider is contacted and no native profile is changed.
     """
-    from observations.myriad import assemble_oulu_candidate
+    from trng_iching.observations.myriad import assemble_oulu_candidate
 
     if (record.get('schema_version') != 'myriad-web-research-record-v0.1'
             or record.get('mode') != 'web_myriad_phenomena_research'
@@ -345,7 +345,7 @@ SOLAR_TERM_NAMES = (
     "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至", "小寒", "大寒", "立春", "雨水", "驚蟄",
 )  # Skyfield almanac_east_asia.SOLAR_TERMS_ZHT order; index = floor(sun longitude / 15)
 _SEXAGENARY = frozenset(STEMS[i % 10] + BRANCHES[i % 12] for i in range(60))
-_SOLAR_TABLE_PATH = Path(__file__).resolve().parent / "web" / "solar_terms.json"
+_SOLAR_TABLE_PATH = Path(__file__).resolve().parents[1] / "web" / "solar_terms.json"
 _SOLAR_TABLE_SHA256 = "d0a9042959d843ffbe4216843b6d97afb0e4437527b8116a8cf2fb128f92487e"
 _EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 _solar_table = None

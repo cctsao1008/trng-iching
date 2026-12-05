@@ -41,8 +41,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from astronomy import PinnedEphemeris  # noqa: E402
-from lunisolar import calculate_four_pillars  # noqa: E402
+from trng_iching.astronomy import PinnedEphemeris  # noqa: E402
+from trng_iching.lunisolar import calculate_four_pillars  # noqa: E402
 
 OUT = ROOT / "web" / "solar_terms.json"
 KERNEL = ROOT / "data" / "de440s.bsp"

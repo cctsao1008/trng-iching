@@ -1,8 +1,8 @@
 """Shared observation helpers and Heaven and Earth evidence envelope."""
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
-from method_profiles import HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_PROFILES
-from timeutil import parse_iso
+from trng_iching.method_profiles import HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_PROFILES
+from trng_iching.timeutil import parse_iso
 
 
 def epoch(x):

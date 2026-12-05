@@ -34,7 +34,12 @@ async function initialize(){
  const py=await loadPyodide({indexURL:PYODIDE});
  await py.loadPackage(["numpy","micropip","certifi"]);
  await py.runPythonAsync("import micropip\nawait micropip.install(['skyfield==1.55','jplephem==2.24','sgp4==2.27'])");
- await loadModules(py,["timeutil.py","astronomy.py","lunisolar.py"]);
+ // Jekyll does not publish _-prefixed files; create the package marker in WASM FS.
+ // The WASM FS mirrors the repository (trng_iching/ beside web/ and data/) so the
+ // modules' parents[1] data paths resolve the same way as in the native checkout.
+ py.FS.mkdirTree(DIRECTORY+"/trng_iching");
+ py.FS.writeFile(DIRECTORY+"/trng_iching/__init__.py",new Uint8Array(0));
+ await loadModules(py,["trng_iching/timeutil.py","trng_iching/astronomy.py","trng_iching/lunisolar.py"]);
  const kernel=await sameOriginFile("../data/de440s.bsp",KERNEL_BYTES);
  if(kernel.length!==KERNEL_BYTES)throw Error("kernel_size");
  const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",kernel)),b=>b.toString(16).padStart(2,"0")).join("");
@@ -45,9 +50,9 @@ import sys, json, skyfield
 from pathlib import Path
 from importlib.metadata import version
 sys.path.insert(0, "/tmp/trng_iching_web")
-from timeutil import parse_iso
-from astronomy import PinnedEphemeris
-from lunisolar import calculate_four_pillars
+from trng_iching.timeutil import parse_iso
+from trng_iching.astronomy import PinnedEphemeris
+from trng_iching.lunisolar import calculate_four_pillars
 assert skyfield.__version__ == "1.55"
 assert version("jplephem") == "2.24"
 assert version("sgp4") == "2.27"
@@ -66,25 +71,25 @@ def web_snapshot(stamp):
  return py;
 }
 async function initializePhysical(py){
- // The native observations/__init__.py contains only a docstring. Jekyll may
- // omit underscore-prefixed files, so create the package marker in WASM FS.
- py.FS.mkdirTree(DIRECTORY+"/observations");
- py.FS.writeFile(DIRECTORY+"/observations/__init__.py",new Uint8Array(0));
- await loadModules(py,["iching.py","method_profiles.py","transport.py","observations/common.py","observations/noaa.py","observations/myriad.py","observations/heaven_earth.py","observations/market.py","observations/wood_daily.py"]);
+ // The native trng_iching/observations/__init__.py contains only a docstring. Jekyll
+ // omits underscore-prefixed files, so create the package marker in WASM FS.
+ py.FS.mkdirTree(DIRECTORY+"/trng_iching/observations");
+ py.FS.writeFile(DIRECTORY+"/trng_iching/observations/__init__.py",new Uint8Array(0));
+ await loadModules(py,["trng_iching/iching.py","trng_iching/method_profiles.py","trng_iching/transport.py","trng_iching/observations/common.py","trng_iching/observations/noaa.py","trng_iching/observations/myriad.py","trng_iching/observations/heaven_earth.py","trng_iching/observations/market.py","trng_iching/observations/wood_daily.py"]);
  await py.runPythonAsync(`
 import hashlib, base64
 from datetime import timedelta
 from decimal import Decimal
-from astronomy import validate_earth_endpoint
-from observations.myriad import (myriad_window, myriad_block_trend, native_source_url,
+from trng_iching.astronomy import validate_earth_endpoint
+from trng_iching.observations.myriad import (myriad_window, myriad_block_trend, native_source_url,
     parse_intermagnet_iaga, parse_nmdb_nest, oulu_station_url, parse_oulu_station, oulu_candidate_trend,
     OULU_ASSEMBLY_OPERATIONS, assemble_oulu_candidate)
-from method_profiles import MYRIAD_PRODUCTS
+from trng_iching.method_profiles import MYRIAD_PRODUCTS
 from urllib.parse import urlencode
-from observations.heaven_earth import normalize, from_http
-from transport import endpoint, validate_payload, _decode_response, iso
-from observations.noaa import parse_water, parse_solar_product
-from timeutil import iso_utc
+from trng_iching.observations.heaven_earth import normalize, from_http
+from trng_iching.transport import endpoint, validate_payload, _decode_response, iso
+from trng_iching.observations.noaa import parse_water, parse_solar_product
+from trng_iching.timeutil import iso_utc
 
 def web_mph_plan():
     return json.dumps([operation for _, operation in OULU_ASSEMBLY_OPERATIONS])
@@ -275,7 +280,7 @@ def web_physical(operation, stamp, payload):
 async function initializeHeavenEarth(py){
  await py.loadPackage(["pandas"]);
  await py.runPythonAsync("import micropip\nawait micropip.install(['exchange-calendars==4.13.1', 'tzdata'])");
- await loadModules(py,["records.py","heaven_earth_fixture.py","heaven_earth_record.py"]);
+ await loadModules(py,["trng_iching/records.py","trng_iching/heaven_earth_fixture.py","trng_iching/heaven_earth_record.py"]);
  await py.runPythonAsync(`
 from datetime import datetime, timezone, timedelta
 from importlib.metadata import version
@@ -283,7 +288,7 @@ from zoneinfo import ZoneInfo
 import exchange_calendars as xc
 assert version("exchange-calendars") == xc.__version__ == "4.13.1"
 ZoneInfo("Asia/Taipei")
-from method_profiles import HEAVEN_EARTH_ACQUISITION_ORDER, HEAVEN_EARTH_LINE_ORDER
+from trng_iching.method_profiles import HEAVEN_EARTH_ACQUISITION_ORDER, HEAVEN_EARTH_LINE_ORDER
 
 def web_he_observation_json(operation, stamp, metadata_json, body_b64):
     # The normalized native record travels as a JSON string to keep exact decimals.
@@ -292,7 +297,7 @@ def web_he_observation_json(operation, stamp, metadata_json, body_b64):
                       ensure_ascii=False, allow_nan=False)
 
 def web_he_wood_json(stamp, metadata_json, body_b64):
-    from observations.wood_daily import from_archive
+    from trng_iching.observations.wood_daily import from_archive
     record = from_archive(parse_iso(stamp), json.loads(metadata_json),
                           base64.b64decode(body_b64, validate=True))
     return json.dumps(json.dumps(record, ensure_ascii=False, allow_nan=False, default=str),
@@ -311,7 +316,7 @@ def web_he_earth_json(stamp):
 
 def web_he_preflight(stamp, completed, records_json):
     """Native validation of all five domains before any entropy is requested."""
-    from observations.heaven_earth import validate_selected_observation
+    from trng_iching.observations.heaven_earth import validate_selected_observation
     anchor, end = parse_iso(stamp), parse_iso(completed)
     if anchor.utcoffset() != timedelta(0) or end.utcoffset() != timedelta(0) or end < anchor:
         raise ValueError("five-domain chronology")
@@ -337,8 +342,8 @@ def web_he_preflight(stamp, completed, records_json):
 
 def web_he_project(stamp, completed, before, records_json, sample_json):
     """Assemble once and project the canonical 0.5.0 record; native validators run inside."""
-    from heaven_earth_fixture import assemble_validated_lines
-    from heaven_earth_record import project_browser_formed
+    from trng_iching.heaven_earth_fixture import assemble_validated_lines
+    from trng_iching.heaven_earth_record import project_browser_formed
     raw = json.loads(records_json)
     symbolic = [raw[d] for d in HEAVEN_EARTH_LINE_ORDER[:-1]]
     sample = json.loads(sample_json)

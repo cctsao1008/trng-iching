@@ -109,7 +109,8 @@ jobs:
           ref: ${{ needs.check.outputs.sha }}
       - uses: actions/configure-pages@v5
       # Same Jekyll build the former branch deployment ran, so the site is unchanged
-      # (README at the site root; root *.py and data/ served for the Web Worker).
+      # (README at the site root; trng_iching/**/*.py and data/ served for the Web Worker;
+      # Jekyll omits _-prefixed files, so the Worker creates the package markers).
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./

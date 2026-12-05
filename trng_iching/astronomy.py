@@ -12,9 +12,9 @@ import math
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
-from timeutil import iso_utc
+from trng_iching.timeutil import iso_utc
 
-_LOG = logging.getLogger("trng_iching."+__name__)
+_LOG = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------

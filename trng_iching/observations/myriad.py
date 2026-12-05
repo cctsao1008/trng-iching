@@ -8,15 +8,15 @@ from datetime import timedelta, timezone
 from decimal import Decimal
 from urllib.parse import urlencode
 
-from iching import line_from_trend, cast_from_lines
-from method_profiles import MYRIAD_PRODUCTS, MYRIAD_MIN_COVERAGE_PERCENT
-from observations.common import aware, grid_floor, number, utc_label
-from timeutil import parse_iso, iso_utc
-from observations.noaa import parse_solar_product, parse_water
-from transport import (MAX_BYTES, TIMEOUT, TransportError, _decode_response,
+from trng_iching.iching import line_from_trend, cast_from_lines
+from trng_iching.method_profiles import MYRIAD_PRODUCTS, MYRIAD_MIN_COVERAGE_PERCENT
+from trng_iching.observations.common import aware, grid_floor, number, utc_label
+from trng_iching.timeutil import parse_iso, iso_utc
+from trng_iching.observations.noaa import parse_solar_product, parse_water
+from trng_iching.transport import (MAX_BYTES, TIMEOUT, TransportError, _decode_response,
                        acquire_observation, default_fetch, iso, utcnow, windows_fetch, urllib_fetch)
 
-_LOG = logging.getLogger("trng_iching."+__name__)
+_LOG = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # Myriad Phenomena source acquisition, native-label selection and R-Trend mapping

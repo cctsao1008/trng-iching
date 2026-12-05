@@ -10,7 +10,7 @@ import logging
 import re
 from decimal import Decimal, InvalidOperation
 
-_LOG = logging.getLogger("trng_iching."+__name__)
+_LOG = logging.getLogger(__name__)
 
 
 

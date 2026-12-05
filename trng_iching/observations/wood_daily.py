@@ -10,11 +10,11 @@ from datetime import date, timedelta
 from decimal import Decimal
 from zoneinfo import ZoneInfo
 
-from iching import line_from_trend
-from observations.common import base, epoch, number
-from transport import _decode_response, default_fetch, iso, utcnow
+from trng_iching.iching import line_from_trend
+from trng_iching.observations.common import base, epoch, number
+from trng_iching.transport import _decode_response, default_fetch, iso, utcnow
 
-from method_profiles import WOOD_DAILY_PROFILE as PROFILE, WOOD_DAILY_SOURCE as SOURCE
+from trng_iching.method_profiles import WOOD_DAILY_PROFILE as PROFILE, WOOD_DAILY_SOURCE as SOURCE
 SOURCE_URL = "https://openapi.twse.com.tw/v1/indicesReport/MFI94U"
 ARCHIVE_URL = "https://cctsao1008.github.io/trng-iching/data/twse_mfi94u_snapshots.json"
 ARCHIVE_SCHEMA = "twse-mfi94u-snapshots-v1"

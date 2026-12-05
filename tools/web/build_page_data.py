@@ -35,7 +35,7 @@ def cited(refs):
     """The references a reader is shown for one dataset record, by native traditions_view's
     rule: a digital transcription ("text") is dropped when a printed witness of the same
     work supports the same record; exact duplicates are dropped; order is kept."""
-    from traditions_view import _WORKS  # the native citation catalog: one rule for both surfaces
+    from trng_iching.traditions_view import _WORKS  # the native citation catalog: one rule for both surfaces
     printed = {_WORKS[r["source_id"]][0] for r in refs if _WORKS[r["source_id"]][1] == "print"}
     out = []
     for r in refs:

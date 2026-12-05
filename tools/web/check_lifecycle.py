@@ -113,7 +113,7 @@ async def main(launch):
         b2=await p.evaluate("currentContext.astro"); check("D1 snapshot cancelled by new cast: worker kept", a=="loading" and b2=="idle" and s["w"]=={"made":1,"term":0}, (a,b2,s))
         await p.close()
         # Export both depths from one offline, fixed-input Quantum transaction.
-        from human_view import render_human
+        from trng_iching.human_view import render_human
         p=await page_for(b,100,"hang")
         await p.check('input[value="quantum"]')
         samples=[]
@@ -210,10 +210,10 @@ async def main(launch):
 
 async def live_he(launch):
     """Explicit one-shot acceptance against deployed Pages; never run on schedule."""
-    from observations import wood_daily as wood
-    from records import validate_heaven_earth_record, validate_record_context
-    from human_view import render_human
-    from transport import default_fetch, utcnow, iso
+    from trng_iching.observations import wood_daily as wood
+    from trng_iching.records import validate_heaven_earth_record, validate_record_context
+    from trng_iching.human_view import render_human
+    from trng_iching.transport import default_fetch, utcnow, iso
 
     archive = ROOT / "data" / "twse_mfi94u_snapshots.json"
     anchor = utcnow()

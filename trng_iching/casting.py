@@ -13,13 +13,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from threading import Lock
 
-from astronomy import PinnedEphemeris, UTC_PLUS_8
-from iching import cast_from_hex, YARROW_METHOD
-from lunisolar import calculate_four_pillars, lookup_hko_date
-from timeutil import iso_utc, parse_iso
-from transport import QRNG_ENDPOINTS, TransportError, acquire_trng_bytes
+from trng_iching.astronomy import PinnedEphemeris, UTC_PLUS_8
+from trng_iching.iching import cast_from_hex, YARROW_METHOD
+from trng_iching.lunisolar import calculate_four_pillars, lookup_hko_date
+from trng_iching.timeutil import iso_utc, parse_iso
+from trng_iching.transport import QRNG_ENDPOINTS, TransportError, acquire_trng_bytes
 
-_LOG = logging.getLogger("trng_iching."+__name__)
+_LOG = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------

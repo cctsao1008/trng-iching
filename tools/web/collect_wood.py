@@ -12,8 +12,8 @@ import tempfile
 from datetime import timedelta
 from pathlib import Path
 
-from observations import wood_daily as wood
-from transport import _decode_response, iso, utcnow
+from trng_iching.observations import wood_daily as wood
+from trng_iching.transport import _decode_response, iso, utcnow
 
 ROOT = Path(__file__).resolve().parents[2]
 ARCHIVE = ROOT / "data" / "twse_mfi94u_snapshots.json"

@@ -13,18 +13,18 @@ import re
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
-from iching import line_from_trend
-from timeutil import parse_iso
-from method_profiles import (EARTH_KERNEL_SHA256, HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_PROFILES,
+from trng_iching.iching import line_from_trend
+from trng_iching.timeutil import parse_iso
+from trng_iching.method_profiles import (EARTH_KERNEL_SHA256, HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_PROFILES,
                              WOOD_COMPOSITE_PROFILE, WOOD_COMPOSITE_SOURCE, WOOD_DAILY_PROFILE,
                              LEGACY_HEAVEN_EARTH_CONTRACT_VERSION)
-from transport import _decode_response, acquire_observation, endpoint
-from observations.common import aware, base, epoch, grid_floor, number
-from observations.market import replay_wood_composite, wood_requests
-from observations import wood_daily
-from observations.noaa import FLAGS, parse_solar, parse_water
+from trng_iching.transport import _decode_response, acquire_observation, endpoint
+from trng_iching.observations.common import aware, base, epoch, grid_floor, number
+from trng_iching.observations.market import replay_wood_composite, wood_requests
+from trng_iching.observations import wood_daily
+from trng_iching.observations.noaa import FLAGS, parse_solar, parse_water
 
-_LOG = logging.getLogger("trng_iching."+__name__)
+_LOG = logging.getLogger(__name__)
 
 HEAVEN_EARTH_HTTP={'Metal':'metal','Water':'water','Fire':'fire'}
 
@@ -206,7 +206,7 @@ def _validate_observation_provenance(r, domain, anchor, completed):
 
 def _replay_selected_observation(r, domain, anchor, times):
     """Reapply native QC, endpoint selection and R-Trend without external I/O."""
-    from astronomy import validate_earth_endpoint
+    from trng_iching.astronomy import validate_earth_endpoint
 
     if domain == 'Wood':
         legacy = r['contract'] == LEGACY_HEAVEN_EARTH_CONTRACT_VERSION

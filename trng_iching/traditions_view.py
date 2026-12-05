@@ -8,8 +8,8 @@ IDs) never reach the reader; they stay in the datasets and their source files.
 import json
 import re
 
-import traditions
-from display_text import DATA, display_width, indented, line_name, readable_url, variant_rows
+from trng_iching import traditions
+from trng_iching.display_text import DATA, display_width, indented, line_name, readable_url, variant_rows
 
 _ELEMENT = {"wood": "木", "fire": "火", "earth": "土", "metal": "金", "water": "水"}
 _RELATIVE = {"sibling": "兄弟", "offspring": "子孫", "wealth": "妻財", "officer": "官鬼", "parent": "父母"}

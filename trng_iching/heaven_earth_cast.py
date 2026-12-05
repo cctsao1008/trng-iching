@@ -9,20 +9,20 @@ from __future__ import annotations
 import logging
 from datetime import datetime, timedelta
 
-from casting import (
+from trng_iching.casting import (
     cast_context, check_casting_time, debug_failure, failure_reason, form_once, no_hexagram,
     present_cast_result,
 )
-from iching import top_line_entropy, YARROW_TOP_METHOD
-from method_profiles import (
+from trng_iching.iching import top_line_entropy, YARROW_TOP_METHOD
+from trng_iching.method_profiles import (
     HEAVEN_EARTH_ACQUISITION_ORDER, HEAVEN_EARTH_LINE_ORDER,
     HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE,
     SOURCE_POLICY_REVIEW,
 )
-from timeutil import iso_utc, parse_iso
-from transport import QRNG_ENDPOINTS, acquire_trng_bytes, transport_label, utcnow
+from trng_iching.timeutil import iso_utc, parse_iso
+from trng_iching.transport import QRNG_ENDPOINTS, acquire_trng_bytes, transport_label, utcnow
 
-_LOG = logging.getLogger("trng_iching."+__name__)
+_LOG = logging.getLogger(__name__)
 
 
 # Sources are acquired in a fixed order; lines are assembled in the symbolic order.
@@ -72,9 +72,9 @@ def observe_and_cast(*, source, session, audit=False):
     The returned redacted diagnostic is separate from the in-process cast.
     Assembly success is not a claim of complete reference or presentation.
     """
-    from observations import heaven_earth as observed  # lazy: keeps Quantum startup free of market deps
-    from astronomy import JPL_DE440S_SHA256, EARTH_SKYFIELD_VERSION
-    from iching import cast_from_lines
+    from trng_iching.observations import heaven_earth as observed  # lazy: keeps Quantum startup free of market deps
+    from trng_iching.astronomy import JPL_DE440S_SHA256, EARTH_SKYFIELD_VERSION
+    from trng_iching.iching import cast_from_lines
 
     summary = dict(status='aborted', source=source, events=[], domains=[],
                    resolved_domains=0, five_domain_http_attempts=0, qrng_logical_attempts=0,
@@ -212,7 +212,7 @@ def project(formed, summary, *, ephemeris, reference, audit, session):
     context['mode'] = HEAVEN_EARTH_MODE
     context['capture']['cast_time_source'] = 'live_common_five_domain_anchor_not_qrng_receive_time'
     record = present_cast_result(context, audit=audit)
-    from heaven_earth_record import compact_provenance
+    from trng_iching.heaven_earth_record import compact_provenance
     provenance, evidence, wood, entropy = compact_provenance(
         formed['records'], summary, formed['sample']['raw_hex'], formed['cast']['method'])
     summary['selected_evidence_sha256'] = provenance['selected_evidence_sha256']

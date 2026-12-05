@@ -70,7 +70,7 @@ def _noaa_bodies(anchor):
 def _wood_record(ns, anchor):
     """Test-only TWSE archive, including a previous-month close."""
     import hashlib
-    from observations import wood_daily as market
+    from trng_iching.observations import wood_daily as market
     schedule = market.schedule(anchor)
     snapshots = []
     for month in sorted({s["day"][:7] for s in schedule}):
@@ -149,8 +149,14 @@ def heaven_earth_path(ns, failures):
     h = record["hexagram"]
     print("HE record:", record["mode"], record["status"], h["lines_bottom_to_top"],
           h["primary"]["number"], "->", h["relating"]["number"])
-    from human_view import render_human
-    from records import validate_heaven_earth_record
+    # Human View is native-only (not in the Worker manifests). Resolve it and its
+    # dependencies from the checkout after the copied Worker modules, as the flat
+    # layout did; the Worker-path calls above saw only the manifest modules.
+    package = sys.modules["trng_iching"]
+    if str(ROOT / "trng_iching") not in package.__path__:
+        package.__path__.append(str(ROOT / "trng_iching"))
+    from trng_iching.human_view import render_human
+    from trng_iching.records import validate_heaven_earth_record
     validate_heaven_earth_record(record)
     render_human(record)
     print("HE record: native validator and Human View accept it")
@@ -176,8 +182,8 @@ def myriad_coverage_path(ns):
     """Offline v0.3 boundary tests, including the owner's four-null pattern."""
     from copy import deepcopy
     from decimal import Decimal
-    from observations.noaa import parse_solar_product
-    from observations.myriad import myriad_block_trend, myriad_window, valid_block_coverage
+    from trng_iching.observations.noaa import parse_solar_product
+    from trng_iching.observations.myriad import myriad_block_trend, myriad_window, valid_block_coverage
     anchor = ns["parse_iso"](STAMP)
     start, end = myriad_window(anchor)
     flags = dict.fromkeys(("overall_quality", "max_convergence_flag", "max_data_flag",
@@ -262,8 +268,12 @@ def main():
         for name in modules:
             (tmp / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / name, tmp / name)
-        (tmp / "observations").mkdir(exist_ok=True)
-        (tmp / "observations" / "__init__.py").touch()
+        # The Worker creates these markers (Jekyll does not publish _-prefixed files).
+        # Without them tmp/trng_iching would be a namespace portion and the checkout's
+        # regular package would shadow the copied modules.
+        (tmp / "trng_iching" / "observations").mkdir(parents=True, exist_ok=True)
+        (tmp / "trng_iching" / "__init__.py").touch()
+        (tmp / "trng_iching" / "observations" / "__init__.py").touch()
         shutil.copy(ROOT / "data" / "de440s.bsp", tmp / "de440s.bsp")
         ns = {}
         for block in blocks:

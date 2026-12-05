@@ -16,7 +16,7 @@ from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 from urllib.request import HTTPSHandler, HTTPRedirectHandler, Request, build_opener
 
-from observations.market import wood_schedule
+from trng_iching.observations.market import wood_schedule
 
 CSV_URL = "https://www.taifex.com.tw/data_gov/taifex_open_data.asp?data_name=DailyMarketReportFut"
 ORIGIN = "https://cctsao1008.github.io"

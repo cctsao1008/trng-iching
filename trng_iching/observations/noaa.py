@@ -1,9 +1,9 @@
 """Source-native NOAA parsers, independent of symbolic line ordering."""
 import logging
 from decimal import Decimal
-from observations.common import number, utc_label
+from trng_iching.observations.common import number, utc_label
 
-_LOG = logging.getLogger("trng_iching."+__name__)
+_LOG = logging.getLogger(__name__)
 
 SOLAR_PRODUCT_FLAGS={
  'D03': ('overall_quality','max_telemetry_flag','max_data_flag'),

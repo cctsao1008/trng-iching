@@ -10,19 +10,19 @@ from __future__ import annotations
 import logging
 from datetime import datetime
 
-from astronomy import PinnedEphemeris
-from casting import (
+from trng_iching.astronomy import PinnedEphemeris
+from trng_iching.casting import (
     cast_context, check_casting_time, debug_failure, failure_reason, form_once, no_hexagram,
     present_cast_result,
 )
-from iching import cast_from_lines
-from method_profiles import MYRIAD_ORDER, MYRIAD_PROFILE, MYRIAD_MIN_COVERAGE_PERCENT
-from observations.myriad import myriad_window, observe_myriad_domain
-from records import validate_myriad_record
-from timeutil import iso_utc
-from transport import utcnow
+from trng_iching.iching import cast_from_lines
+from trng_iching.method_profiles import MYRIAD_ORDER, MYRIAD_PROFILE, MYRIAD_MIN_COVERAGE_PERCENT
+from trng_iching.observations.myriad import myriad_window, observe_myriad_domain
+from trng_iching.records import validate_myriad_record
+from trng_iching.timeutil import iso_utc
+from trng_iching.transport import utcnow
 
-_LOG = logging.getLogger("trng_iching."+__name__)
+_LOG = logging.getLogger(__name__)
 
 
 class Attempt:

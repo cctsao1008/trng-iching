@@ -3,7 +3,7 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import unquote
 
-DATA = Path(__file__).resolve().parent / "data"
+DATA = Path(__file__).resolve().parents[1] / "data"
 
 _POSITION = ("初", "二", "三", "四", "五", "上")
 

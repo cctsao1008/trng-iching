@@ -8,10 +8,10 @@ other client can use the same data.
 """
 import json
 
-from display_text import DATA
-from iching import YANG, line_bits
-from lunisolar import BRANCHES, STEMS
-from timeutil import parse_iso
+from trng_iching.display_text import DATA
+from trng_iching.iching import YANG, line_bits
+from trng_iching.lunisolar import BRANCHES, STEMS
+from trng_iching.timeutil import parse_iso
 
 TRADITIONS = ("bianzhan", "meihua", "najia")  # display order
 

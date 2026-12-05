@@ -3,12 +3,12 @@ import hashlib
 import json
 
 from datetime import timedelta, timezone
-from iching import top_line_entropy, YARROW_TOP_METHOD
-from method_profiles import (
+from trng_iching.iching import top_line_entropy, YARROW_TOP_METHOD
+from trng_iching.method_profiles import (
     HEAVEN_EARTH_CONTRACT_VERSION, HEAVEN_EARTH_LINE_ORDER,
     HEAVEN_EARTH_LINE_ORDER_VERSION, HEAVEN_EARTH_MODE, SOURCE_POLICY_REVIEW,
 )
-from timeutil import parse_iso
+from trng_iching.timeutil import parse_iso
 
 _HEAVEN_EARTH_DOMAINS = HEAVEN_EARTH_LINE_ORDER[:-1]
 _HEAVEN_EARTH_BOUNDARY = 'selected_endpoints_not_full_history_or_independent_provider_authentication'
@@ -20,7 +20,7 @@ def compact_provenance(records, summary, raw_hex, line_method):
     keys = ('domain', 'source', 'status', 'anchor', 'endpoint_times', 'input_sha256', 'line')
     evidence = [{k: r[k] for k in keys} for r in records]
     wood = next(r for r in records if r['domain'] == 'Wood')
-    from observations.wood_daily import ATTRIBUTION
+    from trng_iching.observations.wood_daily import ATTRIBUTION
     evidence[2].update(wood_profile=wood['profile'], wood_endpoints=wood['endpoints'], wood_attribution=ATTRIBUTION)
     component_http_attempts = 3 + len(wood['component_requests'])
     digest = hashlib.sha256(json.dumps(evidence, sort_keys=True, separators=(',', ':'),
@@ -56,10 +56,10 @@ def project_browser_formed(formed, summary):
     cleared and a real five-domain transaction is available. Provenance checks
     are consistency checks, not independent authentication.
     """
-    from observations.heaven_earth import validate_selected_observation
-    from heaven_earth_fixture import assemble_validated_lines
-    from lunisolar import calculate_four_pillars
-    from records import validate_heaven_earth_record, validate_record_context
+    from trng_iching.observations.heaven_earth import validate_selected_observation
+    from trng_iching.heaven_earth_fixture import assemble_validated_lines
+    from trng_iching.lunisolar import calculate_four_pillars
+    from trng_iching.records import validate_heaven_earth_record, validate_record_context
 
     def require(ok, message):
         if not ok:

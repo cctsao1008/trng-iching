@@ -11,12 +11,12 @@ from decimal import Decimal
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
-from iching import line_from_trend
-from method_profiles import WOOD_COMPOSITE_PROFILE
-from observations.common import base, epoch, number
-from transport import MAX_BYTES, TransportError, _decode_response, default_fetch, iso, utcnow
+from trng_iching.iching import line_from_trend
+from trng_iching.method_profiles import WOOD_COMPOSITE_PROFILE
+from trng_iching.observations.common import base, epoch, number
+from trng_iching.transport import MAX_BYTES, TransportError, _decode_response, default_fetch, iso, utcnow
 
-_LOG = logging.getLogger("trng_iching."+__name__)
+_LOG = logging.getLogger(__name__)
 
 TWSE_INDEX = 'https://www.twse.com.tw/indicesReport/MFI94U?'
 TAIFEX_TX = 'https://www.taifex.com.tw/cht/3/futDataDown'

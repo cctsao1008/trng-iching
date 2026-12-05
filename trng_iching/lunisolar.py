@@ -18,11 +18,11 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-_LOG = logging.getLogger("trng_iching."+__name__)
+_LOG = logging.getLogger(__name__)
 
 
 SOURCE_URL = "https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T{year}c.txt"
-REFERENCE_FILE = Path(__file__).resolve().parent / "data" / "calendar_reference.json"
+REFERENCE_FILE = Path(__file__).resolve().parents[1] / "data" / "calendar_reference.json"
 DATA_VERSION = "hko-month-starts-v1"
 _ROW = re.compile(r"^\s*(\d{4})年(\d{1,2})月(\d{1,2})日\s+(\S+)")
 _MONTHS = {
