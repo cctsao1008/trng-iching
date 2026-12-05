@@ -115,6 +115,20 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      # Real Pyodide initialization of the production Worker against this exact artifact
+      # (snapshot, then astronomy/physical/Heaven and Earth runtimes up to "ready"); no
+      # provider or QRNG request, no cast (#29). Skipped on schedule so a jsDelivr/PyPI
+      # outage never blocks routine Wood collection or a data-only deploy.
+      - if: github.event_name != 'schedule'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Real Pyodide initialization (production Worker, built site)
+        if: github.event_name != 'schedule'
+        timeout-minutes: 15
+        run: |
+          python -m pip install playwright
+          python -m tools.web.check_lifecycle --pyodide-init _site --executable "$(command -v google-chrome)"
       - uses: actions/upload-pages-artifact@v3
       - id: deployment
         uses: actions/deploy-pages@v4

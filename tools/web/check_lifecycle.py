@@ -11,6 +11,14 @@ lock after init) and records acquisitions. All external requests are blocked. Ch
 cancel/keep/restart, init and operation time limits (fake clock), late cancel and
 recast-after-cancel, and Heaven and Earth (public selection, cancel, busy refusal,
 240 s limit, init failure, record identity failure). No Pyodide, no providers, no files written.
+
+    python -m tools.web.check_lifecycle --pyodide-init _site   # real Pyodide, production Worker (#29)
+serves DIR (CI: the Jekyll-built Pages artifact) and initializes the production Worker in
+real Pyodide: a snapshot, then heaven-earth:cast up to its "ready" message (astronomy,
+physical and Heaven and Earth runtimes), after which the Worker is terminated. Requests
+(the Worker's included) to any host other than the Pyodide/PyPI hosts and the local server
+are aborted in the browser, so no observation, Wood archive or QRNG request leaves it;
+nothing is cast.
 """
 import argparse
 import asyncio
@@ -301,6 +309,70 @@ async def live_he(launch):
             await browser.close()
 
 
+# Runtime downloads only; every other request (Worker included) is aborted in the browser.
+RUNTIME_HOSTS = ("cdn.jsdelivr.net", "pypi.org", "files.pythonhosted.org")
+INIT_JS = """async () => {
+    const w = new Worker("astronomy-worker.js?load=pyodide-init-check", {type: "module"});
+    const t0 = performance.now(), out = {};
+    const send = (msg) => new Promise(resolve => {
+        const timer = setTimeout(() => resolve({ok: false, error: "timeout_600s"}), 600000);
+        w.onmessage = ({data}) => { clearTimeout(timer); resolve(data); };
+        w.onerror = (e) => { clearTimeout(timer); resolve({ok: false, error: String(e.message || "worker_error")}); };
+        w.postMessage(msg);
+    });
+    try {
+        const snap = await send({id: 1, operation: "snapshot", timestamp: "2026-12-05T17:41:28.000Z"});
+        out.snapshot = snap.ok === true ? {ok: true, ganzhi: snap.result.ganzhi, s: (performance.now() - t0) / 1000}
+                                        : {ok: false, stage: snap.stage, detail: snap.detail || snap.error};
+        if (!out.snapshot.ok) return out;
+        const t1 = performance.now();
+        const he = await send({id: 2, operation: "heaven-earth:cast", timestamp: "2026-12-05T17:41:28.000Z",
+                               heaven_earth_acknowledged: true, progress: true});
+        out.heaven_earth = he.progress === "ready" ? {ok: true, s: (performance.now() - t1) / 1000}
+                         : {ok: false, stage: he.stage, detail: he.detail || he.error || "unexpected_result"};
+        return out;
+    } finally { w.terminate(); }
+}"""
+
+
+async def pyodide_init(launch, directory):
+    """Real Pyodide initialization of the production Worker; no providers, no cast (#29)."""
+    server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(directory)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    local = f"127.0.0.1:{server.server_port}"
+    hosts = {}
+    try:
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(**launch)
+            context = await browser.new_context()
+            async def allow_runtime_only(route):
+                host = route.request.url.split("/")[2]
+                if host in RUNTIME_HOSTS or host == local:
+                    await route.continue_()
+                else:
+                    hosts.setdefault(host, set()).add("blocked")
+                    await route.abort("blockedbyclient")
+            await context.route("**/*", allow_runtime_only)
+            page = await context.new_page()
+            def seen(request):
+                host = request.url.split("/")[2]
+                if host not in RUNTIME_HOSTS and host != local:
+                    hosts.setdefault(host, set()).add("completed")
+            page.on("requestfinished", seen)
+            await page.goto(f"http://127.0.0.1:{server.server_port}/web/index.html")
+            out = await page.evaluate(INIT_JS)
+            await browser.close()
+    finally:
+        server.shutdown()
+    print("snapshot:", out.get("snapshot"))
+    print("heaven-earth init (astronomy, physical, Heaven and Earth):", out.get("heaven_earth", "not run"))
+    print("other hosts attempted:", {h: sorted(v) for h, v in hosts.items()} or "none")
+    leaked = [h for h, v in hosts.items() if "completed" in v]
+    ok = out.get("snapshot", {}).get("ok") and out.get("heaven_earth", {}).get("ok") and not leaked
+    print("RESULT:", "PASS" if ok else "FAIL" + (f" (non-runtime host completed: {leaked})" if leaked else ""))
+    return 0 if ok else 1
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -311,10 +383,14 @@ if __name__=="__main__":
     ap.add_argument("--channel",help="installed browser channel, e.g. msedge or chrome")
     ap.add_argument("--executable",help="path to a Chromium-based browser")
     ap.add_argument("--live-he", action="store_true", help="One explicit live Pages HE acceptance; no retry")
+    ap.add_argument("--pyodide-init", metavar="DIR", type=Path,
+                    help="Real Pyodide initialization of the production Worker served from DIR; no providers")
     a=ap.parse_args()
     launch={"channel":a.channel} if a.channel else {"executable_path":a.executable,"args":["--no-sandbox"]} if a.executable else {}
     if a.live_he:
         sys.exit(asyncio.run(live_he(launch)))
+    if a.pyodide_init:
+        sys.exit(asyncio.run(pyodide_init(launch, a.pyodide_init)))
     server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     URL=f"http://127.0.0.1:{server.server_port}/web/index.html"
