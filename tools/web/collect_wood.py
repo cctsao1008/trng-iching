@@ -30,7 +30,7 @@ def append_snapshot(doc, raw, requested, received):
     """Pure merge; preserve original UTF-8 bytes and actual collection time."""
     if not requested <= received:
         raise ValueError("TWSE collection clock moved backwards")
-    rows = wood.parse_rows(raw)
+    wood.parse_rows(raw)  # validates the body; raises before any merge
     sha = hashlib.sha256(raw).hexdigest()
     snapshot = dict(requested_at_utc=iso(requested), retrieved_at_utc=iso(received),
                     sha256=sha, body_utf8=raw.decode("utf-8"))

@@ -46,10 +46,11 @@ def _utc(value):
 
 def check_dependencies():
     """Required only for Heaven and Earth; leave Quantum startup independent of Wood dependencies."""
+    from importlib import import_module
     from importlib.metadata import version
     from zoneinfo import ZoneInfo
     import exchange_calendars as xc
-    import pandas  # noqa: F401  (verify the import before any external acquisition)
+    import_module('pandas')  # verify the import before any external acquisition
     import skyfield
     _require(version('exchange-calendars') == xc.__version__ == '4.13.1', 'calendar version mismatch')
     _require(version('skyfield') == skyfield.__version__ == '1.55', 'Skyfield version mismatch')
