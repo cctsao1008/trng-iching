@@ -7,6 +7,7 @@ Run the three `check_*` scripts after changing `web/` or the data they mirror. N
 | File | Purpose |
 | --- | --- |
 | `wood_openapi_probe.py` | Probes the TWSE/TAIFEX OpenAPI coverage needed by Wood (#21). It is not a cast. Run with `python -m tools.web.wood_openapi_probe`. |
+| `build_page_data.py` | Generates the page's embedded `corpus` and `traditions-data` blocks from `data/*.json`, the single source. Run it after editing `zhouyi`, `bianzhan`, `meihua`, `najia` or their `*_sources.json`, then commit `web/index.html`. `--check` only reports whether the blocks are stale; `check_parity` checks the same. `python -m tools.web.build_page_data` |
 | `check_parity.py` | Offline Web/native parity of logic duplicated in the page: line assembly, the hex mapping, 變占/梅花/納甲, day/hour pillars, the solar-term table. Needs Node.js. `python -m tools.web.check_parity` |
 | `check_worker.py` | Offline check of the Python embedded in the Worker: pyflakes (if installed), every entry point the JavaScript calls exists, native execution of all Myriad channel plans, Earth and the snapshot. `python -m tools.web.check_worker` |
 | `check_lifecycle.py` | Browser check of the Worker lifecycle (cancel, restart, time limits, recast) against a fake Worker. Needs Playwright. `python -m tools.web.check_lifecycle --channel msedge` |

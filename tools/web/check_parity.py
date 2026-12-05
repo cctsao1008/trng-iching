@@ -8,7 +8,9 @@ modules. No network, no browser, no files written. Covers:
 - assemble (hex nibble -> line) vs iching.cast_from_hex: all 16 nibbles per position;
 - derive (變占 / 梅花 / 納甲) vs traditions.py: all 4096 sets, rotating day/month pillars;
 - pillars (day/hour) vs lunisolar.calculate_four_pillars: random and late-Zi instants;
-- solarLookup + solarPillars vs records' table lookup + calculate_four_pillars.
+- solarLookup + solarPillars vs records' table lookup + calculate_four_pillars;
+- the embedded corpus / traditions-data blocks vs what data/*.json generates
+  (tools/web/build_page_data.py).
 """
 import json
 import random
@@ -22,6 +24,7 @@ from iching import YARROW_METHOD, cast_from_hex, cast_from_lines
 from lunisolar import BRANCHES, STEMS, calculate_four_pillars
 import records
 import traditions as T
+from tools.web.build_page_data import stale as stale_page_data
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGE = ROOT / "web" / "index.html"
@@ -192,7 +195,10 @@ def main():
     for key, total in counts.items():
         print(f"{key:14s} {total - len(fails.get(key, [])):6d}/{total} identical"
               + (f"  first mismatches: {fails[key][:3]}" if key in fails else ""))
-    return 1 if fails else 0
+    old = stale_page_data()
+    print("page data      " + ("up to date with data/*.json" if not old else
+                               "STALE: " + ", ".join(old) + " (run: python -m tools.web.build_page_data)"))
+    return 1 if fails or old else 0
 
 
 if __name__ == "__main__":

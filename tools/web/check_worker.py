@@ -16,6 +16,7 @@ Pyodide is not needed. The script:
 No network requests. A temporary directory is created and removed.
 """
 import base64
+import importlib.util
 import json
 import re
 import shutil
@@ -38,8 +39,7 @@ def main():
     blocks = python_blocks(js)
     failures = []
 
-    try:
-        import pyflakes  # noqa: F401
+    if importlib.util.find_spec("pyflakes"):
         with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as f:
             f.write("\n".join(blocks))
         out = subprocess.run([sys.executable, "-m", "pyflakes", f.name], capture_output=True, text=True, encoding="utf-8").stdout
@@ -47,7 +47,7 @@ def main():
         undefined = [line for line in out.splitlines() if "undefined name" in line]
         print("pyflakes:", "no undefined names" if not undefined else undefined)
         failures += undefined
-    except ImportError:
+    else:
         print("pyflakes: not installed, skipped (pip install pyflakes)")
 
     modules = re.findall(r'"([a-z_/]+\.py)"', " ".join(re.findall(r"loadModules\(py,\[(.*?)\]\)", js)))
