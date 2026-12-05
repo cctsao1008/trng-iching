@@ -491,7 +491,7 @@ async function runMyriadResearch(researchAcknowledged){
   projected=projectMyriadResearch(assembly);
  }catch(e){
   castController=null;
-  if(controller.signal.aborted){record=null;busy=false;statusKey="mphCancelled";renderControls();renderResult();return {status:"cancelled",hexagram_formed:false}}
+  if(controller.signal.aborted){const refocus=document.activeElement===$("cancel-cast")||document.activeElement===document.body;record=null;busy=false;statusKey="mphCancelled";renderControls();renderResult();if(refocus)$("cast").focus();return {status:"cancelled",hexagram_formed:false}}
   record=Object.freeze({status:"no_hexagram",method:"mph",provider:"Oulu Web research",reason:String(e?.message||"research_worker_failed")});
   busy=false;statusKey="failure";renderControls();renderResult();$("result").focus();
   return {status:"error",hexagram_formed:false,reason:record.reason};
