@@ -120,6 +120,7 @@ def _wood_record(ns, anchor):
 
 
 def heaven_earth_path(ns, failures):
+    now = lambda: datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     anchor = ns["parse_iso"](HE_ANCHOR)
     bodies = _noaa_bodies(anchor)
     records = {}
@@ -134,7 +135,6 @@ def heaven_earth_path(ns, failures):
             body = json.dumps(bodies[domain.lower()]).encode()
             records[domain] = json.loads(ns["web_he_observation_json"](
                 op, HE_ANCHOR, json.dumps(_meta(url)), base64.b64encode(body).decode()))
-    now = lambda: datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     completed = now()
     pre = json.loads(ns["web_he_preflight"](HE_ANCHOR, completed, json.dumps(records)))
     print("HE preflight:", pre["status"], [(d["domain"], d["status"], d["line"]) for d in pre["domains"]])

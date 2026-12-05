@@ -370,7 +370,7 @@ function restartAstronomyWorker(worker){
  worker.terminate();if(astronomyWorker===worker)astronomyWorker=null;astronomyWarm=false;
  for(const fail of [...pendingAstronomy])fail(worker);
 }
-function requestAstronomy(timestamp,signal,operation="snapshot",onProgress){
+function requestAstronomy(timestamp,signal,operation="snapshot",onProgress,clock){
  const mph=operation==="live-research:mph:assemble-oulu",he=operation==="heaven-earth:cast";
  if(!mph&&!he&&operation!=="snapshot")return Promise.reject(Error("unsupported_operation"));
  const kind=he?"he":mph?"mph":"snapshot",prefix=he?"heaven_earth":mph?"research":"astronomy";
@@ -409,7 +409,9 @@ function requestAstronomy(timestamp,signal,operation="snapshot",onProgress){
    pendingAstronomy.add(onRestart);
    worker.addEventListener("message",onMessage);worker.addEventListener("error",onError);worker.addEventListener("messageerror",onError);
    arm(ASTRONOMY_INIT_LIMIT,prefix+"_timeout");
-   worker.postMessage(he?{id,timestamp,operation,progress:true,heaven_earth_acknowledged:true}:mph?{id,timestamp,operation,progress:true,research_acknowledged:true}:{id,timestamp,progress:true});
+   // Include Worker startup and message-queue time using the shared monotonic timeline.
+   const timing=clock?{clock_utc_ms:clock.now(),clock_monotonic_ms:performance.timeOrigin+performance.now()}:{};
+   worker.postMessage(he?{id,timestamp,operation,progress:true,heaven_earth_acknowledged:true,...timing}:mph?{id,timestamp,operation,progress:true,research_acknowledged:true,...timing}:{id,timestamp,progress:true});
   }catch(e){finish(e)}
  });
 }
@@ -555,7 +557,7 @@ async function runMyriadResearch(researchAcknowledged){
   clock=await synchronizeWebClock(controller.signal);
   anchor=clock.now();const timestamp=new Date(anchor).toISOString();
   if(formedTimes.has(anchor))throw Error("duplicate_time");
-  assembly=await requestAstronomy(timestamp,controller.signal,"live-research:mph:assemble-oulu",()=>{if(castController===controller){statusKey="mphBusy";renderControls()}});
+  assembly=await requestAstronomy(timestamp,controller.signal,"live-research:mph:assemble-oulu",()=>{if(castController===controller){statusKey="mphBusy";renderControls()}},clock);
   castController=null;
   astronomyWarm=true;
   if(Date.parse(assembly?.request_anchor_utc)!==anchor)throw Error("research_anchor_mismatch");
@@ -617,7 +619,7 @@ async function runHeavenEarth(acknowledged){
  let result,clock;
  try{
   clock=await synchronizeWebClock(controller.signal);
-  result=await requestAstronomy(new Date(clock.now()).toISOString(),controller.signal,"heaven-earth:cast",()=>{if(castController===controller){statusKey="heBusy";renderControls()}});
+  result=await requestAstronomy(new Date(clock.now()).toISOString(),controller.signal,"heaven-earth:cast",()=>{if(castController===controller){statusKey="heBusy";renderControls()}},clock);
   castController=null;
  }catch(e){
   castController=null;

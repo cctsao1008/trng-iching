@@ -354,6 +354,8 @@ INIT_JS = """async () => {
         if (!out.snapshot.ok) return out;
         const t1 = performance.now();
         const he = await send({id: 2, operation: "heaven-earth:cast", timestamp: "2026-12-05T17:41:28.000Z",
+                               clock_utc_ms: Date.parse("2026-12-05T17:41:28.000Z"),
+                               clock_monotonic_ms: performance.timeOrigin+performance.now(),
                                heaven_earth_acknowledged: true, progress: true});
         out.heaven_earth = he.progress === "ready" ? {ok: true, s: (performance.now() - t1) / 1000}
                          : {ok: false, stage: he.stage, detail: he.detail || he.error || "unexpected_result"};

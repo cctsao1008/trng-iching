@@ -504,10 +504,12 @@ self.onmessage=async ({data})=>{
  let stage="validate_request",ownsAssembly=false;
  try{
   if(typeof data?.timestamp!=="string"||!Number.isFinite(Date.parse(data.timestamp)))throw Error("invalid_timestamp");
-  // The page sends its network-referenced UTC at dispatch. Advance it only
-  // with the Worker monotonic clock, including time spent initializing.
-  const entered=performance.now(),epoch=Date.parse(data.timestamp);
-  const now=()=>Math.floor(epoch+performance.now()-entered);
+  // Translate the page reference onto the shared monotonic timeline. Fixed-time
+  // diagnostic messages without the pair retain their explicitly supplied instant.
+  const entered=performance.timeOrigin+performance.now();
+  const epoch=data.clock_utc_ms??Date.parse(data.timestamp),origin=data.clock_monotonic_ms??entered;
+  if(!Number.isFinite(epoch)||!Number.isFinite(origin)||origin>entered+1)throw Error("invalid_clock_reference");
+  const now=()=>Math.floor(epoch+Math.max(0,performance.timeOrigin+performance.now()-origin));
   const operation=data.operation||"snapshot";
   const assembly=operation==="live-research:mph:assemble-oulu";
   const heCast=operation==="heaven-earth:cast";
